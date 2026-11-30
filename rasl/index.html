@@ -1517,7 +1517,7 @@ $('#acc').addEventListener('click',async e=>{
 
 
 /* ---------- Nashville House: members, codes, sponsors ---------- */
-const SITE='https://ibo-dotcom.github.io/Rasl-real-estate/',HOSTED=!!window.RASL_HOSTED,BASE=(PUBLIC||HOSTED)?location.href.split('#')[0].split('?')[0]:SITE,ROOT='IBO-01',CODE_ALIAS={NASHVILLE:'IBO-01'};
+const SITE='https://ibo-dotcom.github.io/Rasl-real-estate/rasl/',HOSTED=!!window.RASL_HOSTED,BASE=(PUBLIC||HOSTED)?location.href.split('#')[0].split('?')[0]:SITE,ROOT='IBO-01',CODE_ALIAS={NASHVILLE:'IBO-01'};
 const normCode=c=>{c=String(c||'').trim().toUpperCase();return CODE_ALIAS[c]||c};
 let assets=null,refCode=null,isOwnerU=true,memberMap={};
 function readRef(){const m=/^#ref-([A-Za-z0-9-]{3,20})$/.exec(location.hash);if(m){refCode=normCode(m[1]);try{localStorage.setItem('nh_ref',refCode)}catch(e){}}if(!refCode){try{refCode=localStorage.getItem('nh_ref')}catch(e){}}}
