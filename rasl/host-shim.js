@@ -47,33 +47,36 @@
   function errText(k,m){return k==='exists'?'ئەم ژمارەیە پێشتر ئەکاونتی هەیە. «چوونەژوورەوە» هەڵبژێرە.':k==='phone'?'ژمارەی مۆبایل دروست نییە. وەک 07501234567 بینووسە.':k==='password'?'وشەی نهێنی دەبێت 6 تا 72 پیت یان ژمارە بێت.':k==='no_account'?'ئەم ژمارەیە هێشتا ئەکاونتی نییە. لە سەرەوە «ئەکاونتی نوێ» هەڵبژێرە.':k==='bad_code'?'ژمارەکە یان کۆدی گەڕاندنەوە هەڵەیە.':k==='locked'?'زۆر جار هەڵە کرا. نیو کاتژمێری تر هەوڵ بدەرەوە.':k==='failed'?'نەکرا. دووبارە هەوڵ بدەرەوە.':/invalid login|credentials/i.test(m||'')?'ژمارە یان وشەی نهێنی هەڵەیە. ئەگەر یەکەم جارتە، «ئەکاونتی نوێ» هەڵبژێرە.':'نەکرا. ئینتەرنێتەکەت بپشکنە و دووبارە هەوڵ بدەرەوە.'}
   function shell(inner){if(!document.getElementById('ra-css')){var st=document.createElement('style');st.id='ra-css';st.textContent=css;document.head.appendChild(st)}var old=document.querySelector('.ra-ov');if(old)old.remove();var ov=el('<div class="ra-ov" data-notr><div class="ra-b">'+inner+'</div></div>');document.body.appendChild(ov);
     ov.querySelectorAll('[data-eye]').forEach(function(b){b.onclick=function(){var i=ov.querySelector('#'+b.dataset.eye),sh=i.type==='password';i.type=sh?'text':'password';b.textContent=sh?'🙈':'👁'}});return ov}
-  function showCode(code,title,after){var ov=shell('<h3>'+title+'</h3><p>ئەمە <b>کۆدی گەڕاندنەوە</b>ی تۆیە. بینووسە یان وێنەی شاشەکە بگرە. ئەگەر ڕۆژێک وشەی نهێنیت لەبیرچوو، بەم کۆدە خۆت دەیگۆڕیت. کەس پێی نەڵێ.</p><div class="ra-code" id="ra-cd">'+code+'</div><button class="ra-go ra-go2" type="button" id="ra-cp">کۆپیکردنی کۆد</button><button class="ra-go" type="button" id="ra-done">نووسیمەوە، بەردەوام بە</button>');
+  function showCode(code,title,after){var ov=shell('<h3>'+title+'</h3><p>وشەی نهێنییەکەت ئەوەیە کە ئێستا نووسیت. ئەمەش <b>کۆدی گەڕاندنەوە</b>یە: وێنەی شاشەکە بگرە. ئەگەر ڕۆژێک وشەی نهێنیت لەبیرچوو، بەم کۆدە خۆت دەیگۆڕیت.</p><div class="ra-code" id="ra-cd">'+code+'</div><button class="ra-go ra-go2" type="button" id="ra-cp">کۆپیکردنی کۆد</button><button class="ra-go" type="button" id="ra-done">نووسیمەوە، بەردەوام بە</button>');
     ov.querySelector('#ra-cp').onclick=function(){try{navigator.clipboard.writeText(code);this.textContent='کۆپی کرا ✓'}catch(e){}};ov.querySelector('#ra-done').onclick=function(){ov.remove();after&&after()}}
   function signInThen(email,pw){return loadSB().then(function(c){return c.auth.signInWithPassword({email:email,password:pw})}).then(function(r){if(r.error)throw r.error;session=r.data.session;return r})}
-  function open(mode){mode=mode||'in';if(session)return account();
-    var ov=shell('<h3 id="ra-t"></h3><p>بە ژمارەی مۆبایل و وشەی نهێنی. پێویستت بە کلاود نییە.</p>'+
-      '<div class="ra-tabs" id="ra-tabs"><button type="button" data-m="in">چوونەژوورەوە</button><button type="button" data-m="up">ئەکاونتی نوێ</button></div>'+
+  function open(mode){mode=mode==='fp'?'fp':'in';if(session)return account();
+    var ov=shell('<h3 id="ra-t"></h3><p id="ra-sub"></p>'+
       '<form id="ra-f" novalidate><label>ژمارەی مۆبایل</label><input id="ra-p" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="0750 123 4567">'+
       '<div id="ra-cb"><label>کۆدی گەڕاندنەوە</label><input id="ra-c" dir="ltr" autocomplete="off" autocapitalize="characters" placeholder="ABCD-EF23"></div>'+
       pwField('ra-w','وشەی نهێنی','current-password')+'<div id="ra-w2b">'+pwField('ra-w2','دووبارەکردنەوەی وشەی نهێنی','new-password')+'</div>'+
       '<div class="ra-e" id="ra-e"></div><button class="ra-go" type="submit" id="ra-go"></button></form>'+
-      '<button type="button" class="ra-l" id="ra-fpb">وشەی نهێنیت لەبیرچووە؟</button><button class="ra-x" type="button" id="ra-x">داخستن</button>');
+      '<button type="button" class="ra-l" id="ra-fpb"></button><button class="ra-x" type="button" id="ra-x">داخستن</button>');
     var $=function(i){return ov.querySelector('#'+i)},E=function(t){$('ra-e').textContent=t};
     $('ra-x').onclick=function(){ov.remove()};
-    function setM(m){mode=m;ov.querySelectorAll('[data-m]').forEach(function(b){b.classList.toggle('on',b.dataset.m===m)});$('ra-cb').hidden=m!=='fp';$('ra-w2b').hidden=m==='in';$('ra-fpb').hidden=m==='fp';
-      $('ra-t').textContent=m==='up'?'ئەکاونتی نوێ':m==='fp'?'گۆڕینی وشەی نهێنیی لەبیرچوو':'چوونەژوورەوە';$('ra-go').textContent=m==='up'?'دروستکردنی ئەکاونت':m==='fp'?'گۆڕینی وشەی نهێنی':'چوونەژوورەوە';
-
-      var lab=$('ra-w').parentNode.previousElementSibling;lab.textContent=m==='fp'?'وشەی نهێنیی نوێ':'وشەی نهێنی';$('ra-w').autocomplete=m==='in'?'current-password':'new-password';E('')}
-    ov.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){setM(b.dataset.m)}});
-    $('ra-fpb').onclick=function(){setM('fp')};setM(mode);
+    function setM(m){mode=m;var fp=m==='fp';$('ra-cb').hidden=!fp;$('ra-w2b').hidden=!fp;
+      $('ra-t').textContent=fp?'وشەی نهێنیت لەبیرچووە':'چوونەژوورەوە';
+      $('ra-sub').innerHTML=fp?'ئەو <b>کۆدی گەڕاندنەوە</b>یە بنووسە کە یەکەم جار پێت درا. ئەگەر نیتە، داوا لە سپۆنسەرەکەت یان خاوەنی ئەپ بکە لە داری ئەندامان وشەیەکی نوێت بۆ دابنێت (🔑).':'ژمارەی مۆبایلەکەت و وشەیەکی نهێنی بنووسە. <b>یەکەم جارتە؟</b> هەر وشەیەکی نهێنی هەڵبژێرە، ئەکاونتەکەت خۆکار دروست دەبێت و ئەگەر سپۆنسەرەکەت تۆماری کردبیت، کۆدەکەی خۆت وەردەگریت.';
+      $('ra-go').textContent=fp?'گۆڕینی وشەی نهێنی':'چوونەژوورەوە';$('ra-fpb').textContent=fp?'گەڕانەوە بۆ چوونەژوورەوە':'وشەی نهێنیت لەبیرچووە؟';
+      $('ra-w').parentNode.previousElementSibling.textContent=fp?'وشەی نهێنیی نوێ':'وشەی نهێنی';E('')}
+    $('ra-fpb').onclick=function(){setM(mode==='fp'?'in':'fp')};setM(mode);
     $('ra-f').onsubmit=function(e){e.preventDefault();var d=normPhone($('ra-p').value),pw=$('ra-w').value,email=d+'@m.rasl.app',go=$('ra-go');
       if(!/^\d{11,15}$/.test(d))return E('ژمارەی مۆبایل دروست نییە. وەک 07501234567 بینووسە.');
-      if(mode==='fp'&&$('ra-c').value.replace(/[^A-Za-z0-9]/g,'').length<8)return E('کۆدی گەڕاندنەوە بنووسە (8 پیت و ژمارە).');
+      if(mode==='fp'&&$('ra-c').value.replace(/[^A-Za-z0-9]/g,'').length<8)return E('کۆدی گەڕاندنەوە 8 پیت و ژمارەیە، وەک ABCD-EF23.');
       if(pw.length<6)return E('وشەی نهێنی دەبێت لانیکەم 6 پیت یان ژمارە بێت.');
-      if(mode!=='in'&&pw!==$('ra-w2').value)return E('دوو وشە نهێنییەکە وەک یەک نین.');
+      if(mode==='fp'&&pw!==$('ra-w2').value)return E('دوو وشە نهێنییەکە وەک یەک نین.');
       go.disabled=true;E('چاوەڕێ بکە…');var fail=function(x){go.disabled=false;E(errText(x&&x.rasl,x&&x.message))};
-      if(mode==='in')return signInThen(email,pw).then(function(){location.reload()}).catch(fail);
-      api(mode==='up'?{action:'signup',phone:d,password:pw}:{action:'recover',phone:d,code:$('ra-c').value,password:pw}).then(function(j){if(!j.ok)throw{rasl:j.error};return signInThen(email,pw).then(function(){showCode(j.code,mode==='up'?'ئەکاونتەکەت دروست کرا ✓':'وشەی نهێنی گۆڕدرا ✓',function(){location.reload()})})}).catch(fail)};
+      if(mode==='fp')return api({action:'recover',phone:d,code:$('ra-c').value,password:pw}).then(function(j){if(!j.ok)throw{rasl:j.error};return signInThen(email,pw).then(function(){showCode(j.code,'وشەی نهێنی گۆڕدرا ✓',function(){location.reload()})})}).catch(fail);
+      signInThen(email,pw).then(function(){location.reload()}).catch(function(x){
+        if(!/invalid login|credentials/i.test((x&&x.message)||''))return fail(x);
+        return api({action:'signup',phone:d,password:pw}).then(function(j){
+          if(!j.ok){if(j.error==='exists'){go.disabled=false;return E('وشەی نهێنی هەڵەیە. ئەگەر لەبیرت چووە، لە خوارەوە «وشەی نهێنیت لەبیرچووە؟» هەڵبژێرە.')}throw{rasl:j.error}}
+          return signInThen(email,pw).then(function(){showCode(j.code,'بەخێربێیت! ئەکاونتەکەت دروست کرا ✓',function(){location.hash='#team';location.reload()})})}).catch(fail)})};
     setTimeout(function(){var i=$('ra-p');i&&i.focus()},50)}
   function account(){var ph=user.phone();var ov=shell('<h3>ئەکاونتەکەت</h3><p>چوویتە ژوورەوە بە ژمارەی <b dir="ltr">+'+ph+'</b></p>'+
       '<div class="ra-sec"><b>گۆڕینی وشەی نهێنی</b>'+pwField('ra-n1','وشەی نهێنیی نوێ','new-password')+pwField('ra-n2','دووبارەکردنەوەی','new-password')+'<button class="ra-go" type="button" id="ra-chg">گۆڕین</button></div>'+
