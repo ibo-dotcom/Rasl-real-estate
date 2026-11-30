@@ -590,7 +590,7 @@ svg text{font-family:Vazirmatn,Tahoma,sans-serif}
 <div class="modal lb" id="lb"><img id="lbimg" alt=""></div>
 <div class="toast" id="toast"></div>
 
-<script src="host-shim.js?v=74"></script>
+<script src="host-shim.js?v=75"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script>
@@ -1669,7 +1669,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-mi]');if(t
   if(e.target.closest('[data-tted]'))treeTitleEdit();
   const pw=e.target.closest('[data-mipw]');if(pw){const ph=pw.dataset.mipw;openM(`<h3>گۆڕینی وشەی نهێنی</h3><p class="small mut">بۆ ئەکاونتی ژمارەی <span class="num">${esc(ph)}</span>. وشە نوێیەکە بە خۆی بڵێ.</p><form id="pw-f"><label>وشەی نهێنیی نوێ<input id="pw-n" minlength="6" required style="direction:ltr" autocomplete="off"></label><div class="row"><button class="btn gold" type="submit">گۆڕین</button><button class="btn" type="button" data-close>داخستن</button></div></form>`);
     $('#pw-f').onsubmit=async ev=>{ev.preventDefault();const v=$('#pw-n').value;if(v.length<6)return toast('لانیکەم 6 پیت.');const j=await window.raslAuth.reset(ph,v).catch(()=>({}));if(j&&j.ok){closeM();toast('وشەی نهێنی گۆڕدرا.')}else toast(j&&j.error==='not_found'?'ئەم ژمارەیە ئەکاونتی نییە.':'نەگۆڕدرا.')}}},true);
-document.addEventListener('click',async e=>{const ra=e.target.closest('[data-rauth]');if(ra){e.preventDefault();if(window.raslAuth)window.raslAuth.open(ra.dataset.rauth);return}
+document.addEventListener('click',async e=>{const cl=e.target.closest('[data-claim]');if(cl){e.preventDefault();cl.disabled=true;const r=await window.raslAuth.claim(cl.dataset.claim);if(r&&r.ok){toast('کۆدی '+r.code+' بوو بە هی تۆ.');setTimeout(()=>location.reload(),900)}else{cl.disabled=false;toast('نەکرا. دووبارە هەوڵ بدەرەوە.')}return}
+  if(e.target.closest('[data-claimskip]')){window.__claimSkip=1;teamKey='';renderTeam();return}
+  const ra=e.target.closest('[data-rauth]');if(ra){e.preventDefault();if(window.raslAuth)window.raslAuth.open(ra.dataset.rauth);return}
   const sh=e.target.closest('[data-share]');if(!sh)return;e.preventDefault();const url=sh.dataset.share,text=tr(sh.dataset.sharetx||'');
   if(navigator.share){try{await navigator.share({title:'Rasl Estate Global',text,url});return}catch(err){if(err&&err.name==='AbortError')return}}
   openM(`<h3>شێرکردن</h3><p class="small mut">ئەم لینکە بنێرە. بە هەر وێبگەڕێک دەکرێتەوە و پێویستی بە کلاود نییە.</p><input readonly value="${esc(url)}" style="direction:ltr" onclick="this.select()"><div class="row"><button class="btn gold" type="button" id="sh-cp">کۆپیکردن</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(text+' '+url)}">واتسئەپ</a><a class="btn" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}">تێلێگرام</a><button class="btn" type="button" data-close>داخستن</button></div>`);
@@ -1705,6 +1707,8 @@ function renderTeam(){
   const el=$('#team-body'),me=myRef();
   if(!me&&$('#jf')&&teamKey==='join'){const c=$('#j-cd');if(c)c.oninput();return}teamKey=me?'m':'join';
   if(!me&&HOSTED&&uid==='anon'){teamKey='login';el.innerHTML=`<div class="card" style="max-width:520px;text-align:center"><h3>بەشداربوون لە تیمی ڕاسڵ ئیستەیت</h3><p class="mut">بۆ وەرگرتنی کۆدی خۆت و تۆمارکردنی ئەندامەکانت، بە ژمارەی مۆبایل و وشەی نهێنی ئەکاونت دروست بکە. پێویستت بە بەرنامەی کلاود نییە.</p>${refCode?`<p class="small">کۆدی سپۆنسەرەکەت: <b class="num">${esc(refCode)}</b></p>`:''}<div class="row" style="justify-content:center"><button class="btn gold" type="button" data-rauth="up">ئەکاونتی نوێ</button><button class="btn" type="button" data-rauth="in">چوونەژوورەوە</button></div></div>`;return}
+  if(!me&&HOSTED&&uid!=='anon'&&!window.__claimChecked){window.__claimChecked=1;teamKey='claimwait';el.innerHTML='<div class="card"><p class="mut">چاوەڕێ بکە…</p></div>';window.raslAuth.candidates().then(c=>{window.__claimC=c||[];teamKey='';renderTeam()});return}
+  if(!me&&HOSTED&&(window.__claimC||[]).length&&!window.__claimSkip){teamKey='claim';el.innerHTML=`<div class="card" style="max-width:560px"><h3>کۆدەکەت دۆزرایەوە ✓</h3><p class="mut">سپۆنسەرەکەت پێشتر بەم ژمارە مۆبایلە تۆماری کردوویت. کۆدەکەی خۆت هەڵبژێرە و دەبێت بە ئەکاونتی خۆت. تیم و خاڵەکانت وەک خۆیان دەمێنن.</p>${window.__claimC.map(c=>`<button type="button" class="btn gold" data-claim="${esc(c.code)}" style="display:flex;justify-content:space-between;width:100%;margin:6px 0"><b>${esc(c.name||'')}</b><span class="num">${esc(c.code)}${c.sponsor?' · لە ژێر '+esc(c.sponsor):''}</span></button>`).join('')}<button type="button" class="btn" data-claimskip style="width:100%;margin-top:8px">هیچیان من نیم، کۆدی نوێ دروست بکە</button><p class="small mut" style="margin-top:10px">ئەگەر خاوەنی ئەپیت، لێرە هیچ هەڵمەبژێرە: مێنیو ← ئەکاونتەکەم ← کۆدی خاوەن.</p></div>`;return}
   if(!me){
     const sp=refCode&&refByCode(refCode);
     el.innerHTML=`<div class="card" style="max-width:640px"><h3>بەشداربوون</h3><p class="small mut">زانیارییەکانت دەبنە ڕیکلامی خۆت: هەرکەس بە لینکەکەت بێتە ناو ئەپەکە، ناو و ژمارە و واتسئەپی تۆ دەبینێت. تەنها خۆت دەتوانیت دەستکاریی بکەیت.</p><form id="jf">
