@@ -477,7 +477,7 @@ svg text{font-family:Vazirmatn,Tahoma,sans-serif}
       </div>
       <aside class="side" id="side" aria-live="polite"></aside>
     </div>
-    <p class="small" style="color:#b6c0d6;margin-top:10px">وەشانی 81 · مۆدێلەکە شێوەیەکی سادەکراوی نەخشەی پڕۆژەیە. شوێنی تاوەرەکان و ژمارەی شوقەکان وەک نەخشەی کاتالۆگەکەن.</p>
+    <p class="small" style="color:#b6c0d6;margin-top:10px">وەشانی 82 · مۆدێلەکە شێوەیەکی سادەکراوی نەخشەی پڕۆژەیە. شوێنی تاوەرەکان و ژمارەی شوقەکان وەک نەخشەی کاتالۆگەکەن.</p>
   </div>
 </section></div><div class="sub" data-sub="search"><section class="band" id="search">
   <div class="wrap">
@@ -594,7 +594,7 @@ svg text{font-family:Vazirmatn,Tahoma,sans-serif}
 <div class="modal lb" id="lb"><img id="lbimg" alt=""></div>
 <div class="toast" id="toast"></div>
 
-<script src="host-shim.js?v=81"></script>
+<script src="host-shim.js?v=82"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script>
@@ -1681,7 +1681,7 @@ document.addEventListener('click',async e=>{const cl=e.target.closest('[data-cla
   openM(`<h3>شێرکردن</h3><p class="small mut">ئەم لینکە بنێرە. بە هەر وێبگەڕێک دەکرێتەوە و پێویستی بە کلاود نییە.</p><input readonly value="${esc(url)}" style="direction:ltr" onclick="this.select()"><div class="row"><button class="btn gold" type="button" id="sh-cp">کۆپیکردن</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(text+' '+url)}">واتسئەپ</a><a class="btn" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}">تێلێگرام</a><button class="btn" type="button" data-close>داخستن</button></div>`);
   $('#sh-cp').onclick=()=>copy(url,'لینکەکە کۆپی کرا.')},true);
 /* ---------- auto-update: everyone who opens the website link gets the newest version without doing anything ---------- */
-const APPV='81';
+const APPV='82';
 (()=>{if(!HOSTED)return;let busy=false;
   const idle=()=>!document.querySelector('.modal.on,#modal.on,.ra-ov,#pf2')&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   const check=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.v&&String(j.v)!==APPV){
@@ -1969,7 +1969,7 @@ function renderProjects(){
     <label class="small" style="margin-top:6px">🔗 لینک (کاتالۆگ، Google Drive، یوتیوب، نەخشە)</label><input id="ql-u" type="url" inputmode="url" placeholder="https://…" style="direction:ltr;width:100%">
     <div class="row" style="gap:6px;margin-top:8px"><label class="btn rai-up ql-pdf" style="flex:1">📄 PDF<input id="ql-f" type="file" multiple accept="application/pdf,text/plain,.txt,.csv"></label><label class="btn rai-up ql-pdf" style="flex:1">🖼 وێنە و ڤیدیۆ<input id="ql-i" type="file" multiple accept="image/*,video/*"></label></div>
     <div id="ql-c" class="small" style="margin-top:6px"></div>
-    <button type="button" class="btn gold" id="ql-go" style="width:100%;margin-top:8px;font-size:16px">دروستکردنی پڕۆژە</button></div><button class="btn" id="proj-add" style="font-size:15px;padding:10px 16px;margin-top:10px">+ دانانی پڕۆژە بە دەست</button>`:(HOSTED&&uid!=='anon'?`<details class="own-q"><summary>خاوەنی ئەپیت؟ بۆ دانانی پڕۆژە، کۆدی خاوەن بنووسە</summary><div class="row" style="gap:6px;margin-top:8px;flex-wrap:nowrap"><input id="own-c" dir="ltr" autocomplete="off" placeholder="RASL-XXXXXX-XXXXXX" style="flex:1;min-width:0;text-transform:uppercase"><button type="button" class="btn gold" id="own-go">چالاککردن</button></div><div class="small" id="own-s"></div></details>`:'');qlChips()}
+    <button type="button" class="btn gold" id="ql-go" style="width:100%;margin-top:8px;font-size:16px">دروستکردنی پڕۆژە</button></div><button class="btn" id="proj-add" style="font-size:15px;padding:10px 16px;margin-top:10px">+ دانانی پڕۆژە بە دەست</button>`:(HOSTED&&uid!=='anon'?`<div class="qlink own-q"><b>🔑 دانانی پڕۆژە تەنها بۆ خاوەنی ئەپە</b><span class="small mut">ئەگەر خاوەنی ئەپیت، کۆدی خاوەن لێرە بنووسە و «چالاککردن» دابگرە. پاشان شوێنی لینک، PDF و وێنە بۆ دروستکردنی پڕۆژە لێرە دەردەکەوێت.</span><div class="row" style="gap:6px;margin-top:8px;flex-wrap:nowrap"><input id="own-c" dir="ltr" autocomplete="off" placeholder="RASL-XXXXXX-XXXXXX" style="flex:1;min-width:0;text-transform:uppercase"><button type="button" class="btn gold" id="own-go">چالاککردن</button></div><div class="small" id="own-s"></div></div>`:(HOSTED?`<div class="qlink"><b>🔑 دانانی پڕۆژە</b><span class="small mut">بۆ دانانی پڕۆژە، سەرەتا بچۆ ژوورەوە.</span><button type="button" class="btn gold" data-rauth="in" style="margin-top:8px">چوونەژوورەوە</button></div>`:''));qlChips()}
 }
 let qlF=[];
 /* full-screen progress while a project is being created, so it is always clear what is happening */
