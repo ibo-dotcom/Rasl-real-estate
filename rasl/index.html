@@ -594,7 +594,7 @@ svg text{font-family:Vazirmatn,Tahoma,sans-serif}
 <div class="modal lb" id="lb"><img id="lbimg" alt=""></div>
 <div class="toast" id="toast"></div>
 
-<script src="host-shim.js?v=76"></script>
+<script src="host-shim.js?v=77"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script>
@@ -1956,14 +1956,25 @@ function renderProjects(){
   $('#proj-grid').innerHTML=list.filter(p=>!pKind||p.kind===pKind).map(p=>{const m=p.id==='manhattan',av=m?ALL.filter(x=>stOf(x.code)==='av').length:null;
     const adm=!m&&isAdmin&&!PUBLIC;
     return `<div class="pwrap">${adm?`<div class="pc-adm"><button type="button" class="pc-ed" data-pedit="${esc(p.id)}" aria-label="دەستکاری">✎</button><button type="button" class="pc-del" data-pdel="${esc(p.id)}" aria-label="سڕینەوە">🗑</button></div>`:''}<button class="pcard" data-page="${m?'manhattan':'proj'}" ${m?'data-sub="3d"':`data-proj="${esc(p.id)}"`}><img src="${esc(m?p.cover:projSrc(p))}" alt="" loading="lazy"><div class="pc-b"><span class="sl-cat">${esc(p.kind)}</span><h3>${esc(p.name)}</h3><div class="small mut">${esc(p.city||'')}</div><div class="row" style="justify-content:space-between;margin-top:6px"><b class="num" style="color:var(--gold2)">${p.priceFrom?'لە '+pfmt(p.priceFrom,p):''}</b><span class="small">${m?`${av} شوقەی بەردەست`:(p.villas?`${(p.villas.list||[]).filter(v=>pst(`${p.id}_V-${v.c}`)==='av').length} ڤێلای بەردەست`:p.bld&&bldTowers(p).length?`${bldCount(p).av} شوقەی بەردەست`:esc(p.status||'بەردەست'))}</span></div></div></button></div>`}).join('');
-  $('#proj-admin').innerHTML=isAdmin&&!PUBLIC?`<div class="qlink"><b><span class="rai-mk">R</span> پڕۆژە لە لینکەوە</b><span class="small mut">لینکی کاتالۆگ دابنێ، RaslAI خۆی هەموو زانیارییەکان پڕ دەکاتەوە و پڕۆژەکە دەخاتە ڕوو.</span><div class="row" style="gap:6px;flex-wrap:nowrap"><input id="ql-u" type="url" inputmode="url" placeholder="https://… لینکی کاتالۆگ" style="direction:ltr;flex:1;min-width:0"><button type="button" class="btn gold" id="ql-go">دروستکردن</button></div><div class="ql-or small mut">یان</div><label class="btn rai-up ql-pdf">📄 دانانی PDF (کاتالۆگ، لیستی نرخ، وێنە)<input id="ql-f" type="file" multiple accept="application/pdf,image/*,video/*,text/plain,.txt,.csv"></label></div><button class="btn" id="proj-add" style="font-size:15px;padding:10px 16px;margin-top:10px">+ دانانی پڕۆژە بە دەست</button>`:'';
+  $('#proj-admin').innerHTML=isAdmin&&!PUBLIC?`<div class="qlink"><b><span class="rai-mk">R</span> دروستکردنی پڕۆژە وەک مانهاتن</b><span class="small mut">لینک، PDF و وێنەکانی پڕۆژەکە دابنێ و «دروستکردن» دابگرە. لاپەڕەکانی PDF و وێنەکان دەبنە گالەری، فایلەکان و لینکەکان دەخرێنە ناو پڕۆژەکە، و زانیارییەکان پڕ دەکرێنەوە.</span>
+    <label class="small" style="margin-top:6px">🔗 لینک (کاتالۆگ، Google Drive، یوتیوب، نەخشە)</label><input id="ql-u" type="url" inputmode="url" placeholder="https://…" style="direction:ltr;width:100%">
+    <div class="row" style="gap:6px;margin-top:8px"><label class="btn rai-up ql-pdf" style="flex:1">📄 PDF<input id="ql-f" type="file" multiple accept="application/pdf,text/plain,.txt,.csv"></label><label class="btn rai-up ql-pdf" style="flex:1">🖼 وێنە و ڤیدیۆ<input id="ql-i" type="file" multiple accept="image/*,video/*"></label></div>
+    <div id="ql-c" class="small" style="margin-top:6px"></div>
+    <button type="button" class="btn gold" id="ql-go" style="width:100%;margin-top:8px;font-size:16px">دروستکردنی پڕۆژە</button></div><button class="btn" id="proj-add" style="font-size:15px;padding:10px 16px;margin-top:10px">+ دانانی پڕۆژە بە دەست</button>`:'';
+  qlChips();
 }
-$('#projects').addEventListener('change',e=>{if(e.target.id==='ql-f'){const fs=[...e.target.files];e.target.value='';if(fs.length)quickFiles(fs)}});
+let qlF=[];
+function qlChips(){const c=$('#ql-c');if(!c)return;c.innerHTML=qlF.map((f,i)=>`<span class="rai-chip">${f.type.startsWith('video')?'🎬':f.type.startsWith('image')?'🖼':'📄'} ${esc(f.name)}<button type="button" data-qldel="${i}">✕</button></span>`).join('')}
+$('#projects').addEventListener('change',e=>{if(e.target.id==='ql-f'||e.target.id==='ql-i'){for(const f of e.target.files){if(f.size>20*1024*1024){toast(f.name+' لە 20MB گەورەترە');continue}qlF.push(f)}e.target.value='';qlChips()}});
 $('#projects').addEventListener('click',async e=>{const ed=e.target.closest('[data-pedit]');if(ed){e.stopPropagation();const p=S.projects.find(x=>x.id===ed.dataset.pedit);if(p)projectForm(p);return}
   const dl=e.target.closest('[data-pdel]');if(dl){e.stopPropagation();const p=S.projects.find(x=>x.id===dl.dataset.pdel);if(!p)return;
     if(!dl.dataset.sure){dl.dataset.sure=1;dl.classList.add('sure');dl.textContent='سڕینەوە؟';clearTimeout(dl._t);dl._t=setTimeout(()=>{delete dl.dataset.sure;dl.classList.remove('sure');dl.textContent='🗑'},4000);return}
     dl.disabled=true;if(await putDoc('projects/'+p.id,null)!==false){S.projects=S.projects.filter(x=>x.id!==p.id);if(curProj===p.id)curProj=null;renderProjects();try{renderPad&&renderPad()}catch(_){}toast('«'+p.name+'» سڕایەوە.')}else dl.disabled=false;return}
-  const k=e.target.closest('[data-k]');if(k){pKind=k.dataset.k;renderProjects()}if(e.target.id==='proj-add')projectForm();if(e.target.id==='ql-go')quickLink($('#ql-u').value)});
+  const k=e.target.closest('[data-k]');if(k){pKind=k.dataset.k;renderProjects()}if(e.target.id==='proj-add')projectForm();const qd=e.target.closest('[data-qldel]');if(qd){qlF.splice(+qd.dataset.qldel,1);qlChips();return}
+  if(e.target.id==='ql-go'){const u=$('#ql-u').value.trim(),fs=qlF.slice();if(!u&&!fs.length)return toast('لینک، PDF یان وێنەیەک دابنێ.');qlF=[];
+    if(u&&/^https:\/\/(www\.)?claude\.(ai|site)\//i.test(u)&&!fs.length)return toast('لینکی Claude لە ناو ئەپ ناخوێندرێتەوە؛ لە چاتدا بۆ Claude بینێرە.');
+    projectForm({});const f=$('#pf2');if(!f)return;const aiS=f._aiS;aiS.auto=true;for(const x of fs)(/^(image|video)\//.test(x.type)?aiS.media:aiS.docs).push(x);raiChips(aiS);
+    if(u&&!/claude\.(ai|site)/i.test(u)){$('#rai-u').value=u;raslAILink(aiS)}else raslAIRun(aiS)}});
 const PCOLORS=['#d9533b','#2c4a72','#5b6678','#8a7a55','#3f6f6a','#2b3447','#9aa4b8','#121b2c'];
 async function upAsset(f){if(f.size>20*1024*1024)throw new Error(f.name+' لە 20MB گەورەترە');if(f.type.startsWith('image/')&&!/svg/.test(f.type))f=await shrinkImg(f,1800);if(assets){const r=await assets.upload(f);return{aid:r.id,url:r.url||('/_blob/'+r.id)}}return{local:URL.createObjectURL(f)}}
 const assetUrl=x=>x?(x.local||(x.aid?'/_blob/'+x.aid:'')):'';
@@ -2052,11 +2063,11 @@ async function pdfRead(f,maxPages,st){const L=await loadPdfJs(),doc=await L.getD
 async function raslAI(){if(_raiS===undefined){try{_raiS=await window.claude?.use?.('sample')??null}catch(e){_raiS=null}}return _raiS}
 function raiChips(aiS){const c=$('#rai-c');if(!c)return;const all=[...aiS.media,...aiS.docs];c.innerHTML=all.map((f,i)=>`<span class="rai-chip">${f.type.startsWith('video')?'🎬':f.type.startsWith('image')?'🖼':'📄'} ${esc(f.name)}${f===aiS.logo?' · لۆگۆ':''}<button type="button" data-raidel="${i}">✕</button></span>`).join('')}
 function raslAIWire(aiS){const inp=$('#rai-f'),st=$('#rai-s'),go=$('#rai-go');if(!inp)return;
-  raslAI().then(s=>{if(!s&&go){go.disabled=true;st.textContent='RaslAI لەم پەڕەیەدا بەردەست نییە؛ تەنها لە ناو Claude کار دەکات.'}});
+  raslAI().then(s=>{if(!s&&go){go.textContent='ڕێکخستنی پڕۆژە';st.textContent='لینک، PDF و وێنەکان دابنێ. لاپەڕەکانی PDF دەبنە وێنەی پڕۆژەکە و زانیارییەکان (ڕووبەر، ژوور، نرخ، ژمارە) لێیەوە دەردەهێنرێن.'}});
   inp.onchange=()=>{for(const f of inp.files){if(f.size>20*1024*1024){toast(f.name+' لە 20MB گەورەترە');continue}(/^(image|video)\//.test(f.type)?aiS.media:aiS.docs).push(f)}inp.value='';raiChips(aiS)};
   $('#rai-c').onclick=e=>{const d=e.target.closest('[data-raidel]');if(!d)return;const i=+d.dataset.raidel,m=aiS.media.length,f=i<m?aiS.media.splice(i,1)[0]:aiS.docs.splice(i-m,1)[0];if(f===aiS.logo)aiS.logo=null;raiChips(aiS)};
   go.onclick=()=>raslAIRun(aiS);$('#rai-ugo').onclick=()=>raslAILink(aiS)}
-async function raslAIRun(aiS){const st=$('#rai-s'),go=$('#rai-go'),sample=await raslAI();if(!sample)return;
+async function raslAIRun(aiS){const st=$('#rai-s'),go=$('#rai-go'),sample=await raslAI();if(!sample)return localBuild(aiS);
   const txt=$('#rai-t').value.trim();if(!txt&&!aiS.extra&&!aiS.media.length&&!aiS.docs.length){st.textContent='سەرەتا دەق، لینک یان فایلێک دابنێ.';return}
   go.disabled=true;const old=go.textContent;go.textContent='RaslAI کار دەکات…';
   try{let lim={};try{lim=await sample.limits()}catch(e){}const maxI=typeof lim.images==='number'?Math.max(0,lim.images):(lim.images?12:0);
@@ -2109,7 +2120,10 @@ async function raslAILink(aiS){const st=$('#rai-s'),b=$('#rai-ugo');let u=$('#ra
   if(!/^https:\/\/[^\s]+\.[^\s]+/.test(u)){st.textContent='لینکێکی دروست دابنێ (https://…).';return}
   if(/^https:\/\/(www\.)?claude\.(ai|site)\//i.test(u)){st.textContent='لینکی Claude (ئارتیفاکت) ناتوانرێت لە ناو ئەپەکە بخوێندرێتەوە، چونکە چوونەژوورەوەی دەوێت. ئەو لینکە لە چاتدا بۆ Claude بنێرە، خۆی پڕۆژەکە پڕ دەکاتەوە.';return}
   let mcp=null;try{mcp=await window.claude?.use?.('mcp')}catch(e){}
-  if(!mcp){st.textContent='بۆ خوێندنەوەی لینک پێویستە Firecrawl لە Claude بەستراو بێت. دەتوانیت لینکەکە لە چاتدا بۆ Claude بنێریت.';return}
+  if(!mcp){aiS.src=u;if(/\.pdf(\?|$)/i.test(u)||/drive\.google/.test(u)){try{st.textContent='PDFەکە دادەبەزێنرێت…';const r=await fetch(driveDirect(u));if(r.ok){const b=await r.blob();if(b.size>1000&&/pdf/.test(b.type||'pdf'))aiS.docs.push(new File([b],(u.split('/').pop().split('?')[0]||'catalogue')+(/\.pdf$/i.test(u)?'':'.pdf'),{type:'application/pdf'}))}}catch(e){}}
+    if(!aiS.docs.length&&!aiS.media.length){const pl=$('#pl-body'),empty=pl&&[...pl.querySelectorAll('tr')].find(tr=>!tr.querySelector('.pl-u').value.trim());if(empty){empty.querySelector('.pl-t').value='کاتالۆگ';empty.querySelector('.pl-u').value=u}else if(pl)pl.insertAdjacentHTML('beforeend',plRow({t:'کاتالۆگ',u}));aiS.auto=false;
+      st.textContent='لینکەکە زیادکرا. ئەم سایتە ناتوانێت ناوەڕۆکی لینکی سایتێکی تر بخوێنێتەوە، بۆیە PDF و وێنەکانی کاتالۆگەکە لێرە دابنێ (📎) تا پڕۆژەکە پڕ بکرێتەوە.';$('#rai-f')?.scrollIntoView({behavior:'smooth',block:'center'});return}
+    return localBuild(aiS)}
   b.disabled=true;const old=b.textContent;b.textContent='دەخوێنرێتەوە…';st.textContent='RaslAI کاتالۆگەکە دەخوێنێتەوە… (لەوانەیە خولەکێک بخایەنێت)';
   try{const r=await mcp.callTool('Firecrawl','firecrawl_scrape',{url:driveDirect(u),formats:['markdown'],parsers:['pdf'],pdfOptions:{maxPages:80},onlyMainContent:false,timeout:120000,objective:'Read a real-estate project catalogue or price list to build a complete project page in the Rasl Estate Global app'});
     const t=deepText(r&&(r.payload!==undefined?r.payload:r)).trim();
@@ -2118,6 +2132,42 @@ async function raslAILink(aiS){const st=$('#rai-s'),b=$('#rai-ugo');let u=$('#ra
   catch(e){st.textContent=(e&&e.code==='server_not_connected')?'Firecrawl بەستراو نییە. لینکەکە لە چاتدا بۆ Claude بنێرە.':(e&&e.code==='not_granted')?'ڕێگە نەدرا بە خوێندنەوەی لینک.':'خوێندنەوەی لینک سەرنەکەوت: '+((e&&e.message)||e)}
   finally{b.disabled=false;b.textContent=old}}
 
+/* ---------- project builder without AI (website outside Claude): PDF pages become the gallery, facts are read from the text ---------- */
+async function localBuild(aiS){const st=$('#rai-s'),go=$('#rai-go');const txt=($('#rai-t')&&$('#rai-t').value.trim())||'';
+  if(!txt&&!aiS.src&&!aiS.media.length&&!aiS.docs.length){st.textContent='سەرەتا لینک، PDF یان وێنە دابنێ.';return}
+  const old=go?go.textContent:'';if(go){go.disabled=true;go.textContent='ڕێکدەخرێت…'}
+  try{let text=txt+'\n';const pages=[];
+    for(const f of aiS.docs){if(!(/pdf/.test(f.type)||/\.pdf$/i.test(f.name))){if(f.size<2e6&&/^text|json|csv/.test(f.type))try{text+=await f.text()}catch(e){}continue}
+      try{const L=await loadPdfJs(),doc=await L.getDocument({data:await f.arrayBuffer()}).promise,n=doc.numPages,base=f.name.replace(/\.pdf$/i,'');
+        for(let i=1;i<=Math.min(n,40);i++){st.textContent=`PDF دەخوێنرێتەوە و لاپەڕەکان دەکرێنە وێنە: ${i}/${Math.min(n,40)}`;const pg=await doc.getPage(i);
+          try{const tc=await pg.getTextContent();text+='\n'+tc.items.map(t=>t.str).join(' ')}catch(e){}
+          const vp0=pg.getViewport({scale:1}),sc=Math.min(2.2,1500/vp0.width),vp=pg.getViewport({scale:sc}),c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:x,viewport:vp}).promise;
+          const b=await cvBlob(c,.8);if(b)pages.push(new File([b],`${base}-p${String(i).padStart(2,'0')}.jpg`,{type:'image/jpeg'}))}}
+      catch(e){toast('PDFی '+f.name+' نەخوێندرایەوە.')}}
+    aiS.media.push(...pages);raiChips(aiS);
+    const D=s=>String(s).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-0x660).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-0x6F0),T=D(text),urls=[...new Set((T+' '+(aiS.src||'')).match(/https:\/\/[^\s<>"')]+/g)||[])];
+    const nm=(aiS.docs[0]&&aiS.docs[0].name.replace(/\.[a-z0-9]+$/i,''))||(aiS.media[0]&&aiS.media[0].name.replace(/\.[a-z0-9]+$/i,''))||'';
+    const name=nm.replace(/[_]+/g,' ').replace(/\b(catalog(ue)?|brochure|price ?list|final|v\d+|\d{1,2})\b/gi,'').replace(/\s{2,}/g,' ').trim();
+    const ph=(T.match(/(?:\+?964|0)\s?7\d{2}[\s-]?\d{3}[\s-]?\d{4}/)||[''])[0].replace(/\s|-/g,'');
+    const areas=[...T.matchAll(/(\d{2,4}(?:[.,]\d{1,2})?)\s*(?:m²|m2|sqm|م²|م2|مەتر|متر)/gi)].map(m=>+m[1].replace(',','.')).filter(a=>a>=25&&a<=5000);
+    const rooms=[...new Set((T.match(/\b[1-6]\s?\+\s?1\b/g)||[]).map(r=>r.replace(/\s/g,'')))].sort();
+    const fl=(T.match(/(\d{1,3})\s*(?:floors|floor building|storeys|طابق|نهۆم|qat)/i)||[])[1];
+    const usd=[...T.matchAll(/\$\s?(\d{1,3}(?:,\d{3})+|\d{4,})|(\d{1,3}(?:,\d{3})+|\d{4,})\s?(?:\$|usd|دۆلار|دولار)/gi)].map(m=>+(m[1]||m[2]).replace(/,/g,'')).filter(v=>v>=1000);
+    const iqd=[...T.matchAll(/(\d{1,3}(?:,\d{3}){2,}|\d{7,})\s?(?:iqd|دینار|دينار)/gi)].map(m=>+m[1].replace(/,/g,''));
+    const map=urls.find(u=>/maps\.(google|app)|goo\.gl\/maps/.test(u))||'';
+    const S=(id,v)=>{if(v==null||v===''||v===0)return;const el=$('#'+id);if(el&&!el.value.trim()){el.value=String(v);el.classList.add('rai-hit')}};
+    const a0=areas.length?Math.min(...areas):0,a1=areas.length?Math.max(...areas):0,cur=iqd.length&&!usd.length?'IQD':'USD',pr=cur==='IQD'?(iqd.length?Math.min(...iqd):0):(usd.length?Math.min(...usd):0);
+    S('pp-n',name);S('pp-ph',ph);S('pp-wa',ph);S('pp-ar',a0?(a0===a1?a0:a0+' - '+a1):'');S('pp-r',rooms.join('، '));S('pp-fl',fl||'');S('pp-pr',pr||'');if(map)S('pp-m',map);
+    if(pr&&$('#pp-cur'))$('#pp-cur').value=cur;
+    const desc=[name&&`${name}${$('#pp-c').value?' لە '+$('#pp-c').value:''}.`,a0&&`ڕووبەری یەکەکان ${a0===a1?a0:a0+' تا '+a1} م².`,rooms.length&&`جۆرەکان: ${rooms.join('، ')}.`,fl&&`${fl} نهۆم.`,pr&&`نرخ لە ${pr.toLocaleString('en-US')} ${cur==='IQD'?'دینار':'دۆلار'} دەست پێدەکات.`,pages.length&&`کاتالۆگ: ${pages.length} لاپەڕە لە وێنەکاندا.`].filter(Boolean).join(' ');S('pp-d',desc);
+    const have=new Set([...$('#pl-body').querySelectorAll('.pl-u')].map(i=>i.value.trim()).filter(Boolean));
+    for(const u of urls){if(have.has(u)||u===map)continue;have.add(u);const t=/youtu/.test(u)?'یوتیوب':/instagram/.test(u)?'ئینستاگرام':/drive\.google/.test(u)?'Google Drive':'لینک';const empty=[...$('#pl-body').querySelectorAll('tr')].find(tr=>!tr.querySelector('.pl-u').value.trim());if(empty){empty.querySelector('.pl-t').value=t;empty.querySelector('.pl-u').value=u}else $('#pl-body').insertAdjacentHTML('beforeend',plRow({t,u}))}
+    if(!aiS.logo){const lg=aiS.media.find(f=>/logo|لۆگۆ|لوگو/i.test(f.name));if(lg)aiS.logo=lg}
+    const n=pages.length+aiS.media.filter(f=>!pages.includes(f)).length;
+    st.textContent=`ئامادەیە: ${n} وێنە${pages.length?` (${pages.length} لاپەڕەی PDF)`:''}، ${aiS.docs.length} فایل، ${urls.length} لینک. خانە زەردەکان لە PDFەکەوە پڕکرانەوە؛ پێیاندا بچۆرەوە و ئەوەی کەمە بینووسە، پاشان «پاشەکەوتکردن».`;
+    if(!$('#pp-n').value.trim()){$('#pp-n').focus();st.textContent+=' ناوی پڕۆژەکە بنووسە.'}
+    if(aiS.auto&&$('#pp-n').value.trim()){st.textContent='پڕۆژەکە پاشەکەوت دەکرێت…';setTimeout(()=>$('#pf2')?.requestSubmit(),500)}else $('#pp-n').scrollIntoView({behavior:'smooth',block:'center'})}
+  finally{if(go){go.disabled=false;go.textContent=old}}}
 
 function quickFiles(fs){projectForm({});const f=$('#pf2');if(!f)return;const aiS=f._aiS;aiS.auto=true;
   for(const x of fs){if(x.size>20*1024*1024){toast(x.name+' لە 20MB گەورەترە');continue}(/^(image|video)\//.test(x.type)?aiS.media:aiS.docs).push(x)}
