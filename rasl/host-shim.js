@@ -93,5 +93,6 @@
     $('ra-ocgo').onclick=function(){var code=$('ra-oc').value.trim().toUpperCase();if(!code)return E('کۆدەکە بنووسە.');loadSB().then(function(c){return c.rpc('rasl_claim_owner',{code:code})}).then(function(r){if(r.data===true){location.reload()}else E('کۆدەکە هەڵەیە یان پێشتر بەکارهاتووە.')})}}
   function candidates(){return loadSB().then(function(c){if(!session)return [];return c.rpc('rasl_claim_member',{p_code:null}).then(function(r){return (r.data&&r.data.candidates)||[]})}).catch(function(){return []})}
   function claim(code){return loadSB().then(function(c){return c.rpc('rasl_claim_member',{p_code:code})}).then(function(r){return r.data||{}})}
-  window.raslAuth={candidates:candidates,claim:claim,open:open,signed:function(){return !!session},phone:function(){return user.phone()},reset:function(phone,pw){return api({action:'reset',phone:phone,password:pw},true)}};
+  function claimOwner(code){return loadSB().then(function(c){return c.rpc('rasl_claim_owner',{code:code})}).then(function(r){return r.data===true})}
+  window.raslAuth={claimOwner:claimOwner,candidates:candidates,claim:claim,open:open,signed:function(){return !!session},phone:function(){return user.phone()},reset:function(phone,pw){return api({action:'reset',phone:phone,password:pw},true)}};
 })();
