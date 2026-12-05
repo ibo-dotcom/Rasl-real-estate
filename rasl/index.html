@@ -227,7 +227,7 @@ button.ph-post,button.ph-lv{border:0;font:inherit;cursor:pointer}button.ph-lv{co
 .pwrap{position:relative}.pwrap>.pcard{width:100%;height:100%}.pc-adm{position:absolute;top:8px;inset-inline-start:8px;z-index:3;display:flex;gap:6px}.pc-adm button{min-width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(18,27,44,.82);color:#fff;font-size:17px;padding:0 10px;cursor:pointer}.pc-adm .pc-del.sure{background:#d9533b;border-color:#d9533b;font-size:14px;font-weight:800}
 .pform .rai{border-color:var(--gold2);background:rgba(217,83,59,.06)}.rai-mk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;background:#d9533b;color:#fff;font:800 12px/1 system-ui;margin-inline-end:4px}.rai textarea{width:100%}.rai-up{position:relative;overflow:hidden}.rai-up input{position:absolute;inset:0;opacity:0;font-size:40px;cursor:pointer}.qlink{display:grid;gap:8px;padding:14px;border:1px solid var(--gold2);border-radius:14px;background:rgba(217,83,59,.07)}.qlink b{font-size:17px}.ql-or{text-align:center}.ql-pdf{justify-content:center;text-align:center;min-height:48px;display:flex;align-items:center}
 .rai-link{display:grid;gap:6px;margin:0 0 10px;padding:10px;border:1px dashed var(--gold2);border-radius:10px}.rai-link b{font-size:14px}
-.rai-chips{display:flex;flex-wrap:wrap;gap:6px}.rai-chip{font-size:12px;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:14px;padding:3px 8px;display:inline-flex;gap:6px;align-items:center}.rai-chip button{background:none;border:0;color:inherit;padding:0;cursor:pointer}.pform .rai-hit{box-shadow:0 0 0 1.5px #d9533b inset}
+.rai-chips{display:flex;flex-wrap:wrap;gap:6px}.ql-ok,.pick-ok{background:#e7f6ec;color:#1f6b3d;border:1px solid #9fd5b3;border-radius:10px;padding:7px 10px;font-weight:700;margin:4px 0;font-size:13.5px}.pick-ok{font-weight:600}.ql-file{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;margin-top:4px;font-size:13px;overflow-wrap:anywhere}.ql-file button{border:0;background:none;color:#b0453c;font-size:16px;cursor:pointer}.rai-st:not(:empty){background:#fdf6e0;border:1px solid #e6cf8a;color:#5a4410;border-radius:10px;padding:8px 10px;font-weight:600}.rai-chip{font-size:12px;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:14px;padding:3px 8px;display:inline-flex;gap:6px;align-items:center}.rai-chip button{background:none;border:0;color:inherit;padding:0;cursor:pointer}.pform .rai-hit{box-shadow:0 0 0 1.5px #d9533b inset}
 .pform fieldset{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px}.pform legend{font-weight:800;color:var(--gold2);padding:0 6px}
 .pcol{display:flex!important;flex-direction:row!important;gap:6px;align-items:center;flex-wrap:wrap}.pcol button{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #0003;cursor:pointer}.pcol button.on{box-shadow:0 0 0 3px var(--ink)}.pcol input{width:44px;height:32px;padding:0}
 .pthumbs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.pth{position:relative;width:64px;height:48px;border-radius:8px;overflow:hidden;background:#0002;display:grid;place-items:center}.pth img{width:100%;height:100%;object-fit:cover}.pth button{position:absolute;top:2px;inset-inline-end:2px;border:0;border-radius:50%;width:20px;height:20px;background:#000a;color:#fff;font-size:11px;cursor:pointer}
@@ -1964,8 +1964,12 @@ function renderProjects(){
   qlChips();
 }
 let qlF=[];
-function qlChips(){const c=$('#ql-c');if(!c)return;c.innerHTML=qlF.map((f,i)=>`<span class="rai-chip">${f.type.startsWith('video')?'🎬':f.type.startsWith('image')?'🖼':'📄'} ${esc(f.name)}<button type="button" data-qldel="${i}">✕</button></span>`).join('')}
-$('#projects').addEventListener('change',e=>{if(e.target.id==='ql-f'||e.target.id==='ql-i'){for(const f of e.target.files){if(f.size>20*1024*1024){toast(f.name+' لە 20MB گەورەترە');continue}qlF.push(f)}e.target.value='';qlChips()}});
+const fsz=b=>b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+function qlChips(){const c=$('#ql-c'),g=$('#ql-go');if(!c)return;const nP=qlF.filter(f=>!/^(image|video)\//.test(f.type)).length,nI=qlF.length-nP;
+  c.innerHTML=qlF.length?`<div class="ql-ok">✓ وەرگیرا: ${nP?nP+' PDF/فایل':''}${nP&&nI?' و ':''}${nI?nI+' وێنە/ڤیدیۆ':''}</div>`+qlF.map((f,i)=>`<div class="ql-file"><span>${f.type.startsWith('video')?'🎬':f.type.startsWith('image')?'🖼':'📄'} ${esc(f.name)} <span class="mut num">${fsz(f.size)}</span></span><button type="button" data-qldel="${i}" aria-label="لابردن">✕</button></div>`).join(''):'<div class="small mut">هێشتا هیچ فایلێک دانەنراوە.</div>';
+  if(g)g.textContent=qlF.length?`دروستکردنی پڕۆژە (${qlF.length} فایل)`:'دروستکردنی پڕۆژە'}
+document.addEventListener('change',e=>{const t=e.target;if(t.type!=='file'||!t.closest('#pf2'))return;let o=t.parentNode.querySelector('.pick-ok');if(!o){o=document.createElement('div');o.className='pick-ok';t.insertAdjacentElement('afterend',o)}o.innerHTML=t.files.length?[...t.files].map(f=>`✓ ${esc(f.name)} <span class="mut num">${fsz(f.size)}</span>`).join('<br>'):'';if(t.files.length)toast('✓ وەرگیرا')});
+$('#projects').addEventListener('change',e=>{if(e.target.id==='ql-f'||e.target.id==='ql-i'){for(const f of e.target.files){if(f.size>20*1024*1024){toast(f.name+' لە 20MB گەورەترە');continue}qlF.push(f)}e.target.value='';qlChips();if(qlF.length)toast('✓ فایلەکان وەرگیران')}});
 $('#projects').addEventListener('click',async e=>{const ed=e.target.closest('[data-pedit]');if(ed){e.stopPropagation();const p=S.projects.find(x=>x.id===ed.dataset.pedit);if(p)projectForm(p);return}
   const dl=e.target.closest('[data-pdel]');if(dl){e.stopPropagation();const p=S.projects.find(x=>x.id===dl.dataset.pdel);if(!p)return;
     if(!dl.dataset.sure){dl.dataset.sure=1;dl.classList.add('sure');dl.textContent='سڕینەوە؟';clearTimeout(dl._t);dl._t=setTimeout(()=>{delete dl.dataset.sure;dl.classList.remove('sure');dl.textContent='🗑'},4000);return}
@@ -1987,7 +1991,7 @@ function projectForm(p={}){const pay=p.pay||{};
   <div class="rai-link"><b>لینکی کاتالۆگ</b><div class="row" style="gap:6px;flex-wrap:nowrap"><input id="rai-u" type="url" inputmode="url" placeholder="https://… (PDF، ماڵپەڕ، Google Drive)" style="direction:ltr;flex:1;min-width:0"><button type="button" class="btn gold sm" id="rai-ugo">دروستکردن</button></div><span class="small mut">لینکی کاتالۆگەکە لێرە دابنێ؛ RaslAI دەیخوێنێتەوە و هەموو بەشەکانی پڕۆژەکە پڕ دەکاتەوە.</span></div>
   <textarea id="rai-t" rows="3" placeholder="دەق، لیستی نرخ، نامەی واتسئەپ، لینکەکان… لێرە دابنێ"></textarea>
   <div class="row" style="margin:8px 0;gap:8px;flex-wrap:wrap"><label class="btn sm rai-up">+ وێنە، PDF، ڤیدیۆ، فایل<input id="rai-f" type="file" multiple accept="image/*,video/*,application/pdf,text/plain,text/csv,.md,.json,.txt"></label><button type="button" class="btn gold sm" id="rai-go">ڕێکخستن بە RaslAI</button></div>
-  <div class="rai-chips" id="rai-c"></div><p class="small" id="rai-s" style="margin:6px 0 0"></p></fieldset>
+  <div class="rai-chips" id="rai-c"></div><p class="small rai-st" id="rai-s" aria-live="polite" style="margin:6px 0 0"></p></fieldset>
   <fieldset><legend>ناسنامە</legend><div class="f2">
   <label>ناوی پڕۆژە *<input id="pp-n" value="${esc(p.name||'')}" required></label><label>جۆر<select id="pp-k">${KINDS.map(k=>`<option ${p.kind===k?'selected':''}>${k}</option>`).join('')}</select></label>
   <label>دروشم<input id="pp-ad" value="${esc(p.adText||'')}" placeholder="بۆ نموونە: قیستی 10 ساڵە"></label><label>دۆخ<select id="pp-s">${['بەردەست','لە دروستکردندایە','حجزکراو','فرۆشراو'].map(k=>`<option ${p.status===k?'selected':''}>${k}</option>`).join('')}</select></label>
@@ -2067,7 +2071,7 @@ function raslAIWire(aiS){const inp=$('#rai-f'),st=$('#rai-s'),go=$('#rai-go');if
   inp.onchange=()=>{for(const f of inp.files){if(f.size>20*1024*1024){toast(f.name+' لە 20MB گەورەترە');continue}(/^(image|video)\//.test(f.type)?aiS.media:aiS.docs).push(f)}inp.value='';raiChips(aiS)};
   $('#rai-c').onclick=e=>{const d=e.target.closest('[data-raidel]');if(!d)return;const i=+d.dataset.raidel,m=aiS.media.length,f=i<m?aiS.media.splice(i,1)[0]:aiS.docs.splice(i-m,1)[0];if(f===aiS.logo)aiS.logo=null;raiChips(aiS)};
   go.onclick=()=>raslAIRun(aiS);$('#rai-ugo').onclick=()=>raslAILink(aiS)}
-async function raslAIRun(aiS){const st=$('#rai-s'),go=$('#rai-go'),sample=await raslAI();if(!sample)return localBuild(aiS);
+async function raslAIRun(aiS){const st=$('#rai-s'),go=$('#rai-go');st&&st.scrollIntoView({behavior:'smooth',block:'center'});const sample=await raslAI();if(!sample)return localBuild(aiS);
   const txt=$('#rai-t').value.trim();if(!txt&&!aiS.extra&&!aiS.media.length&&!aiS.docs.length){st.textContent='سەرەتا دەق، لینک یان فایلێک دابنێ.';return}
   go.disabled=true;const old=go.textContent;go.textContent='RaslAI کار دەکات…';
   try{let lim={};try{lim=await sample.limits()}catch(e){}const maxI=typeof lim.images==='number'?Math.max(0,lim.images):(lim.images?12:0);
@@ -2133,7 +2137,7 @@ async function raslAILink(aiS){const st=$('#rai-s'),b=$('#rai-ugo');let u=$('#ra
   finally{b.disabled=false;b.textContent=old}}
 
 /* ---------- project builder without AI (website outside Claude): PDF pages become the gallery, facts are read from the text ---------- */
-async function localBuild(aiS){const st=$('#rai-s'),go=$('#rai-go');const txt=($('#rai-t')&&$('#rai-t').value.trim())||'';
+async function localBuild(aiS){const st=$('#rai-s'),go=$('#rai-go');st&&st.scrollIntoView({behavior:'smooth',block:'center'});const txt=($('#rai-t')&&$('#rai-t').value.trim())||'';
   if(!txt&&!aiS.src&&!aiS.media.length&&!aiS.docs.length){st.textContent='سەرەتا لینک، PDF یان وێنە دابنێ.';return}
   const old=go?go.textContent:'';if(go){go.disabled=true;go.textContent='ڕێکدەخرێت…'}
   try{let text=txt+'\n';const pages=[];
