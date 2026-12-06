@@ -211,8 +211,8 @@ R.setPixelRatio(Math.min(devicePixelRatio||1,2));
 if('outputEncoding' in R)R.outputEncoding=T.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.86;
 const scene=new T.Scene();
 const cam=new T.PerspectiveCamera(45,1,0.1,6000);
-const hemi=new T.HemisphereLight('#cfe6ff','#7d6e4e',0.5);scene.add(hemi);
-const sun=new T.DirectionalLight('#ffe6bf',1.3);sun.position.set(-320,300,260);scene.add(sun);scene.add(sun.target);
+const hemi=new T.HemisphereLight('#d6e4ec','#7d6e4e',0.5);scene.add(hemi);
+const sun=new T.DirectionalLight('#ffdcb4',1.3);sun.position.set(-320,300,260);scene.add(sun);scene.add(sun.target);
 sun.castShadow=true;{const q=innerWidth<700?1024:2048;sun.shadow.mapSize.set(q,q);const c=sun.shadow.camera;c.left=-230;c.right=230;c.top=230;c.bottom=-230;c.near=40;c.far=1300;sun.shadow.bias=-0.0005;sun.shadow.normalBias=0.5}
 const pmrem=new T.PMREMGenerator(R);
 function skyEnv(n){const s2=new T.Scene();const c=document.createElement('canvas');c.width=8;c.height=256;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,256);
@@ -220,11 +220,11 @@ function skyEnv(n){const s2=new T.Scene();const c=document.createElement('canvas
   x.fillStyle=g;x.fillRect(0,0,8,256);s2.add(new T.Mesh(new T.SphereGeometry(50,32,16),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),side:T.BackSide})));return pmrem.fromScene(s2,0.01).texture}
 const envD=skyEnv(false),envN=skyEnv(true);scene.environment=envD;
 const amb=new T.AmbientLight('#ffffff',0.12);scene.add(amb);
-scene.fog=new T.Fog('#d6e2e8',700,3400);
+scene.fog=new T.Fog('#e6d9cc',700,3400);
 const SKY_D=new T.Color('#9cc0dc'),SKY_N=new T.Color('#060d18');scene.background=SKY_D.clone();
 function skyTex(n){const c=document.createElement('canvas');c.width=4;c.height=512;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,512);
   if(n){g.addColorStop(0,'#01030a');g.addColorStop(.42,'#0b1628');g.addColorStop(.5,'#2a2b31');g.addColorStop(.52,'#0a0b0d');g.addColorStop(1,'#050505')}
-  else{g.addColorStop(0,'#2a66ad');g.addColorStop(.3,'#5f9bd1');g.addColorStop(.44,'#a9cbe6');g.addColorStop(.495,'#e8eef0');g.addColorStop(.51,'#d8cfb8');g.addColorStop(1,'#a8987a')}
+  else{[[0,'#4f8aa8'],[.1,'#679db5'],[.18,'#7fabba'],[.26,'#95b3bd'],[.33,'#adbebf'],[.39,'#bdbeb9'],[.43,'#d2b8ac'],[.455,'#ebb9ad'],[.47,'#f0b08f'],[.483,'#f0c6aa'],[.493,'#ecd5be'],[.5,'#efe3db'],[.51,'#d9cbb4'],[1,'#a8987a']].forEach(([o,c2])=>g.addColorStop(o,c2))}
   x.fillStyle=g;x.fillRect(0,0,4,512);const t=new T.CanvasTexture(c);if('encoding' in t)t.encoding=T.sRGBEncoding;return t}
 const skyD=skyTex(false),skyN=skyTex(true);const sky=new T.Mesh(new T.SphereGeometry(4200,32,24),new T.MeshBasicMaterial({map:skyD,side:T.BackSide,fog:false,depthWrite:false,toneMapped:false}));sky.renderOrder=-1;scene.add(sky);
 function canvasTex(w,h,draw,rx,ry){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx||1,ry||1);if('encoding' in t)t.encoding=T.sRGBEncoding;t.anisotropy=4;return t}
@@ -303,13 +303,17 @@ const treeG=new T.IcosahedronGeometry(2.6,1);treeG.scale(1,.9,1);treeG.translate
 const TN=2200;const treesIM=new T.InstancedMesh(treeG,new T.MeshLambertMaterial({color:'#ffffff'}),TN),trunkIM=new T.InstancedMesh(trunkG,mat.trunk,TN);let nt=0;const tc=new T.Color();
 function addTree(x,z,s,y){if(nt>=TN)return;const m4=new T.Matrix4().compose(new T.Vector3(x,y||0,z),new T.Quaternion().setFromEuler(new T.Euler(0,rnd()*6,0)),new T.Vector3(s,s*(.85+rnd()*.4),s));treesIM.setMatrixAt(nt,m4);trunkIM.setMatrixAt(nt,m4);tc.setHSL(.23+rnd()*.08,.5+rnd()*.22,.27+rnd()*.12);treesIM.setColorAt(nt,tc);nt++}
 // the compound: podium ring, central park with lake, gardens
-world.add(flatMesh(site.map(pxl0),mat.walk,0.1,true));
+// the brochure's site plan as the compound ground: its real gardens, paths, lake and streets in their own colours
+{const X0=433,Y0=37,X1=1448,Y1=1015,w=(X1-X0)*SP,h=(Y1-Y0)*SP;const c=document.createElement('canvas'),tx=new T.CanvasTexture(c);if('encoding' in tx)tx.encoding=T.sRGBEncoding;tx.anisotropy=8;
+  const im=new Image();im.onload=()=>{c.width=X1-X0;c.height=Y1-Y0;const x=c.getContext('2d');x.save();x.beginPath();site.forEach(([px,py],i)=>{const qx=(px-X0-940)*1.06+940,qy=(py-Y0-526)*1.06+526;i?x.lineTo(px-X0+(px-940)*.04,py-Y0+(py-540)*.04):x.moveTo(px-X0+(px-940)*.04,py-Y0+(py-540)*.04)});x.closePath();x.clip();x.drawImage(im,X0,Y0,X1-X0,Y1-Y0,0,0,X1-X0,Y1-Y0);x.globalCompositeOperation='multiply';x.globalAlpha=.55;x.drawImage(im,X0,Y0,X1-X0,Y1-Y0,0,0,X1-X0,Y1-Y0);x.globalAlpha=1;x.restore();
+    tx.needsUpdate=true;sitePl.visible=true};im.src='img/site.jpg';
+  var sitePl=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshLambertMaterial({map:tx,transparent:true,alphaTest:.5}));sitePl.rotation.x=-Math.PI/2;sitePl.position.set(sx((X0+X1)/2),0.09,sz((Y0+Y1)/2));sitePl.receiveShadow=true;sitePl.visible=false;world.add(sitePl)}
 function pxl0(p){return [sx(p[0]),sz(p[1])]}
 const inner=[[760,520],[850,470],[960,455],[1040,520],[1080,610],[1050,700],[960,745],[860,735],[780,690],[750,600]];
-world.add(flatMesh(inner.map(pxl0),mat.grass,0.14,true));
-const plake=new T.Mesh(new T.CircleGeometry(1,40).rotateX(-Math.PI/2),mat.water);plake.scale.set(16,1,22);plake.position.set(sx(950),0.2,sz(585));plake.rotation.y=.4;world.add(plake);
+
+
 const ringG=[[700,420],[760,330],[860,250],[1000,250],[1080,330],[1170,420],[1205,520],[1180,640],[1100,740],[960,820],[840,810],[720,740],[650,640],[655,520]];
-world.add(flatMesh(ringG.map(pxl0),mat.grass2,0.12,true));world.add(flatMesh(inner.map(pxl0),mat.grass,0.15,true));world.add(plake);
+
 for(let i=0;i<260;i++){const x=640+rnd()*600,y=200+rnd()*660;if(!inPoly(x,y,site))continue;addTree(sx(x),sz(y),.7+rnd()*.6)}
 for(let i=0;i<420;i++){const x=1260+rnd()*1600,y=-880+rnd()*1560;if(!inPoly(x,y,golfPx))continue;if(rnd()<.6)addTree(sx(x),sz(y),.9+rnd()*.8)}
 for(let i=0;i<200;i++){const x=1320+rnd()*980,y=580+rnd()*920;if(inPoly(x,y,parkPx))addTree(sx(x),sz(y),.8+rnd()*.7)}
@@ -494,7 +498,7 @@ function buildApt(i){const tw=towers[selT],k=PLATE_U[tw.pt][i-1],t=TY[k],Pl=PLAN
   const img=new Image();img.onload=()=>{const x=cvs.getContext('2d');woodFill(x,Pl.iw,Pl.ih,Pl.px);x.globalCompositeOperation='multiply';x.drawImage(img,0,0);x.drawImage(img,0,0);x.globalCompositeOperation='destination-in';x.drawImage(img,0,0);tex.needsUpdate=true};img.src='img/'+Pl.f+'.png';
   const fl=new T.Mesh(new T.PlaneGeometry(fw,fh),new T.MeshLambertMaterial({map:tex,transparent:true,alphaTest:.4}));fl.rotation.x=-Math.PI/2;fl.position.y=.03;fl.receiveShadow=true;g.add(fl);
   const box=new T.BoxGeometry(1,1,1),m=new T.Matrix4(),q=new T.Quaternion();
-  const wall=new T.InstancedMesh(box,new T.MeshStandardMaterial({color:'#f3eee6',roughness:.85}),Pl.walls.length);
+  const wall=new T.InstancedMesh(box,new T.MeshStandardMaterial({color:'#eadfcf',roughness:.85}),Pl.walls.length);
   Pl.walls.forEach(([x,y,w,h],j)=>{m.compose(new T.Vector3((x+w/2)*cw-fw/2,H/2,(y+h/2)*cw-fh/2),q,new T.Vector3(Math.max(w*cw,.1),H,Math.max(h*cw,.1)));wall.setMatrixAt(j,m)});
   wall.castShadow=wall.receiveShadow=true;g.add(wall);
   const cap=new T.InstancedMesh(box,new T.MeshBasicMaterial({color:'#4a4038'}),Pl.walls.length);
@@ -561,7 +565,7 @@ function renderStereo(){const w=stage.clientWidth,h=stage.clientHeight;R.setScis
   R.setViewport(i*w/2,0,w/2,h);R.setScissor(i*w/2,0,w/2,h);R.render(scene,c)});R.setScissorTest(false);R.setViewport(0,0,w,h)}
 
 /* ================= day / night, auto-rotate ================= */
-function setNight(v){night=v;$('#b-night').setAttribute('aria-pressed',v);stage.classList.toggle('night',v);scene.background=v?SKY_N.clone():SKY_D.clone();sky.material.map=v?skyN:skyD;sky.material.needsUpdate=true;scene.fog.color.set(v?'#0a1422':'#d6e2e8');roadMats.forEach(m=>m.color.set(v?'#5a5a5a':'#ffffff'));mat.ground.color.set(v?'#3a3a3a':'#ffffff');
+function setNight(v){night=v;$('#b-night').setAttribute('aria-pressed',v);stage.classList.toggle('night',v);scene.background=v?SKY_N.clone():SKY_D.clone();sky.material.map=v?skyN:skyD;sky.material.needsUpdate=true;scene.fog.color.set(v?'#0a1422':'#e6d9cc');roadMats.forEach(m=>m.color.set(v?'#5a5a5a':'#ffffff'));mat.ground.color.set(v?'#3a3a3a':'#ffffff');
   scene.environment=v?envN:envD;hemi.intensity=v?.18:.55;sun.intensity=v?.06:1.05;amb.intensity=v?.25:.12;Object.values(towers).forEach(t=>t.core.material=v?glassN:glassD);Object.values(offices).forEach(o=>o.body.material=v?oglassN:oglassD);
   mat.walk.color.set(v?'#8a8070':'#e6dccb')}
 function setAuto(v){O.auto=v;$('#b-rot').setAttribute('aria-pressed',v)}
