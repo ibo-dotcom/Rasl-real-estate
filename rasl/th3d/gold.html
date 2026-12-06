@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>(function(){if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed')})()</script>
+<title>تارین هیڵز 3D · Rasl Estate Global</title>
+<style>
+/* IDEA: Tarin Hills at golden hour: the lake, the hills and all 69 villas in the three designs from the GRAF renders,
+   standing on their real plots; tap a villa to fly to it, see its plans floor by floor, price it, stand on its terrace. */
+:root{--bg:#120d0a;--card:#1d1612;--ink:#f6efe7;--mut:#c2b2a2;--acc:#c46a3c;--gold:#e1b071;--line:#ffffff22}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.5 Vazirmatn,Tahoma,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#0d0907;border-bottom:1px solid var(--line)}
+.embed header{display:none}
+header b{font-size:16px}header a{margin-inline-start:auto;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;padding:7px 14px;border-radius:18px}
+#stage{position:relative;flex:1;min-height:0;touch-action:none;overflow:hidden;background:linear-gradient(#6f9bd3,#f3c898 70%)}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.top{position:absolute;top:8px;right:8px;left:8px;z-index:3;display:flex;flex-direction:column;gap:6px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:40px;padding:0 13px;border-radius:20px;border:1px solid #ffffff40;background:#120d0acc;backdrop-filter:blur(6px);color:#fff;font-weight:700;display:flex;align-items:center;gap:6px}
+.chips button i{width:10px;height:10px;border-radius:50%}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
+.srch{display:flex;gap:6px;max-width:330px}.srch input{flex:1;min-height:40px;border-radius:20px;border:1px solid #ffffff40;background:#120d0acc;color:#fff;padding:0 14px;font-size:15px}
+.srch button{min-height:40px;padding:0 14px;border-radius:20px;border:0;background:#fff;color:#120d0a;font-weight:700}
+.tools{position:absolute;top:110px;left:8px;display:flex;flex-direction:column;gap:6px;z-index:3}
+.tools button{width:44px;height:44px;border-radius:12px;border:1px solid #ffffff40;background:#120d0acc;color:#fff;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.tools button[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
+.card{position:absolute;left:8px;right:8px;bottom:8px;z-index:3;background:#120d0aee;border:1px solid var(--line);border-radius:16px;padding:10px 12px;backdrop-filter:blur(8px);max-height:55%;overflow:auto}
+.card.min{left:auto;padding:6px 10px;border-radius:22px;max-width:calc(100% - 16px)}.card.min>*:not(.ch){display:none}
+.ch{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;background:none;border:0;padding:2px 0;color:#fff;font-size:16px;font-weight:800;text-align:start}
+.ch i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:#ffffff1a;display:flex;align-items:center;justify-content:center}.card.min .ch i{transform:rotate(180deg)}
+.card p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,92px),1fr));gap:6px;margin-top:8px}
+.facts div{background:#ffffff0f;border-radius:10px;padding:6px 8px}.facts b{display:block;font-size:16px;color:var(--gold)}.facts small{font-size:11.5px;color:var(--mut)}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.btn{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--acc);background:transparent;color:#fff;font-weight:700;display:inline-flex;align-items:center;text-decoration:none}
+.btn.p{background:var(--acc)}.btn.g{background:var(--gold);border-color:var(--gold);color:#1b1006}
+.stb{display:inline-block;padding:1px 9px;border-radius:12px;font-size:12.5px;font-weight:700;background:#2e7d32;color:#fff}.stb.held{background:#d98a1f}.stb.sold{background:#c0392b}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:12px;color:var(--mut)}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:4px;vertical-align:-1px}
+.ibar{position:absolute;top:8px;left:8px;right:8px;z-index:4;display:none;flex-direction:column;gap:6px}
+#stage.v360 .ibar{display:flex}#stage.v360 .top,#stage.v360 .tools,#stage.v360 .card{display:none}
+.ibar .t{background:#120d0ae6;border-radius:14px;padding:6px 12px;font-weight:700;align-self:flex-start}.ibar .t small{display:block;color:var(--mut);font-weight:500;font-size:12px}
+.ibar .r{display:flex;gap:6px;flex-wrap:wrap}.ibar button{min-height:40px;padding:0 13px;border-radius:20px;border:0;background:#fff;color:#120d0a;font-weight:700}
+.vrx{position:absolute;inset:0;z-index:6;display:none;pointer-events:none}#stage.vr .vrx{display:block}#stage.vr .ibar{display:none!important}
+.vrx button{position:absolute;top:10px;left:50%;transform:translateX(-50%);min-height:40px;padding:0 16px;border-radius:20px;border:0;background:#000b;color:#fff;font-weight:700;pointer-events:auto}
+.vrx:after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;background:#000}
+.sheet{position:fixed;inset:0;z-index:8;background:#000a;display:flex;align-items:flex-end;justify-content:center}.sheet[hidden]{display:none}
+.shin{position:relative;width:min(900px,100%);max-height:92vh;overflow:auto;background:var(--bg);border-top:3px solid var(--acc);border-radius:18px 18px 0 0;padding:16px max(4vw,14px) 26px}
+.shx{position:sticky;top:0;float:left;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:#000;font-size:19px;z-index:2}
+.shin h3{margin:2px 0;font-size:23px}.shin h4{margin:18px 0 8px;font-size:17px}.code{margin:0;color:var(--gold);font-weight:800;letter-spacing:1px}
+.ftabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.ftabs button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:#fff;font-weight:700}
+.ftabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
+.plan{display:block;width:100%;border-radius:10px;background:#efebe4;cursor:zoom-in;margin-top:10px}
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:5px;margin-top:10px}
+.rooms div{display:flex;gap:8px;align-items:center;background:var(--card);border-radius:8px;padding:7px 10px;font-size:14px}.rooms b{margin-inline-start:auto;direction:ltr;font-variant-numeric:tabular-nums}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:6px}.gal img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;cursor:zoom-in;display:block}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:start}td.n,th.n{text-align:end;direction:ltr;font-variant-numeric:tabular-nums}
+.note{margin-top:10px;background:#e1b0711f;border-inline-start:3px solid var(--gold);padding:8px 12px;border-radius:8px;font-size:13px;color:#ecdcc6}
+.lb{position:fixed;inset:0;z-index:9;background:#000e;display:flex;align-items:center;justify-content:center;overflow:auto}.lb[hidden]{display:none}.lb img{max-width:100%;max-height:100%}
+.lb button{position:fixed;top:10px;left:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#000;font-size:20px}
+.ld{position:absolute;inset:0;z-index:7;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:var(--bg);color:var(--mut)}.ld b{color:#fff;font-size:22px}.ld[hidden]{display:none}
+@media(min-width:900px){.card{left:auto;width:430px}}
+</style>
+</head>
+<body>
+<div id="app">
+<header><b>تارین هیڵز · Tarin Hills</b><span style="color:var(--mut);font-size:13px">3D · 360° · VR</span><a href="https://wa.me/9647501500505" target="_blank" rel="noopener">واتسئەپ</a></header>
+<div id="stage">
+  <canvas id="cv" aria-label="مۆدێلی سێ ڕەهەندی تارین هیڵز"></canvas>
+  <div class="top"><div class="chips" id="flt"></div><div class="srch"><input id="q" type="search" inputmode="numeric" placeholder="ژمارەی ڤێلا، وەک 305" dir="ltr" aria-label="ژمارەی ڤێلا"><button type="button" id="go">بڕۆ</button></div></div>
+  <div class="tools"><button type="button" id="b-rot" aria-pressed="true" aria-label="سووڕانەوەی 360°">⟳</button><button type="button" id="b-night" aria-pressed="false" aria-label="شەو یان ڕۆژ">☾</button><button type="button" id="b-gal" aria-label="وێنە و پلانەکان">▦</button><button type="button" id="b-vr0" aria-label="VR">VR</button></div>
+  <div class="card" id="card"></div>
+  <div class="ibar"><div class="t" id="ittl"></div><div class="r"><button type="button" data-go="exit">‹ دەرچوون</button><button type="button" data-go="vr">🥽 VR</button><button type="button" data-go="plans">پلان و ژوورەکان</button></div></div>
+  <div class="vrx"><button type="button" id="vrexit">دەرچوون لە VR</button></div>
+  <div class="ld" id="ld"><b>تارین هیڵز</b><span>مۆدێلەکە ئامادە دەکرێت…</span></div>
+</div>
+</div>
+<div class="sheet" id="sheet" hidden><div class="shin" id="shin"></div></div>
+<div class="lb" id="lb" hidden><img id="lbimg" alt=""><button type="button" id="lbx" aria-label="داخستن">✕</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const EMBED=document.documentElement.classList.contains('embed');
+const WA='9647501500505',PH='07501500505';
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ================= DATA: site plan positions (69 villas) and the three GRAF villa designs with their floor schedules ================= */
+const VL=[["TH-101",1200,"s",330,46],["TH-102",1200,"s",345,60],["TH-103",1200,"s",362,74],["TH-104",1200,"s",380,85],["TH-105",1200,"s",402,95],["TH-106",1200,"s",430,104],["TH-107",1200,"s",448,117],["TH-108",1200,"s",466,132],["TH-109",1200,"s",483,148],["TH-110",1200,"s",494,164],["TH-111",1200,"s",507,180],["TH-112",1200,"s",522,196],["TH-113",1000,"s",749,533],["TH-114",1000,"s",765,548],["TH-115",1000,"s",782,563],["TH-116",1000,"s",797,577],["TH-117",1000,"s",814,592],["TH-118",1000,"s",831,602],["TH-119",1000,"s",846,614],["TH-120",1000,"s",862,626],["TH-121",1000,"s",881,638],["TH-122",1000,"s",897,651],["TH-123",1000,"s",914,664],["TH-124",1000,"s",933,677],["TH-125",1000,"s",949,690],["TH-126",1000,"s",966,703],["TH-201",1200,"h",552,258],["TH-202",1200,"h",567,287],["TH-203",1200,"h",576,320],["TH-204",1200,"h",582,349],["TH-205",1000,"h",626,454],["TH-206",1000,"h",652,473],["TH-207",1000,"h",676,493],["TH-208",1000,"h",700,512],["TH-209",1000,"h",825,381],["TH-210",1000,"h",859,388],["TH-211",1000,"h",889,405],["TH-212",1000,"h",912,428],["TH-213",1000,"h",991,500],["TH-214",1000,"h",1029,497],["TH-215",1000,"h",1064,505],["TH-216",1000,"h",1096,503],["TH-217",1000,"h",1124,503],["TH-218",1000,"h",1161,501],["TH-219",1000,"h",1237,515],["TH-220",1000,"h",1266,532],["TH-221",1000,"h",1291,551],["TH-301",1450,"f",766,296],["TH-302",1450,"f",795,297],["TH-303",1450,"f",829,307],["TH-304",1450,"f",854,319],["TH-305",1450,"f",885,330],["TH-306",1450,"f",911,341],["TH-307",1450,"f",937,352],["TH-308",1450,"f",962,364],["TH-309",1450,"f",989,391],["TH-310",1450,"f",1033,407],["TH-311",1450,"f",1060,404],["TH-312",1450,"f",1092,410],["TH-313",1450,"f",1125,435],["TH-314",1450,"f",1151,433],["TH-315",1450,"f",1176,434],["TH-316",1450,"f",1199,434],["TH-317",1450,"f",1226,428],["TH-318",1450,"f",1297,446],["TH-319",1450,"f",1290,461],["TH-320",1450,"f",1317,477],["TH-321",1450,"f",1336,496],["TH-322",1450,"f",1352,515]].map(([c,ppm,t,x,y])=>({c,ppm,t,x,y,n:+c.slice(3)}));
+const RN={'Pool':'مەلەوانگە','Wood Patio & BBQ':'تەراسی دار و باربیکیو','Family Living Room':'دانیشتنی خێزان','Family Dining Room':'نانخواردنی خێزان','Cold Kitchen':'چێشتخانەی سارد','Hot Kitchen':'چێشتخانەی گەرم','Stair & Elevator':'پلیکانە و ئاسانسۆر','Garden':'باخچە','Storage':'کۆگا','Service Room':'ژووری خزمەتگوزاری','Driver Room':'ژووری شۆفێر','Main Garden':'باخچەی سەرەکی','Path':'ڕێڕەو','Guest Living Room':'ژووری میوان','Guest Wash Room':'دەستشۆری میوان','Entrance':'دەروازە','Guest Master Bedroom':'ژووری نووستنی میوان','Garage & Entrance':'گەراج و دەروازە','Master Bedroom':'ژووری نووستنی سەرەکی','Balcony':'بالکۆن','Lounge Zone':'شوێنی پشوو','Play Room':'ژووری یاری','Corridor':'ڕاڕەو','GYM':'جیم','Sauna':'ساونا','Roof':'سەربان','Bathroom':'گەرماو','Turkish Bath':'حەمامی تورکی','Laundry':'جلشۆر','Maid Room':'ژووری خزمەتکار','Formal Living':'دانیشتنی فەرمی','Service':'خزمەتگوزاری','Family Living & Dining':'دانیشتن و نانخواردنی خێزان','Cold & Hot Kitchen':'چێشتخانەی سارد و گەرم','Garage':'گەراج','Secondary Garden':'باخچەی لاوەکی','Play Area & Terrace':'شوێنی یاری و تەراس','Terrace':'تەراس','BBQ':'باربیکیو','Guest Living & Dining':'دانیشتن و نانخواردنی میوان','Staircase':'پلیکانە','Wood Patio':'تەراسی دار','Cold Kitchen & Dining':'چێشتخانەی سارد و نانخواردن','Entrance & Corridor':'دەروازە و ڕاڕەو','Elevator':'ئاسانسۆر','Cinema':'سینەما','Play Area':'شوێنی یاری','Tanks Room':'ژووری تانکی ئاو'};
+const tr=n=>{const m=String(n).match(/^(.*?)\s*(\d+)$/);return m&&RN[m[1]]?RN[m[1]]+' '+m[2]:RN[n]||n};
+const TYP={
+ s:{n:'ستاندارد',size:650,built:827.20,col:'#c0392b',im:'v650',ren:'v650_hero',plots:[327.42,339.93,159.84],
+  F:[[['Main Garden',124.99],['Formal Living',48.45],['Guest Wash Room',6.12],['Corridor',31.31],['Guest Master Bedroom',34.15],['Driver Room',13.36],['Service',4.62],['Path',37.34],['Entrance',9.12],['Pool',54.62],['Wood Patio & BBQ',53.01],['Secondary Garden',26.44],['Family Living & Dining',63.11],['Path',29.46],['Cold & Hot Kitchen',19.79],['Stair & Elevator',17.79],['Garage',44.00],['Garden',5.23]],
+     [['Master Bedroom 1',65.26],['Balcony 1',15.15],['Corridor',19.96],['Play Area & Terrace',54.00],['Terrace',22.71],['Master Bedroom 4',46.35],['Balcony 4',11.24],['Master Bedroom 2',61.35],['Balcony 2',19.89],['Corridor',3.89],['Stair & Elevator',18.53],['Master Bedroom 3',61.66],['Balcony 3',18.29]],
+     [['Roof',134.29],['Bathroom',7.25],['Corridor',4.25],['Turkish Bath',9.25],['Stair & Elevator',18.24],['GYM',54.66],['Corridor',4.08],['Maid Room',15.12],['Laundry',8.88]]]},
+ h:{n:'سەر گرد',size:750,built:915.14,col:'#2f5fa8',im:'v750',ren:'v750_hero',plots:[294.03,369.08,252.02],
+  F:[[['Path',47.15],['Pool',51.47],['Path',30.43],['Garden',22.89],['BBQ',16.64],['Garden',44.02],['Guest Living & Dining',64.99],['Staircase',18.03],['Wood Patio',40.00],['Family Living Room',55.22],['Cold Kitchen & Dining',48.82],['Hot Kitchen',16.72],['Garden',77.92],['Guest Wash Room',7.38],['Driver Room',10.58],['Service',5.05],['Entrance & Corridor',40.05],['Guest Master Bedroom',30.01],['Elevator',4.83],['Entrance',19.89],['Path',10.57],['Garage',41.65]],
+     [['Master Bedroom 4',64.89],['Balcony 4',17.54],['Staircase',18.03],['Corridor',37.56],['Master Bedroom 1',79.36],['Balcony 1',17.60],['Master Bedroom 3',47.10],['Balcony 3',14.94],['Storage',4.59],['Elevator',4.83],['Master Bedroom 2',47.86],['Balcony 2',14.94]],
+     [['Roof',64.36],['Staircase',18.03],['GYM',32.87],['Cinema',21.39],['Corridor',10.88],['Play Area',24.12],['Corridor',8.72],['Roof',63.80],['Turkish Bath',9.24],['Bathroom',4.85],['Sauna',7.56],['Elevator',4.83],['Maid Room',15.06],['Laundry',8.40],['Tanks Room',12.18]]]},
+ f:{n:'سەر ئاو',size:670,built:847.15,col:'#2e9b55',im:'v670',ren:'v670_hero',plots:[302.92,348.22,195.99],
+  F:[[['Pool',70.69],['Wood Patio & BBQ',34.39],['Family Living Room',72.30],['Family Dining Room',22.26],['Cold Kitchen',22.79],['Hot Kitchen',11.48],['Stair & Elevator',17.76],['Garden',42.60],['Storage',5.40],['Service Room',4.02],['Driver Room',11.54],['Wood Patio & BBQ',31.20],['Main Garden',80.59],['Path',27.05],['Guest Living Room',45.31],['Guest Wash Room',6.12],['Entrance',64.22],['Guest Master Bedroom',34.33],['Garden',54.56],['Entrance',36.00],['Garage & Entrance',32.70]],
+     [['Master Bedroom 1',57.02],['Balcony 1',13.89],['Lounge Zone',36.79],['Stair & Elevator',18.13],['Play Room',50.95],['Balcony',13.08],['Master Bedroom 2',59.63],['Balcony 2',13.89],['Corridor',22.57],['Storage',7.45],['Master Bedroom 3',53.17],['Balcony 3',13.08]],
+     [['GYM',39.35],['Sauna',8.31],['Roof',7.05],['Stair & Elevator',19.18],['Corridor',25.26],['Bathroom',5.15],['Turkish Bath',6.00],['Roof',13.94],['Laundry',9.00],['Maid Room',18.30]]]}};
+const RENDERS=[['r_aerial','ڤێلاکان و ڕێگاکان لە ئاسمانەوە'],['r_hill','ڤێلاکانی سەر گرد و سەر ئاو'],['r_water','ڤێلای سەر ئاو و مەلەوانگە'],['r_front','ڕووی پێشەوەی ڤێلای 670'],['r_terrace','تەراس و مەلەوانگەی سەر ئاو'],['r_lake','ڤێلاکان لە دەریاچەوە'],['v670_hero','ڤێلای 670 م²'],['v650_hero','ڤێلای 650 م²'],['v750_hero','ڤێلای 750 م²']];
+const SC=[683,432],SP=1.3,wx=p=>(p-SC[0])*SP,wz=p=>(p-SC[1])*SP;
+let ST={},synced=false;const stOf=c=>ST[c]||'av';const STN={av:'بەردەست',held:'حجزکراو',sold:'فرۆشراو'};
+
+/* ================= THREE ================= */
+const T=window.THREE;if(!T){$('#ld span').textContent='ناتوانرێت مۆدێلەکە بار بکرێت.';return}
+const stage=$('#stage'),cv=$('#cv');let R;try{R=new T.WebGLRenderer({canvas:cv,antialias:true})}catch(e){$('#ld span').textContent='ئەم ئامێرە 3D پیشان نادات.';return}
+R.setPixelRatio(Math.min(devicePixelRatio||1,2));if('outputEncoding' in R)R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.8;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(45,1,.5,9000);
+const hemi=new T.HemisphereLight('#a9c6e8','#5d4a30',.5);scene.add(hemi);
+const sun=new T.DirectionalLight('#ffb46e',1.5);sun.position.set(-700,230,-260);scene.add(sun,sun.target);
+sun.castShadow=true;{const q=innerWidth<700?1024:2048;sun.shadow.mapSize.set(q,q);const c=sun.shadow.camera;c.left=-260;c.right=260;c.top=260;c.bottom=-260;c.near=50;c.far=2200;sun.shadow.bias=-.0006;sun.shadow.normalBias=.4}
+const amb=new T.AmbientLight('#ffe2c4',.12);scene.add(amb);
+scene.fog=new T.Fog('#efcfa9',900,4200);
+function gradTex(stops,h){const c=document.createElement('canvas');c.width=4;c.height=h||512;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,c.height);stops.forEach(([o,k])=>g.addColorStop(o,k));x.fillStyle=g;x.fillRect(0,0,4,c.height);const t=new T.CanvasTexture(c);if('encoding' in t)t.encoding=T.sRGBEncoding;return t}
+// golden hour sky taken from the GRAF renders: deep blue above, peach and gold at the horizon
+const skyD=gradTex([[0,'#4a78bf'],[.22,'#6f9bd3'],[.36,'#a7c1df'],[.44,'#e8c9b0'],[.475,'#f6c08a'],[.495,'#ffd59c'],[.51,'#c9a070'],[1,'#6d5a3a']]);
+const skyN=gradTex([[0,'#02040a'],[.44,'#121c33'],[.49,'#3a2c26'],[.52,'#0b0a09'],[1,'#050505']]);
+const sky=new T.Mesh(new T.SphereGeometry(6000,32,24),new T.MeshBasicMaterial({map:skyD,side:T.BackSide,fog:false,depthWrite:false,toneMapped:false}));sky.renderOrder=-1;scene.add(sky);
+{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');const g=x.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,'rgba(255,240,200,1)');g.addColorStop(.12,'rgba(255,215,150,.9)');g.addColorStop(.4,'rgba(255,170,90,.25)');g.addColorStop(1,'rgba(255,150,80,0)');x.fillStyle=g;x.fillRect(0,0,256,256);
+ var sunS=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),fog:false,depthWrite:false,transparent:true,blending:T.AdditiveBlending,toneMapped:false}));sunS.scale.set(1400,1400,1);scene.add(sunS)}
+const pmrem=new T.PMREMGenerator(R);
+function envFrom(tex){const s=new T.Scene();s.add(new T.Mesh(new T.SphereGeometry(50,32,16),new T.MeshBasicMaterial({map:tex,side:T.BackSide})));return pmrem.fromScene(s,.01).texture}
+const envD=envFrom(skyD),envN=envFrom(skyN);scene.environment=envD;
+function resize(){const w=stage.clientWidth||360,h=stage.clientHeight||640;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}addEventListener('resize',resize);
+let seed=5;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const S=k=>new T.MeshStandardMaterial(k),L=k=>new T.MeshLambertMaterial(k);
+const MAT={trav:S({color:'#e2d4bd',roughness:.7}),wood:S({color:'#8a5532',roughness:.6}),white:S({color:'#f4f0e9',roughness:.6}),roof:S({color:'#a4472a',roughness:.75}),roofG:S({color:'#6f6259',roughness:.8}),
+ glass:S({color:'#2a2a2e',metalness:.6,roughness:.12,emissive:'#ffb15e',emissiveIntensity:.32}),deck:S({color:'#9a6640',roughness:.7}),pool:S({color:'#3db6dc',roughness:.05,metalness:.2,emissive:'#0b5f80',emissiveIntensity:.35}),
+ rail:S({color:'#d5e9f0',transparent:true,opacity:.35,roughness:.05,metalness:.3}),stilt:S({color:'#d9d1c3',roughness:.8}),lawn:L({color:'#5f9b3a'}),hedge:L({color:'#3f6e2c'}),fab:S({color:'#b9b4ac',roughness:.9})};
+
+/* ---------- ground, lake, hills ---------- */
+const world=new T.Group();scene.add(world);
+const IW=1367,IH=864;
+{const tx=new T.TextureLoader().load('img/ground.jpg');if('encoding' in tx)tx.encoding=T.sRGBEncoding;tx.anisotropy=8;
+ const g=new T.Mesh(new T.PlaneGeometry(IW*SP,IH*SP),L({map:tx}));g.rotation.x=-Math.PI/2;g.receiveShadow=true;world.add(g);
+ const far=new T.Mesh(new T.PlaneGeometry(12000,12000),L({color:'#5f8a3c'}));far.rotation.x=-Math.PI/2;far.position.y=-.4;world.add(far)}
+// orientation of every villa along its row; floating villas face the lake
+const groups=[[101,112],[113,126],[201,204],[205,208],[209,212],[213,218],[219,221],[301,322]];
+VL.forEach(v=>{const g=groups.find(([a,b])=>v.n>=a&&v.n<=b),row=VL.filter(o=>o.n>=g[0]&&o.n<=g[1]).sort((a,b)=>a.n-b.n),i=row.indexOf(v);
+  const a=row[Math.max(0,i-1)],b=row[Math.min(row.length-1,i+1)];let tx=b.x-a.x,tz=b.y-a.y;const l=Math.hypot(tx,tz)||1;tx/=l;tz/=l;let nx=-tz,nz=tx;
+  if(v.t==='f'){if(nz>0){nx=-nx;nz=-nz}}else{const ox=v.x-SC[0],oz=v.y-SC[1];if(nx*ox+nz*oz<0){nx=-nx;nz=-nz}}
+  v.X=wx(v.x);v.Z=wz(v.y);v.nx=nx;v.nz=nz;v.rot=Math.atan2(nx,nz)});
+// the lake north of the floating villas
+const FL=VL.filter(v=>v.t==='f').sort((a,b)=>a.x-b.x);
+{const pts=FL.map(v=>[v.X+v.nx*8,v.Z+v.nz*8]);const s=new T.Shape(),mv=(x,z)=>s.moveTo(x,-z),ln=(x,z)=>s.lineTo(x,-z);mv(pts[0][0]-60,pts[0][1]-30);pts.forEach(p=>ln(p[0],p[1]));const L2=pts[pts.length-1];ln(L2[0]+600,L2[1]+80);ln(L2[0]+900,-2600);ln(pts[0][0]-200,-2600);ln(pts[0][0]-90,pts[0][1]-60);s.closePath();
+ const g=new T.ShapeGeometry(s,24);g.rotateX(-Math.PI/2);var water=new T.Mesh(g,S({color:'#195565',metalness:.35,roughness:.18,envMapIntensity:.75}));water.position.y=.18;water.receiveShadow=true;world.add(water);
+ const sh=new T.Mesh(g.clone(),L({color:'#c9b48c'}));sh.position.y=-.3;sh.visible=false;sh.scale.set(1.002,1,1.002);world.add(sh)}
+// green hills around the lake and the site
+{const hg=new T.IcosahedronGeometry(1,3);const hm=L({color:'#577f37',flatShading:false});
+ [[-1300,-900,520,140],[-900,-1700,700,190],[200,-2200,900,230],[1300,-1900,800,210],[1900,-900,600,150],[1700,500,650,160],[900,1250,800,130],[-400,1300,900,120],[-1500,700,700,150],[-1900,-200,600,170],[2500,-200,700,200],[-2500,-1200,900,260]].forEach(([x,z,r,h])=>{const m=new T.Mesh(hg,hm);m.scale.set(r,h,r*.8);m.position.set(x,-h*.25,z);m.receiveShadow=true;world.add(m)})}
+// trees: round crowns and cypresses
+const tg=new T.IcosahedronGeometry(2.4,1);tg.translate(0,4.2,0);const cg=new T.ConeGeometry(1.1,7,7);cg.translate(0,4.3,0);const kg=new T.CylinderGeometry(.2,.3,2,5);kg.translate(0,1,0);
+const NT=2600,treeIM=new T.InstancedMesh(tg,L({color:'#fff'}),NT),cypIM=new T.InstancedMesh(cg,L({color:'#fff'}),900),trunkIM=new T.InstancedMesh(kg,L({color:'#6b5034'}),NT+900);let nt=0,nc=0,nk=0;const tc=new T.Color(),m4=new T.Matrix4(),qq=new T.Quaternion(),e3=new T.Euler();
+function tree(x,z,s,cyp){const M=new T.Matrix4().compose(new T.Vector3(x,0,z),qq.setFromEuler(e3.set(0,rnd()*6,0)),new T.Vector3(s,s*(.85+rnd()*.4),s));
+  if(cyp&&nc<900){cypIM.setMatrixAt(nc,M);tc.setHSL(.27+rnd()*.05,.45,.22+rnd()*.06);cypIM.setColorAt(nc++,tc)}else if(!cyp&&nt<NT){treeIM.setMatrixAt(nt,M);tc.setHSL(.2+rnd()*.1,.45+rnd()*.25,.26+rnd()*.14);treeIM.setColorAt(nt++,tc)}else return;if(nk<NT+900)trunkIM.setMatrixAt(nk++,M)}
+const inLake=(x,z)=>{for(const v of FL){if(Math.hypot(x-v.X,z-v.Z)<30)return true}const p=FL.reduce((b,v)=>Math.abs(v.X-x)<Math.abs(b.X-x)?v:b,FL[0]);return x>FL[0].X-120&&x<FL[FL.length-1].X+600&&z<p.Z-6};
+VL.forEach(v=>{const tx=-v.nz,tz=v.nx;for(let k=0;k<7;k++){const s2=(rnd()-.5)*30,b=-(18+rnd()*14);const x=v.X+tx*s2+v.nx*b,z=v.Z+tz*s2+v.nz*b;if(!inLake(x,z))tree(x,z,.7+rnd()*.5,rnd()<.35)}});
+for(let i=0;i<3000;i++){const x=(rnd()-.5)*IW*SP*1.3,z=(rnd()-.5)*IH*SP*1.3;if(inLake(x,z))continue;if(VL.some(v=>Math.hypot(x-v.X,z-v.Z)<26))continue;tree(x,z,.8+rnd()*.8,rnd()<.15)}
+treeIM.count=nt;cypIM.count=nc;trunkIM.count=nk;[treeIM,cypIM,trunkIM].forEach(m=>{m.castShadow=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;world.add(m)});
+
+/* ---------- the three villa designs (from the GRAF renders), built once and instanced 69 times ---------- */
+function partsFor(t){const P=[];const B=(w,h,d,x,y,z,mk,rx)=>{const g=new T.BoxGeometry(w,h,d);g.translate(0,h/2,0);const M=new T.Matrix4().makeTranslation(x,y,z);if(rx)M.multiply(new T.Matrix4().makeRotationX(rx));P.push([g,mk,M])};
+  const Y=(w,h,d,x,y,z,mk)=>{const g=new T.ConeGeometry(Math.SQRT1_2,1,4,1);g.rotateY(Math.PI/4);g.translate(0,.5,0);g.scale(w,h,d);P.push([g,mk||'roof',new T.Matrix4().makeTranslation(x,y,z)])};
+  const C=(r,h,x,y,z,mk)=>{const g=new T.CylinderGeometry(r,r,h,10);g.translate(0,h/2,0);P.push([g,mk,new T.Matrix4().makeTranslation(x,y,z)])};
+  if(t==='f'){// 670 floating villa: tall wood and glass centre under a pyramid roof, two wings, pool deck on stilts over the lake
+    B(24,.2,20,0,0,-8,'lawn');B(22,.6,13,0,0,0,'trav');
+    for(const s of[-1,1]){B(6.6,4.2,11,s*7.2,.6,0,'trav');B(6.6,3.6,11,s*7.2,4.8,0,'wood');B(4.6,3.2,.16,s*7.2,1,5.55,'glass');B(4.6,3,.16,s*7.2,5.1,5.55,'glass');
+      B(8.4,.45,12.8,s*7.4,8.4,0,'white');Y(8.4,2.2,12.8,s*7.4,8.85,0);B(6.6,.32,2.2,s*7.2,4.8,6.6,'white');B(6.6,1,.06,s*7.2,5.12,7.66,'rail')}
+    B(7.6,11.4,12,0,.6,0,'wood');B(5.4,10,.2,0,1.2,6.05,'glass');for(const k of[-1.9,0,1.9])B(.22,10.2,.3,k,1.1,6.2,'wood');B(5.4,.22,.3,0,8.2,6.2,'wood');
+    B(9.8,.5,13.8,0,12,0,'white');Y(9.8,3.2,13.8,0,12.5,0);
+    B(24,.6,9.5,0,0,11,'trav');B(11,.14,8.8,-6.2,.6,11,'deck');B(9.6,.3,6.6,6.4,.48,10.8,'pool');B(9.6,1.1,.08,6.4,-.5,14.1,'pool');
+    B(3.2,.75,1,-6.5,.74,13.4,'fab');B(2.2,.75,1,-10,.74,12.2,'deck');B(24,1,.06,0,.74,15.7,'rail');
+    for(const x of[-10,-3,4,10])for(const z of[8,14.5])C(.38,3,x,-2.6,z,'stilt');
+  }else if(t==='h'){// 750 hillside villa: travertine boxes, cantilevered first floor, glass and wood, low hip roof
+    B(26,.15,30,0,0,1,'lawn');B(9.4,.25,4.6,0,.12,11.5,'pool');B(16,.14,6,0,.15,9.4,'deck');
+    for(const s of[-1,1]){B(9,4.2,12,s*6.2,0,0,'trav');B(7,3.2,.16,s*6.2,.5,6.05,'glass');B(10.4,3.6,12.6,s*6.6,4.2,.7,'trav');B(7.6,3,.16,s*6.6,4.5,7.05,'glass');
+      B(11,.38,13.6,s*6.6,4.1,.9,'white');B(11,.38,13.6,s*6.6,7.8,.9,'white');B(10.4,1,.06,s*6.6,4.5,7.6,'rail');B(1.3,7.8,.35,s*11.2,0,4,'wood')}
+    B(3.8,11,10,0,0,0,'glass');B(4.4,.4,10.6,0,11,0,'wood');B(9.4,3.2,9,0,8.2,-1,'trav');B(10.4,.4,10,0,11.4,-1,'white');Y(10.4,1.9,10,0,11.8,-1);
+  }else{// 650 standard villa: travertine and wood with the long sloping roof
+    B(26,.15,30,0,0,1,'lawn');B(8,.25,5,-5.2,.12,11.5,'pool');B(9,.14,6,4.5,.15,10.5,'deck');
+    B(18,4,13,0,0,0,'trav');B(12,3.3,.16,-1.5,.35,6.55,'glass');B(3,4,.3,6.4,0,6.6,'wood');
+    B(19,3.6,12,0,4,.4,'trav');B(13,3,.16,-1.5,4.3,6.45,'glass');B(3,3.6,.3,7,4,6.55,'wood');B(19.6,.36,2.6,0,4,7.6,'white');B(19.6,1,.06,0,4.36,8.85,'rail');
+    B(8.5,3,8,2.5,7.6,-2.4,'trav');Y(9.4,1.7,9,2.5,10.6,-2.4);
+    B(22,.5,16,-1,9.2,.6,'wood',-.2);B(22,.12,16,-1,9.72,.6,'roofG',-.2);
+  }
+  return P}
+const VI={};// type -> {list:[villa], meshes:[InstancedMesh]}
+function villaMatrix(v){return new T.Matrix4().compose(new T.Vector3(v.X,0,v.Z),new T.Quaternion().setFromEuler(new T.Euler(0,v.rot,0)),new T.Vector3(1,1,1))}
+['s','h','f'].forEach(t=>{const list=VL.filter(v=>v.t===t),parts=partsFor(t);VI[t]={list,meshes:parts.map(([g,mk,M])=>{const im=new T.InstancedMesh(g,MAT[mk],list.length);im.userData={t,local:M};
+  list.forEach((v,i)=>im.setMatrixAt(i,villaMatrix(v).multiply(M)));im.castShadow=mk!=='lawn'&&mk!=='rail';im.receiveShadow=true;world.add(im);return im})}});
+function showVilla(v,on){const t=VI[v.t],i=t.list.indexOf(v);t.meshes.forEach(im=>{const M=on?villaMatrix(v).multiply(im.userData.local):new T.Matrix4().makeScale(0,0,0);im.setMatrixAt(i,M);im.instanceMatrix.needsUpdate=true})}
+// numbers above the villas, coloured by sale status
+function pin(v){const c=document.createElement('canvas');c.width=160;c.height=64;const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false,transparent:true,sizeAttenuation:false}));s.userData.c=c;s.scale.set(.085,.034,1);s.position.set(v.X,v.t==='f'?20:17,v.Z);s.renderOrder=9;v.pin=s;drawPin(v);world.add(s)}
+function drawPin(v){const c=v.pin.userData.c,x=c.getContext('2d'),st=stOf(v.c);x.clearRect(0,0,160,64);x.fillStyle=st==='sold'?'#c0392b':st==='held'?'#d98a1f':'rgba(18,13,10,.85)';x.beginPath();x.roundRect?x.roundRect(4,6,152,52,24):x.rect(4,6,152,52);x.fill();
+  x.fillStyle=TYP[v.t].col;x.beginPath();x.arc(30,32,10,0,7);x.fill();x.fillStyle='#fff';x.font='bold 30px Tahoma,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(String(v.n),94,33);v.pin.material.map.needsUpdate=true}
+VL.forEach(pin);
+const beacon=new T.Mesh(new T.ConeGeometry(1.3,3,4),S({color:'#e1b071',emissive:'#7a4e10',emissiveIntensity:.6}));beacon.rotation.x=Math.PI;beacon.visible=false;world.add(beacon);
+
+/* ================= camera ================= */
+const O={t:new T.Vector3(150,0,-60),r:1250,th:-2.3,ph:.92,auto:true,min:25,max:3200};let fly=null,mode='site',look={yaw:0,pitch:0},idleT=0;
+function applyOrbit(){const s=Math.sin(O.ph);cam.position.set(O.t.x+O.r*s*Math.sin(O.th),O.t.y+O.r*Math.cos(O.ph),O.t.z+O.r*s*Math.cos(O.th));cam.lookAt(O.t)}
+function flyTo(t,r,th,ph,ms){const f={t:O.t.clone(),r:O.r,th:O.th,ph:O.ph};let d=th-f.th;d=((d+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;fly={t0:performance.now(),ms:ms||1400,f,to:{t:t.clone(),r,th:f.th+d,ph}}}
+const isLook=()=>mode==='v360';const ptrs=new Map();let drag=null,moved=0;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;idleT=performance.now();if(ptrs.size===1)drag={t:performance.now()};if(!isLook())fly=null});
+cv.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const p=ptrs.get(e.pointerId),dx=e.clientX-p.x,dy=e.clientY-p.y;moved+=Math.abs(dx)+Math.abs(dy);
+  if(ptrs.size===2){const a=[...ptrs.values()],d0=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);p.x=e.clientX;p.y=e.clientY;const b=[...ptrs.values()],d1=Math.hypot(b[0].x-b[1].x,b[0].y-b[1].y);
+    if(isLook()){cam.fov=Math.max(30,Math.min(85,cam.fov*d0/Math.max(1,d1)));cam.updateProjectionMatrix()}else{O.r=Math.max(O.min,Math.min(O.max,O.r*d0/Math.max(1,d1)));const k=O.r/700,rt=new T.Vector3(Math.cos(O.th),0,-Math.sin(O.th)),fw=new T.Vector3(Math.sin(O.th),0,Math.cos(O.th));O.t.addScaledVector(rt,-dx/2*k).addScaledVector(fw,-dy/2*k)}return}
+  p.x=e.clientX;p.y=e.clientY;if(isLook()){look.yaw+=dx*.005*(cam.fov/60);look.pitch=Math.max(-1.2,Math.min(1.2,look.pitch+dy*.005*(cam.fov/60)))}else{O.th-=dx*.006;O.ph=Math.max(.15,Math.min(1.45,O.ph-dy*.005))}});
+cv.addEventListener('pointerup',e=>{ptrs.delete(e.pointerId);if(drag&&moved<9&&performance.now()-drag.t<600&&!ptrs.size)onTap(e);if(!ptrs.size)drag=null});
+cv.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);drag=null});
+cv.addEventListener('wheel',e=>{e.preventDefault();if(isLook()){cam.fov=Math.max(30,Math.min(85,cam.fov+e.deltaY*.03));cam.updateProjectionMatrix()}else O.r=Math.max(O.min,Math.min(O.max,O.r*(1+e.deltaY*.001)))},{passive:false});
+const ray=new T.Raycaster(),ptr=new T.Vector2();
+function onTap(e){if(isLook())return;const r=cv.getBoundingClientRect();ptr.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ptr,cam);
+  const pins=VL.filter(v=>v.pin.visible).map(v=>v.pin);let h=ray.intersectObjects(pins,false)[0];if(h){const v=VL.find(o=>o.pin===h.object);if(v)return sel===v?openSheet(v):focus(v)}
+  const ims=[].concat(...Object.values(VI).map(o=>o.meshes));h=ray.intersectObjects(ims,false)[0];if(h&&h.instanceId!=null){const v=VI[h.object.userData.t].list[h.instanceId];if(v)return sel===v?openSheet(v):focus(v)}}
+
+/* ================= UI ================= */
+let flt='all',sel=null;const cardMin={site:true,villa:false};
+function fltBar(){$('#flt').innerHTML=[['all','هەموو ڤێلاکان',''],...Object.entries(TYP).map(([k,t])=>[k,`${t.n} · ${t.size} م²`,t.col])].map(([k,n,c])=>`<button type="button" data-f="${k}" aria-pressed="${flt===k}">${c?`<i style="background:${c}"></i>`:''}${n}</button>`).join('')}
+function applyFilter(){VL.forEach(v=>{const on=flt==='all'||v.t===flt;showVilla(v,on);v.pin.visible=on})}
+function card(){const c=$('#card');let h;
+  if(!sel){const cnt=k=>VL.filter(v=>v.t===k).length;h=`<button type="button" class="ch" data-cardt><span>تارین هیڵز · ${VL.length} ڤێلا</span><i aria-hidden="true">▾</i></button><p>بەستۆرە، هەولێر · کاتی خۆرئاوابوون · لە هەر ڤێلایەک بدە یان ژمارەکەی بنووسە</p>
+    <div class="facts">${Object.entries(TYP).map(([k,t])=>`<div><b>${cnt(k)}</b><small>${t.n} · ${t.size} م²</small></div>`).join('')}<div><b>3</b><small>نهۆم لە هەر ڤێلایەک</small></div></div>
+    <div class="leg">${Object.values(TYP).map(t=>`<span><i style="background:${t.col}"></i>${t.n}</span>`).join('')}<span><i style="background:#d98a1f"></i>حجزکراو</span><span><i style="background:#c0392b"></i>فرۆشراو</span></div>
+    <div class="row"><button type="button" class="btn p" data-gal>وێنە و پلانەکان</button></div>`}
+  else{const t=TYP[sel.t],s=stOf(sel.c),tot=sel.ppm*t.size;h=`<button type="button" class="ch" data-cardt><span><span class="ltr">${sel.c}</span> · ڤێلای ${t.n} ${synced?`<span class="stb ${s}">${STN[s]}</span>`:''}</span><i aria-hidden="true">▾</i></button>
+    <div class="facts"><div><b class="ltr">${t.size} m²</b><small>ڕووبەری ڤێلا</small></div><div><b class="ltr">${t.built} m²</b><small>بیناکراو · 3 نهۆم</small></div><div><b>${fmt(sel.ppm)}</b><small>نرخی مەتر</small></div><div><b>${fmt(tot)}</b><small>کۆی نرخ</small></div><div><b>${fmt(tot/4)}</b><small>هەر قستێک (4 قست)</small></div></div>
+    <div class="row"><button type="button" class="btn g" data-plans>پلان و ژوورەکان</button><button type="button" class="btn p" data-go="v360">🌅 دیمەنی 360°</button><button type="button" class="btn" data-go="vr">🥽 VR</button>${EMBED?`<button type="button" class="btn p" data-crm>داوای کڕین · گرێبەست</button>`:`<a class="btn p" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('سڵاو، داوای زانیاری دەکەم دەربارەی تارین هیڵز، ڤێلای '+sel.c)}">واتسئەپ</a>`}<button type="button" class="btn" data-prev>‹</button><button type="button" class="btn" data-next>›</button><button type="button" class="btn" data-all>هەموو پڕۆژە</button></div>
+    <p style="margin-top:6px">نرخ = ڕووبەری ${t.size} م² × نرخی مەتر. پێش گرێبەست لە کۆمپانیا پشتڕاستی بکەرەوە.</p>`}
+  c.innerHTML=h;const k=sel?'villa':'site';c.classList.toggle('min',!!cardMin[k])}
+function focus(v,quick){exit360();sel=v;flt!=='all'&&v.t!==flt&&(flt='all',fltBar(),applyFilter());beacon.visible=true;beacon.position.set(v.X,(v.t==='f'?26:23),v.Z);
+  const th=Math.atan2(v.nx,v.nz);flyTo(new T.Vector3(v.X,6,v.Z),62,th,1.16,quick?10:1500);setAuto(true);O.autoSp=.18;card()}
+function goSite(){exit360();sel=null;beacon.visible=false;card();flyTo(new T.Vector3(150,0,-60),1250,O.th,.92,1500);O.autoSp=.05;setAuto(true)}
+function step(d){if(!sel)return;const list=VL.filter(v=>flt==='all'||v.t===flt).sort((a,b)=>a.n-b.n),i=list.indexOf(sel);focus(list[(i+d+list.length)%list.length])}
+function setAuto(v){O.auto=v;$('#b-rot').setAttribute('aria-pressed',v)}
+function openSheet(v,fi){const t=TYP[v.t];fi=fi||0;const tabs=[['نهۆمی زەوی','g'],['نهۆمی یەکەم','1'],['نهۆمی دووەم','2'],['سەربان','r']];
+  $('#shin').innerHTML=`<button type="button" class="shx" data-x aria-label="داخستن">✕</button><p class="code ltr">${v.c}</p><h3>ڤێلای ${t.n} · <span class="ltr">${t.size} m²</span></h3>
+   <p style="margin:0;color:var(--mut)">ڕووبەری بیناکراو <span class="ltr">${t.built} m²</span> · 3 نهۆم · نرخی مەتر ${fmt(v.ppm)}</p>
+   <img class="plan" src="img/${t.ren}.jpg" alt="ڤێلای ${t.size}" data-z style="background:#000">
+   <table><tbody><tr><td>کۆی نرخ (${t.size} م² × ${fmt(v.ppm)})</td><td class="n">${fmt(v.ppm*t.size)}</td></tr><tr><td>هەر قستێک · 4 قست تا ڕادەستکردن</td><td class="n">${fmt(v.ppm*t.size/4)}</td></tr></tbody></table>
+   <div class="ftabs">${tabs.map(([n,k],i)=>`<button type="button" data-fl="${i}" aria-pressed="${i===fi}">${n}</button>`).join('')}</div>
+   <img class="plan" src="img/${t.im}_${tabs[fi][1]}.jpg" alt="${tabs[fi][0]}" data-z>
+   ${fi<3?`<h4>${tabs[fi][0]} · ڕووبەری پارچە <span class="ltr">${t.plots[fi]} m²</span></h4><div class="rooms">${t.F[fi].map(([n,a])=>`<div>${tr(n)}<b>${a.toFixed(2)} m²</b></div>`).join('')}</div>`:''}
+   <div class="row" style="margin-top:14px">${EMBED?`<button type="button" class="btn g" data-crm>داوای کڕین · پێشنیار · گرێبەست</button>`:''}<a class="btn p" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('سڵاو، داوای زانیاری دەکەم دەربارەی تارین هیڵز، ڤێلای '+v.c)}">واتسئەپ</a><a class="btn" href="tel:${PH}">پەیوەندی</a></div>`;
+  $('#sheet').hidden=false;$('#sheet').dataset.v=v.c}
+function gallery(){$('#shin').innerHTML=`<button type="button" class="shx" data-x aria-label="داخستن">✕</button><h3>وێنە و پلانەکانی تارین هیڵز</h3><h4>دیزاینی ڤێلاکان</h4><div class="gal">${RENDERS.map(([f,n])=>`<img src="img/${f}.jpg" alt="${n}" title="${n}" data-z loading="lazy">`).join('')}</div>
+  ${Object.values(TYP).map(t=>`<h4>ڤێلای ${t.n} · ${t.size} م²</h4><div class="gal">${['g','1','2','r'].map(k=>`<img src="img/${t.im}_${k}.jpg" alt="پلان" data-z loading="lazy" style="object-fit:contain;background:#efebe4">`).join('')}</div>`).join('')}
+  <h4>نەخشەی پڕۆژە</h4><div class="gal"><img src="img/siteplan.jpg" alt="نەخشەی پڕۆژە" data-z style="object-fit:contain;background:#fff"></div>`;$('#sheet').hidden=false}
+
+/* ================= 360 from the terrace, and VR ================= */
+function enter360(v){v=v||sel;if(!v)return;$('#sheet').hidden=true;mode='v360';stage.classList.add('v360');cam.fov=68;cam.updateProjectionMatrix();
+  const lx=0,lz=v.t==='f'?13:9,ly=v.t==='f'?2.4:5.9;cam.position.set(v.X+Math.sin(v.rot)*lz,ly,v.Z+Math.cos(v.rot)*lz);look.yaw=Math.atan2(-v.nx,-v.nz);look.pitch=-.05;
+  $('#ittl').innerHTML=`<span class="ltr">${v.c}</span> · دیمەنی 360° لە ${v.t==='f'?'تەراسی سەر ئاو':'بالکۆن'}<small>بە پەنجە بسووڕێنە · دوو پەنجە بۆ زووم</small>`}
+function exit360(){if(mode!=='v360')return;mode='site';stage.classList.remove('v360');cam.fov=45;cam.updateProjectionMatrix()}
+let vr=null;const camL=new T.PerspectiveCamera(),camR=new T.PerspectiveCamera();
+async function enterVR(){if(!isLook())enter360(sel||VL.find(v=>v.c==='TH-305'));let xr=false;try{xr=!!(navigator.xr&&await navigator.xr.isSessionSupported('immersive-vr'))}catch(e){}
+  if(xr){try{R.xr.enabled=true;const rig=new T.Group();rig.position.copy(cam.position);rig.position.y-=1.6;scene.add(rig);rig.add(cam);cam.position.set(0,1.6,0);const s=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor']});R.xr.setReferenceSpaceType('local-floor');await R.xr.setSession(s);vr={xr:true};
+    s.addEventListener('end',()=>{R.xr.enabled=false;const wp=new T.Vector3();cam.getWorldPosition(wp);scene.remove(rig);rig.remove(cam);cam.position.copy(wp);vr=null});return}catch(e){R.xr.enabled=false}}
+  try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){const p=await DeviceOrientationEvent.requestPermission();if(p!=='granted')throw 0}}catch(e){}
+  vr={xr:false,o0:null};stage.classList.add('vr');try{await stage.requestFullscreen?.()}catch(e){}try{await screen.orientation?.lock?.('landscape')}catch(e){}addEventListener('deviceorientation',onOri)}
+function exitVR(){if(!vr)return;if(vr.xr){R.xr.getSession()?.end();return}removeEventListener('deviceorientation',onOri);vr=null;stage.classList.remove('vr');try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}resize()}
+const zee=new T.Vector3(0,0,1),eu=new T.Euler(),q0=new T.Quaternion(),q1=new T.Quaternion(-Math.sqrt(.5),0,0,Math.sqrt(.5));let oriQ=null;
+function onOri(e){if(e.alpha==null||!vr)return;const so=(screen.orientation&&screen.orientation.angle||window.orientation||0)*Math.PI/180;eu.set(e.beta*Math.PI/180,e.alpha*Math.PI/180,-e.gamma*Math.PI/180,'YXZ');const q=new T.Quaternion().setFromEuler(eu);q.multiply(q1);q.multiply(q0.setFromAxisAngle(zee,-so));
+  if(!vr.o0)vr.o0=new T.Quaternion().setFromEuler(new T.Euler(0,new T.Euler().setFromQuaternion(q,'YXZ').y-look.yaw,0,'YXZ')).invert();oriQ=vr.o0.clone().multiply(q)}
+function renderStereo(){const w=stage.clientWidth,h=stage.clientHeight;R.setScissorTest(true);[camL,camR].forEach((c,i)=>{c.copy(cam);c.aspect=(w/2)/h;c.fov=80;c.updateProjectionMatrix();c.position.add(new T.Vector3(i?.032:-.032,0,0).applyQuaternion(cam.quaternion));R.setViewport(i*w/2,0,w/2,h);R.setScissor(i*w/2,0,w/2,h);R.render(scene,c)});R.setScissorTest(false);R.setViewport(0,0,w,h)}
+
+/* ================= night ================= */
+let night=false;function setNight(v){night=v;$('#b-night').setAttribute('aria-pressed',v);sky.material.map=v?skyN:skyD;sky.material.needsUpdate=true;scene.environment=v?envN:envD;scene.fog.color.set(v?'#0a0d14':'#efcfa9');
+  sun.intensity=v?.05:1.5;hemi.intensity=v?.12:.5;amb.intensity=v?.18:.12;sunS.visible=!v;MAT.glass.emissiveIntensity=v?1.1:.32;MAT.pool.emissiveIntensity=v?1:.35}
+
+/* ================= events ================= */
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-z]');if(!b)return;const d=b.dataset;
+  if(d.cardt!==undefined){const k=sel?'villa':'site';cardMin[k]=!cardMin[k];card();return}
+  if(d.f){flt=d.f;fltBar();applyFilter();if(sel&&flt!=='all'&&sel.t!==flt)goSite();return}
+  if(d.x!==undefined){$('#sheet').hidden=true;return}if(b.id==='lbx'){$('#lb').hidden=true;return}
+  if(d.z!==undefined){$('#lbimg').src=b.src;$('#lb').hidden=false;return}
+  if(d.fl){const v=VL.find(o=>o.c===$('#sheet').dataset.v);if(v)openSheet(v,+d.fl);return}
+  if(d.plans!==undefined){if(sel)openSheet(sel);return}
+  if(d.gal!==undefined||b.id==='b-gal'){gallery();return}
+  if(d.prev!==undefined){step(-1);return}if(d.next!==undefined){step(1);return}if(d.all!==undefined){goSite();return}
+  if(d.crm!==undefined){const c=$('#sheet').hidden?sel&&sel.c:$('#sheet').dataset.v;try{parent.postMessage({type:'rasl-villa',code:c},location.origin)}catch(_){}return}
+  if(d.go){if(d.go==='v360')enter360();else if(d.go==='vr')enterVR();else if(d.go==='exit'){exitVR();exit360();if(sel)focus(sel,true)}else if(d.go==='plans'){if(sel)openSheet(sel)}return}
+  if(b.id==='go'){search();return}if(b.id==='b-rot'){setAuto(!O.auto);return}if(b.id==='b-night'){setNight(!night);return}if(b.id==='b-vr0'){enterVR();return}if(b.id==='vrexit'){exitVR();return}});
+function search(){const s=$('#q').value.replace(/\D/g,'');const v=VL.find(o=>String(o.n)===s);if(v){$('#q').blur();focus(v)}else{$('#q').value='';$('#q').placeholder='نەدۆزرایەوە، ژمارەیەکی تر'}}
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();search()}});
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')$('#sheet').hidden=true});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#lb').hidden)$('#lb').hidden=true;else if(!$('#sheet').hidden)$('#sheet').hidden=true;else if(vr)exitVR();else if(mode==='v360'){exit360();if(sel)focus(sel,true)}}});
+addEventListener('message',e=>{if(e.origin!==location.origin)return;const d=e.data;if(d&&d.type==='rasl-st'){ST=d.villas||{};synced=true;VL.forEach(drawPin);card()}});
+if(EMBED)try{parent.postMessage({type:'rasl-ready'},location.origin)}catch(e){}
+
+/* ================= loop ================= */
+let last=performance.now();O.autoSp=.05;
+R.setAnimationLoop(now=>{const dt=Math.min(.05,(now-last)/1000);last=now;if(vr&&vr.xr){R.render(scene,cam);return}
+  if(fly){const k=Math.min(1,(now-fly.t0)/fly.ms),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;O.t.lerpVectors(fly.f.t,fly.to.t,e);O.r=fly.f.r+(fly.to.r-fly.f.r)*e;O.th=fly.f.th+(fly.to.th-fly.f.th)*e;O.ph=fly.f.ph+(fly.to.ph-fly.f.ph)*e;if(k>=1)fly=null}
+  if(isLook()){if(!ptrs.size&&!vr&&now-idleT>2500)look.yaw+=dt*.1;if(vr&&oriQ)cam.quaternion.copy(oriQ);else cam.rotation.set(look.pitch,look.yaw,0,'YXZ')}
+  else{if(O.auto&&!fly&&!ptrs.size&&now-idleT>2500)O.th+=dt*O.autoSp;applyOrbit()}
+  if(beacon.visible){beacon.position.y=(sel&&sel.t==='f'?26:23)+Math.sin(now/300)*1.2;beacon.rotation.y+=.03}
+  const far=cam.position.distanceTo(O.t);VL.forEach(v=>{const on=flt==='all'||v.t===flt;v.pin.visible=on&&!isLook()&&(far<1500||v===sel)});
+  sky.position.copy(cam.position);sunS.position.copy(cam.position).add(sun.position.clone().normalize().multiplyScalar(5200));
+  if(vr&&!vr.xr)renderStereo();else R.render(scene,cam)});
+resize();fltBar();card();applyOrbit();setTimeout(()=>$('#ld').hidden=true,300);
+const h=(location.hash||'').slice(1).replace(/\D/g,'');if(h){const v=VL.find(o=>String(o.n)===h);if(v)setTimeout(()=>focus(v),500)}
+window.__th={state:()=>({mode,sel:sel&&sel.c,flt}),focus:c=>{const v=VL.find(o=>o.c===c);if(v)focus(v)}};
+})();
+
+</script>
+</body>
+</html>

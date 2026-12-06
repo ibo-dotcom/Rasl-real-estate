@@ -211,7 +211,7 @@ button.ph-post,button.ph-lv{border:0;font:inherit;cursor:pointer}button.ph-lv{co
 .rv-fl{cursor:pointer}.rv-fl .hit{fill:transparent}.rv-fl:hover .hit{fill:rgba(255,255,255,.14)}.rv-fl.on .hit{fill:rgba(217,83,59,.5);stroke:#fff;stroke-width:1.5}
 .rv-fl .bar.ok{fill:#3fa66a}.rv-fl .bar.res{fill:#d6a637}.rv-fl .bar.sold{fill:#c0392b}.rv-fl text{fill:#fff;font-weight:700;paint-order:stroke;stroke:#0f1522;stroke-width:3px}
 .rv-elev{max-width:520px;margin-inline:auto}
-.t3d-cta{display:grid;gap:10px;padding:14px;border-radius:14px;margin-bottom:14px;background:linear-gradient(135deg,#1b2a44,#121b2c);color:#fff;border:1px solid #d9533b66}.t3d-cta b{font-size:17px;display:block}.t3d-cta .small{color:#c8d0dc}
+.t3d-mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.t3d-mgrid .btn{justify-content:center;min-height:44px;text-align:center}.t3d-cta{display:grid;gap:10px;padding:14px;border-radius:14px;margin-bottom:14px;background:linear-gradient(135deg,#1b2a44,#121b2c);color:#fff;border:1px solid #d9533b66}.t3d-cta b{font-size:17px;display:block}.t3d-cta .small{color:#c8d0dc}
 #t3d{position:fixed;inset:0;z-index:45;background:#0f1522;display:none;flex-direction:column}#t3d.on{display:flex}body.t3d-open{overflow:hidden}
 .t3d-bar{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:#121b2c;color:#fff;border-bottom:1px solid #ffffff22}.t3d-bar b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #t3d-f{flex:1;width:100%;border:0;background:#0f1522}
@@ -477,7 +477,7 @@ svg text{font-family:Vazirmatn,Tahoma,sans-serif}
       </div>
       <aside class="side" id="side" aria-live="polite"></aside>
     </div>
-    <p class="small" style="color:#b6c0d6;margin-top:10px">وەشانی 87 · مۆدێلەکە شێوەیەکی سادەکراوی نەخشەی پڕۆژەیە. شوێنی تاوەرەکان و ژمارەی شوقەکان وەک نەخشەی کاتالۆگەکەن.</p>
+    <p class="small" style="color:#b6c0d6;margin-top:10px">وەشانی 88 · مۆدێلەکە شێوەیەکی سادەکراوی نەخشەی پڕۆژەیە. شوێنی تاوەرەکان و ژمارەی شوقەکان وەک نەخشەی کاتالۆگەکەن.</p>
   </div>
 </section></div><div class="sub" data-sub="search"><section class="band" id="search">
   <div class="wrap">
@@ -596,7 +596,7 @@ svg text{font-family:Vazirmatn,Tahoma,sans-serif}
 <div class="modal lb" id="lb"><img id="lbimg" alt=""></div>
 <div class="toast" id="toast"></div>
 
-<script src="host-shim.js?v=87"></script>
+<script src="host-shim.js?v=88"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script>
@@ -1687,7 +1687,7 @@ document.addEventListener('click',async e=>{const cl=e.target.closest('[data-cla
   openM(`<h3>شێرکردن</h3><p class="small mut">ئەم لینکە بنێرە. بە هەر وێبگەڕێک دەکرێتەوە و پێویستی بە کلاود نییە.</p><input readonly value="${esc(url)}" style="direction:ltr" onclick="this.select()"><div class="row"><button class="btn gold" type="button" id="sh-cp">کۆپیکردن</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(text+' '+url)}">واتسئەپ</a><a class="btn" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}">تێلێگرام</a><button class="btn" type="button" data-close>داخستن</button></div>`);
   $('#sh-cp').onclick=()=>copy(url,'لینکەکە کۆپی کرا.')},true);
 /* ---------- auto-update: everyone who opens the website link gets the newest version without doing anything ---------- */
-const APPV='87';
+const APPV='88';
 (()=>{if(!HOSTED)return;let busy=false;
   const idle=()=>!document.querySelector('.modal.on,#modal.on,.ra-ov,#pf2')&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   const check=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.v&&String(j.v)!==APPV){
@@ -2343,7 +2343,7 @@ function villa3D(p){v3dStop();const box=$('#v3d');if(!box||!window.THREE)return;
 function villaSizes(p){return (p.types||[]).filter(t=>+t.area).map(t=>{const b=(String(t.n||'').match(/بیناکراو\s*([\d.,]+)/)||[])[1];return{n:t.n,land:+t.area,built:b?+b.replace(',',''):0}})}
 function villaCalc(p,u){const S=villaSizes(p);if(!u.ppm||!S.length)return '';const inst=+((String((p.pay||{}).note||'').match(/(\d+)\s*قست/)||[])[1])||0;
   return `<div class="card vcalc" style="margin-top:10px" data-ppm="${u.ppm}" data-inst="${inst}"><b>🧮 حیسابکەری نرخ</b><p class="small mut" style="margin:4px 0 8px">نرخی مەتری ئەم ڤێلایە <b class="num">${pfmt(u.ppm,p)}</b>. قەبارە و جۆری ڕووبەر هەڵبژێرە:</p>
-    <div class="tchips">${S.map((s,i)=>`<button type="button" class="tchip ${i?'':'on'}" data-vsz="${i}" data-land="${s.land}" data-built="${s.built}"><span class="num">${s.land}</span> m²</button>`).join('')}</div>
+    <div class="tchips">${S.map((s,i)=>`<button type="button" class="tchip ${(S.some(x=>x.land===+u.area)?s.land===+u.area:!i)?'on':''}" data-vsz="${i}" data-land="${s.land}" data-built="${s.built}"><span class="num">${s.land}</span> m²</button>`).join('')}</div>
     <div class="tchips" style="margin-top:6px"><button type="button" class="tchip on" data-vbase="land">ڕووبەری زەوی</button>${S.some(s=>s.built)?'<button type="button" class="tchip" data-vbase="built">ڕووبەری بیناکراو</button>':''}</div>
     <div class="facts vc-out" style="margin-top:8px"></div><p class="small mut" style="margin:6px 0 0">ئەمە خەمڵاندنە: ڕووبەر × نرخی مەتر. نرخی کۆتایی و ڕووبەری ڕاستی ئەم ڤێلایە لە کۆمپانیا پشتڕاست بکەرەوە.</p></div>`}
 function villaCalcRun(card){if(!card)return;const ppm=+card.dataset.ppm,inst=+card.dataset.inst,sz=card.querySelector('[data-vsz].on'),bs=card.querySelector('[data-vbase].on');if(!sz)return;
@@ -2378,7 +2378,7 @@ function t3xHTML(p){const T=(p.types||[]).filter(t=>t.plan);return `<div class="
    <div class="t3x"><iframe src="${esc(p.tour3d)}" title="${esc(p.name)} 3D" loading="lazy" allow="fullscreen; xr-spatial-tracking; accelerometer; gyroscope" allowfullscreen></iframe></div>
    ${T.length?`<h3 style="margin:14px 0 8px">پلانی شوقەکان</h3><div class="t3x-plans">${T.map(t=>`<button type="button" class="t3x-p" data-zoom="${esc(t.plan)}"><img src="${esc(t.plan)}" alt="${esc(t.n)}" loading="lazy" onerror="this.closest('.t3x-p').hidden=true"><b>${esc(t.n)}</b><span class="num">${t.area} m²${t.inst?' · '+pfmt(t.inst,p):''}</span></button>`).join('')}</div>`:''}`}
 document.addEventListener('click',e=>{const z=e.target.closest('.t3x-p[data-zoom],.tc-plan[data-zoom]');if(!z||!z.dataset.zoom)return;openM(`<img src="${esc(z.dataset.zoom)}" alt="" style="width:100%;border-radius:10px;background:#fff"><div class="row" style="margin-top:10px"><button class="btn" type="button" data-close>داخستن</button></div>`)});
-const t3dBanner=p=>`<div class="t3d-cta"><div><b>3D · 360° · تاوەر، نهۆم و ژوورەکان</b><span class="small">بیناکە بە 3D ببینە، نهۆم هەڵبژێرە، بچۆ ناو شوقە و ژوورەکان بە 360°</span></div><div class="row" style="gap:6px;flex-wrap:wrap"><button type="button" class="btn gold" data-t3d="towers">3D و نهۆمەکان</button><button type="button" class="btn" data-t3d="tour">گەشتی ژوورەکان 360°</button></div></div>`;
+const t3dBanner=p=>Array.isArray(p.menu)&&p.menu.length?`<div class="t3d-cta t3d-menu"><div><b>${esc(p.menuTitle||'هەموو بەشەکانی پڕۆژە')}</b><span class="small">${esc(p.menuSub||'')}</span></div><div class="t3d-mgrid">${p.menu.map((m,i)=>`<button type="button" class="btn${i===0?' gold':''}" data-t3d="${esc(m.h)}">${esc(m.t)}</button>`).join('')}</div></div>`:p.villas?`<div class="t3d-cta"><div><b>3D · 360° · VR · کاتی خۆرئاوابوون</b><span class="small">هەموو ${(p.villas.list||[]).length} ڤێلاکە لەسەر دەریاچە و گردەکان، لە ڤێلایەک بدە بۆ پلانی هەر نهۆمێک، نرخ و دیمەنی 360° لە تەراسەکەی</span></div><div class="row" style="gap:6px;flex-wrap:wrap"><button type="button" class="btn gold" data-t3d="towers">بینینی 3D</button></div></div>`:`<div class="t3d-cta"><div><b>3D · 360° · تاوەر، نهۆم و ژوورەکان</b><span class="small">بیناکە بە 3D ببینە، نهۆم هەڵبژێرە، بچۆ ناو شوقە و ژوورەکان بە 360°</span></div><div class="row" style="gap:6px;flex-wrap:wrap"><button type="button" class="btn gold" data-t3d="towers">3D و نهۆمەکان</button><button type="button" class="btn" data-t3d="tour">گەشتی ژوورەکان 360°</button></div></div>`;
 const badge2=s=>`<span class="badge ${ST[s][1]}">${ST[s][0]}</span>`;
 function galHTML(g){const one=x=>x.kind==='video'?`<video src="${esc(x.src)}" controls playsinline preload="metadata"></video>`:`<figure class="gfig${/پلان|نرخ/.test(x.cat)?' gpl':''}"><img src="${esc(x.src)}" data-zoom alt="${esc(x.t)}" loading="lazy">${x.t?`<figcaption>${esc(x.t)}</figcaption>`:''}</figure>`;
   const cats=[...new Set(g.map(x=>x.cat).filter(Boolean))];if(!cats.length)return `<div class="pgal">${g.map(one).join('')}</div>`;
@@ -2402,11 +2402,12 @@ function bldUnitSheet(p,u){setTimeout(()=>villaCalcRun(document.querySelector('#
 
 /* ---------- full 3D / 360 page of a project (embedded) ---------- */
 function t3dUnits(p){const o={},pre=p.id+'_';for(const k in S.units)if(k.startsWith(pre)){const m=k.slice(pre.length).match(/^(.+)-(\d+)-(\d+)$/);if(m){const s=S.units[k].s;if(s==='res'||s==='sold')o[`${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}`]=s==='res'?'held':'sold'}}return o}
-function t3dSync(){const f=$('#t3d-f');const p=f&&S.projects.find(x=>x.id===f.dataset.pid);if(p&&f.contentWindow)try{f.contentWindow.postMessage({type:'rasl-st',units:t3dUnits(p)},location.origin)}catch(e){}}
+function t3dSync(){const f=$('#t3d-f');const p=f&&S.projects.find(x=>x.id===f.dataset.pid);if(p&&f.contentWindow)try{f.contentWindow.postMessage({type:'rasl-st',units:t3dUnits(p),villas:p.villas?Object.fromEntries((p.villas.list||[]).map(v=>[v.c,pst(`${p.id}_V-${v.c}`)]).filter(([,s])=>s==='res'||s==='sold').map(([c,s])=>[c,s==='res'?'held':'sold'])):{}},location.origin)}catch(e){}}
 function open3D(p,hash){let o=$('#t3d');if(!o){o=document.createElement('div');o.id='t3d';o.innerHTML='<div class="t3d-bar"><button type="button" class="btn" id="t3d-x">‹ گەڕانەوە بۆ پڕۆژە</button><b id="t3d-t"></b></div><iframe id="t3d-f" title="3D" allow="fullscreen; xr-spatial-tracking; accelerometer; gyroscope"></iframe>';document.body.appendChild(o);
   $('#t3d-x').onclick=()=>{o.classList.remove('on');document.body.classList.remove('t3d-open');$('#t3d-f').src='about:blank';renderProject()}}
-  const f=$('#t3d-f');f.dataset.pid=p.id;$('#t3d-t').textContent=p.name;f.src=t3dExt(p)?p.tour3d:`${p.tour3d}?embed=1&lang=${encodeURIComponent(LANG||'ku')}#${hash||'towers'}`;o.classList.add('on');document.body.classList.add('t3d-open')}
+  const f=$('#t3d-f');f.dataset.pid=p.id;$('#t3d-t').textContent=p.name;f.src=t3dExt(p)?p.tour3d:/\.html$/.test(hash||'')?`${p.tour3d.replace(/[^/]*$/,'')}${hash}?embed=1&lang=${encodeURIComponent(LANG||'ku')}#towers`:`${p.tour3d}?embed=1&lang=${encodeURIComponent(LANG||'ku')}#${hash||'towers'}`;o.classList.add('on');document.body.classList.add('t3d-open')}
 addEventListener('message',e=>{if(e.origin!==location.origin)return;const d=e.data||{};const f=$('#t3d-f');if(!f||e.source!==f.contentWindow)return;
+  if(d.type==='rasl-villa'){const p=S.projects.find(x=>x.id===f.dataset.pid);const v=p&&p.villas&&(p.villas.list||[]).find(x=>x.c===d.code);if(v){const u=villaU(p,v);bldUnitSheet(p,u)}return}
   if(d.type==='rasl-ready')t3dSync();
   if(d.type==='rasl-unit'){const p=S.projects.find(x=>x.id===f.dataset.pid);if(!p)return;const m=String(d.code||'').match(/^(.+)-(\d+)-(\d+)$/);if(!m)return;const U=bldFloor(p,m[1],+m[2]).find(u=>u.n===+m[3]);if(U)bldUnitSheet(p,U)}});
 document.addEventListener('click',e=>{const mb=e.target.closest('#map-base [data-mb]');if(mb)return mapBase(mb.dataset.mb);if(e.target.closest('#map-me')){if(MZ.me&&MZ.meLL)MZ.map.setView(MZ.meLL,16);mapLocate(!MZ.me);return}
@@ -2440,7 +2441,7 @@ function renderProject(){const p=S.projects.find(x=>x.id===curProj),el=$('#gproj
   const tabs=[...(p.villas?[['bld','ڤێلاکان و نەخشە']]:p.bld&&bldTowers(p).length?[['bld','بینا و شوقەکان']]:t3dExt(p)?[['bld','3D و شوقەکان']]:[]),['over','دەربارە'],['price','یەکە و نرخ'],['media','وێنە و ڤیدیۆ'],['files','فایل و لینک'],['loc','شوێن'],['contact','پەیوەندی']];
   const fact=(k,v)=>v?`<div><span>${k}</span><b>${v}</b></div>`:'';
   const sec={
-   bld:p.villas?(p.promo?`<div class="promo-v"><video controls playsinline preload="metadata" poster="${esc(p.promo.poster||'')}" src="${esc(p.promo.src)}"></video><span class="small mut">ڤیدیۆی پڕۆژەکە: نەخشە، جۆرەکانی ڤێلا و نرخ</span></div>`:'')+villaHTML(p)+(p.tour3d?t3dBanner(p):''):(p.photoNav&&p.bld?`<div class="tchips rv-mode"><button class="tchip ${rvOn?'on':''}" data-rvmode="1">📷 وێنەی ڕاستەقینە</button><button class="tchip ${rvOn?'':'on'}" data-rvmode="0">▦ نەخشەی نهۆمەکان</button></div>`:'')+(p.photoNav&&p.bld&&rvOn?rvHTML(p):(p.bld?bldHTML(p):''))+(t3dExt(p)&&!p.bld?t3xHTML(p):p.tour3d?t3dBanner(p):''),
+   bld:p.villas?(p.tour3d?t3dBanner(p):'')+(p.promo?`<div class="promo-v"><video controls playsinline preload="metadata" poster="${esc(p.promo.poster||'')}" src="${esc(p.promo.src)}"></video><span class="small mut">ڤیدیۆی پڕۆژەکە: نەخشە، جۆرەکانی ڤێلا و نرخ</span></div>`:'')+villaHTML(p):(p.photoNav&&p.bld?`<div class="tchips rv-mode"><button class="tchip ${rvOn?'on':''}" data-rvmode="1">📷 وێنەی ڕاستەقینە</button><button class="tchip ${rvOn?'':'on'}" data-rvmode="0">▦ نەخشەی نهۆمەکان</button></div>`:'')+(p.photoNav&&p.bld&&rvOn?rvHTML(p):(p.bld?bldHTML(p):''))+(t3dExt(p)&&!p.bld?t3xHTML(p):p.tour3d?t3dBanner(p):''),
    over:`${p.tour3d?(t3dExt(p)?t3xCTA(p):t3dBanner(p)):''}${p.desc?`<div style="font-size:16px">${lstHTML(p.desc)}</div>`:''}<div class="facts">${fact('نرخ لە',p.priceFrom?`<span class="num">${pfmt(p.priceFrom,p)}</span>`:'بە پەیوەندی')}${fact('دۆخ',esc(p.status||'بەردەست'))}${fact('ڕووبەری زەوی',p.land?`<span class="num">${esc(p.land)} m²</span>`:'')}${fact('تاوەر / بینا',esc(p.blocks||''))}${fact('نهۆم',esc(p.floors||''))}${fact('یەکەکان',esc(p.units||''))}${fact('ڕووبەر',p.area?`<bdi dir="ltr">${esc(p.area)} m²</bdi>`:'')}${fact('ژوور',p.rooms?`<bdi dir="ltr">${esc(p.rooms)}</bdi>`:'')}${fact('وەرگرتن',esc(p.delivery||''))}${fact('کۆمپانیا',esc(p.dev||''))}</div>
      ${(p.amen||[]).length?`<h3>خزمەتگوزارییەکان</h3><div class="amen">${p.amen.map(a=>`<span>✓ ${esc(a)}</span>`).join('')}</div>`:''}`,
    price:`${pay.note||pay.down||pay.months?`<div class="card" style="margin-bottom:12px"><h3>پلانی پارەدان</h3><div class="facts">${fact('پێشەکی',pay.down?`<span class="num">${pay.down}%</span>`:'')}${fact('ماوەی قیست',pay.months?`<span class="num">${pay.months}</span> مانگ`:'')}${fact('لە کاتی وەرگرتن',pay.del?`<span class="num">${pay.del}%</span>`:'')}${fact('داشکاندنی نەقد',cd?`<span class="num">${cd}%</span>`:'')}</div>${pay.note?lstHTML(pay.note):''}</div>`:''}
