@@ -51,7 +51,7 @@ header b{font-size:16px}header a{margin-inline-start:auto;background:var(--acc);
 .card{position:absolute;left:8px;right:8px;bottom:8px;z-index:3;background:#120d0aee;border:1px solid var(--line);border-radius:16px;padding:10px 12px;backdrop-filter:blur(8px);max-height:46%;overflow:auto}
 .card.min{left:auto;padding:6px 10px;border-radius:22px;max-width:calc(100% - 16px)}.card.min>*:not(.ch){display:none}
 .ch{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;background:none;border:0;padding:2px 0;color:#fff;font-size:16px;font-weight:800;text-align:start}
-.ch i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:#ffffff1a;display:flex;align-items:center;justify-content:center}.card.min .ch i{transform:rotate(180deg)}
+.ch i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:#ffffff1a;display:flex;align-items:center;justify-content:center}.card.min .ch i{display:none}.ch .mn{display:none;font-style:normal;flex:none;background:var(--acc);color:#fff;border-radius:16px;padding:6px 12px;font-size:14px}.card.min .ch .mn{display:inline-block}.ch .hp{display:none;color:var(--gold);margin-inline-start:8px}.card.min .ch .hp{display:inline}
 .card p{margin:2px 0 0;color:var(--mut);font-size:13px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,92px),1fr));gap:6px;margin-top:8px}
 .facts div{background:#ffffff0f;border-radius:10px;padding:4px 8px}.facts b{display:block;font-size:16px;color:var(--gold)}.facts small{font-size:11.5px;color:var(--mut)}
@@ -324,21 +324,21 @@ function onTap(e){if(isLook())return;const r=cv.getBoundingClientRect();ptr.set(
   const ims=[].concat(...Object.values(VI).map(o=>o.meshes));h=ray.intersectObjects(ims,false)[0];if(h&&h.instanceId!=null){const v=VI[h.object.userData.t].list[h.instanceId];if(v)return sel===v?openSheet(v):focus(v)}}
 
 /* ================= UI ================= */
-let flt='all',sel=null;const cardMin={site:true,villa:false};
+let flt='all',sel=null;const cardMin={site:true,villa:true};
 function fltBar(){$('#flt').innerHTML=[['all','هەموو ڤێلاکان',''],...Object.entries(TYP).map(([k,t])=>[k,`${t.n} · ${t.size} م²`,t.col])].map(([k,n,c])=>`<button type="button" data-f="${k}" aria-pressed="${flt===k}">${c?`<i style="background:${c}"></i>`:''}${n}</button>`).join('')}
 function applyFilter(){VL.forEach(v=>{const on=flt==='all'||v.t===flt;showVilla(v,on);v.pin.visible=on})}
 function card(){const c=$('#card');let h;
-  if(!sel){const cnt=k=>VL.filter(v=>v.t===k).length;h=`<button type="button" class="ch" data-cardt><span>تارین هیڵز · ${VL.length} ڤێلا</span><i aria-hidden="true">▾</i></button><p>بەستۆرە، هەولێر · کاتی خۆرئاوابوون · لە هەر ڤێلایەک بدە یان ژمارەکەی بنووسە</p>
+  if(!sel){const cnt=k=>VL.filter(v=>v.t===k).length;h=`<button type="button" class="ch" data-cardt><span>تارین هیڵز · ${VL.length} ڤێلا</span><i aria-hidden="true">▾</i><em class="mn" aria-hidden="true">☰ مینیو</em></button><p>بەستۆرە، هەولێر · کاتی خۆرئاوابوون · لە هەر ڤێلایەک بدە یان ژمارەکەی بنووسە</p>
     <div class="facts">${Object.entries(TYP).map(([k,t])=>`<div><b>${cnt(k)}</b><small>${t.n} · ${t.size} م²</small></div>`).join('')}<div><b>3</b><small>نهۆم لە هەر ڤێلایەک</small></div></div>
     <div class="leg">${Object.values(TYP).map(t=>`<span><i style="background:${t.col}"></i>${t.n}</span>`).join('')}<span><i style="background:#d98a1f"></i>حجزکراو</span><span><i style="background:#c0392b"></i>فرۆشراو</span></div>
     <div class="row"><button type="button" class="btn g" data-real="0">📷 وێنەی ڕاستەقینە</button><button type="button" class="btn p" data-gal>وێنە و پلانەکان</button></div>`}
-  else{const t=TYP[sel.t],s=stOf(sel.c),tot=sel.ppm*t.size;h=`<button type="button" class="ch" data-cardt><span><span class="ltr">${sel.c}</span> · ڤێلای ${t.n} ${synced?`<span class="stb ${s}">${STN[s]}</span>`:''}</span><i aria-hidden="true">▾</i></button>
+  else{const t=TYP[sel.t],s=stOf(sel.c),tot=sel.ppm*t.size;h=`<button type="button" class="ch" data-cardt><span><span class="ltr">${sel.c}</span> · ڤێلای ${t.n} ${synced?`<span class="stb ${s}">${STN[s]}</span>`:''}<b class="hp" dir="ltr">${fmt(tot)}</b></span><i aria-hidden="true">▾</i><em class="mn" aria-hidden="true">☰ مینیو</em></button>
     <div class="facts"><div><b class="ltr">${t.size} m²</b><small>ڕووبەری ڤێلا</small></div><div><b class="ltr">${t.built} m²</b><small>بیناکراو · 3 نهۆم</small></div><div><b>${fmt(sel.ppm)}</b><small>نرخی مەتر</small></div><div><b>${fmt(tot)}</b><small>کۆی نرخ</small></div><div><b>${fmt(tot/4)}</b><small>هەر قستێک (4 قست)</small></div></div>
     <div class="ctp">${REALOF[sel.t].map(k=>`<img src="img/${REAL[k][0]}.jpg" alt="${REAL[k][1]}" data-real="${k}" loading="lazy">`).join('')}</div><div class="row"><button type="button" class="btn g" data-plans>پلان و ژوورەکان</button><button type="button" class="btn p" data-go="v360">🌅 دیمەنی 360°</button><button type="button" class="btn" data-go="vr">🥽 VR</button>${EMBED?`<button type="button" class="btn p" data-crm>داوای کڕین · گرێبەست</button>`:`<a class="btn p" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('سڵاو، داوای زانیاری دەکەم دەربارەی تارین هیڵز، ڤێلای '+sel.c)}">واتسئەپ</a>`}<button type="button" class="btn" data-prev>‹</button><button type="button" class="btn" data-next>›</button><button type="button" class="btn" data-all>هەموو پڕۆژە</button></div>
     <p style="margin-top:6px">نرخ = ڕووبەری ${t.size} م² × نرخی مەتر. پێش گرێبەست لە کۆمپانیا پشتڕاستی بکەرەوە.</p>`}
   c.innerHTML=h;const k=sel?'villa':'site';c.classList.toggle('min',!!cardMin[k])}
 function focus(v,quick){exit360();sel=v;flt!=='all'&&v.t!==flt&&(flt='all',fltBar(),applyFilter());beacon.visible=true;beacon.position.set(v.X,(v.t==='f'?26:23),v.Z);
-  const th=Math.atan2(v.nx,v.nz),k=innerHeight>innerWidth?20:8;flyTo(new T.Vector3(v.X+Math.sin(th)*k,6,v.Z+Math.cos(th)*k),74,th,1.2,quick?10:1500);setAuto(true);O.autoSp=.18;card()}
+  const th=Math.atan2(v.nx,v.nz),k=cardMin.villa?0:(innerHeight>innerWidth?20:8);flyTo(new T.Vector3(v.X+Math.sin(th)*k,6,v.Z+Math.cos(th)*k),cardMin.villa?66:74,th,1.18,quick?10:1500);setAuto(true);O.autoSp=.18;card()}
 function goSite(){exit360();sel=null;beacon.visible=false;card();flyTo(new T.Vector3(150,0,-60),1250,O.th,.92,1500);O.autoSp=.05;setAuto(true)}
 function step(d){if(!sel)return;const list=VL.filter(v=>flt==='all'||v.t===flt).sort((a,b)=>a.n-b.n),i=list.indexOf(sel);focus(list[(i+d+list.length)%list.length])}
 function setAuto(v){O.auto=v;$('#b-rot').setAttribute('aria-pressed',v)}
