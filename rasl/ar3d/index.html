@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>(function(){if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed')})()</script>
+<title>ئارام تاوەرز 3D · Rasl Estate Global</title>
+<style>
+/* IDEA: the Aram Towers brochure as a living model: the whole compound with its streets, golf course and park,
+   lift a floor off a tower, pick a flat, walk inside it, stand on its balcony and look around, or put on VR. */
+:root{--bg:#0c1a24;--card:#12242f;--ink:#eef3f6;--mut:#a3b4bf;--acc:#2a9bb0;--sand:#efe9e1;--line:#ffffff1f;--gold:#c9a96e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.5 Vazirmatn,Tahoma,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#09141c;border-bottom:1px solid var(--line)}
+.embed header{display:none}
+header .lg{direction:ltr;font-weight:800;letter-spacing:4px}header .lg small{display:block;font-size:9px;letter-spacing:5px;color:var(--mut)}
+header a{margin-inline-start:auto;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;padding:7px 14px;border-radius:18px}
+#stage{position:relative;flex:1;min-height:0;touch-action:none;overflow:hidden;background:linear-gradient(#86afcf,#dce7ee 75%)}
+#stage.night{background:linear-gradient(#02060c,#122031 75%)}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tw{position:absolute;top:8px;right:8px;left:8px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;z-index:3}
+.tw::-webkit-scrollbar,.fl::-webkit-scrollbar,.uch::-webkit-scrollbar,.rmb::-webkit-scrollbar{display:none}
+.tw button{flex:none;min-height:40px;min-width:44px;padding:0 13px;border-radius:20px;border:1px solid #ffffff38;background:#0c1a24c9;backdrop-filter:blur(6px);color:#fff;font-weight:700}
+.tw button[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
+.tw button.off{opacity:.8;background:#3b2f4acc}
+.tools{position:absolute;top:56px;left:8px;display:flex;flex-direction:column;gap:6px;z-index:3}
+.tools button{width:44px;height:44px;border-radius:12px;border:1px solid #ffffff38;background:#0c1a24c9;color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.tools button[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
+.fl{position:absolute;top:56px;right:8px;bottom:var(--cardh,130px);width:52px;overflow-y:auto;display:flex;flex-direction:column;gap:5px;z-index:3;scrollbar-width:none;padding-bottom:8px}
+.fl[hidden]{display:none}
+.fl button{flex:none;height:38px;border-radius:10px;border:0;background:#0c1a24db;color:#fff;font-weight:700;position:relative}
+.fl button i{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);height:3px;width:60%;border-radius:2px;background:var(--av)}
+.fl button[aria-pressed=true]{background:var(--acc)}
+.card{position:absolute;left:8px;right:8px;bottom:8px;z-index:3;background:#0c1a24ee;border:1px solid var(--line);border-radius:16px;padding:10px 12px;backdrop-filter:blur(8px);max-height:48%;overflow:auto}
+.card h3{margin:0;font-size:17px;line-height:1.3}.card p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.btn{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--acc);background:transparent;color:#fff;font-weight:700}
+.btn.p{background:var(--acc)}.btn.g{background:var(--gold);border-color:var(--gold);color:#1b1406}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.facts div{background:#ffffff0d;border-radius:10px;padding:6px 4px;text-align:center}.facts b{display:block;font-size:17px;color:var(--gold)}.facts small{font-size:11px;color:var(--mut)}
+.uch{display:flex;gap:6px;overflow-x:auto;margin-top:8px;scrollbar-width:none;padding-bottom:2px}
+.uch button{flex:none;min-width:88px;border:0;border-radius:12px;padding:6px 8px;background:var(--c);color:#14202a;text-align:center;font-weight:800;line-height:1.25;box-shadow:inset 0 -3px 0 #0002}
+.uch button small{display:block;font-weight:600;font-size:11.5px}
+.uch button.sold{background:repeating-linear-gradient(135deg,#c0392b 0 8px,#a8322a 8px 16px);color:#fff}
+.uch button.held{background:#e0a030}
+.leg{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:12px;color:var(--mut)}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:4px;vertical-align:-1px}
+.ibar{position:absolute;top:8px;left:8px;right:8px;z-index:4;display:none;flex-direction:column;gap:6px;pointer-events:none}
+.ibar>*{pointer-events:auto}
+#stage.inside .ibar,#stage.v360 .ibar{display:flex}
+#stage.inside .tw,#stage.inside .fl,#stage.inside .tools,#stage.inside .card,#stage.v360 .tw,#stage.v360 .fl,#stage.v360 .tools,#stage.v360 .card{display:none}
+.ibar .t{background:#0c1a24e6;border-radius:14px;padding:6px 12px;font-weight:700;align-self:flex-start;max-width:100%}
+.ibar .t small{display:block;color:var(--mut);font-weight:500;font-size:12px}
+.ibar .row button{min-height:40px;padding:0 13px;border-radius:20px;border:0;background:#fff;color:#0c1a24;font-weight:700;box-shadow:0 2px 8px #0003}
+.ibar .row button[aria-pressed=true]{background:var(--acc);color:#fff}
+.rmb{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.rmb button{flex:none;min-height:36px;padding:0 12px;border-radius:18px;border:0;background:#0c1a24d9;color:#fff;font-size:13px;font-weight:600}
+.rmb button[aria-pressed=true]{background:var(--gold);color:#1b1406}
+.hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:4;background:#000a;color:#fff;font-size:12.5px;padding:5px 12px;border-radius:14px;white-space:nowrap;display:none;pointer-events:none}
+#stage.inside .hint,#stage.v360 .hint{display:block}
+.vrx{position:absolute;inset:0;z-index:6;display:none}
+#stage.vr .vrx{display:block;pointer-events:none}.vrx button{pointer-events:auto;z-index:1}
+#stage.vr .ibar,#stage.vr .hint{display:none!important}
+.vrx button{position:absolute;top:10px;left:50%;transform:translateX(-50%);min-height:40px;padding:0 16px;border-radius:20px;border:0;background:#000b;color:#fff;font-weight:700}
+.vrx:after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;background:#000}
+.sheet{position:fixed;inset:0;z-index:8;background:#000a;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.shin{position:relative;width:min(860px,100%);max-height:90vh;overflow:auto;background:var(--bg);border-top:3px solid var(--acc);border-radius:18px 18px 0 0;padding:16px max(4vw,14px) 26px}
+.shx{position:sticky;top:0;float:left;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:#000;font-size:19px;z-index:2}
+.code{margin:0;color:var(--acc);font-weight:800;letter-spacing:1px}
+.shin h3{margin:2px 0;font-size:24px}.shin h4{margin:18px 0 8px;font-size:17px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:6px;margin-top:10px}
+.kv div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.kv small{display:block;color:var(--mut);font-size:12px}.kv b{font-size:17px}
+.stb{display:inline-block;padding:2px 10px;border-radius:12px;font-size:13px;font-weight:700;background:#2e7d32;color:#fff;vertical-align:middle}
+.stb.sold{background:#c0392b}.stb.held{background:#d98a1f}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:start}td.n,th.n{text-align:end;font-variant-numeric:tabular-nums;direction:ltr}
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:5px}
+.rooms div{display:flex;gap:8px;align-items:center;background:var(--card);border-radius:8px;padding:7px 10px;font-size:14px}.rooms b{margin-inline-start:auto;font-variant-numeric:tabular-nums;direction:ltr}
+.rooms i{width:10px;height:10px;border-radius:3px;flex:none}
+.plan{display:block;width:100%;border-radius:10px;background:var(--sand);cursor:zoom-in}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:6px}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;cursor:zoom-in;display:block;background:#1b2c38}
+.note{margin-top:10px;background:#c9a96e1f;border-inline-start:3px solid var(--gold);padding:8px 12px;border-radius:8px;font-size:13px;color:#e7dcc6}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.lb{position:fixed;inset:0;z-index:9;background:#000e;display:flex;align-items:center;justify-content:center;overflow:auto}
+.lb[hidden]{display:none}.lb img{max-width:100%;max-height:100%}
+.lb button{position:fixed;top:10px;left:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#000;font-size:20px}
+.ld{position:absolute;inset:0;z-index:7;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:var(--bg);color:var(--mut)}
+.ld b{color:#fff;letter-spacing:6px;direction:ltr;font-size:22px}
+.ld[hidden]{display:none}
+@media(min-width:900px){.card{left:auto;width:420px;max-height:70%}.fl{bottom:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header><div class="lg">ARAM<small>TOWERS</small></div><span style="color:var(--mut);font-size:13px">مۆدێلی 3D · 360° · VR</span><a id="hwa" href="https://wa.me/9647501500505" target="_blank" rel="noopener">واتسئەپ</a></header>
+<div id="stage">
+  <canvas id="cv" aria-label="مۆدێلی سێ ڕەهەندی ئارام تاوەرز"></canvas>
+  <div class="tw" id="tw" role="toolbar" aria-label="تاوەرەکان"></div>
+  <div class="tools">
+    <button type="button" id="b-rot" aria-pressed="true" title="سووڕانەوەی 360°" aria-label="سووڕانەوەی 360°">⟳</button>
+    <button type="button" id="b-night" aria-pressed="false" title="شەو / ڕۆژ" aria-label="شەو یان ڕۆژ">☾</button>
+    <button type="button" id="b-gal" title="وێنە و پلانەکان" aria-label="وێنە و پلانەکان">▦</button>
+    <button type="button" id="b-vr0" title="VR" aria-label="VR">VR</button>
+  </div>
+  <div class="fl" id="fl" hidden aria-label="نهۆمەکان"></div>
+  <div class="card" id="card"></div>
+  <div class="ibar" id="ibar">
+    <div class="t" id="ittl"></div>
+    <div class="row" id="ibtn"></div>
+    <div class="rmb" id="rmb"></div>
+  </div>
+  <div class="hint" id="hint"></div>
+  <div class="vrx" id="vrx"><button type="button" id="vrexit">دەرچوون لە VR</button></div>
+  <div class="ld" id="ld"><b>ARAM TOWERS</b><span>مۆدێلەکە ئامادە دەکرێت…</span></div>
+</div>
+</div>
+<div class="sheet" id="sheet" hidden><div class="shin" id="shin"></div></div>
+<div class="lb" id="lb" hidden><img id="lbimg" alt=""><button type="button" id="lbx" aria-label="داخستن">✕</button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const EMBED=document.documentElement.classList.contains('embed');
+const WA='9647501500505',PH='0750 150 0505';
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+const pad=n=>String(n).padStart(2,'0');
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ================= DATA (from the Aram Towers brochure, 49 pages, and the Tower B price list of 1-10-2025) ================= */
+const RN={'Living':'ژووری میوان','Living and Kitchen':'میوان و چێشتخانە','Entrance Hall':'هۆڵی چوونەژوورەوە','Hall':'هۆڵ','Kitchen':'چێشتخانە','Bedroom':'ژووری نووستن','M.Bedroom':'ژووری نووستنی سەرەکی','WC':'ئاودەست','Bathroom':'گەرماو','M.Bathroom':'گەرماوی سەرەکی','Laundry Room':'ژووری جلشۆر','Balcony':'بالکۆن','Dressing Room':'ژووری جلگۆڕین','Dining Room':'ژووری نانخواردن','Office':'نووسینگە'};
+const TY={
+ '1+1/A':{a:152.67,r:'1+1',pl:'pl_1p1A',price:149617,mon:1247,R:[['Living and Kitchen',39.87],['Entrance Hall',3.91],['Hall',4.49],['M.Bedroom',18.82],['WC',2.25],['Laundry Room',0.91],['M.Bathroom',4.41],['Balcony',26.38]]},
+ '2+1/A':{a:170.25,r:'2+1',pl:'pl_2p1A',price:166845,mon:1390,R:[['Living',31.16],['Entrance Hall',4.42],['Hall',7.00],['Kitchen',16.16],['Bedroom',12.44],['M.Bedroom',15.07],['WC',3.44],['Bathroom',4.63],['M.Bathroom',4.00],['Balcony',10.90]]},
+ '2+1/B':{a:172.29,r:'2+1',pl:'pl_2p1B',price:168845,mon:1407,R:[['Living',24.28],['Entrance Hall',7.82],['Hall',5.03],['Kitchen',12.92],['Bedroom',17.43],['M.Bedroom',16.32],['WC',4.00],['Bathroom',4.63],['M.Bathroom',4.35],['Balcony',10.78]]},
+ '3+1/A':{a:280.78,r:'3+1',pl:'pl_3p1A',price:275165,mon:2293,R:[['Living',50.55],['Entrance Hall',4.67],['Hall',12.58],['Kitchen',12.40],['Bedroom',12.27],['Bedroom',12.97],['M.Bedroom',25.53],['M.Bathroom',4.68],['Bathroom',4.83],['Laundry Room',1.21],['WC',2.45],['Balcony',41.69]]},
+ '4+1/A':{a:344.92,r:'4+1',pl:'pl_4p1A',price:320776,mon:2674,R:[['Living',38.77],['Entrance Hall',10.32],['Hall',16.98],['Kitchen',18.42],['Bedroom',20.53],['Dressing Room',4.48],['Bedroom',16.96],['M.Bedroom',34.97],['M.Bathroom',6.34],['Bathroom',6.57],['Laundry Room',2.07],['WC',3.07],['Office',15.88],['Balcony',29.89]]},
+ '1+1/B':{a:107.91,r:'1+1',pl:'pl_1p1B',R:[['Living and Kitchen',34.51],['M.Bedroom',16.73],['WC',3.27],['M.Bathroom',3.66],['Balcony',10.92]]},
+ '2+1/E':{a:193.88,r:'2+1',pl:'pl_2p1E',R:[['Living',27.72],['Entrance Hall',5.45],['Hall',11.56],['Kitchen',11.25],['Bedroom',14.05],['M.Bedroom',18.52],['WC',2.32],['Bathroom',3.66],['M.Bathroom',3.84],['Balcony',30.11]]},
+ '2+1/D':{a:234.15,r:'2+1',pl:'pl_2p1D',R:[['Living',48.61],['Entrance Hall',5.12],['Hall',9.38],['Kitchen',12.40],['Bedroom',12.27],['M.Bedroom',22.29],['WC',2.17],['Bathroom',3.65],['M.Bathroom',3.38],['Balcony',37.97]]},
+ '3+1/D':{a:240.50,r:'3+1',pl:'pl_3p1D',R:[['Living',27.22],['Entrance Hall',7.10],['Hall',10.61],['Kitchen',17.64],['Bedroom',18.08],['Bedroom',15.22],['M.Bedroom',25.11],['Dressing Room',7.11],['M.Bathroom',5.88],['Bathroom',4.12],['Laundry Room',1.97],['WC',2.91],['Balcony',11.29]]},
+ '3+2/E':{a:340.39,r:'3+2',pl:'pl_3p2E',R:[['Living',38.23],['Entrance Hall',10.64],['Hall',16.22],['Kitchen',18.58],['Dining Room',14.08],['Bedroom',20.53],['Dressing Room',4.48],['Bedroom',15.75],['M.Bedroom',27.96],['Dressing Room',9.22],['M.Bathroom',4.89],['WC',3.07],['Laundry Room',2.07],['Bathroom',7.01],['Balcony',28.38]]}
+};
+const TCOL={'1+1':'#9b93b5','2+1':'#e9c46a','3+1':'#d9895a','3+2':'#c8742e','4+1':'#7fae6e'};
+const PLATE_U={A:['2+1/A','2+1/B','3+1/A','1+1/A','4+1/A'],B:['3+2/E','2+1/D','2+1/E','3+1/D','1+1/B']};
+const FLOORS=30,FH=3.4,OFH=4.0,OFLOORS=18;
+/* site plan (brochure p.21) in pixels → metres; tower centre, rotation (clockwise in the drawing) and floor-plate type */
+const SP=0.32,SC=[940,540];
+const sx=px=>(px-SC[0])*SP,sz=py=>(py-SC[1])*SP;
+const TOW=[
+ {id:'A',c:[1110,470],ang:20,pt:'A'},
+ {id:'B',c:[1120,650],ang:-60,pt:'A'},
+ {id:'C',c:[930,785],ang:0,pt:'B'},
+ {id:'D',c:[735,650],ang:60,pt:'A'},
+ {id:'E',c:[745,480],ang:-12,pt:'B'}];
+const OFF=[{id:'BT1',c:[845,330],ang:28},{id:'BT2',c:[1015,330],ang:-28}];
+const OFFU=[198.67,108.94,108.02,99.92,259.85,141.53];
+/* floor plate outline and the five flats, traced from the plate drawings (pp.23 and 31), in drawing pixels */
+const PS=0.0617,PC=[707,555];
+const OUT=[[190,520],[200,440],[228,385],[268,355],[330,345],[392,350],[440,330],[520,316],[610,318],[700,340],[795,350],[880,332],[960,322],[1008,330],[1060,342],[1130,355],[1185,392],[1215,450],[1226,520],[1214,600],[1172,660],[1100,706],[1000,744],[880,772],[745,790],[610,788],[480,768],[360,734],[262,690],[212,640]];
+const UPOLY={
+ A:[[[265,560],[540,560],[540,786],[450,770],[340,736],[262,692]],
+    [[192,520],[202,440],[228,385],[268,355],[330,345],[392,350],[392,520],[372,560],[265,560],[262,692],[214,640]],
+    [[400,348],[440,330],[520,316],[610,318],[700,340],[795,350],[795,520],[400,520]],
+    [[795,350],[880,332],[960,322],[1006,330],[1006,520],[795,520]],
+    [[1010,332],[1060,342],[1130,355],[1185,392],[1215,450],[1226,520],[1214,600],[1172,660],[1100,706],[1000,744],[820,778],[820,560],[1040,560],[1040,520],[1010,520]]],
+ B:[[[192,520],[202,440],[228,385],[268,355],[330,345],[392,350],[392,520],[372,560],[525,560],[525,778],[480,768],[360,734],[262,690],[212,640]],
+    [[400,348],[440,330],[520,316],[610,318],[700,340],[735,344],[735,520],[400,520]],
+    [[735,344],[795,350],[880,332],[960,322],[1006,330],[1006,520],[735,520]],
+    [[1010,332],[1060,342],[1130,355],[1185,392],[1215,450],[1226,520],[1214,600],[1172,660],[1100,706],[1006,742],[1006,560],[1040,560],[1040,520],[1010,520]],
+    [[870,560],[1006,560],[1006,742],[880,770]]]};
+const pxl=([x,y])=>[(x-PC[0])*PS,(y-PC[1])*PS];
+
+/* ================= shared status from the app (CRM) ================= */
+let ST={};let synced=false;
+const stOf=code=>ST[code]||'av';
+const STN={av:'بەردەست',held:'حجزکراو',sold:'فرۆشراو'};
+
+/* ================= THREE setup ================= */
+const T=window.THREE;
+if(!T){$('#ld span').textContent='ناتوانرێت مۆدێلەکە بار بکرێت. ئینتەرنێت بپشکنە.';return}
+const stage=$('#stage'),cv=$('#cv');
+let R;try{R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'})}catch(e){$('#ld span').textContent='ئەم ئامێرە 3D پیشان نادات.';return}
+R.setPixelRatio(Math.min(devicePixelRatio||1,2));
+if('outputEncoding' in R)R.outputEncoding=T.sRGBEncoding;
+const scene=new T.Scene();
+const cam=new T.PerspectiveCamera(45,1,0.1,6000);
+const hemi=new T.HemisphereLight('#ffffff','#6f7b5e',0.62);scene.add(hemi);
+const sun=new T.DirectionalLight('#fff1dc',0.85);sun.position.set(-300,420,260);scene.add(sun);
+const amb=new T.AmbientLight('#ffffff',0.12);scene.add(amb);
+scene.fog=new T.Fog('#dce7ee',900,2600);
+const SKY_D=new T.Color('#9cc0dc'),SKY_N=new T.Color('#060d18');scene.background=SKY_D.clone();
+
+function resize(){const w=stage.clientWidth||360,h=stage.clientHeight||600;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener('resize',resize);
+
+/* ---------- materials ---------- */
+const M=k=>new T.MeshLambertMaterial(k);
+const mat={
+ ground:M({color:'#c9c2ae'}),grass:M({color:'#7fa25a'}),grass2:M({color:'#6b9550'}),golf:M({color:'#86b85c'}),fair:M({color:'#9fcc6e'}),
+ road:M({color:'#5a5f66'}),walk:M({color:'#e6dccb'}),podium:M({color:'#ece6da'}),water:new T.MeshPhongMaterial({color:'#4f9fc0',shininess:80,specular:'#ffffff'}),
+ slab:M({color:'#f4f1ea'}),crown:M({color:'#f7f4ee'}),core:M({color:'#d8d2c6'}),
+ city:M({color:'#d9cdb8'}),city2:M({color:'#cbbfa8'}),tree:M({color:'#4f7d3b'}),trunk:M({color:'#6b5537'}),
+ line:new T.LineBasicMaterial({color:'#1d2b36',transparent:true,opacity:.8})};
+function winTex(night){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
+  x.fillStyle=night?'#0b1420':'#7f9db3';x.fillRect(0,0,256,256);
+  for(let i=0;i<8;i++)for(let j=0;j<8;j++){const lit=night&&Math.random()<.55;x.fillStyle=lit?(Math.random()<.5?'#ffd89a':'#fff0c8'):(night?'#16212f':(j%2?'#93b2c7':'#86a6bc'));x.fillRect(i*32+2,j*32+3,28,24)}
+  if(!night){const g=x.createLinearGradient(0,0,256,256);g.addColorStop(0,'#ffffff30');g.addColorStop(1,'#ffffff00');x.fillStyle=g;x.fillRect(0,0,256,256)}
+  const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(1/(8*3.2),1/(8*FH));return t}
+const glassD=new T.MeshPhongMaterial({map:winTex(false),shininess:90,specular:'#cfe3f0'});
+const glassN=new T.MeshPhongMaterial({map:winTex(true),emissive:'#ffffff',emissiveMap:null,shininess:30});
+glassN.emissiveMap=glassN.map;glassN.emissiveIntensity=.9;
+const oglassD=new T.MeshPhongMaterial({color:'#5f88a6',shininess:120,specular:'#e8f4ff'}),oglassN=new T.MeshPhongMaterial({color:'#1a2a3c',emissive:'#4f6f8f',emissiveIntensity:.45});
+let night=false;
+
+/* ---------- helpers ---------- */
+function smoothShape(pts,closed=true,div=6){const v=pts.map(p=>new T.Vector2(p[0],-p[1]));const curve=new T.SplineCurve(closed?[...v,v[0]]:v);const s=new T.Shape(curve.getPoints(v.length*div));return s}
+function polyShape(pts){const s=new T.Shape();pts.forEach((p,i)=>i?s.lineTo(p[0],-p[1]):s.moveTo(p[0],-p[1]));s.closePath();return s}
+function extr(shape,h,bevel){const g=new T.ExtrudeGeometry(shape,{depth:h,bevelEnabled:false,curveSegments:8});g.rotateX(-Math.PI/2);return g}
+function flatMesh(pts,m,y,smooth){const s=smooth?smoothShape(pts):polyShape(pts);const g=new T.ShapeGeometry(s,16);g.rotateX(-Math.PI/2);const me=new T.Mesh(g,m);me.position.y=y||0;return me}
+function strip(a,b,w,m,y){const dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);const g=new T.PlaneGeometry(L,w);g.rotateX(-Math.PI/2);const me=new T.Mesh(g,m);me.position.set((a[0]+b[0])/2,y||0.02,(a[1]+b[1])/2);me.rotation.y=-Math.atan2(dz,dx);return me}
+function label(text,sub,col){const c=document.createElement('canvas');c.width=256;c.height=sub?120:84;const x=c.getContext('2d');x.fillStyle=col||'rgba(12,26,36,.88)';const r=30;x.beginPath();if(x.roundRect)x.roundRect(4,4,248,c.height-8,r);else x.rect(4,4,248,c.height-8);x.fill();
+  x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font='bold 46px Vazirmatn,Tahoma,sans-serif';x.fillText(text,128,sub?44:44);if(sub){x.font='600 26px Vazirmatn,Tahoma,sans-serif';x.fillStyle='#cfe3ea';x.fillText(sub,128,90)}
+  const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false,transparent:true}));s.renderOrder=10;s.userData.ar=c.height/256;return s}
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+
+/* ================= the world ================= */
+const world=new T.Group();scene.add(world);
+// ground and surroundings (approximate, built around the brochure's site plan: Erbil Avenue, Erbil Hills, Cue, Ainkawa,
+// Erbil Hills Golf Course to the north-east and Peshmerga Park to the east)
+const gnd=new T.Mesh(new T.PlaneGeometry(5200,5200),mat.ground);gnd.rotation.x=-Math.PI/2;gnd.position.y=-0.05;world.add(gnd);
+const P=(x,y)=>[sx(x),sz(y)];
+// golf course and park
+const golf=flatMesh([P(1250,-900),P(2900,-900),P(2900,700),P(1900,700),P(1500,250),P(1260,60)].map(p=>[p[0],p[1]]),mat.golf,0.03);world.add(golf);
+[[P(1700,-300),60,35],[P(2050,0),70,30],[P(2350,-450),55,40],[P(1900,-650),45,28],[P(2500,200),65,35]].forEach(([c,a,b],i)=>{const g=new T.CircleGeometry(1,24);g.rotateX(-Math.PI/2);const m=new T.Mesh(g,mat.fair);m.scale.set(a,1,b);m.position.set(c[0],0.06,c[1]);m.rotation.y=i;world.add(m)});
+const lake=new T.Mesh(new T.CircleGeometry(1,32).rotateX(-Math.PI/2),mat.water);lake.scale.set(70,1,38);lake.position.set(sx(2150),0.08,sz(-250));world.add(lake);
+const park=flatMesh([P(1500,560),P(2300,760),P(2300,1500),P(1580,1500),P(1300,1150)],mat.grass2,0.03);world.add(park);
+// roads (the four named in the site plan plus the 100 m and 120 m streets)
+const roads=[[P(-600,260),P(905,105),46],[P(905,105),P(1100,60),40],[P(880,-400),P(1520,420),60],[P(1520,420),P(2800,1500),52],[P(1500,520),P(1050,1080),46],[P(1050,1080),P(500,1900),46],[P(420,620),P(860,1040),50],[P(860,1040),P(1300,1480),50],[P(-900,-100),P(420,620),55],[P(-700,1400),P(1400,1650),70],[P(-1400,600),P(-200,-1200),70],[P(1100,60),P(1300,-1300),55]];
+roads.forEach(([a,b,w])=>{world.add(strip(a,b,w*SP,mat.road,0.04));const L=strip(a,b,0.6,mat.walk,0.05);world.add(L)});
+// city blocks (low-rise Ainkawa / Erbil) as instanced boxes, kept off roads, site and golf
+const site=[[640,420],[700,330],[780,230],[880,180],[1000,180],[1090,240],[1120,320],[1190,380],[1240,460],[1230,560],[1205,650],[1150,730],[1060,790],[1000,850],[900,862],[795,830],[700,770],[635,690],[605,585],[615,480]];
+const inPoly=(x,y,poly)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [xi,yi]=poly[i],[xj,yj]=poly[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c};
+const golfPx=[[1250,-900],[2900,-900],[2900,700],[1900,700],[1500,250],[1260,60]],parkPx=[[1500,560],[2300,760],[2300,1500],[1580,1500],[1300,1150]];
+const nearRoad=(x,y)=>roads.some(([a,b,w])=>{const ax=a[0]/SP+SC[0],ay=a[1]/SP+SC[1],bx=b[0]/SP+SC[0],by=b[1]/SP+SC[1];const dx=bx-ax,dy=by-ay,L2=dx*dx+dy*dy;let t=((x-ax)*dx+(y-ay)*dy)/L2;t=Math.max(0,Math.min(1,t));return Math.hypot(x-(ax+t*dx),y-(ay+t*dy))<w*0.9+30});
+{const box=new T.BoxGeometry(1,1,1);box.translate(0,.5,0);const N=900,im=new T.InstancedMesh(box,mat.city,N),im2=new T.InstancedMesh(box,mat.city2,N);const m4=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler();let n1=0,n2=0,tries=0;
+  while((n1<N||n2<N)&&tries<20000){tries++;const x=-1500+rnd()*4200,y=-1500+rnd()*4000;const d=Math.hypot(x-SC[0],y-SC[1]);if(d<380||d>2300)continue;if(inPoly(x,y,golfPx)||inPoly(x,y,parkPx)||nearRoad(x,y))continue;
+    const w=8+rnd()*22,dp=8+rnd()*20,h=(rnd()<.08?18+rnd()*40:4+rnd()*10);e.set(0,(rnd()<.5?0.6:-0.9)+rnd()*.1,0);q.setFromEuler(e);m4.compose(new T.Vector3(sx(x),0,sz(y)),q,new T.Vector3(w,h,dp));
+    if(rnd()<.5&&n1<N)im.setMatrixAt(n1++,m4);else if(n2<N)im2.setMatrixAt(n2++,m4)}
+  im.count=n1;im2.count=n2;world.add(im,im2)}
+// trees
+const treeG=new T.ConeGeometry(2.2,6,6);treeG.translate(0,4.2,0);const trunkG=new T.CylinderGeometry(.25,.3,1.6,5);trunkG.translate(0,.8,0);
+const treesIM=new T.InstancedMesh(treeG,mat.tree,700),trunkIM=new T.InstancedMesh(trunkG,mat.trunk,700);let nt=0;
+function addTree(x,z,s){if(nt>=700)return;const m4=new T.Matrix4().compose(new T.Vector3(x,0,z),new T.Quaternion(),new T.Vector3(s,s,s));treesIM.setMatrixAt(nt,m4);trunkIM.setMatrixAt(nt,m4);nt++}
+// the compound: podium ring, central park with lake, gardens
+world.add(flatMesh(site.map(pxl0),mat.walk,0.1,true));
+function pxl0(p){return [sx(p[0]),sz(p[1])]}
+const inner=[[760,520],[850,470],[960,455],[1040,520],[1080,610],[1050,700],[960,745],[860,735],[780,690],[750,600]];
+world.add(flatMesh(inner.map(pxl0),mat.grass,0.14,true));
+const plake=new T.Mesh(new T.CircleGeometry(1,40).rotateX(-Math.PI/2),mat.water);plake.scale.set(16,1,22);plake.position.set(sx(950),0.2,sz(585));plake.rotation.y=.4;world.add(plake);
+const ringG=[[700,420],[760,330],[860,250],[1000,250],[1080,330],[1170,420],[1205,520],[1180,640],[1100,740],[960,820],[840,810],[720,740],[650,640],[655,520]];
+world.add(flatMesh(ringG.map(pxl0),mat.grass2,0.12,true));world.add(flatMesh(inner.map(pxl0),mat.grass,0.15,true));world.add(plake);
+for(let i=0;i<260;i++){const x=640+rnd()*600,y=200+rnd()*660;if(!inPoly(x,y,site))continue;addTree(sx(x),sz(y),.7+rnd()*.6)}
+for(let i=0;i<420;i++){const x=1260+rnd()*1600,y=-880+rnd()*1560;if(!inPoly(x,y,golfPx))continue;if(rnd()<.6)addTree(sx(x),sz(y),.9+rnd()*.8)}
+for(let i=0;i<200;i++){const x=1320+rnd()*980,y=580+rnd()*920;if(inPoly(x,y,parkPx))addTree(sx(x),sz(y),.8+rnd()*.7)}
+treesIM.count=trunkIM.count=nt;world.add(treesIM,trunkIM);
+// neighbourhood labels
+const nLab=[['یاریگای گۆڵفی هەولێر هیڵز',P(2000,-350)],['پارکی پێشمەرگە',P(1850,1050)],['عەینکاوە',P(300,1200)],['Erbil Avenue',P(300,60)],['Cue',P(1500,900)]];
+nLab.forEach(([t,p])=>{const s=label(t,null,'rgba(20,60,40,.78)');s.scale.set(42,42*s.userData.ar,1);s.position.set(p[0],24,p[1]);s.userData.nb=1;world.add(s)});
+
+/* ---------- towers ---------- */
+const plateShape={A:smoothShape(OUT.map(pxl)),B:smoothShape(OUT.map(pxl))};
+const innerPts=OUT.map(p=>{const [x,z]=pxl(p);return [x*0.95,z*0.93]});
+const coreShape=smoothShape(innerPts);
+const slabG=extr(plateShape.A,0.42),coreG=extr(coreShape,FLOORS*FH+FH),crownG=extr(smoothShape(OUT.map(pxl).map(([x,z])=>[x*.99,z*.98])),1.0);
+const towers={};
+const m4=new T.Matrix4(),qq=new T.Quaternion(),vv=new T.Vector3(),one=new T.Vector3(1,1,1),zero=new T.Vector3(0,0,0);
+const slabIM=new T.InstancedMesh(slabG,mat.slab,TOW.length*(FLOORS+2));let si=0;
+TOW.forEach(t=>{
+  const g=new T.Group();g.position.set(sx(t.c[0]),0,sz(t.c[1]));g.rotation.y=-t.ang*Math.PI/180;
+  const core=new T.Mesh(coreG,glassD);g.add(core);
+  const lob=new T.Mesh(extr(coreShape,FH),mat.core);g.add(lob);
+  const cr1=new T.Mesh(crownG,mat.crown);cr1.position.y=(FLOORS+1)*FH+2.2;cr1.scale.set(1,3.2,1);g.add(cr1);
+  // crown fins
+  const finG=new T.BoxGeometry(.5,7,1.6);const pts=OUT.map(pxl);for(let i=0;i<pts.length;i+=2){const [x,z]=pts[i];const f=new T.Mesh(finG,mat.crown);f.position.set(x*.985,(FLOORS+1)*FH+3.5,z*.98);f.lookAt(0,f.position.y,0);g.add(f)}
+  const lb=label(t.id);lb.scale.set(10,10*lb.userData.ar,1);lb.position.y=(FLOORS+1)*FH+16;g.add(lb);
+  world.add(g);g.updateMatrixWorld(true);
+  const base=si;for(let f=1;f<=FLOORS+1;f++){m4.copy(g.matrixWorld).multiply(new T.Matrix4().makeTranslation(0,f*FH,0));slabIM.setMatrixAt(si++,m4)}
+  core.userData.tower=t.id;lob.userData.tower=t.id;cr1.userData.tower=t.id;
+  towers[t.id]={...t,g,core,base,lb,units:null};
+});
+slabIM.count=si;world.add(slabIM);
+function showSlabs(id,upto){TOW.forEach(t=>{const tw=towers[t.id];for(let f=1;f<=FLOORS+1;f++){const hide=id===t.id&&upto&&f>upto;m4.copy(tw.g.matrixWorld).multiply(new T.Matrix4().makeTranslation(0,f*FH,0));if(hide)m4.multiply(new T.Matrix4().makeScale(0,0,0));slabIM.setMatrixAt(tw.base+f-1,m4)}
+  tw.core.scale.y=id===t.id&&upto?Math.max(.02,(upto*FH)/(FLOORS*FH+FH)):1;tw.g.children.forEach(c=>{if(c!==tw.core&&c!==tw.g.children[1]&&c!==tw.lb)c.visible=!(id===t.id&&upto)});tw.lb.visible=!(id===t.id&&upto)});slabIM.instanceMatrix.needsUpdate=true}
+// office towers (18 floors) with wavy glass fins, and the business centre dome between them
+const offices={};
+OFF.forEach(o=>{const g=new T.Group();g.position.set(sx(o.c[0]),0,sz(o.c[1]));g.rotation.y=-o.ang*Math.PI/180;
+  const sh=new T.Shape();const w=17,d=12;sh.moveTo(-w,-d);sh.lineTo(w*.7,-d);sh.quadraticCurveTo(w*1.15,-d,w*1.1,0);sh.quadraticCurveTo(w*1.05,d,w*.6,d);sh.lineTo(-w,d);sh.quadraticCurveTo(-w*1.25,0,-w,-d);
+  const H=OFLOORS*OFH+8;const body=new T.Mesh(extr(sh,H),oglassD);g.add(body);body.userData.office=o.id;
+  const pod=new T.Mesh(extr(sh,8),mat.podium);pod.scale.set(1.2,1,1.35);g.add(pod);
+  for(let i=0;i<14;i++){const fin=new T.Mesh(new T.BoxGeometry(.4,H-8,1.2),mat.slab);const a=i/13;fin.position.set(-w+a*2*w*.85,8+(H-8)/2,-d-.4-Math.sin(a*Math.PI)*1.2);g.add(fin)}
+  for(let f=1;f<=OFLOORS;f++){const s=new T.Mesh(extr(sh,.25),mat.slab);s.position.y=8+f*OFH;s.scale.set(1.01,1,1.03);g.add(s)}
+  const lb=label(o.id);lb.scale.set(10,10*lb.userData.ar,1);lb.position.y=H+12;g.add(lb);
+  world.add(g);offices[o.id]={...o,g,body}});
+{const dome=new T.Mesh(new T.SphereGeometry(18,32,16,0,Math.PI*2,0,Math.PI/2),new T.MeshPhongMaterial({color:'#9ec3d6',transparent:true,opacity:.85,shininess:120}));dome.scale.y=.45;dome.position.set(sx(920),6,sz(275));world.add(dome);
+ const ring=new T.Mesh(new T.CylinderGeometry(24,26,6,40,1,true),mat.podium);ring.position.set(sx(920),3,sz(275));world.add(ring)}
+
+/* ---------- picking ---------- */
+const ray=new T.Raycaster(),ptr=new T.Vector2();
+function pick(e,objs){const r=cv.getBoundingClientRect();ptr.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ptr,cam);return ray.intersectObjects(objs,true)[0]}
+
+/* ================= camera: orbit (outside) and look (inside / balcony) ================= */
+const O={t:new T.Vector3(0,30,30),r:620,th:0.6,ph:1.0,auto:true,min:12,max:1800};
+let fly=null,mode='site',look={yaw:0,pitch:0},idleT=0;
+function applyOrbit(){const s=Math.sin(O.ph);cam.position.set(O.t.x+O.r*s*Math.sin(O.th),O.t.y+O.r*Math.cos(O.ph),O.t.z+O.r*s*Math.cos(O.th));cam.lookAt(O.t)}
+function flyTo(t,r,th,ph,ms){const from={t:O.t.clone(),r:O.r,th:O.th,ph:O.ph};let dth=th-from.th;dth=((dth+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;fly={t0:performance.now(),ms:ms||1300,from,to:{t:t.clone(),r,th:from.th+dth,ph}}}
+const ptrs=new Map();let drag=null,moved=0;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;idleT=performance.now();if(ptrs.size===1)drag={x:e.clientX,y:e.clientY,t:performance.now()};fly=fly&&mode!=='site'&&mode!=='tower'&&mode!=='floor'?fly:null});
+cv.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const p=ptrs.get(e.pointerId),dx=e.clientX-p.x,dy=e.clientY-p.y;moved+=Math.abs(dx)+Math.abs(dy);
+  if(ptrs.size===2){const a=[...ptrs.values()];const d0=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);p.x=e.clientX;p.y=e.clientY;const b=[...ptrs.values()];const d1=Math.hypot(b[0].x-b[1].x,b[0].y-b[1].y);
+    if(isLook())cam.fov=Math.max(30,Math.min(85,cam.fov*d0/Math.max(1,d1))),cam.updateProjectionMatrix();else O.r=Math.max(O.min,Math.min(O.max,O.r*d0/Math.max(1,d1)));
+    if(!isLook()){const mx=(dx)/2,my=(dy)/2,k=O.r/700;const right=new T.Vector3(Math.cos(O.th),0,-Math.sin(O.th)),fw=new T.Vector3(Math.sin(O.th),0,Math.cos(O.th));O.t.addScaledVector(right,-mx*k).addScaledVector(fw,-my*k)}
+    return}
+  p.x=e.clientX;p.y=e.clientY;
+  if(isLook()){look.yaw+=dx*0.005*(cam.fov/60);look.pitch=Math.max(-1.2,Math.min(1.2,look.pitch+dy*0.005*(cam.fov/60)))}
+  else{O.th-=dx*0.006;O.ph=Math.max(0.12,Math.min(1.45,O.ph-dy*0.005))}});
+const up=e=>{const p=ptrs.get(e.pointerId);ptrs.delete(e.pointerId);if(drag&&moved<9&&performance.now()-drag.t<600&&ptrs.size===0)onTap(e);if(ptrs.size===0)drag=null};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);drag=null});
+cv.addEventListener('wheel',e=>{e.preventDefault();if(isLook()){cam.fov=Math.max(30,Math.min(85,cam.fov+e.deltaY*0.03));cam.updateProjectionMatrix()}else O.r=Math.max(O.min,Math.min(O.max,O.r*(1+e.deltaY*0.001)))},{passive:false});
+const isLook=()=>mode==='walk'||mode==='v360';
+
+/* ================= UI state ================= */
+let selT=null,selF=null,selU=null,floorGrp=null,apt=null;
+function twBar(){const all=[['all','هەموو پڕۆژە'],...TOW.map(t=>[t.id,'تاوەری '+t.id]),...OFF.map(o=>[o.id,o.id+' · ئۆفیس'])];
+  $('#tw').innerHTML=all.map(([k,n])=>`<button type="button" data-tw="${k}" aria-pressed="${(selT||'all')===k}">${n}</button>`).join('')}
+function floorBar(){const fl=$('#fl');if(!selT||!towers[selT]){fl.hidden=true;return}fl.hidden=false;let h='';
+  for(let f=FLOORS;f>=1;f--){const av=PLATE_U[towers[selT].pt].filter((_,i)=>stOf(`${selT}-${pad(f)}-${pad(i+1)}`)==='av').length;h+=`<button type="button" data-f="${f}" aria-pressed="${selF===f}" style="--av:${av===5?'#3fbf7f':av?'#e0a030':'#c0392b'}" aria-label="نهۆمی ${f}">${f}<i></i></button>`}
+  fl.innerHTML=h;const on=fl.querySelector('[aria-pressed=true]');if(on)on.scrollIntoView({block:'center'})}
+function counts(id){const o={av:0,held:0,sold:0};for(let f=1;f<=FLOORS;f++)for(let u=1;u<=5;u++)o[stOf(`${id}-${pad(f)}-${pad(u)}`)]++;return o}
+function card(){const c=$('#card');
+  if(!selT){c.innerHTML=`<h3>ئارام تاوەرز · Aram Towers</h3><p>عەینکاوە، هەولێر · Berev Hiviya · بەردەوام بە 360° دەسووڕێتەوە. لە تاوەرێک بدە.</p>
+    <div class="facts"><div><b>5</b><small>تاوەری نیشتەجێبوون</small></div><div><b>30</b><small>نهۆم</small></div><div><b>~700</b><small>شوقە</small></div><div><b>2</b><small>تاوەری ئۆفیس</small></div><div><b>200</b><small>ئۆفیس</small></div><div><b>1400</b><small>پارکینگ</small></div><div><b>40+</b><small>خزمەتگوزاری</small></div><div><b>5</b><small>ساڵ گەرەنتی</small></div></div>
+    <div class="leg"><span><i style="background:#86b85c"></i>یاریگای گۆڵف</span><span><i style="background:#6b9550"></i>پارکی پێشمەرگە</span><span><i style="background:#5a5f66"></i>شەقامەکان</span><span><i style="background:#d9cdb8"></i>شار</span></div>`;return sizeCard()}
+  if(offices[selT]){c.innerHTML=`<h3>${selT} · تاوەری ئۆفیس</h3><p>${OFLOORS} نهۆم · 6 ئۆفیس لە هەر نهۆمێک · دیمەنی یاریگای گۆڵف</p>
+    <div class="uch">${OFFU.map((a,i)=>`<button type="button" data-off="${i}" style="--c:#cfd9e2">ئۆفیس ${i+1}<small class="ltr">${a} m²</small></button>`).join('')}</div>
+    <div class="row" style="margin-top:8px"><button type="button" class="btn" data-img="off_bt1">پلانی نهۆم</button><button type="button" class="btn" data-img="off_3456">پلانی ئۆفیسەکان</button><button type="button" class="btn p" data-wa="ئۆفیس لە ${selT}">داواکاری</button></div>`;return sizeCard()}
+  const tw=towers[selT],cn=counts(selT);
+  if(!selF){c.innerHTML=`<h3>تاوەری ${selT} · جۆری ${tw.pt}</h3><p>${FLOORS} نهۆم · 5 شوقە لە هەر نهۆمێک · ${PLATE_U[tw.pt].map(k=>k.split('/')[0]).join('، ')}</p>
+    ${synced?`<div class="leg"><span><i style="background:#3fbf7f"></i>بەردەست ${cn.av}</span><span><i style="background:#e0a030"></i>حجز ${cn.held}</span><span><i style="background:#c0392b"></i>فرۆشراو ${cn.sold}</span></div>`:''}
+    <div class="row" style="margin-top:8px"><button type="button" class="btn p" data-pf="${Math.min(FLOORS,15)}">نهۆمێک هەڵبژێرە</button><button type="button" class="btn" data-img="plate${tw.pt}">پلانی نهۆم</button></div><p style="margin-top:6px">ژمارەی نهۆم لە لای ڕاست هەڵبژێرە.</p>`;return sizeCard()}
+  c.innerHTML=`<h3>تاوەری ${selT} · نهۆمی ${selF}</h3><p>لە شوقەیەک بدە بۆ نرخ، پلان، چوونە ناوەوە و دیمەنی 360°</p>
+   <div class="uch">${PLATE_U[tw.pt].map((k,i)=>{const s=stOf(`${selT}-${pad(selF)}-${pad(i+1)}`),t=TY[k];return `<button type="button" data-u="${i+1}" class="${s!=='av'?s:''}" style="--c:${TCOL[t.r]}" aria-pressed="${selU===i+1}">${i+1} · <span class="ltr">${t.r}</span><small class="ltr">${t.a} m²</small>${s!=='av'?`<small>${STN[s]}</small>`:''}</button>`}).join('')}</div>`;sizeCard()}
+function sizeCard(){requestAnimationFrame(()=>stage.style.setProperty('--cardh',($('#card').offsetHeight+16)+'px'))}
+
+/* ---------- selection ---------- */
+function goSite(){exitInside();mode='site';selT=selF=selU=null;clearFloor();showSlabs(null);twBar();floorBar();card();flyTo(new T.Vector3(0,20,40),560,O.th,0.95,1400);setAuto(true)}
+function goTower(id){exitInside();mode='tower';selT=id;selF=selU=null;clearFloor();showSlabs(null);twBar();floorBar();card();
+  const g=(towers[id]||offices[id]).g;const p=g.position.clone();p.y=offices[id]?38:58;const oth=Math.atan2(g.position.x,g.position.z)+(offices[id]?0:0.35);flyTo(p,offices[id]?210:290,oth,1.08,1200);setAuto(true)}
+function goFloor(f){if(!towers[selT])return;exitInside();mode='floor';selF=f;selU=null;showSlabs(selT,f);buildFloor();floorBar();card();
+  const tw=towers[selT],p=tw.g.position.clone();p.y=f*FH-6;const asp=(stage.clientWidth||400)/(stage.clientHeight||700);flyTo(p,asp<1?165:110,-tw.ang*Math.PI/180,0.55,1000);setAuto(false)}
+function clearFloor(){if(floorGrp){world.remove(floorGrp);floorGrp.traverse(o=>{if(o.geometry)o.geometry.dispose()});floorGrp=null}}
+function buildFloor(){clearFloor();const tw=towers[selT];floorGrp=new T.Group();floorGrp.position.copy(tw.g.position);floorGrp.rotation.copy(tw.g.rotation);floorGrp.position.y=selF*FH+0.43;
+  const base=new T.Mesh(extr(plateShape[tw.pt],0.05),mat.podium);floorGrp.add(base);
+  UPOLY[tw.pt].forEach((poly,i)=>{const k=PLATE_U[tw.pt][i],t=TY[k],code=`${selT}-${pad(selF)}-${pad(i+1)}`,s=stOf(code);
+    const pts=poly.map(pxl).map(([x,z])=>[x*.985,z*.985]);const col=s==='sold'?'#c0392b':s==='held'?'#e0a030':TCOL[t.r];
+    const m=new T.Mesh(extr(polyShape(pts),2.6),new T.MeshLambertMaterial({color:col,transparent:true,opacity:selU===i+1?1:.9}));m.userData.unit=i+1;floorGrp.add(m);
+    const e=new T.LineSegments(new T.EdgesGeometry(m.geometry),mat.line);floorGrp.add(e);
+    let cx=0,cz=0;pts.forEach(p=>{cx+=p[0];cz+=p[1]});cx/=pts.length;cz/=pts.length;
+    const lb=label(String(i+1),t.r+' · '+Math.round(t.a)+'m²');lb.scale.set(7,7*lb.userData.ar,1);lb.position.set(cx,5,cz);floorGrp.add(lb);m.userData.c=[cx,cz]});
+  // core
+  const core=new T.Mesh(extr(polyShape([[540,560],[820,560],[820,788],[540,788]].map(pxl)),2.8),mat.core);floorGrp.add(core);
+  const cor=new T.Mesh(extr(polyShape([[372,522],[1040,522],[1040,558],[372,558]].map(pxl)),0.1),mat.walk);floorGrp.add(cor);
+  world.add(floorGrp)}
+function unitWorld(i){const tw=towers[selT],poly=UPOLY[tw.pt][i-1].map(pxl);let cx=0,cz=0;poly.forEach(p=>{cx+=p[0];cz+=p[1]});cx/=poly.length;cz/=poly.length;
+  // outward direction: from the plate centre through the flat's centroid
+  let ox=cx,oz=cz;const L=Math.hypot(ox,oz)||1;ox/=L;oz/=L;
+  // furthest outline point along that direction = facade
+  let best=0;OUT.map(pxl).forEach(([x,z])=>{const d=x*ox+z*oz;if(d>best)best=d});
+  const loc=new T.Vector3(cx,0,cz),fac=new T.Vector3(ox*best,0,oz*best);tw.g.updateMatrixWorld(true);
+  return{c:loc.applyMatrix4(tw.g.matrixWorld),f:fac.applyMatrix4(tw.g.matrixWorld),dir:new T.Vector3(ox,0,oz).transformDirection(tw.g.matrixWorld),ang:-tw.ang*Math.PI/180+Math.atan2(ox,oz)}}
+
+/* ================= unit sheet (prices, plan, rooms, payment, CRM) ================= */
+function openUnit(i){selU=i;card();buildFloor();const tw=towers[selT],k=PLATE_U[tw.pt][i-1],t=TY[k],code=`${selT}-${pad(selF)}-${pad(i)}`,s=stOf(code);
+  const pr=t.price,parts=pr?[['پێشەکی (لە کاتی گرێبەست)',.2],['لە تەواوبوونی هەیکەل',.2],['لە کاتی سپیکردنەوە',.2],['لە کاتی ڕادەستکردن',.2],[`دوای کلیل: ${fmt(t.mon)} × 24 مانگ`,.2]]:[];
+  const tot=t.R.reduce((a,r)=>a+r[1],0);
+  $('#shin').innerHTML=`<button type="button" class="shx" data-x aria-label="داخستن">✕</button>
+   <p class="code ltr">${code}</p><h3>شوقەی <span class="ltr">${t.r}</span> · ${k.split('/')[1]} ${synced?`<span class="stb ${s}">${STN[s]}</span>`:''}</h3>
+   <p style="margin:0;color:var(--mut)">تاوەری ${selT} · نهۆمی ${selF} · شوقەی ${i} · ڕووبەری گشتی <span class="ltr">${t.a} m²</span></p>
+   <div class="acts"><button type="button" class="btn g" data-go="walk">🚶 چوونە ناوەوە (3D)</button><button type="button" class="btn p" data-go="doll">🏠 بینینی شوقە لە سەرەوە</button><button type="button" class="btn p" data-go="v360">🌅 دیمەنی 360° لە بالکۆن</button><button type="button" class="btn" data-go="vr">🥽 VR</button></div>
+   <div class="kv"><div><small>ڕووبەر</small><b class="ltr">${t.a} m²</b></div><div><small>ژوور</small><b class="ltr">${t.r}</b></div>${pr?`<div><small>نرخی گشتی</small><b>${fmt(pr)}</b></div><div><small>نرخی مەتر</small><b>${fmt(pr/t.a)}</b></div><div><small>قیستی مانگانە</small><b>${fmt(t.mon)}</b></div>`:`<div><small>نرخ</small><b>پرسیار بکە</b></div>`}<div><small>نهۆم</small><b>${selF} / ${FLOORS}</b></div></div>
+   ${pr?`<h4>پلانی پارەدان</h4><table><tbody>${parts.map(([n,p])=>`<tr><td>${n}</td><td class="n">${fmt(pr*p)}</td><td class="n">${p*100}%</td></tr>`).join('')}<tr><th>کۆ</th><th class="n">${fmt(pr)}</th><th class="n">100%</th></tr></tbody></table>
+   ${selT!=='B'?`<div class="note">نرخەکان لە لیستی نرخی تاوەری B (1-10-2025) وەرگیراون، کە هەمان جۆری A یە. بۆ تاوەری ${selT} پێش گرێبەست پشتڕاستی بکەرەوە.</div>`:''}`:`<div class="note">لیستی نرخی جۆری B (تاوەرەکانی C و E) لە کەتەلۆگەکەدا نییە. بۆ نرخ پەیوەندی بکە.</div>`}
+   <h4>ژوورەکان (${t.R.length})</h4><div class="rooms">${t.R.map(([n,a])=>`<div><i style="background:${roomCol(n)}"></i>${RN[n]||n}<b>${a.toFixed(2)} m²</b></div>`).join('')}</div>
+   <p style="color:var(--mut);font-size:12.5px;margin:6px 0 0">کۆی ڕووبەری ناوەوە و بالکۆن: <span class="ltr">${tot.toFixed(2)} m²</span> · ئەوەی تر دیوار و بەشی هاوبەشە.</p>
+   <h4>پلانی شوقە</h4><img class="plan" src="img/${t.pl}.jpg" alt="پلانی ${esc(k)}" data-z loading="lazy">
+   <h4>وێنەی ناوەوە</h4><div class="gal">${['int_living','int_living3','int_kitchen','int_bed','int_bed_set','int_bath','int_set2','int_living2'].map(g=>`<img src="img/${g}.jpg" alt="ناوەوەی شوقە" data-z loading="lazy">`).join('')}</div>
+   <p style="color:var(--mut);font-size:12px">وێنەکان لە کەتەلۆگی ئارام تاوەرزن و نموونەن.</p>
+   <div class="acts">${EMBED?`<button type="button" class="btn g" data-crm="${code}">داوای کڕین · پێشنیار · گرێبەست</button>`:''}<a class="btn p" style="display:inline-flex;align-items:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(`سڵاو، داوای زانیاری دەکەم دەربارەی ئارام تاوەرز\nشوقە: ${code} (${t.r}، ${t.a} م²)`)}">واتسئەپ</a><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="tel:${PH.replace(/\s/g,'')}">پەیوەندی</a></div>`;
+  $('#sheet').hidden=false;$('#shin').scrollTop=0}
+function closeSheet(){$('#sheet').hidden=true}
+function roomCol(n){return /Bed/.test(n)?'#c79a6b':/Living|Dining/.test(n)?'#a8865c':/Kitchen/.test(n)?'#b9a58a':/Bath|WC|Laundry/.test(n)?'#9fb7c2':/Balcony/.test(n)?'#8fa88a':/Office|Dressing/.test(n)?'#b08f6a':'#d6cbb8'}
+
+/* ================= apartment interior: built from the brochure's room schedule ================= */
+const FRONT=n=>/^(Living|Living and Kitchen|Dining Room|M\.Bedroom|Bedroom|Office)$/.test(n);
+function layoutRooms(t){const rs=t.R.filter(r=>r[0]!=='Balcony').map(([n,a],i)=>({n,a,i}));const bal=t.R.find(r=>r[0]==='Balcony');
+  const fr=rs.filter(r=>FRONT(r.n)),bk=rs.filter(r=>!FRONT(r.n));
+  // living rooms in the middle of the facade, bedrooms either side
+  fr.sort((a,b)=>(/Living/.test(b.n)?2:/Dining/.test(b.n)?1:0)-(/Living/.test(a.n)?2:/Dining/.test(a.n)?1:0));const fo=[];fr.forEach((r,i)=>i%2?fo.push(r):fo.unshift(r));
+  const Af=fr.reduce((s,r)=>s+r.a,0),Ab=bk.reduce((s,r)=>s+r.a,0);
+  let d1=Math.max(4.2,Math.min(6.4,Math.sqrt(Af/3)));let W=Af/d1;let d2=Ab/W;if(d2<2.6){d2=2.6}if(d2>5.4){d2=5.4;W=Math.max(W,Ab/d2);d1=Af/W}
+  const rooms=[];let x=-W/2;fo.forEach(r=>{const w=r.a/d1;rooms.push({...r,x0:x,x1:x+w,z0:0,z1:d1});x+=w});
+  // back row: wet rooms grouped, halls in the middle
+  bk.sort((a,b)=>(/Hall/.test(a.n)?1:0)-(/Hall/.test(b.n)?1:0));const bo=[];bk.forEach((r,i)=>i%2?bo.push(r):bo.unshift(r));
+  const sc=W/bk.reduce((s,r)=>s+r.a/d2,0);x=-W/2;bo.forEach(r=>{const w=r.a/d2*sc;rooms.push({...r,x0:x,x1:x+w,z0:d1,z1:d1+d2/1});x+=w});
+  return{rooms,W,D:d1+d2,d1,bal:bal?bal[1]:8}}
+function exitInside(){if(apt){world.remove(apt.g);apt.g.traverse(o=>{if(o.geometry)o.geometry.dispose()});apt=null}stage.classList.remove('inside','v360');cam.fov=45;cam.updateProjectionMatrix();
+  if(mode==='walk'||mode==='v360'||mode==='doll'){mode=selF?'floor':selT?'tower':'site';if(floorGrp)floorGrp.visible=true}}
+function buildApt(i){const tw=towers[selT],k=PLATE_U[tw.pt][i-1],t=TY[k],L=layoutRooms(t),U=unitWorld(i);
+  const g=new T.Group();const y=selF*FH+0.43;
+  // place: facade line through the unit's facade point, rooms extend inward (local +z = inward)
+  g.position.set(U.f.x,y,U.f.z);g.rotation.y=Math.atan2(-U.dir.x,-U.dir.z);g.position.addScaledVector(U.dir,-0.4);
+  const H=2.9,wt=0.14;
+  const wall=M({color:'#ebe5db'}),wallD=M({color:'#e5ded2'}),ceil=M({color:'#fbfaf7'});
+  const floorW=M({color:'#a77b52'}),floorT=M({color:'#d9d4cb'}),floorH=M({color:'#cbb79a'});
+  const add=(geo,m,px,py,pz)=>{const me=new T.Mesh(geo,m);me.position.set(px,py,pz);g.add(me);return me};
+  const box=(w,h,d,m,px,py,pz)=>add(new T.BoxGeometry(w,h,d),m,px,py+h/2,pz);
+  // floors per room
+  L.rooms.forEach(r=>{const w=r.x1-r.x0,d=r.z1-r.z0;const fm=/Bath|WC|Laundry|Kitchen/.test(r.n)?floorT:/Hall/.test(r.n)?floorH:floorW;const f=add(new T.PlaneGeometry(w,d),fm,(r.x0+r.x1)/2,0.01,(r.z0+r.z1)/2);f.rotation.x=-Math.PI/2;f.userData.room=r;
+    furnish(r,box,add)});
+  // walls: partitions between rooms (with door gaps toward the corridor line), outer walls, glass facade
+  const seg=(x0,z0,x1,z1,gap)=>{const L2=Math.hypot(x1-x0,z1-z0);if(L2<0.05)return;const ux=(x1-x0)/L2,uz=(z1-z0)/L2;const parts=gap?[[0,gap[0]],[gap[1],L2]]:[[0,L2]];
+    parts.forEach(([a,b])=>{if(b-a<0.05)return;const m=box(b-a,H,wt,wall,x0+ux*(a+b)/2,0,z0+uz*(a+b)/2);m.rotation.y=-Math.atan2(uz,ux)});
+    if(gap){const m=box(gap[1]-gap[0],H-2.15,wt,wall,x0+ux*(gap[0]+gap[1])/2,2.15,z0+uz*(gap[0]+gap[1])/2);m.rotation.y=-Math.atan2(uz,ux)}};
+  const fr=L.rooms.filter(r=>r.z0===0),bk=L.rooms.filter(r=>r.z0>0);
+  fr.slice(1).forEach(r=>seg(r.x0,0,r.x0,L.d1));bk.slice(1).forEach(r=>seg(r.x0,L.d1,r.x0,L.D));
+  // corridor line with a door in every room (open-plan between living and kitchen)
+  const xs=[-L.W/2,L.W/2];const doors=[];L.rooms.forEach(r=>{const w=r.x1-r.x0;if(w>1.1&&!/Living and Kitchen/.test(r.n))doors.push([(r.x0+r.x1)/2-0.45,(r.x0+r.x1)/2+0.45])});
+  doors.sort((a,b)=>a[0]-b[0]);let cx=xs[0];doors.forEach(([a,b])=>{seg(cx,L.d1,a,L.d1);seg(a,L.d1,b,L.d1,[0,0]);cx=b});seg(cx,L.d1,xs[1],L.d1);
+  doors.forEach(([a,b])=>{const m=box(b-a,H-2.15,wt,wall,(a+b)/2,2.15,L.d1)});
+  seg(-L.W/2,0,-L.W/2,L.D);seg(L.W/2,0,L.W/2,L.D);
+  // entrance door in the back wall at the entrance hall
+  const ent=L.rooms.find(r=>r.n==='Entrance Hall')||L.rooms.find(r=>/Hall/.test(r.n))||bk[0];const ex=ent?(ent.x0+ent.x1)/2:0;
+  seg(-L.W/2,L.D,ex-0.5,L.D);seg(ex+0.5,L.D,L.W/2,L.D);box(1,H-2.2,wt,wall,ex,2.2,L.D);box(1,2.2,0.06,M({color:'#6b4f36'}),ex,0,L.D+0.08);
+  // facade: floor-to-ceiling glass with thin mullions, balcony slab and glass railing outside
+  const gl=new T.MeshPhongMaterial({color:'#bcd6e4',transparent:true,opacity:.18,shininess:100,side:T.DoubleSide,depthWrite:false});
+  const fg=add(new T.PlaneGeometry(L.W,H),gl,0,H/2,0);fg.renderOrder=2;
+  for(let x=-L.W/2;x<=L.W/2+0.01;x+=1.6)box(0.05,H,0.08,M({color:'#3a3f44'}),x,0,0);
+  const bd=Math.max(1.8,Math.min(3.6,L.bal/L.W));box(L.W+0.6,0.2,bd,mat.slab,0,-0.2,-bd/2);
+  const rl=add(new T.PlaneGeometry(L.W+0.6,1.1),new T.MeshPhongMaterial({color:'#cfe4ee',transparent:true,opacity:.25,side:T.DoubleSide,depthWrite:false}),0,0.55,-bd);rl.renderOrder=2;
+  box(L.W+0.6,0.05,0.08,M({color:'#2b3035'}),0,1.08,-bd);
+  // ceiling (hidden in the top-down view)
+  const ce=add(new T.PlaneGeometry(L.W,L.D),ceil,0,H,L.D/2);ce.rotation.x=Math.PI/2;
+  // room labels
+  const labs=[];L.rooms.forEach(r=>{const s=label(RN[r.n]||r.n,r.a.toFixed(1)+' m²','rgba(12,26,36,.82)');s.material.depthTest=true;s.scale.set(1.8,1.8*s.userData.ar,1);s.position.set((r.x0+r.x1)/2,2.25,(r.z0+r.z1)/2);g.add(s);labs.push(s)});
+  const bl=label(RN.Balcony,L.bal.toFixed(1)+' m²','rgba(12,26,36,.82)');bl.scale.set(1.8,1.8*bl.userData.ar,1);bl.position.set(0,1.9,-bd/2);g.add(bl);labs.push(bl);
+  world.add(g);g.updateMatrixWorld(true);
+  return{g,L,ce,labs,t,k,bd,i,code:`${selT}-${pad(selF)}-${pad(i)}`}}
+function furnish(r,box,add){const cx=(r.x0+r.x1)/2,cz=(r.z0+r.z1)/2,w=r.x1-r.x0,d=r.z1-r.z0;
+  const C=c=>M({color:c});const wood=C('#7a5a3c'),fab=C('#d8cfc2'),fab2=C('#b9a48a'),wh=C('#f6f4f0'),st=C('#c9ccd0'),blk=C('#2f3236');
+  const n=r.n;
+  if(/Living/.test(n)){const sw=Math.min(3.2,w*.6);box(sw,.42,.95,fab,cx,0,cz-d*.12);box(sw,.45,.22,fab,cx,.42,cz-d*.12-.38);box(.95,.42,1.8,fab,cx-sw/2+.48,0,cz-d*.12+.9);
+    box(1.1,.4,.6,wood,cx,0,cz+d*.14);const rug=add(new T.PlaneGeometry(Math.min(3.6,w*.7),Math.min(2.6,d*.55)),C('#e9e2d6'),cx,0.02,cz);rug.rotation.x=-Math.PI/2;
+    box(Math.min(2.4,w*.5),.5,.45,wood,cx,0,r.z1-.3);box(1.6,.9,.06,blk,cx,1.05,r.z1-.26);
+    if(/Kitchen/.test(n)){box(Math.min(3.2,w*.5),.9,.62,wh,r.x1-Math.min(3.2,w*.5)/2-.1,0,r.z1-.35);box(1.8,.9,.9,st,r.x1-1.3,0,r.z1-1.6)}}
+  else if(/Kitchen/.test(n)){box(Math.min(w-.2,3.6),.9,.62,wh,cx,0,r.z1-.36);box(Math.min(w-.2,3.6),.7,.36,wh,cx,1.5,r.z1-.2);if(d>3)box(Math.min(1.8,w*.5),.9,.9,st,cx,0,cz-.2)}
+  else if(/Dining/.test(n)){box(2,.75,1,wood,cx,0,cz);for(let k=-1;k<=1;k+=2)for(let j=-1;j<=1;j++)box(.45,.9,.45,fab2,cx+j*.65,0,cz+k*.8)}
+  else if(/Bedroom/.test(n)){const bw=/M\./.test(n)?1.9:1.5;box(bw,.5,2.05,fab,cx,0,cz-.1);box(bw,.95,.12,wood,cx,0,cz+.95);box(.45,.5,.4,wood,cx-bw/2-.35,0,cz+.75);box(.45,.5,.4,wood,cx+bw/2+.35,0,cz+.75);
+    if(w>3)box(.6,2.3,Math.min(2.2,d*.5),wood,r.x0+.35,0,cz)}
+  else if(/Office/.test(n)){box(1.6,.75,.7,wood,cx,0,cz);box(.55,1,.55,blk,cx,0,cz-.7);box(.6,2.2,1.8,wood,r.x1-.35,0,cz)}
+  else if(/Dressing/.test(n)){box(Math.min(w-.2,2.4),2.3,.6,wood,cx,0,r.z1-.35)}
+  else if(/Bath/.test(n)){box(Math.min(1.7,w-.1),.55,.8,wh,cx,0,r.z1-.45);box(.9,.85,.5,wh,r.x0+.55,0,r.z0+.3)}
+  else if(/WC/.test(n)){box(.4,.42,.6,wh,cx,0,r.z1-.35);box(.6,.85,.4,wh,r.x0+.4,0,r.z0+.25)}
+  else if(/Laundry/.test(n)){box(.6,.85,.6,wh,cx,0,cz)}
+  else if(/Hall/.test(n)&&w>1.6){box(1.2,.8,.38,wood,cx,0,r.z1-.25)}}
+function enterApt(i,how){closeSheet();if(!selF)return;selU=i;card();exitInside();apt=buildApt(i);if(floorGrp)floorGrp.visible=false;setAuto(false);
+  const tm=apt.g.matrixWorld,toW=v=>v.clone().applyMatrix4(tm);
+  rmBar();
+  if(how==='doll'){mode='doll';showSlabs(selT,selF);apt.ce.visible=false;apt.labs.forEach(s=>s.visible=true);stage.classList.add('inside');const c=toW(new T.Vector3(0,0,apt.L.D/2));flyTo(c,Math.max(apt.L.W,apt.L.D)*1.25+6,O.th,0.55,1200);ibar('doll');return}
+  apt.ce.visible=true;apt.labs.forEach(s=>s.visible=false);showSlabs(null);cam.fov=68;cam.updateProjectionMatrix();
+  if(how==='v360'){mode='v360';const p=toW(new T.Vector3(0,1.6,-apt.bd*.55));cam.position.copy(p);const out=toW(new T.Vector3(0,1.6,-50)).sub(p);look.yaw=Math.atan2(-out.x,-out.z);look.pitch=-0.05;stage.classList.add('v360');ibar('v360');return}
+  mode='walk';const liv=apt.L.rooms.find(r=>/Living/.test(r.n))||apt.L.rooms[0];const p=toW(new T.Vector3((liv.x0+liv.x1)/2+Math.min(1.2,(liv.x1-liv.x0)*.25),1.6,liv.z1-.9));cam.position.copy(p);const tgt=toW(new T.Vector3((liv.x0+liv.x1)/2,1.6,-10)).sub(p);look.yaw=Math.atan2(-tgt.x,-tgt.z);look.pitch=0;stage.classList.add('inside');ibar('walk')}
+function ibar(m){const t=apt.t;$('#ittl').innerHTML=`${apt.code} · <span class="ltr">${t.r}</span> · <span class="ltr">${t.a} m²</span><small>${m==='v360'?'دیمەنی 360° لە بالکۆنی نهۆمی '+selF+' · بە پەنجە بسووڕێنە':m==='doll'?'بینینی شوقە لە سەرەوە · بیسووڕێنە و نزیکی بکەرەوە':'لە زەوی بدە بۆ ڕۆیشتن · بە پەنجە سەیری دەوروبەر بکە'}</small>`;
+  $('#ibtn').innerHTML=`<button type="button" data-go="exit">‹ دەرچوون</button><button type="button" data-go="walk" aria-pressed="${m==='walk'}">🚶 ناوەوە</button><button type="button" data-go="doll" aria-pressed="${m==='doll'}">🏠 سەرەوە</button><button type="button" data-go="v360" aria-pressed="${m==='v360'}">🌅 بالکۆن 360°</button><button type="button" data-go="vr">🥽 VR</button><button type="button" data-go="info">ℹ︎ نرخ</button>`;
+  $('#hint').textContent=m==='walk'?'لە زەوی بدە بۆ ڕۆیشتن · دوو پەنجە بۆ زووم':m==='v360'?'بە پەنجە بسووڕێنە · دوو پەنجە بۆ زووم':'بیسووڕێنە · دوو پەنجە بۆ نزیککردنەوە';
+  $('#rmb').hidden=m!=='walk'}
+function rmBar(){$('#rmb').innerHTML=apt.L.rooms.map((r,j)=>`<button type="button" data-rm="${j}">${RN[r.n]||r.n}</button>`).join('')+`<button type="button" data-rm="bal">${RN.Balcony}</button>`}
+function walkTo(local,ms){const p=local.clone().applyMatrix4(apt.g.matrixWorld);p.y=apt.g.position.y+1.6;walk={t0:performance.now(),ms:ms||900,from:cam.position.clone(),to:p}}
+let walk=null;
+function roomAt(p){if(!apt)return null;const l=apt.g.worldToLocal(p.clone());if(l.z<0)return 'Balcony';const r=apt.L.rooms.find(r=>l.x>=r.x0&&l.x<=r.x1&&l.z>=r.z0&&l.z<=r.z1);return r?r.n:null}
+
+/* ================= taps ================= */
+function onTap(e){
+  if(mode==='walk'&&apt){const h=pick(e,apt.g.children.filter(o=>o.userData.room||o.geometry&&o.geometry.type==='BoxGeometry'&&o.position.y<0));const hit=pick(e,apt.g.children);
+    if(hit&&hit.point.y<apt.g.position.y+0.5){const l=apt.g.worldToLocal(hit.point.clone());l.x=Math.max(-apt.L.W/2+.4,Math.min(apt.L.W/2-.4,l.x));l.z=Math.max(-apt.bd+.4,Math.min(apt.L.D-.4,l.z));walkTo(l)}return}
+  if(mode==='v360'||mode==='doll')return;
+  if(floorGrp&&mode==='floor'){const h=pick(e,floorGrp.children.filter(o=>o.userData.unit));if(h){openUnit(h.object.userData.unit);return}}
+  const tw=pick(e,[...Object.values(towers).map(t=>t.g),...Object.values(offices).map(o=>o.g)]);
+  if(tw){let o=tw.object;while(o&&!o.userData.tower&&!o.userData.office)o=o.parent;const id=o&&(o.userData.tower||o.userData.office);
+    if(!id){let g=tw.object;while(g.parent&&g.parent!==world)g=g.parent;const f=Object.values(towers).find(t=>t.g===g)||Object.values(offices).find(x=>x.g===g);if(f)return f.id===selT&&towers[f.id]?goFloor(Math.max(1,Math.min(FLOORS,Math.round((tw.point.y)/FH)))):goTower(f.id);return}
+    if(id===selT&&towers[id]){goFloor(Math.max(1,Math.min(FLOORS,Math.round(tw.point.y/FH))));return}goTower(id)}}
+
+/* ================= VR: WebXR headset, or phone in a cardboard viewer ================= */
+let vr=null;
+async function enterVR(){let xr=false;try{xr=!!(navigator.xr&&await navigator.xr.isSessionSupported('immersive-vr'))}catch(e){}
+  if(!isLook()&&mode!=='doll'){if(selU&&selF)enterApt(selU,'v360');else{const p=O.t.clone();mode='v360';cam.position.copy(new T.Vector3(sx(940),FH*FLOORS*0.6,sz(1100)));look.yaw=Math.PI;look.pitch=-0.15;stage.classList.add('v360');$('#ittl').innerHTML='دیمەنی 360° ـی پڕۆژەکە<small>VR</small>';$('#ibtn').innerHTML='<button type="button" data-go="exit">‹ دەرچوون</button>';$('#rmb').innerHTML=''}}
+  if(mode==='doll')enterApt(apt.i,'walk');
+  if(xr){try{R.xr.enabled=true;const rig=new T.Group();rig.position.copy(cam.position);rig.position.y-=1.6;scene.add(rig);rig.add(cam);cam.position.set(0,1.6,0);
+      const s=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor']});R.xr.setReferenceSpaceType('local-floor');await R.xr.setSession(s);vr={xr:true,rig};
+      s.addEventListener('end',()=>{R.xr.enabled=false;const wp=new T.Vector3();cam.getWorldPosition(wp);scene.remove(rig);rig.remove(cam);cam.position.copy(wp);vr=null});return}catch(e){R.xr.enabled=false}}
+  // cardboard / split screen with the phone's motion sensors
+  try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){const p=await DeviceOrientationEvent.requestPermission();if(p!=='granted')throw 0}}catch(e){}
+  vr={xr:false,o0:null};stage.classList.add('vr');try{await stage.requestFullscreen?.()}catch(e){}try{await screen.orientation?.lock?.('landscape')}catch(e){}
+  addEventListener('deviceorientation',onOri)}
+function exitVR(){if(!vr)return;if(vr.xr){R.xr.getSession()?.end();return}removeEventListener('deviceorientation',onOri);vr=null;stage.classList.remove('vr');try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}resize()}
+const zee=new T.Vector3(0,0,1),eu=new T.Euler(),q0=new T.Quaternion(),q1=new T.Quaternion(-Math.sqrt(.5),0,0,Math.sqrt(.5));let oriQ=null;
+function onOri(e){if(e.alpha==null)return;const so=(screen.orientation&&screen.orientation.angle||window.orientation||0)*Math.PI/180;
+  eu.set(e.beta*Math.PI/180,e.alpha*Math.PI/180,-e.gamma*Math.PI/180,'YXZ');const q=new T.Quaternion().setFromEuler(eu);q.multiply(q1);q.multiply(q0.setFromAxisAngle(zee,-so));
+  if(!vr.o0){vr.o0=new T.Quaternion().setFromEuler(new T.Euler(0,new T.Euler().setFromQuaternion(q,'YXZ').y-look.yaw,0,'YXZ')).invert()}oriQ=vr.o0.clone().multiply(q)}
+const camL=new T.PerspectiveCamera(),camR=new T.PerspectiveCamera();
+function renderStereo(){const w=stage.clientWidth,h=stage.clientHeight;R.setScissorTest(true);[camL,camR].forEach((c,i)=>{c.copy(cam);c.aspect=(w/2)/h;c.fov=80;c.updateProjectionMatrix();const off=new T.Vector3(i?0.032:-0.032,0,0).applyQuaternion(cam.quaternion);c.position.add(off);
+  R.setViewport(i*w/2,0,w/2,h);R.setScissor(i*w/2,0,w/2,h);R.render(scene,c)});R.setScissorTest(false);R.setViewport(0,0,w,h)}
+
+/* ================= day / night, auto-rotate ================= */
+function setNight(v){night=v;$('#b-night').setAttribute('aria-pressed',v);stage.classList.toggle('night',v);scene.background=v?SKY_N.clone():SKY_D.clone();scene.fog.color.set(v?'#0a1422':'#dce7ee');
+  hemi.intensity=v?.18:.62;sun.intensity=v?.08:.85;amb.intensity=v?.25:.12;Object.values(towers).forEach(t=>t.core.material=v?glassN:glassD);Object.values(offices).forEach(o=>o.body.material=v?oglassN:oglassD);
+  mat.road.color.set(v?'#2b3038':'#5a5f66');mat.walk.color.set(v?'#8a8070':'#e6dccb')}
+function setAuto(v){O.auto=v;$('#b-rot').setAttribute('aria-pressed',v)}
+
+/* ================= events ================= */
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-z],img[data-z]');if(!b)return;const d=b.dataset;
+  if(d.tw){d.tw==='all'?goSite():goTower(d.tw);return}
+  if(d.f){goFloor(+d.f);return}
+  if(d.pf){goFloor(+d.pf);return}
+  if(d.u){if(selU===+d.u&&!$('#sheet').hidden)return;openUnit(+d.u);const U=unitWorld(+d.u);flyTo(new T.Vector3(U.c.x,selF*FH,U.c.z),60,Math.atan2(U.dir.x,U.dir.z),0.85,900);return}
+  if(d.x!==undefined||b.id==='lbx'){if(b.id==='lbx')$('#lb').hidden=true;else closeSheet();return}
+  if(d.z!==undefined){$('#lbimg').src=b.src;$('#lb').hidden=false;return}
+  if(d.img){$('#lbimg').src=`img/${d.img}.jpg`;$('#lb').hidden=false;return}
+  if(d.go){const g=d.go;if(g==='exit'){exitVR();exitInside();if(selF){goFloor(selF)}else goSite();return}
+    if(g==='info'){if(apt)openUnit(apt.i);return}
+    if(g==='vr'){closeSheet();enterVR();return}
+    const i=apt?apt.i:selU;if(i)enterApt(i,g);return}
+  if(d.rm!=null&&apt){if(d.rm==='bal'){walkTo(new T.Vector3(0,0,-apt.bd*.5));return}const r=apt.L.rooms[+d.rm];walkTo(new T.Vector3((r.x0+r.x1)/2,0,(r.z0+r.z1)/2));return}
+  if(d.crm){try{parent.postMessage({type:'rasl-unit',code:d.crm},location.origin)}catch(_){}return}
+  if(d.wa){open(`https://wa.me/${WA}?text=${encodeURIComponent('سڵاو، داوای زانیاری دەکەم دەربارەی ئارام تاوەرز: '+d.wa)}`,'_blank','noopener');return}
+  if(d.off!=null){$('#lbimg').src='img/off_3456.jpg';$('#lb').hidden=false;return}
+  if(b.id==='b-rot'){setAuto(!O.auto);return}
+  if(b.id==='b-night'){setNight(!night);return}
+  if(b.id==='b-vr0'){enterVR();return}
+  if(b.id==='vrexit'){exitVR();return}
+  if(b.id==='b-gal'){gallery();return}});
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#lb').hidden)$('#lb').hidden=true;else if(!$('#sheet').hidden)closeSheet();else if(vr)exitVR();else if(apt){exitInside();goFloor(selF)}}});
+function gallery(){const G=[['ext1','دیمەنی دەرەوە'],['ext3','تاوەرەکان لە ئاسمانەوە'],['ext4','تاوەرەکانی ئۆفیس'],['ext5','دەروازەی بازرگانی'],['ext6','دیمەنی گشتی'],['ext2','تاوەرەکان'],['biz','سەنتەری بازرگانی'],['ent','دەروازە'],['golf','دیمەنی گۆڵف'],['crown','پێنتهاوس'],['pool','مەلەوانگە'],['kids','یاریگای منداڵان'],['lobby','لۆبی'],['lobby_pool','لۆبی و خزمەتگوزاری'],['site','نەخشەی پڕۆژە'],['location','شوێن'],['plateA','پلانی نهۆمی جۆری A'],['plateB','پلانی نهۆمی جۆری B']];
+  $('#shin').innerHTML=`<button type="button" class="shx" data-x aria-label="داخستن">✕</button><h3>وێنە و پلانەکان</h3><p style="color:var(--mut);margin:0">لە کەتەلۆگی ئارام تاوەرز (49 لاپەڕە)</p><h4>دەرەوە و خزمەتگوزاری</h4><div class="gal">${G.map(([f,n])=>`<img src="img/${f}.jpg" alt="${n}" title="${n}" data-z loading="lazy">`).join('')}</div>
+   <h4>پلانی شوقەکان</h4><div class="gal">${Object.entries(TY).map(([k,t])=>`<img src="img/${t.pl}.jpg" alt="${k}" title="${k}" data-z loading="lazy" style="object-fit:contain;background:var(--sand)">`).join('')}</div>
+   <h4>ئۆفیسەکان</h4><div class="gal">${['off_bt1','off_12','off_3456'].map(f=>`<img src="img/${f}.jpg" alt="پلانی ئۆفیس" data-z loading="lazy" style="object-fit:contain;background:var(--sand)">`).join('')}</div>`;$('#sheet').hidden=false}
+
+/* ================= CRM sync with the Rasl app ================= */
+addEventListener('message',e=>{if(e.origin!==location.origin)return;const d=e.data;if(d&&d.type==='rasl-st'){ST=d.units||{};synced=true;floorBar();card();if(floorGrp)buildFloor()}});
+if(EMBED)try{parent.postMessage({type:'rasl-ready'},location.origin)}catch(e){}
+
+/* ================= loop ================= */
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(vr&&vr.xr){R.render(scene,cam);return}
+  if(fly){const k=Math.min(1,(now-fly.t0)/fly.ms),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;O.t.lerpVectors(fly.from.t,fly.to.t,e);O.r=fly.from.r+(fly.to.r-fly.from.r)*e;O.th=fly.from.th+(fly.to.th-fly.from.th)*e;O.ph=fly.from.ph+(fly.to.ph-fly.from.ph)*e;if(k>=1)fly=null}
+  if(walk){const k=Math.min(1,(now-walk.t0)/walk.ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cam.position.lerpVectors(walk.from,walk.to,e);if(k>=1)walk=null}
+  if(isLook()){if(mode==='v360'&&!ptrs.size&&!vr&&now-idleT>2500)look.yaw+=dt*0.12;
+    if(vr&&oriQ)cam.quaternion.copy(oriQ);else cam.rotation.set(look.pitch,look.yaw,0,'YXZ');
+    if(mode==='walk'&&apt&&!vr){const rn=roomAt(cam.position);$$('#rmb [data-rm]').forEach(b=>{const r=b.dataset.rm==='bal'?'Balcony':apt.L.rooms[+b.dataset.rm]?.n;b.setAttribute('aria-pressed',r===rn&&(b.dataset.rm==='bal'||apt.L.rooms[+b.dataset.rm]===apt.L.rooms.find(x=>x.n===rn)))})}}
+  else{if(O.auto&&!fly&&!ptrs.size&&now-idleT>2500)O.th+=dt*0.09;applyOrbit()}
+  const near=O.r<900;world.children.forEach(c=>{if(c.userData&&c.userData.nb)c.visible=!selT&&!apt&&O.r>320});
+  if(vr&&!vr.xr)renderStereo();else R.render(scene,cam)}
+resize();twBar();floorBar();card();applyOrbit();
+R.setAnimationLoop(loop);
+setTimeout(()=>{$('#ld').hidden=true},250);
+// deep links: #towers (default), #tour (walk into a sample flat), #A-15-03
+const h=(location.hash||'').slice(1);const m=h.match(/^([A-E])-(\d{1,2})-(\d{1,2})$/);
+if(m){selT=m[1];goTower(m[1]);setTimeout(()=>{goFloor(+m[2]);setTimeout(()=>openUnit(+m[3]),900)},700)}
+else if(h==='tour'){selT='B';twBar();setTimeout(()=>{goFloor(18);setTimeout(()=>enterApt(3,'walk'),1100)},300)}
+else goSite();
+window.__aram={go:(t,f,u,how)=>{goTower(t);goFloor(f);if(u)how?enterApt(u,how):openUnit(u)},state:()=>({mode,selT,selF,selU,apt:!!apt}),exitVR};
+})();
+</script>
+</body>
+</html>
