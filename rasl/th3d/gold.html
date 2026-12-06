@@ -91,7 +91,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}td,th{pa
 <div id="stage">
   <canvas id="cv" aria-label="مۆدێلی سێ ڕەهەندی تارین هیڵز"></canvas>
   <div class="top"><div class="chips" id="flt"></div><div class="srch"><input id="q" type="search" inputmode="numeric" placeholder="ژمارەی ڤێلا، وەک 305" dir="ltr" aria-label="ژمارەی ڤێلا"><button type="button" id="go">بڕۆ</button></div></div>
-  <div class="tools"><button type="button" id="b-real" aria-label="وێنەی ڕاستەقینە">📷</button><button type="button" id="b-rot" aria-pressed="true" aria-label="سووڕانەوەی 360°">⟳</button><button type="button" id="b-night" aria-pressed="false" aria-label="شەو یان ڕۆژ">☾</button><button type="button" id="b-gal" aria-label="وێنە و پلانەکان">▦</button><button type="button" id="b-vr0" aria-label="VR">VR</button></div>
+  <div class="tools"><button type="button" id="b-real" aria-label="وێنەی ڕاستەقینە">📷</button><button type="button" id="b-rot" aria-pressed="false" aria-label="سووڕانەوەی 360°">⟳</button><button type="button" id="b-night" aria-pressed="false" aria-label="شەو یان ڕۆژ">☾</button><button type="button" id="b-gal" aria-label="وێنە و پلانەکان">▦</button><button type="button" id="b-vr0" aria-label="VR">VR</button></div>
   <div class="card" id="card"></div>
   <div class="ibar"><div class="t" id="ittl"></div><div class="r"><button type="button" data-go="exit">‹ دەرچوون</button><button type="button" data-go="vr">🥽 VR</button><button type="button" data-go="plans">پلان و ژوورەکان</button></div></div>
   <div class="vrx"><button type="button" id="vrexit">دەرچوون لە VR</button></div>
@@ -139,7 +139,7 @@ let ST={},synced=false;const stOf=c=>ST[c]||'av';const STN={av:'بەردەست',
 const T=window.THREE;if(!T){$('#ld span').textContent='ناتوانرێت مۆدێلەکە بار بکرێت.';return}
 const stage=$('#stage'),cv=$('#cv');let R;try{R=new T.WebGLRenderer({canvas:cv,antialias:true})}catch(e){$('#ld span').textContent='ئەم ئامێرە 3D پیشان نادات.';return}
 R.setPixelRatio(Math.min(devicePixelRatio||1,2));if('outputEncoding' in R)R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.8;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
-const scene=new T.Scene(),cam=new T.PerspectiveCamera(45,1,.5,9000);
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(45,1,2,9000);
 const hemi=new T.HemisphereLight('#a9c6e8','#5d4a30',.5);scene.add(hemi);
 const sun=new T.DirectionalLight('#ffb46e',1.5);sun.position.set(-700,230,-260);scene.add(sun,sun.target);
 sun.castShadow=true;{const q=innerWidth<700?1024:2048;sun.shadow.mapSize.set(q,q);const c=sun.shadow.camera;c.left=-260;c.right=260;c.top=260;c.bottom=-260;c.near=50;c.far=2200;sun.shadow.bias=-.0006;sun.shadow.normalBias=.4}
@@ -164,6 +164,13 @@ function tex(f,rx,ry,mir){const t=TL.load('img/'+f);if('encoding' in t)t.encodin
 function canvasTex(w,h,draw,rx,ry){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);if('encoding' in t)t.encoding=T.sRGBEncoding;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;return t}
 // terracotta roof tiles, coloured from the renders' roofs
 const roofTex=canvasTex(256,256,(x,w,h)=>{x.fillStyle='#b4562f';x.fillRect(0,0,w,h);for(let r=0;r<16;r++){for(let c=0;c<8;c++){const o=(r%2)*16;const l=48+Math.random()*10;x.fillStyle=`hsl(${15+Math.random()*6},${52+Math.random()*10}%,${l-10}%)`;x.fillRect(c*32+o-32,r*16,31,15)}x.fillStyle='rgba(60,25,10,.45)';x.fillRect(0,r*16+14,w,2)}},6,6);
+// seamless textures drawn with wrap-around so tiles never show seams
+function wrapDraw(x,w,h,fn){for(const dx of[-w,0,w])for(const dy of[-h,0,h]){x.save();x.translate(dx,dy);fn(x);x.restore()}}
+const lakeTex=(()=>{const rs=[];for(let i=0;i<900;i++)rs.push([Math.random()*512,Math.random()*512,4+Math.random()*16,.6+Math.random()*1.6,Math.random()]);
+  return canvasTex(512,512,(x,w,h)=>{const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#1d5f6e');g.addColorStop(.5,'#22707f');g.addColorStop(1,'#1b5968');x.fillStyle=g;x.fillRect(0,0,w,h);
+   wrapDraw(x,w,h,c=>rs.forEach(([a,b,rx,ry,k])=>{c.fillStyle=k<.55?`rgba(150,215,225,${.10+k*.12})`:k<.85?`rgba(8,40,52,${.18})`:`rgba(255,214,160,${.35})`;c.beginPath();c.ellipse(a,b,rx,ry,0,0,7);c.fill()}))},1/40,1/40)})();
+function grassTex(rep){const ps=[];for(let i=0;i<5000;i++)ps.push([Math.random()*256,Math.random()*256,Math.random()]);
+  return canvasTex(256,256,(x,w,h)=>{x.fillStyle='#5c8a35';x.fillRect(0,0,w,h);wrapDraw(x,w,h,c=>ps.forEach(([a,b,k])=>{c.fillStyle=`hsl(${80+k*30},${38+k*20}%,${22+k*24}%)`;c.fillRect(a,b,1.5,2.5+k*2)}))},rep,rep)}
 const deckTex=canvasTex(256,256,(x,w,h)=>{for(let i=0;i<16;i++){x.fillStyle=`hsl(${22+Math.random()*6},${42+Math.random()*10}%,${30+Math.random()*8}%)`;x.fillRect(0,i*16,w,15);x.fillStyle='rgba(30,15,5,.6)';x.fillRect(0,i*16+15,w,1)}},2,2);
 const MAT={trav:S({map:tex('tx_trav.jpg',1,4,true),color:'#fff',roughness:.75}),wood:S({map:tex('tx_wood.jpg',3,2,true),color:'#fff',roughness:.55}),white:S({map:tex('tx_trav.jpg',1,1,true),color:'#fbf6ee',roughness:.6}),roof:S({map:roofTex,color:'#fff',roughness:.7}),roofG:S({map:roofTex,color:'#c9b2a4',roughness:.75}),
  glass:S({map:tex('tx_glass.jpg',1,1),color:'#fff',emissive:'#fff',emissiveMap:tex('tx_glass.jpg',1,1),emissiveIntensity:.55,metalness:.25,roughness:.15,envMapIntensity:.6}),
@@ -176,7 +183,7 @@ const world=new T.Group();scene.add(world);
 const IW=1367,IH=864;
 {const tx=new T.TextureLoader().load('img/ground.jpg');if('encoding' in tx)tx.encoding=T.sRGBEncoding;tx.anisotropy=8;
  const g=new T.Mesh(new T.PlaneGeometry(IW*SP,IH*SP),L({map:tx}));g.rotation.x=-Math.PI/2;g.receiveShadow=true;world.add(g);
- const far=new T.Mesh(new T.PlaneGeometry(12000,12000),L({map:tex('tx_grass.jpg',300,300,true),color:'#c8d6b0'}));far.rotation.x=-Math.PI/2;far.position.y=-.4;world.add(far)}
+ const far=new T.Mesh(new T.PlaneGeometry(12000,12000),L({map:grassTex(400),color:'#ffffff',polygonOffset:true,polygonOffsetFactor:4,polygonOffsetUnits:8}));far.rotation.x=-Math.PI/2;far.position.y=-.4;world.add(far)}
 // orientation of every villa along its row; floating villas face the lake
 const groups=[[101,112],[113,126],[201,204],[205,208],[209,212],[213,218],[219,221],[301,322]];
 VL.forEach(v=>{const g=groups.find(([a,b])=>v.n>=a&&v.n<=b),row=VL.filter(o=>o.n>=g[0]&&o.n<=g[1]).sort((a,b)=>a.n-b.n),i=row.indexOf(v);
@@ -186,10 +193,10 @@ VL.forEach(v=>{const g=groups.find(([a,b])=>v.n>=a&&v.n<=b),row=VL.filter(o=>o.n
 // the lake north of the floating villas
 const FL=VL.filter(v=>v.t==='f').sort((a,b)=>a.x-b.x);
 {const pts=FL.map(v=>[v.X+v.nx*8,v.Z+v.nz*8]);const s=new T.Shape(),mv=(x,z)=>s.moveTo(x,-z),ln=(x,z)=>s.lineTo(x,-z);mv(pts[0][0]-60,pts[0][1]-30);pts.forEach(p=>ln(p[0],p[1]));const L2=pts[pts.length-1];ln(L2[0]+600,L2[1]+80);ln(L2[0]+900,-2600);ln(pts[0][0]-200,-2600);ln(pts[0][0]-90,pts[0][1]-60);s.closePath();
- const g=new T.ShapeGeometry(s,24);g.rotateX(-Math.PI/2);var water=new T.Mesh(g,S({map:tex('tx_water.jpg',1/36,1/36,true),color:'#bfe9f0',metalness:.3,roughness:.16,envMapIntensity:.8}));water.position.y=.18;water.receiveShadow=true;world.add(water);
+ const g=new T.ShapeGeometry(s,24);g.rotateX(-Math.PI/2);var water=new T.Mesh(g,S({map:lakeTex,color:'#ffffff',metalness:.35,roughness:.14,envMapIntensity:.85,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-8}));water.renderOrder=1;water.position.y=.18;water.receiveShadow=true;world.add(water);
  const sh=new T.Mesh(g.clone(),L({color:'#c9b48c'}));sh.position.y=-.3;sh.visible=false;sh.scale.set(1.002,1,1.002);world.add(sh)}
 // green hills around the lake and the site
-{const hg=new T.IcosahedronGeometry(1,3);const hm=L({map:tex('tx_grass.jpg',14,10,true),color:'#b9cf9a'});
+{const hg=new T.IcosahedronGeometry(1,3);const hm=L({map:grassTex(10),color:'#ffffff'});
  [[-1300,-900,520,140],[-900,-1700,700,190],[200,-2200,900,230],[1300,-1900,800,210],[1900,-900,600,150],[1700,500,650,160],[900,1250,800,130],[-400,1300,900,120],[-1500,700,700,150],[-1900,-200,600,170],[2500,-200,700,200],[-2500,-1200,900,260]].forEach(([x,z,r,h])=>{const m=new T.Mesh(hg,hm);m.scale.set(r,h,r*.8);m.position.set(x,-h*.25,z);m.receiveShadow=true;world.add(m)})}
 /* ---------- nature around the villas: leafy trees, willows, cypresses, flowering shrubs, rocks, cascades ---------- */
 const nz=(x,y,z)=>{const s=Math.sin(x*12.9898+y*78.233+z*37.719)*43758.5453;return s-Math.floor(s)};
@@ -229,9 +236,9 @@ VL.forEach(v=>{const tx=-v.nz,tz=v.nx;for(let k=0;k<7;k++){const s2=(rnd()-.5)*3
   for(let k=0;k<9;k++){const s2=(k/8-.5)*24,b=13+rnd()*2;const x=v.X+tx*s2+v.nx*b,z=v.Z+tz*s2+v.nz*b;if(v.t==='f'||!inLake(x,z)){const r=rnd();plant('shrub',x,z,.8+rnd()*.5,r<.18?[.96,.6,.62]:r<.3?[0,.7,.45]:r<.4?[.1,.1,.9]:[.27,.45,.25+rnd()*.08])}}});
 for(let i=0;i<3200;i++){const x=(rnd()-.5)*IW*SP*1.3,z=(rnd()-.5)*IH*SP*1.3;if(inLake(x,z))continue;if(VL.some(v=>Math.hypot(x-v.X,z-v.Z)<26))continue;const d=Math.hypot(x-150,z+60);
   if(d>520&&rnd()<.35)plant('pine',x,z,.9+rnd()*.7,[.3+rnd()*.04,.35,.18+rnd()*.05]);else tree(x,z,.8+rnd()*.8,rnd()<.15);if(rnd()<.3)plant('shrub',x+3,z+2,.9+rnd(),[.25,.4,.22])}
-[...Object.values(TI),trunkIM].forEach(m=>{if(m.instanceColor)m.instanceColor.needsUpdate=true;m.instanceMatrix.needsUpdate=true;world.add(m)});
+[...Object.values(TI),trunkIM].forEach(m=>{m.frustumCulled=false;if(m.instanceColor)m.instanceColor.needsUpdate=true;m.instanceMatrix.needsUpdate=true;world.add(m)});
 // rocks: boulders along the lake shore and on the slopes
-const rockG=lumpy([blob(1,1,0,0,0,1,.62,1,.55)]);const rockIM=new T.InstancedMesh(rockG,S({map:rockTex,color:'#fff',roughness:.95}),1600);rockIM.count=0;rockIM.castShadow=rockIM.receiveShadow=true;
+const rockG=lumpy([blob(1,1,0,0,0,1,.62,1,.55)]);const rockIM=new T.InstancedMesh(rockG,S({map:rockTex,color:'#fff',roughness:.95}),1600);rockIM.count=0;rockIM.castShadow=rockIM.receiveShadow=true;rockIM.frustumCulled=false;
 function rock(x,y,z,s,flat){if(rockIM.count>=1600)return;const M=new T.Matrix4().compose(new T.Vector3(x,y,z),qq.setFromEuler(e3.set((rnd()-.5)*.5,rnd()*6.3,(rnd()-.5)*.5)),new T.Vector3(s*(.8+rnd()*.5),s*(flat||1)*(.6+rnd()*.5),s*(.8+rnd()*.5)));rockIM.setMatrixAt(rockIM.count,M);rnd()<.25?tc.setHSL(.2+rnd()*.05,.18,.3+rnd()*.08):tc.setHSL(.07+rnd()*.04,.06+rnd()*.08,.34+rnd()*.16);rockIM.setColorAt(rockIM.count++,tc)}
 {const sh=[];for(let i=0;i<FL.length-1;i++){const a=FL[i],b=FL[i+1];for(let t=0;t<1;t+=.08)sh.push([a.X+(b.X-a.X)*t+a.nx*8,a.Z+(b.Z-a.Z)*t+a.nz*8,a.nx,a.nz])}
  const a=FL[0],b=FL[FL.length-1];for(let t=0;t<1;t+=.02){sh.push([a.X-60*t-30*t+a.nx*8,a.Z-30*t+a.nz*8,a.nx,a.nz]);sh.push([b.X+600*t+b.nx*8,b.Z+80*t+b.nz*8,b.nx,b.nz])}
@@ -296,7 +303,7 @@ function partsFor(t){const P=[];const B=(w,h,d,x,y,z,mk,rx)=>{const g=new T.BoxG
 const VI={};// type -> {list:[villa], meshes:[InstancedMesh]}
 function villaMatrix(v){return new T.Matrix4().compose(new T.Vector3(v.X,0,v.Z),new T.Quaternion().setFromEuler(new T.Euler(0,v.rot,0)),new T.Vector3(1,1,1))}
 ['s','h','f'].forEach(t=>{const list=VL.filter(v=>v.t===t),parts=partsFor(t);VI[t]={list,meshes:parts.map(([g,mk,M])=>{const im=new T.InstancedMesh(g,MAT[mk],list.length);im.userData={t,local:M};
-  list.forEach((v,i)=>im.setMatrixAt(i,villaMatrix(v).multiply(M)));im.castShadow=mk!=='lawn'&&mk!=='rail';im.receiveShadow=true;world.add(im);return im})}});
+  list.forEach((v,i)=>im.setMatrixAt(i,villaMatrix(v).multiply(M)));im.castShadow=mk!=='lawn'&&mk!=='rail';im.frustumCulled=false;im.receiveShadow=true;world.add(im);return im})}});
 function showVilla(v,on){const t=VI[v.t],i=t.list.indexOf(v);t.meshes.forEach(im=>{const M=on?villaMatrix(v).multiply(im.userData.local):new T.Matrix4().makeScale(0,0,0);im.setMatrixAt(i,M);im.instanceMatrix.needsUpdate=true})}
 // numbers above the villas, coloured by sale status
 function pin(v){const c=document.createElement('canvas');c.width=160;c.height=64;const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false,transparent:true,sizeAttenuation:false}));s.userData.c=c;s.scale.set(.085,.034,1);s.position.set(v.X,v.t==='f'?20:17,v.Z);s.renderOrder=9;v.pin=s;drawPin(v);world.add(s)}
@@ -306,7 +313,7 @@ VL.forEach(pin);
 const beacon=new T.Mesh(new T.ConeGeometry(1.3,3,4),S({color:'#e1b071',emissive:'#7a4e10',emissiveIntensity:.6}));beacon.rotation.x=Math.PI;beacon.visible=false;world.add(beacon);
 
 /* ================= camera ================= */
-const O={t:new T.Vector3(150,0,-60),r:1250,th:-2.3,ph:.92,auto:true,min:25,max:3200};let fly=null,mode='site',look={yaw:0,pitch:0},idleT=0;
+const O={t:new T.Vector3(150,0,-60),r:1250,th:-2.3,ph:.92,auto:false,min:25,max:3200};let fly=null,mode='site',look={yaw:0,pitch:0},idleT=0;
 function applyOrbit(){const s=Math.sin(O.ph);cam.position.set(O.t.x+O.r*s*Math.sin(O.th),O.t.y+O.r*Math.cos(O.ph),O.t.z+O.r*s*Math.cos(O.th));cam.lookAt(O.t)}
 function flyTo(t,r,th,ph,ms){const f={t:O.t.clone(),r:O.r,th:O.th,ph:O.ph};let d=th-f.th;d=((d+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;fly={t0:performance.now(),ms:ms||1400,f,to:{t:t.clone(),r,th:f.th+d,ph}}}
 const isLook=()=>mode==='v360';const ptrs=new Map();let drag=null,moved=0;
@@ -338,8 +345,8 @@ function card(){const c=$('#card');let h;
     <p style="margin-top:6px">نرخ = ڕووبەری ${t.size} م² × نرخی مەتر. پێش گرێبەست لە کۆمپانیا پشتڕاستی بکەرەوە.</p>`}
   c.innerHTML=h;const k=sel?'villa':'site';c.classList.toggle('min',!!cardMin[k])}
 function focus(v,quick){exit360();sel=v;flt!=='all'&&v.t!==flt&&(flt='all',fltBar(),applyFilter());beacon.visible=true;beacon.position.set(v.X,(v.t==='f'?26:23),v.Z);
-  const th=Math.atan2(v.nx,v.nz),k=cardMin.villa?0:(innerHeight>innerWidth?20:8);flyTo(new T.Vector3(v.X+Math.sin(th)*k,6,v.Z+Math.cos(th)*k),cardMin.villa?66:74,th,1.18,quick?10:1500);setAuto(true);O.autoSp=.18;card()}
-function goSite(){exit360();sel=null;beacon.visible=false;card();flyTo(new T.Vector3(150,0,-60),1250,O.th,.92,1500);O.autoSp=.05;setAuto(true)}
+  const th=Math.atan2(v.nx,v.nz),k=cardMin.villa?0:(innerHeight>innerWidth?20:8);flyTo(new T.Vector3(v.X+Math.sin(th)*k,6,v.Z+Math.cos(th)*k),cardMin.villa?66:74,th,1.18,quick?10:1500);setAuto(false);O.autoSp=.18;card()}
+function goSite(){exit360();sel=null;beacon.visible=false;card();flyTo(new T.Vector3(150,0,-60),1250,O.th,.92,1500);O.autoSp=.05;setAuto(false)}
 function step(d){if(!sel)return;const list=VL.filter(v=>flt==='all'||v.t===flt).sort((a,b)=>a.n-b.n),i=list.indexOf(sel);focus(list[(i+d+list.length)%list.length])}
 function setAuto(v){O.auto=v;$('#b-rot').setAttribute('aria-pressed',v)}
 function openSheet(v,fi){const t=TYP[v.t];fi=fi||0;const tabs=[['نهۆمی زەوی','g'],['نهۆمی یەکەم','1'],['نهۆمی دووەم','2'],['سەربان','r']];
@@ -357,10 +364,10 @@ function gallery(){$('#shin').innerHTML=`<button type="button" class="shx" data-
   <h4>نەخشەی پڕۆژە</h4><div class="gal"><img src="img/siteplan.jpg" alt="نەخشەی پڕۆژە" data-z style="object-fit:contain;background:#fff"></div>`;$('#sheet').hidden=false}
 
 /* ================= 360 from the terrace, and VR ================= */
-function enter360(v){v=v||sel;if(!v)return;$('#sheet').hidden=true;mode='v360';stage.classList.add('v360');cam.fov=68;cam.updateProjectionMatrix();
+function enter360(v){v=v||sel;if(!v)return;$('#sheet').hidden=true;mode='v360';stage.classList.add('v360');cam.fov=68;cam.near=.3;cam.updateProjectionMatrix();
   const lx=0,lz=v.t==='f'?13:9,ly=v.t==='f'?2.4:5.9;cam.position.set(v.X+Math.sin(v.rot)*lz,ly,v.Z+Math.cos(v.rot)*lz);look.yaw=Math.atan2(-v.nx,-v.nz);look.pitch=-.05;
   $('#ittl').innerHTML=`<span class="ltr">${v.c}</span> · دیمەنی 360° لە ${v.t==='f'?'تەراسی سەر ئاو':'بالکۆن'}<small>بە پەنجە بسووڕێنە · دوو پەنجە بۆ زووم</small>`}
-function exit360(){if(mode!=='v360')return;mode='site';stage.classList.remove('v360');cam.fov=45;cam.updateProjectionMatrix()}
+function exit360(){if(mode!=='v360')return;mode='site';stage.classList.remove('v360');cam.fov=45;cam.near=2;cam.updateProjectionMatrix()}
 let vr=null;const camL=new T.PerspectiveCamera(),camR=new T.PerspectiveCamera();
 async function enterVR(){if(!isLook())enter360(sel||VL.find(v=>v.c==='TH-305'));let xr=false;try{xr=!!(navigator.xr&&await navigator.xr.isSessionSupported('immersive-vr'))}catch(e){}
   if(xr){try{R.xr.enabled=true;const rig=new T.Group();rig.position.copy(cam.position);rig.position.y-=1.6;scene.add(rig);rig.add(cam);cam.position.set(0,1.6,0);const s=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor']});R.xr.setReferenceSpaceType('local-floor');await R.xr.setSession(s);vr={xr:true};

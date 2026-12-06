@@ -477,7 +477,7 @@ svg text{font-family:Vazirmatn,Tahoma,sans-serif}
       </div>
       <aside class="side" id="side" aria-live="polite"></aside>
     </div>
-    <p class="small" style="color:#b6c0d6;margin-top:10px">وەشانی 88 · مۆدێلەکە شێوەیەکی سادەکراوی نەخشەی پڕۆژەیە. شوێنی تاوەرەکان و ژمارەی شوقەکان وەک نەخشەی کاتالۆگەکەن.</p>
+    <p class="small" style="color:#b6c0d6;margin-top:10px">وەشانی 89 · مۆدێلەکە شێوەیەکی سادەکراوی نەخشەی پڕۆژەیە. شوێنی تاوەرەکان و ژمارەی شوقەکان وەک نەخشەی کاتالۆگەکەن.</p>
   </div>
 </section></div><div class="sub" data-sub="search"><section class="band" id="search">
   <div class="wrap">
@@ -596,7 +596,7 @@ svg text{font-family:Vazirmatn,Tahoma,sans-serif}
 <div class="modal lb" id="lb"><img id="lbimg" alt=""></div>
 <div class="toast" id="toast"></div>
 
-<script src="host-shim.js?v=88"></script>
+<script src="host-shim.js?v=89"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script>
@@ -1687,7 +1687,7 @@ document.addEventListener('click',async e=>{const cl=e.target.closest('[data-cla
   openM(`<h3>شێرکردن</h3><p class="small mut">ئەم لینکە بنێرە. بە هەر وێبگەڕێک دەکرێتەوە و پێویستی بە کلاود نییە.</p><input readonly value="${esc(url)}" style="direction:ltr" onclick="this.select()"><div class="row"><button class="btn gold" type="button" id="sh-cp">کۆپیکردن</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(text+' '+url)}">واتسئەپ</a><a class="btn" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}">تێلێگرام</a><button class="btn" type="button" data-close>داخستن</button></div>`);
   $('#sh-cp').onclick=()=>copy(url,'لینکەکە کۆپی کرا.')},true);
 /* ---------- auto-update: everyone who opens the website link gets the newest version without doing anything ---------- */
-const APPV='88';
+const APPV='89';
 (()=>{if(!HOSTED)return;let busy=false;
   const idle=()=>!document.querySelector('.modal.on,#modal.on,.ra-ov,#pf2')&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   const check=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.v&&String(j.v)!==APPV){
@@ -2405,7 +2405,7 @@ function t3dUnits(p){const o={},pre=p.id+'_';for(const k in S.units)if(k.startsW
 function t3dSync(){const f=$('#t3d-f');const p=f&&S.projects.find(x=>x.id===f.dataset.pid);if(p&&f.contentWindow)try{f.contentWindow.postMessage({type:'rasl-st',units:t3dUnits(p),villas:p.villas?Object.fromEntries((p.villas.list||[]).map(v=>[v.c,pst(`${p.id}_V-${v.c}`)]).filter(([,s])=>s==='res'||s==='sold').map(([c,s])=>[c,s==='res'?'held':'sold'])):{}},location.origin)}catch(e){}}
 function open3D(p,hash){let o=$('#t3d');if(!o){o=document.createElement('div');o.id='t3d';o.innerHTML='<div class="t3d-bar"><button type="button" class="btn" id="t3d-x">‹ گەڕانەوە بۆ پڕۆژە</button><b id="t3d-t"></b></div><iframe id="t3d-f" title="3D" allow="fullscreen; xr-spatial-tracking; accelerometer; gyroscope"></iframe>';document.body.appendChild(o);
   $('#t3d-x').onclick=()=>{o.classList.remove('on');document.body.classList.remove('t3d-open');$('#t3d-f').src='about:blank';renderProject()}}
-  const f=$('#t3d-f');f.dataset.pid=p.id;$('#t3d-t').textContent=p.name;f.src=t3dExt(p)?p.tour3d:/\.html$/.test(hash||'')?`${p.tour3d.replace(/[^/]*$/,'')}${hash}?embed=1&lang=${encodeURIComponent(LANG||'ku')}#towers`:`${p.tour3d}?embed=1&lang=${encodeURIComponent(LANG||'ku')}#${hash||'towers'}`;o.classList.add('on');document.body.classList.add('t3d-open')}
+  const f=$('#t3d-f');f.dataset.pid=p.id;$('#t3d-t').textContent=p.name;f.src=t3dExt(p)?p.tour3d:/\.html$/.test(hash||'')?`${p.tour3d.replace(/[^/]*$/,'')}${hash}?embed=1&v=${APPV}&lang=${encodeURIComponent(LANG||'ku')}#towers`:`${p.tour3d}?embed=1&v=${APPV}&lang=${encodeURIComponent(LANG||'ku')}#${hash||'towers'}`;o.classList.add('on');document.body.classList.add('t3d-open')}
 addEventListener('message',e=>{if(e.origin!==location.origin)return;const d=e.data||{};const f=$('#t3d-f');if(!f||e.source!==f.contentWindow)return;
   if(d.type==='rasl-villa'){const p=S.projects.find(x=>x.id===f.dataset.pid);const v=p&&p.villas&&(p.villas.list||[]).find(x=>x.c===d.code);if(v){const u=villaU(p,v);bldUnitSheet(p,u)}return}
   if(d.type==='rasl-ready')t3dSync();
