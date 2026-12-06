@@ -36,7 +36,7 @@ header a{margin-inline-start:auto;background:var(--acc);color:#fff;text-decorati
 .fl button i{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);height:3px;width:60%;border-radius:2px;background:var(--av)}
 .fl button[aria-pressed=true]{background:var(--acc)}
 .card{position:absolute;left:8px;right:8px;bottom:8px;z-index:3;background:#0c1a24ee;border:1px solid var(--line);border-radius:16px;padding:10px 12px;backdrop-filter:blur(8px);max-height:48%;overflow:auto}
-.card h3{margin:0;font-size:17px;line-height:1.3}.card p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.card h3{margin:0;font-size:17px;line-height:1.3}.ch{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;background:none;border:0;padding:2px 0;color:#fff;font-size:16px;font-weight:800;text-align:start;line-height:1.3}.ch i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:#ffffff1a;display:flex;align-items:center;justify-content:center;transition:transform .2s}.card.min{padding:6px 10px;border-radius:22px;left:auto;max-width:calc(100% - 16px)}.card.min>*:not(.ch){display:none}.card.min .ch i{transform:rotate(180deg)}.card p{margin:2px 0 0;color:var(--mut);font-size:13px}
 .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .btn{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--acc);background:transparent;color:#fff;font-weight:700}
 .btn.p{background:var(--acc)}.btn.g{background:var(--gold);border-color:var(--gold);color:#1b1406}
@@ -426,7 +426,11 @@ function card(){const c=$('#card');
     <div class="row" style="margin-top:8px"><button type="button" class="btn p" data-pf="${Math.min(FLOORS,15)}">نهۆمێک هەڵبژێرە</button><button type="button" class="btn" data-img="plate${tw.pt}">پلانی نهۆم</button></div><p style="margin-top:6px">ژمارەی نهۆم لە لای ڕاست هەڵبژێرە.</p>`;return sizeCard()}
   c.innerHTML=`<h3>تاوەری ${selT} · نهۆمی ${selF}</h3><p>لە شوقەیەک بدە بۆ نرخ، پلان، چوونە ناوەوە و دیمەنی 360°</p>
    <div class="uch">${PLATE_U[tw.pt].map((k,i)=>{const s=stOf(`${selT}-${pad(selF)}-${pad(i+1)}`),t=TY[k];return `<button type="button" data-u="${i+1}" class="${s!=='av'?s:''}" style="--c:${TCOL[t.r]}" aria-pressed="${selU===i+1}">${i+1} · <span class="ltr">${t.r}</span><small class="ltr">${t.a} m²</small>${s!=='av'?`<small>${STN[s]}</small>`:''}</button>`}).join('')}</div>`;sizeCard()}
-function sizeCard(){requestAnimationFrame(()=>stage.style.setProperty('--cardh',($('#card').offsetHeight+16)+'px'))}
+const cardMin={site:true,tower:true,floor:false,office:true};let cardKey='site';
+function sizeCard(){const c=$('#card');cardKey=!selT?'site':offices[selT]?'office':selF?'floor':'tower';const h=c.querySelector('h3');
+  if(h&&!c.querySelector('.ch')){const b=document.createElement('button');b.type='button';b.className='ch';b.setAttribute('data-cardt','');b.innerHTML=`<span>${h.innerHTML}</span><i aria-hidden="true">▾</i>`;h.replaceWith(b)}
+  c.classList.toggle('min',!!cardMin[cardKey]);const b=c.querySelector('.ch');if(b)b.setAttribute('aria-expanded',String(!cardMin[cardKey]));
+  requestAnimationFrame(()=>stage.style.setProperty('--cardh',(c.offsetHeight+16)+'px'))}
 
 /* ---------- selection ---------- */
 function goSite(){exitInside();mode='site';selT=selF=selU=null;clearFloor();showSlabs(null);twBar();floorBar();card();flyTo(new T.Vector3(0,20,40),560,O.th,0.95,1400);setAuto(true)}
@@ -564,6 +568,7 @@ function setAuto(v){O.auto=v;$('#b-rot').setAttribute('aria-pressed',v)}
 
 /* ================= events ================= */
 document.addEventListener('click',e=>{const b=e.target.closest('button,[data-z],img[data-z]');if(!b)return;const d=b.dataset;
+  if(d.cardt!==undefined){cardMin[cardKey]=!cardMin[cardKey];sizeCard();return}
   if(d.tw){d.tw==='all'?goSite():goTower(d.tw);return}
   if(d.f){goFloor(+d.f);return}
   if(d.pf){goFloor(+d.pf);return}
