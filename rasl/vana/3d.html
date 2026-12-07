@@ -89,6 +89,6 @@ const sheet=document.getElementById('sheet'),panel=document.getElementById('pane
 document.getElementById('sheetT').onclick=()=>{sheet.classList.toggle('min');document.getElementById('sheetBtn').textContent=sheet.classList.contains('min')?'☰ مینیو':'▾ داخستن'};
 new MutationObserver(()=>{const h=panel.querySelector('h3');document.getElementById('sheetTitle').textContent=h?h.textContent:'ڤانا تاوەرز'}).observe(panel,{childList:true,subtree:true});
 </script>
-<script src="v3d.js"></script>
+<script src="v3d.js?v=2"></script>
 </body>
 </html>

@@ -67,12 +67,12 @@
   if (ph) ph.remove();
   box.insertBefore(ren.domElement, tagsEl);
 
-  const hemi = new THREE.HemisphereLight(0xdfe9ff, 0x6d5a40, 0.72); scene.add(hemi);
-  const sun = new THREE.DirectionalLight(0xffe2b8, 1.05);
-  sun.position.set(-170, 220, 150); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  const hemi = new THREE.HemisphereLight(0xcfe0ff, 0x7a6448, 0.62); scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xffd29a, 1.35);
+  sun.position.set(-210, 150, 170); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -190, right: 190, top: 190, bottom: -190, far: 900 });
   sun.shadow.camera.updateProjectionMatrix(); scene.add(sun);
-  const skyTex = (() => { const c = document.createElement('canvas'); c.width = 4; c.height = 256; const x = c.getContext('2d'); const g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#2f6fbf'); g.addColorStop(.55, '#8fbbe6'); g.addColorStop(1, '#efe7da'); x.fillStyle = g; x.fillRect(0, 0, 4, 256); return new THREE.CanvasTexture(c); })();
+  const skyTex = (() => { const c = document.createElement('canvas'); c.width = 4; c.height = 256; const x = c.getContext('2d'); const g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#1f5aa8'); g.addColorStop(.5, '#5f93d0'); g.addColorStop(.85, '#b9d0e6'); g.addColorStop(1, '#f2e2c6'); x.fillStyle = g; x.fillRect(0, 0, 4, 256); return new THREE.CanvasTexture(c); })();
   const nightC = new THREE.Color(0x0f1624), bgSoft = new THREE.Color(0xe9e2d6);
   scene.background = skyTex; scene.fog = new THREE.Fog(0xdfe6ea, 520, 1300);
 
@@ -107,38 +107,61 @@
   const bed = (x0, z0, w, d, n, y0) => { for (let i = 0; i < n; i++) flowers.push({ x: x0 + rnd() * w, y: (y0 || 0) + .35, z: z0 + rnd() * d, sx: .35, sy: .35, sz: .35, c: FLW[Math.floor(rnd() * FLW.length)] }); };
 
   /* ================= facades ================= */
-  const pattern = w => { const seq = [['S', 2.2], ['B', 4.4], ['G', 3], ['B', 4.4]]; const out = []; let x = 0, i = 0; while (x < w - .5) { const s = seq[i % 4]; const ww = Math.min(s[1], w - x); out.push([s[0], x, ww]); x += ww; i++; } return out; };
+  const pattern = w => { const seq = [['S', 3.4], ['B', 4], ['S', 1.4], ['G', 2.6], ['S', 1.4], ['B', 4]]; const out = []; let x = 0, i = 0; while (x < w - .5) { const s = seq[i % seq.length]; const ww = Math.min(s[1], w - x); out.push([s[0], x, ww]); x += ww; i++; } return out; };
+  // facade drawn after the renders: cream travertine panels, bronze-brown window bays with black frames,
+  // blue sky reflected in the glass, black balcony railings and a tall glass shop front at street level
+  const trav = (x, X, Y, WW, HH, px, py) => {
+    x.fillStyle = '#e6dac6'; x.fillRect(X, Y, WW, HH);
+    for (let i = 0; i < WW * HH / 18; i++) { const l = 78 + rnd() * 14; x.fillStyle = 'hsla(' + (34 + rnd() * 8) + ',' + (22 + rnd() * 14) + '%,' + l + '%,.35)'; x.fillRect(X + rnd() * WW, Y + rnd() * HH, 1 + rnd() * 6, 1 + rnd() * 1.5); }
+    x.fillStyle = 'rgba(120,100,78,.22)';
+    for (let yy = Y + HH; yy > Y; yy -= 1.2 * py) x.fillRect(X, yy, WW, 1);
+    for (let xx = X + .75 * px; xx < X + WW; xx += 1.5 * px) x.fillRect(xx, Y, 1, HH);
+  };
+  const skyGlass = (x, X, Y, WW, HH, night) => {
+    const g = x.createLinearGradient(X, Y, X + WW * .4, Y + HH);
+    if (night) { g.addColorStop(0, '#1b2638'); g.addColorStop(1, '#2b3c55'); } else { g.addColorStop(0, '#4d6f97'); g.addColorStop(.55, '#7f9fc2'); g.addColorStop(1, '#b7c9da'); }
+    x.fillStyle = g; x.fillRect(X, Y, WW, HH);
+    if (!night && rnd() < .5) { x.fillStyle = 'rgba(255,255,255,.18)'; x.fillRect(X + WW * rnd() * .5, Y + HH * .15, WW * .35, HH * .25); }
+  };
   const facade = (w, f, night) => cnv(512, 1024, (x, W, H) => {
     const Ht = BASE + f * FH, py = H / Ht, px = W / w;
-    x.fillStyle = '#d3bd9b'; x.fillRect(0, 0, W, H);
+    trav(x, 0, 0, W, H, px, py);
     pattern(w).forEach(([t, x0, ww]) => {
       const X = x0 * px, WW = ww * px;
+      if (t === 'B') { x.fillStyle = '#4b3a2d'; x.fillRect(X, H - (BASE + f * FH) * py, WW, f * FH * py); }
       for (let k = 0; k < f; k++) {
         const y = H - (BASE + (k + 1) * FH) * py, hh = FH * py;
         if (t === 'B') {
-          x.fillStyle = '#4a3526'; x.fillRect(X, y, WW, hh);
-          x.fillStyle = night ? (rnd() < .55 ? '#ffd58a' : '#1e2633') : '#26303d'; x.fillRect(X + WW * .12, y + hh * .12, WW * .76, hh * .7);
-          x.fillStyle = 'rgba(160,190,215,.35)'; x.fillRect(X + WW * .14, y + hh * .14, WW * .2, hh * .4);
-          x.fillStyle = '#c2b39d'; x.fillRect(X + WW * .06, y + hh * .62, WW * .88, hh * .05);
+          const lit = night && rnd() < .55;
+          // window and door to the balcony, black frames
+          if (lit) { x.fillStyle = '#ffd58a'; x.fillRect(X + WW * .2, y + hh * .1, WW * .6, hh * .78); } else skyGlass(x, X + WW * .2, y + hh * .1, WW * .6, hh * .78, night);
+          x.strokeStyle = '#18181a'; x.lineWidth = 2.2; x.strokeRect(X + WW * .2, y + hh * .1, WW * .6, hh * .78);
+          x.fillStyle = '#18181a'; x.fillRect(X + WW * .5 - 1, y + hh * .1, 2, hh * .78); x.fillRect(X + WW * .2, y + hh * .42, WW * .6, 1.5);
+          // black railing in front of the lower part
+          x.fillStyle = 'rgba(25,25,27,.9)'; x.fillRect(X + WW * .06, y + hh * .58, WW * .88, 1.8);
+          for (let r = X + WW * .06; r < X + WW * .94; r += 3.2) x.fillRect(r, y + hh * .58, 1, hh * .3);
+          // warm soffit light under the balcony above
+          x.fillStyle = night ? 'rgba(255,214,150,.9)' : 'rgba(255,226,170,.55)'; x.beginPath(); x.arc(X + WW * .5, y + hh * .14, 1.6, 0, 7); x.fill();
+          // cream slab edge
+          x.fillStyle = '#ece3d3'; x.fillRect(X, y + hh * .9, WW, hh * .1);
         } else if (t === 'G') {
-          const g = x.createLinearGradient(X, y, X + WW, y + hh); g.addColorStop(0, night ? '#1d2a3a' : '#5f7a92'); g.addColorStop(1, night ? '#2a3b52' : '#a3b8c8'); x.fillStyle = g; x.fillRect(X, y, WW, hh);
-          if (night && rnd() < .45) { x.fillStyle = 'rgba(255,214,140,.75)'; x.fillRect(X + 2, y + 3, WW - 4, hh - 6); }
-          x.fillStyle = '#d9d2c6'; x.fillRect(X, y + hh - 2, WW, 2); for (let m = 1; m < 3; m++) x.fillRect(X + WW * m / 3, y, 1.5, hh);
-        } else {
-          x.fillStyle = 'rgba(120,100,80,.18)'; x.fillRect(X, y + hh - 1.5, WW, 1.5);
-          if (k % 2 === 0) { x.fillRect(X + WW / 2, y, 1, hh); }
+          if (night && rnd() < .45) { x.fillStyle = 'rgba(255,214,140,.85)'; x.fillRect(X, y, WW, hh); } else skyGlass(x, X, y, WW, hh, night);
+          x.fillStyle = '#1d1d20'; x.fillRect(X, y + hh - 2, WW, 2); for (let m = 0; m <= 3; m++) x.fillRect(X + WW * m / 3 - 1, y, 2, hh);
         }
       }
     });
-    x.fillStyle = night ? '#3a3025' : '#2b2a2a'; x.fillRect(0, H - BASE * py, W, BASE * py);
-    x.fillStyle = '#d3bd9b'; for (let i = 0; i <= 8; i++) x.fillRect(i * W / 8 - 3, H - BASE * py, 6, BASE * py);
-    if (night) { x.fillStyle = 'rgba(255,200,120,.5)'; x.fillRect(0, H - BASE * py + 6, W, BASE * py - 12); }
+    // street level: tall glass shop fronts between cream piers
+    const gy = H - BASE * py;
+    skyGlass(x, 0, gy, W, BASE * py, night);
+    if (night) { x.fillStyle = 'rgba(255,200,120,.55)'; x.fillRect(0, gy + 6, W, BASE * py - 12); } else { x.fillStyle = 'rgba(30,30,34,.35)'; x.fillRect(0, gy + BASE * py * .35, W, BASE * py * .65); }
+    for (let i = 0; i <= 8; i++) trav(x, i * W / 8 - 5, gy, 10, BASE * py, px, py);
+    x.fillStyle = '#e9dfcd'; x.fillRect(0, gy - 4, W, 6);
   });
   const letterTex = l => cnv(256, 256, (x, W, H) => { x.fillStyle = '#3f3027'; x.fillRect(0, 0, W, H); x.fillStyle = '#f1e6d4'; x.font = 'bold 190px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(l, W / 2, H / 2 + 10); });
   const towerMats = [];
-  const roofM = S(0xa89a86), frameM = S(0xdccbb0, .7), bronzeM = S(0x4a382b, .6), glassM = new THREE.MeshStandardMaterial({ color: 0x9fb4c6, roughness: .15, metalness: .4, transparent: true, opacity: .85 });
+  const roofM = S(0xb8ab98), frameM = S(0xece2d0, .6), bronzeM = S(0x3f3026, .5), glassM = new THREE.MeshStandardMaterial({ color: 0x7fa3cc, roughness: .08, metalness: .55, transparent: true, opacity: .88 });
   const toW = (t, lx, lz) => { const c = Math.cos(t.rot), s = Math.sin(t.rot); return [t.x + lx * c + lz * s, t.z - lx * s + lz * c]; };
-  const slabM = S(0xd8c8ae, .8), slabGeo = new THREE.BoxGeometry(1, 1, 1);
+  const slabM = S(0xeee6d8, .7), slabGeo = new THREE.BoxGeometry(1, 1, 1);
   Object.keys(TW).forEach(id => {
     const t = TW[id], H = BASE + t.f * FH; t.h = H;
     const q = Math.abs(Math.sin(t.rot)) > .5; t.hw = q ? t.d / 2 : t.w / 2; t.hd = q ? t.w / 2 : t.d / 2;
@@ -185,10 +208,10 @@
 
   /* ================= podium, shops, entrance ================= */
   const shopTex = night => cnv(1024, 256, (x, W, H) => {
-    x.fillStyle = '#d6c6ab'; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#e6dac6'; x.fillRect(0, 0, W, H);
     for (let i = 0; i < 8; i++) {
       const X = i * W / 8 + 8, WW = W / 8 - 16;
-      const g = x.createLinearGradient(0, 60, 0, H); g.addColorStop(0, night ? '#f2c27a' : '#3b4148'); g.addColorStop(1, night ? '#b8874d' : '#626a72'); x.fillStyle = g; x.fillRect(X, 62, WW, H - 70);
+      const g = x.createLinearGradient(0, 60, 0, H); g.addColorStop(0, night ? '#f2c27a' : '#6d8fb8'); g.addColorStop(1, night ? '#b8874d' : '#3a4048'); x.fillStyle = g; x.fillRect(X, 62, WW, H - 70);
       x.fillStyle = 'rgba(255,255,255,.18)'; x.fillRect(X + WW * .5, 62, 2, H - 70);
       x.fillStyle = '#4a382b'; x.fillRect(X + WW * .15, 18, WW * .7, 26);
     }
