@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ڤانا تاوەرز · 3D و 360°</title>
+<style>
+:root{--bg:#17110c;--ink:#f5ede2;--muted:#cbbca8;--gold:#c9a45c;--brown:#5e4532;--line:#ffffff22}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,"Noto Sans Arabic",Tahoma,sans-serif;overflow:hidden}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+#v3{position:fixed;inset:0;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#120d09ee;border-bottom:1px solid var(--line);z-index:5}
+.bar button{min-height:40px;border-radius:12px;border:1px solid var(--line);background:#ffffff12;color:var(--ink);font:600 14px inherit;font-family:inherit;padding:0 12px;cursor:pointer}
+.bar button:disabled{opacity:.4}
+#crumb{flex:1;display:flex;gap:4px;align-items:center;overflow-x:auto;white-space:nowrap;scrollbar-width:none;font-size:14px}
+#crumb::-webkit-scrollbar{display:none}
+#crumb button{background:none;border:0;color:var(--gold);font:inherit;padding:4px;cursor:pointer;min-height:auto}
+#crumb span{color:var(--muted)}
+#m3d{position:relative;flex:1;min-height:0;touch-action:none;background:#e9e2d6}
+#m3d canvas{display:block;width:100%;height:100%}
+.ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#5e4532;font-weight:700}
+#tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tag{position:absolute;left:0;top:0;pointer-events:auto;border:0;border-radius:999px;background:#2a1d12e6;color:#fff;font:700 13px system-ui,"Noto Sans Arabic",sans-serif;padding:6px 12px;white-space:nowrap;box-shadow:0 2px 8px #0005;cursor:pointer}
+.tag.am{background:#4f6b34e6}
+.tag.on{background:var(--gold);color:#2a1d10}
+.tag.sm{font-size:12px;padding:4px 9px}
+.tag.xs{font-size:11px;padding:3px 8px;background:#2a1d12cc}
+.sheet{position:absolute;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:6;background:#17110cf2;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 30px #0008;max-height:46%;display:flex;flex-direction:column}
+.sheet .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border:0;background:none;color:var(--ink);font:800 15px inherit;font-family:inherit;cursor:pointer;width:100%;text-align:start}
+.sheet .hd em{font-style:normal;background:var(--gold);color:#2a1d10;border-radius:14px;padding:4px 12px;font-size:13px;flex:none}
+#panel{overflow:auto;padding:0 12px 12px}
+.sheet.min #panel{display:none}
+#panel h3{margin:4px 0;font-size:16px}
+#panel p{margin:6px 0;color:var(--muted)}
+#panel .small{font-size:12px}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.btns button{min-height:40px;border-radius:12px;border:1px solid var(--line);background:#ffffff10;color:var(--ink);font:600 13px inherit;font-family:inherit;padding:6px 12px;cursor:pointer}
+.btns button.on,.btns button.gold{background:var(--gold);color:#2a1d10;border-color:var(--gold)}
+.btns.floors button{min-width:44px;padding:6px}
+.vimg{width:100%;max-height:150px;object-fit:cover;border-radius:12px;margin:6px 0}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.ucard{background:#ffffff0d;border-radius:12px;padding:8px 10px;margin:8px 0}
+.ucard .row{display:flex;flex-wrap:wrap;gap:6px 14px}
+.ucard b{color:var(--gold)}
+#v3.full .bar{background:#120d09}
+.zoom{position:fixed;inset:0;z-index:20;background:#000e;display:flex;align-items:center;justify-content:center;padding:12px}
+.zoom[hidden]{display:none}
+.zoom img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;border-radius:8px}
+.zoom button{position:absolute;top:12px;left:12px;min-height:44px;border-radius:12px;border:0;background:var(--gold);color:#2a1d10;font-weight:800;padding:0 16px;font-family:inherit}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="v3">
+  <div class="bar">
+    <button type="button" id="vBack" aria-label="گەڕانەوە">›</button>
+    <div id="crumb"></div>
+    <button type="button" id="dn">شەو</button>
+    <button type="button" id="vFull" hidden>پڕ بە شاشە</button>
+  </div>
+  <div id="m3d"><div class="ph">مۆدێل باردەکرێت…</div><div id="tags"></div>
+    <div class="sheet min" id="sheet"><button type="button" class="hd" id="sheetT"><span id="sheetTitle">ڤانا تاوەرز</span><em id="sheetBtn">☰ مینیو</em></button><div id="panel"></div></div>
+  </div>
+</div>
+<div class="zoom" id="zoom" hidden><img id="zimg" alt="نەخشەی شوقە"><button type="button" id="zx">داخستن</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// price list rows: tower, no, area, type, facing, $/m², total, 25% contract, 20% structure, 15% finishing, 15% key, monthly after key (36 months)
+window.VU=[
+ ['C','2-3',104,'1+1','ناوەوە',755,78520,19630,15704,11778,11778,327.17],
+ ['C','6-7',104,'1+1','دەرەوە',765,79560,19890,15912,11934,11934,331.50],
+ ['C','4-5',167,'2+1','ناوەوە - دەرەوە',750,125250,31313,25050,18788,18788,521.88],
+ ['C','8',180,'2+1','ڕووکن - دەرەوە',760,136800,34200,27360,20520,20520,570.00],
+ ['C','1',180,'2+1','ڕووکن - ناوەوە',750,135000,33750,27000,20250,20250,562.50],
+ ['A','5',169,'2+1','ناوەوە',760,128440,32110,25688,19266,19266,535.17],
+ ['A','1',212,'3+1','دەرەوە',740,156880,39220,31376,23532,23532,653.67],
+ ['A','4',212,'3+1','ناوەوە',750,159000,39750,31800,23850,23850,662.50],
+ ['A','2',227,'4+1','ڕووکن - دەرەوە',740,167980,41995,33596,25197,25197,699.92],
+ ['A','3',227,'4+1','ڕووکن - ناوەوە',750,170250,42563,34050,25538,25538,709.38]];
+// plan page from the catalogue, opened from an apartment
+window.vOpen=pid=>{const m={2:'plans/t3.jpg',3:'plans/t4.jpg',4:'plans/t5.jpg',6:'plans/t7.jpg',7:'plans/t8.jpg',8:'plans/t9.jpg'};const s=m[pid];if(!s)return;document.getElementById('zimg').src=s;document.getElementById('zoom').hidden=false};
+document.getElementById('zx').onclick=()=>{document.getElementById('zoom').hidden=true};
+window.pageBack=()=>{};
+// the info sheet folds into a small menu bar so the model fills the screen
+const sheet=document.getElementById('sheet'),panel=document.getElementById('panel');
+document.getElementById('sheetT').onclick=()=>{sheet.classList.toggle('min');document.getElementById('sheetBtn').textContent=sheet.classList.contains('min')?'☰ مینیو':'▾ داخستن'};
+new MutationObserver(()=>{const h=panel.querySelector('h3');document.getElementById('sheetTitle').textContent=h?h.textContent:'ڤانا تاوەرز'}).observe(panel,{childList:true,subtree:true});
+</script>
+<script src="v3d.js"></script>
+</body>
+</html>
