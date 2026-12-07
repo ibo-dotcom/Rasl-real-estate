@@ -1977,7 +1977,7 @@ $('#rs-logo').addEventListener('click',()=>{if(isAdmin)$('#rs-file').click()});
 $('#rs-file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{let v;if(assets){const r=await assets.upload(f);v=r.id}else v=URL.createObjectURL(f);const st={...(S.settings||{}),rsLogo:v,ts:Date.now()};delete st.id;
     if(db&&assets)await db.doc('settings/main').set(st);else{S.settings=st}renderRsLogo();toast('لۆگۆ دانرا.')}catch(err){toast('نەتوانرا لۆگۆ دابنرێت: '+(err.message||err))}});
-const projSrc=p=>p.local||(p.coverAid?'/_blob/'+p.coverAid:(p.logo?assetUrl(p.logo):'img/aerial.jpg'));
+const projSrc=p=>p.local||(p.coverAid?'/_blob/'+p.coverAid:(p.cover?p.cover:(p.logo?assetUrl(p.logo):'img/aerial.jpg')));
 let pKind='';
 function renderProjects(){
   const list=[MANH,...S.projects];const kinds=[...new Set(list.map(p=>p.kind))];
