@@ -107,11 +107,11 @@
   const bed = (x0, z0, w, d, n, y0) => { for (let i = 0; i < n; i++) flowers.push({ x: x0 + rnd() * w, y: (y0 || 0) + .35, z: z0 + rnd() * d, sx: .35, sy: .35, sz: .35, c: FLW[Math.floor(rnd() * FLW.length)] }); };
 
   /* ================= facades ================= */
-  const pattern = w => { const seq = [['S', 3.4], ['B', 4], ['S', 1.4], ['G', 2.6], ['S', 1.4], ['B', 4]]; const out = []; let x = 0, i = 0; while (x < w - .5) { const s = seq[i % seq.length]; const ww = Math.min(s[1], w - x); out.push([s[0], x, ww]); x += ww; i++; } return out; };
+  const pattern = w => { const seq = [['S', 2.4], ['B', 5], ['S', 1.2], ['G', 2.4], ['S', 1.2], ['B', 5]]; const out = []; let x = 0, i = 0; while (x < w - .5) { const s = seq[i % seq.length]; const ww = Math.min(s[1], w - x); out.push([s[0], x, ww]); x += ww; i++; } return out; };
   // facade drawn after the renders: cream travertine panels, bronze-brown window bays with black frames,
   // blue sky reflected in the glass, black balcony railings and a tall glass shop front at street level
   const trav = (x, X, Y, WW, HH, px, py) => {
-    x.fillStyle = '#e6dac6'; x.fillRect(X, Y, WW, HH);
+    x.fillStyle = '#ebe2d1'; x.fillRect(X, Y, WW, HH);
     for (let i = 0; i < WW * HH / 18; i++) { const l = 78 + rnd() * 14; x.fillStyle = 'hsla(' + (34 + rnd() * 8) + ',' + (22 + rnd() * 14) + '%,' + l + '%,.35)'; x.fillRect(X + rnd() * WW, Y + rnd() * HH, 1 + rnd() * 6, 1 + rnd() * 1.5); }
     x.fillStyle = 'rgba(120,100,78,.22)';
     for (let yy = Y + HH; yy > Y; yy -= 1.2 * py) x.fillRect(X, yy, WW, 1);
@@ -128,7 +128,8 @@
     trav(x, 0, 0, W, H, px, py);
     pattern(w).forEach(([t, x0, ww]) => {
       const X = x0 * px, WW = ww * px;
-      if (t === 'B') { x.fillStyle = '#4b3a2d'; x.fillRect(X, H - (BASE + f * FH) * py, WW, f * FH * py); }
+      if (t === 'S' && ww > 2.5) { const gx = X + WW * .38, gw = WW * .24; for (let k = 0; k < f; k++) { const y = H - (BASE + (k + 1) * FH) * py, hh = FH * py; if (night && rnd() < .3) { x.fillStyle = 'rgba(255,214,140,.8)'; x.fillRect(gx, y + hh * .08, gw, hh * .84); } else skyGlass(x, gx, y + hh * .08, gw, hh * .84, night); x.fillStyle = '#1d1d20'; x.fillRect(gx - 1, y + hh * .08, 1.5, hh * .84); x.fillRect(gx + gw, y + hh * .08, 1.5, hh * .84); } }
+      if (t === 'B') { const top = H - (BASE + f * FH) * py, hgt = f * FH * py; x.fillStyle = '#8f6a4c'; x.fillRect(X, top, WW, hgt); x.fillStyle = 'rgba(60,38,22,.28)'; for (let yy = top + 1.5; yy < top + hgt; yy += 3.2) x.fillRect(X, yy, WW, 1.1); }
       for (let k = 0; k < f; k++) {
         const y = H - (BASE + (k + 1) * FH) * py, hh = FH * py;
         if (t === 'B') {
