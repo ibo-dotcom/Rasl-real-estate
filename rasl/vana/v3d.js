@@ -38,11 +38,12 @@
   };
   const BASE = 6, FH = 3.3;
   const TW = {
-    A: { x: -21, z: -48, rot: 0, w: 28, d: 22, f: 22, plate: 'A', photo: 'hero.jpg', info: 'نەخشەی نهۆمی بلۆکی A: 10 شوقە لە هەر نهۆمێکدا — ' + L('2+1') + ' (169 م²)، ' + L('3+1') + ' (212 م²)، ' + L('4+1') + ' (227 م²).', price: 'نرخ: ' + money(128440) + ' تا ' + money(170250) },
-    B: { x: 21, z: -48, rot: 0, w: 28, d: 22, f: 22, photo: 'hero.jpg', info: 'تاوەری B لە پاڵ تاوەری A دایە. نەخشەی نهۆم و نرخی لە کاتالۆگدا نییە.', price: '' },
-    C: { x: -72, z: 8, rot: Math.PI / 2, w: 24, d: 30, f: 19, plate: 'C', photo: 'gallery/g1.jpg', info: 'باڵی C: 8 شوقە لە هەر نهۆمێکدا — ' + L('1+1') + ' (104 م²)، ' + L('2+1') + ' (167 و 180 م²).', price: 'نرخ: ' + money(78520) + ' تا ' + money(136800) },
-    D: { x: 72, z: -28, rot: -Math.PI / 2, w: 24, d: 30, f: 22, plate: 'D', photo: 'gallery/g2.jpg', info: 'باڵی D: 7 شوقە لە هەر نهۆمێکدا — ' + L('1+1') + ' (104 م²)، ' + L('2+1') + ' (167 و 180 م²)، ' + L('3+1') + ' (207 م²).', price: 'نرخی شوقەکانی D لە لیستی نرخدا نییە.' },
-    E: { x: 72, z: 26, rot: -Math.PI / 2, w: 24, d: 30, f: 20, photo: 'hero.jpg', info: 'نەخشەی نهۆم و نرخی تاوەری E لە کاتالۆگدا نییە.', price: '' }
+    A: { x: -28, z: -22, rot: 0, w: 28, d: 22, f: 22, plate: 'A', photo: 'hero.jpg', info: 'نەخشەی نهۆمی بلۆکی A: 10 شوقە لە هەر نهۆمێکدا — ' + L('2+1') + ' (169 م²)، ' + L('3+1') + ' (212 م²)، ' + L('4+1') + ' (227 م²).', price: 'نرخ: ' + money(128440) + ' تا ' + money(170250) },
+    B: { x: 4, z: -22, rot: 0, w: 28, d: 22, f: 22, photo: 'hero.jpg', info: 'تاوەری B لە پاڵ تاوەری A دایە. نەخشەی نهۆم و نرخی لە کاتالۆگدا نییە.', price: '' },
+    C: { x: 36, z: -22, rot: Math.PI / 2, w: 24, d: 30, f: 19, plate: 'C', photo: 'gallery/g1.jpg', info: 'باڵی C: 8 شوقە لە هەر نهۆمێکدا — ' + L('1+1') + ' (104 م²)، ' + L('2+1') + ' (167 و 180 م²).', price: 'نرخ: ' + money(78520) + ' تا ' + money(136800) },
+    D: { x: 8, z: 4, rot: -Math.PI / 2, w: 24, d: 30, f: 22, plate: 'D', photo: 'gallery/g2.jpg', info: 'باڵی D: 7 شوقە لە هەر نهۆمێکدا — ' + L('1+1') + ' (104 م²)، ' + L('2+1') + ' (167 و 180 م²)، ' + L('3+1') + ' (207 م²).', price: 'نرخی شوقەکانی D لە لیستی نرخدا نییە.' },
+    E: { x: -26, z: 4, rot: Math.PI / 2, w: 24, d: 30, f: 20, photo: 'hero.jpg', info: 'نەخشەی نهۆم و نرخی تاوەری E لە کاتالۆگدا نییە.', price: '' },
+    F: { x: -60, z: -22, rot: 0, w: 28, d: 22, f: 22, photo: 'hero.jpg', info: 'تاوەری F لە پاڵ تاوەری A دایە. نەخشەی نهۆم و نرخی لە کاتالۆگدا نییە.', price: '' }
   };
   const AM = {
     garden: { t: 'باخچەی ناوەڕاست', d: 'باخچەی پلەپلە بە کەناڵی ئاو، ڕێگای پیاسە، کورسی و دار لە نێوان تاوەرەکاندا.', img: 'gallery/g3.jpg', p: [0, 0, 0] },
@@ -205,7 +206,7 @@
     const lt = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 4.5), new THREE.MeshBasicMaterial({ map: letterTex(id) }));
     lt.position.set(t.w * .3, H - 3, t.d / 2 + .06); g.add(lt);
   });
-  add(siteG, new THREE.BoxGeometry(2, TW.A.h - 6, 12), glassM, 0, (TW.A.h - 6) / 2 + 6, TW.A.z, true);
+  add(siteG, new THREE.BoxGeometry(2, TW.A.h - 6, 12), glassM, -12, (TW.A.h - 6) / 2 + 6, TW.A.z, true);
 
   /* ================= podium, shops, entrance ================= */
   const shopTex = night => cnv(1024, 256, (x, W, H) => {
@@ -240,7 +241,7 @@
   const paveTex = rep(cnv(256, 256, (x, W, H) => { x.fillStyle = '#c4bcae'; x.fillRect(0, 0, W, H); x.strokeStyle = 'rgba(120,110,100,.25)'; x.lineWidth = 2; for (let i = 0; i <= 4; i++) { x.beginPath(); x.moveTo(i * 64, 0); x.lineTo(i * 64, H); x.stroke(); x.beginPath(); x.moveTo(0, i * 64); x.lineTo(W, i * 64); x.stroke(); } }), 40, 26);
   const court = add(siteG, new THREE.PlaneGeometry(176, 104), new THREE.MeshStandardMaterial({ map: paveTex, roughness: .9 }), 0, .06, 0); court.rotation.x = -Math.PI / 2; court.receiveShadow = true; court.userData.am = 'garden';
   const waterM = new THREE.MeshStandardMaterial({ color: 0x3b5866, roughness: .08, metalness: .6 });
-  const w1 = add(siteG, new THREE.BoxGeometry(90, .5, 3.5), waterM, -5, .3, 8); w1.userData.am = 'garden';
+  const w1 = add(siteG, new THREE.BoxGeometry(90, .5, 3.5), waterM, -5, .3, 36); w1.userData.am = 'garden';
   const w2 = add(siteG, new THREE.BoxGeometry(3.5, .5, 36), waterM, -40, .3, 28); w2.userData.am = 'garden';
   for (let gx = -78; gx <= 30; gx += 15) for (let gz = -26; gz <= 40; gz += 11) {
     if (Math.abs(gz - 8) < 5 || (gx > -46 && gx < -34 && gz > 8) || !free(gx, gz, 8)) continue;
