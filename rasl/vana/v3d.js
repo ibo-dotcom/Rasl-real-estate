@@ -38,8 +38,8 @@
   };
   const BASE = 6, FH = 3.3;
   const TW = {
-    A: { x: 5, z: -38, rot: 0, w: 32, d: 26, f: 20, sty: ['side', 'rear', 'slab', 'rear'], plate: 'A', photo: 'hero.jpg', info: 'نەخشەی نهۆمی بلۆکی A: 10 شوقە لە هەر نهۆمێکدا — ' + L('2+1') + ' (169 م²)، ' + L('3+1') + ' (212 م²)، ' + L('4+1') + ' (227 م²).', price: 'نرخ: ' + money(128440) + ' تا ' + money(170250) },
-    B: { x: -25, z: -38, rot: 0, w: 28, d: 26, f: 20, sty: ['side', 'side', 'slab', 'rear'], photo: 'hero.jpg', info: 'تاوەری B لە پاڵ تاوەری A دایە. نەخشەی نهۆم و نرخی لە کاتالۆگدا نییە.', price: '' },
+    A: { x: 42, z: -42, rot: 0, w: 32, d: 26, f: 20, sty: ['side', 'rear', 'slab', 'rear'], plate: 'A', photo: 'hero.jpg', info: 'نەخشەی نهۆمی بلۆکی A: 10 شوقە لە هەر نهۆمێکدا — ' + L('2+1') + ' (169 م²)، ' + L('3+1') + ' (212 م²)، ' + L('4+1') + ' (227 م²).', price: 'نرخ: ' + money(128440) + ' تا ' + money(170250) },
+    B: { x: -60, z: -42, rot: 0, w: 28, d: 26, f: 20, sty: ['side', 'side', 'slab', 'rear'], photo: 'hero.jpg', info: 'تاوەری B لە پاڵ تاوەری A دایە. نەخشەی نهۆم و نرخی لە کاتالۆگدا نییە.', price: '' },
     C: { x: 42, z: -12.5, rot: 0, w: 30, d: 33, f: 19, sty: ['side', 'rear', 'rear', 'rear'], plate: 'C', photo: 'gallery/g1.jpg', info: 'باڵی C: 8 شوقە لە هەر نهۆمێکدا — ' + L('1+1') + ' (104 م²)، ' + L('2+1') + ' (167 و 180 م²).', price: 'نرخ: ' + money(78520) + ' تا ' + money(136800) },
     D: { x: 42, z: 20, rot: 0, w: 30, d: 32, f: 19, sty: ['side', 'rear', 'front', 'rear'], plate: 'D', photo: 'gallery/g2.jpg', info: 'باڵی D: 7 شوقە لە هەر نهۆمێکدا — ' + L('1+1') + ' (104 م²)، ' + L('2+1') + ' (167 و 180 م²)، ' + L('3+1') + ' (207 م²).', price: 'نرخی شوقەکانی D لە لیستی نرخدا نییە.' },
     E: { x: -60, z: -12.5, rot: 0, w: 30, d: 33, f: 19, sty: ['side', 'side', 'rear', 'rear'], photo: 'hero.jpg', info: 'نەخشەی نهۆم و نرخی تاوەری E لە کاتالۆگدا نییە.', price: '' },
@@ -47,10 +47,10 @@
   };
   const AM = {
     garden: { t: 'باخچەی ناوەڕاست', d: 'باخچەی پلەپلە بە کەناڵی ئاو، ڕێگای پیاسە، کورسی و دار لە نێوان تاوەرەکاندا.', img: 'gallery/g3.jpg', p: [-10, 0, 4] },
-    padel: { t: 'یاریگای وەرزشی (پادڵ)', d: 'یاریگایەکی پادڵ بە دیواری شووشە لە ناو باخچەکەدا.', img: 'gallery/g4.jpg', p: [-34, 0, 18] },
+    padel: { t: 'یاریگای وەرزشی (پادڵ)', d: 'یاریگایەکی پادڵ بە دیواری شووشە لە ناو باخچەکەدا.', img: 'gallery/g4.jpg', p: [-34, 0, -18] },
     shops: { t: 'دوکان و چێشتخانە', d: 'نهۆمی خوارەوەی پڕۆژەکە بۆ دوکان، چێشتخانە و کافێیە، ڕووەو باخچە و شەقام.', img: 'gallery/g3.jpg', p: [44, 3, 40] },
     entrance: { t: 'دەروازەی سەرەکی', d: 'دەروازەی سەرەکی بە ناوی Vana Towers، بە باخچە و دار خورما لە بەردەمیدا.', img: 'lobby.jpg', p: [-9, 3, 36] },
-    roof: { t: 'باخچەی سەربان', d: 'گوڵ و دار خورما لەسەر سەربانی تاوەرەکان.', img: 'gallery/g2.jpg', p: [7, 74, -40] }
+    roof: { t: 'باخچەی سەربان', d: 'گوڵ و دار خورما لەسەر سەربانی تاوەرەکان.', img: 'gallery/g2.jpg', p: [42, 74, -42] }
   };
   const priceRow = (t, no) => {
     if (t === 'A') return U.find(u => u[0] === 'A' && u[1] === no);
@@ -289,19 +289,21 @@
   [ent, sg, entGlass].forEach(o => podium.push(o));
   // the two corner openings between the lines of towers are gated passages into the garden
   const gateM = new THREE.MeshStandardMaterial({ color: 0x2a2420, roughness: .5, metalness: .4, transparent: true, opacity: .85 });
-  [[(TW.E.x + TW.E.hw + TW.B.x - TW.B.hw) / 2, TW.B.hw * 0 + (TW.B.x - TW.B.hw) - (TW.E.x + TW.E.hw)], [(TW.A.x + TW.A.hw + TW.C.x - TW.C.hw) / 2, (TW.C.x - TW.C.hw) - (TW.A.x + TW.A.hw)]].forEach(([gx, gw]) => {
-    const z0 = TW.A.z - TW.A.hd, z1 = TW.C.z - TW.C.hd + 2, gz = z0 + 1.5;
-    add(siteG, new THREE.BoxGeometry(gw, .12, z1 - z0), S(0xd6ccbb, .9), gx, .1, (z0 + z1) / 2);
-    [-1, 1].forEach(sd => add(siteG, new THREE.BoxGeometry(.9, 7, .9), frameM, gx + sd * (gw / 2 - .45), 3.5, gz, true));
-    const beam = add(siteG, new THREE.BoxGeometry(gw, 1.1, 1.2), frameM, gx, 7, gz, true); beam.userData.am = 'entrance'; podium.push(beam);
-    add(siteG, new THREE.BoxGeometry(gw - 1.8, 4, .15), gateM, gx, 2.2, gz);
-    for (let i = 1; i < 8; i++) add(siteG, new THREE.BoxGeometry(.08, 4, .2), S(0x1a1614, .5, .4), gx - gw / 2 + .9 + i * (gw - 1.8) / 8, 2.2, gz);
-  });
+  {
+    const gx = (TW.B.x + TW.B.hw + TW.A.x - TW.A.hw) / 2, gw = 14, gz = TW.A.z - TW.A.hd + 2;
+    add(siteG, new THREE.BoxGeometry(gw, .12, 30), S(0xd6ccbb, .9), gx, .1, gz + 13);
+    [-1, 1].forEach(sd => add(siteG, new THREE.BoxGeometry(1.2, 7.5, 1.2), frameM, gx + sd * (gw / 2 - .6), 3.75, gz, true));
+    const beam = add(siteG, new THREE.BoxGeometry(gw + 1, 1.3, 1.6), frameM, gx, 7.5, gz, true); beam.userData.am = 'entrance'; podium.push(beam);
+    add(siteG, new THREE.BoxGeometry(gw - 2.4, 4.2, .15), gateM, gx, 2.3, gz);
+    for (let i = 1; i < 12; i++) add(siteG, new THREE.BoxGeometry(.08, 4.2, .2), S(0x1a1614, .5, .4), gx - gw / 2 + 1.2 + i * (gw - 2.4) / 12, 2.3, gz);
+    // a low garden wall closes the rest of the back
+    [[TW.B.x + TW.B.hw, gx - gw / 2], [gx + gw / 2, TW.A.x - TW.A.hw]].forEach(([x0, x1]) => add(siteG, new THREE.BoxGeometry(x1 - x0, 2.2, .8), frameM, (x0 + x1) / 2, 1.1, gz, true));
+  }
 
   /* ================= courtyard garden ================= */
   // a long garden between the back row and the front street, with stepped pools, lawns and a sports court
-  const GX0 = -43, GX1 = 25, GZ0 = -25, GZ1 = 34, PAD = [-34, 16];
-  const POOLS = [[-14, -10, 20, 8], [8, 0, 14, 7], [-6, 13, 12, 6]];
+  const GX0 = -43, GX1 = 25, GZ0 = -52, GZ1 = 34, PAD = [-34, -18];
+  const POOLS = [[-14, -22, 20, 8], [8, -6, 14, 7], [-6, 12, 12, 6]];
   const inPool = (x, z, m) => POOLS.some(p => Math.abs(x - p[0]) < p[2] / 2 + m && Math.abs(z - p[1]) < p[3] / 2 + m);
   const free = (x, z, m) => { m = m === undefined ? 3 : m; for (const k in TW) { const t = TW[k]; if (Math.abs(x - t.x) < t.hw + m && Math.abs(z - t.z) < t.hd + m) return false; } if (Math.abs(x - PAD[0]) < 9 && Math.abs(z - PAD[1]) < 14) return false; return !inPool(x, z, 2); };
   const paveTex = rep(cnv(256, 256, (x, W, H) => { x.fillStyle = '#c4bcae'; x.fillRect(0, 0, W, H); x.strokeStyle = 'rgba(120,110,100,.25)'; x.lineWidth = 2; for (let i = 0; i <= 4; i++) { x.beginPath(); x.moveTo(i * 64, 0); x.lineTo(i * 64, H); x.stroke(); x.beginPath(); x.moveTo(0, i * 64); x.lineTo(W, i * 64); x.stroke(); } }), 40, 26);
