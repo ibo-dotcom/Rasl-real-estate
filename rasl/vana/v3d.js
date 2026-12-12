@@ -112,9 +112,9 @@
   // K = brown masonry with windows, W = large cream panel on the lower floors and brown above, B = recessed balcony bay
   const STY = {
     front: [['f', .9], ['W', 6], ['K', 5], ['f', 1.1], ['W', 6], ['G', 3.4], ['L', 4], ['f', .9]],
-    side: [['L', 3.8], ['G', 2.6], ['f', .8], ['B', 6], ['f', .8], ['K', 4.6], ['L', 3.8], ['K', 4.6]],
-    slab: [['K', 4.6], ['L', 3.6], ['K', 4.6], ['L', 3.6], ['G', 2.6], ['f', .9]],
-    rear: [['L', 3.6], ['K', 4.6]]
+    side: [['L', 4.4], ['G', 2.4], ['B', 5.4], ['G', 2.4], ['L', 4.4], ['f', 1]],
+    slab: [['K', 4.8], ['L', 4.4], ['B', 5.4], ['L', 4.4], ['G', 2.4], ['f', 1]],
+    rear: [['L', 4.4], ['G', 2.4], ['B', 5.4], ['G', 2.4]]
   };
   const layout = (sty, w) => {
     const seq = STY[sty], sum = seq.reduce((a, q) => a + q[1], 0), n = Math.max(1, Math.round(w / sum)), k = w / (n * sum), out = [];
@@ -183,11 +183,11 @@
           x.fillStyle = P.brD; x.fillRect(X, y0 - 3, WW, 3);
         }
       } else if (t === 'B') {
-        x.fillStyle = P.rec; x.fillRect(X, top, WW, tall);
+        x.fillStyle = P.br; x.fillRect(X, top, WW, tall);
         for (let k = 0; k < f; k++) {
           const y = fy(k);
-          glassRect(x, X + WW * .1, y + hh * .12, WW * .8, hh * .72, P);
-          x.fillStyle = P.rail; for (let m = 0; m <= 3; m++) x.fillRect(X + WW * .1 + WW * .8 * m / 3 - .6, y + hh * .12, 1.2, hh * .72);
+          glassRect(x, X + WW * .12, y + hh * .14, WW * .42, hh * .72, P); glassRect(x, X + WW * .6, y + hh * .14, WW * .28, hh * .5, P);
+          x.fillStyle = P.rail; x.fillRect(X + WW * .33 - .6, y + hh * .14, 1.2, hh * .72);
           x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(X, y, WW, hh * .14);
           x.fillStyle = night ? 'rgba(255,214,150,.9)' : 'rgba(255,222,170,.6)'; x.beginPath(); x.arc(X + WW * .5, y + hh * .07, 1.5, 0, 7); x.fill();
           x.fillStyle = P.rail; x.fillRect(X + 2, y + hh * .52, WW - 4, 1.6); for (let r = X + 2; r < X + WW - 2; r += 3) x.fillRect(r, y + hh * .52, .9, hh * .36);
@@ -235,11 +235,11 @@
     t.sty.forEach((sty, i) => layout(sty, lens[i]).forEach(([ty, u0, ww]) => {
       const nx = i < 2;
       if (ty === 'L' || ty === 'f') (ty === 'f' ? [[u0 + ww / 2, ww]] : [[u0 + .25, .5], [u0 + ww - .25, .5]]).forEach(([u, fw]) => {
-        const [lx, lz] = onFace(t, i, u, .35); fins.push(nx ? { x: lx, y: fy, z: lz, sx: .7, sy: fh, sz: fw } : { x: lx, y: fy, z: lz, sx: fw, sy: fh, sz: .7 });
+        const [lx, lz] = onFace(t, i, u, .6); fins.push(nx ? { x: lx, y: fy, z: lz, sx: 1.2, sy: fh, sz: fw } : { x: lx, y: fy, z: lz, sx: fw, sy: fh, sz: 1.2 });
       });
       if (ty === 'B') for (let k = 1; k <= t.f; k++) {
-        const [lx, lz] = onFace(t, i, u0 + ww / 2, .55), y = BASE + k * FH - FH * .95;
-        sl.push(nx ? { x: lx, y, z: lz, sx: 1.1, sy: .25, sz: ww } : { x: lx, y, z: lz, sx: ww, sy: .25, sz: 1.1 });
+        const [lx, lz] = onFace(t, i, u0 + ww / 2, .7), y = BASE + k * FH - FH * .95;
+        sl.push(nx ? { x: lx, y, z: lz, sx: 1.4, sy: .3, sz: ww } : { x: lx, y, z: lz, sx: ww, sy: .3, sz: 1.4 });
       }
     }));
     batch(slabGeo, slabM, sl, false, true, g);
