@@ -38,11 +38,11 @@
   };
   const BASE = 6, FH = 3.3;
   const TW = {
-    A: { x: 7, z: -40, rot: 0, w: 32, d: 26, f: 20, sty: ['side', 'rear', 'slab', 'rear'], plate: 'A', photo: 'hero.jpg', info: 'نەخشەی نهۆمی بلۆکی A: 10 شوقە لە هەر نهۆمێکدا — ' + L('2+1') + ' (169 م²)، ' + L('3+1') + ' (212 م²)، ' + L('4+1') + ' (227 م²).', price: 'نرخ: ' + money(128440) + ' تا ' + money(170250) },
-    B: { x: -25, z: -40, rot: 0, w: 28, d: 26, f: 20, sty: ['side', 'side', 'slab', 'rear'], photo: 'hero.jpg', info: 'تاوەری B لە پاڵ تاوەری A دایە. نەخشەی نهۆم و نرخی لە کاتالۆگدا نییە.', price: '' },
-    C: { x: 42, z: -14.5, rot: 0, w: 30, d: 33, f: 19, sty: ['side', 'rear', 'rear', 'rear'], plate: 'C', photo: 'gallery/g1.jpg', info: 'باڵی C: 8 شوقە لە هەر نهۆمێکدا — ' + L('1+1') + ' (104 م²)، ' + L('2+1') + ' (167 و 180 م²).', price: 'نرخ: ' + money(78520) + ' تا ' + money(136800) },
+    A: { x: 5, z: -38, rot: 0, w: 32, d: 26, f: 20, sty: ['side', 'rear', 'slab', 'rear'], plate: 'A', photo: 'hero.jpg', info: 'نەخشەی نهۆمی بلۆکی A: 10 شوقە لە هەر نهۆمێکدا — ' + L('2+1') + ' (169 م²)، ' + L('3+1') + ' (212 م²)، ' + L('4+1') + ' (227 م²).', price: 'نرخ: ' + money(128440) + ' تا ' + money(170250) },
+    B: { x: -25, z: -38, rot: 0, w: 28, d: 26, f: 20, sty: ['side', 'side', 'slab', 'rear'], photo: 'hero.jpg', info: 'تاوەری B لە پاڵ تاوەری A دایە. نەخشەی نهۆم و نرخی لە کاتالۆگدا نییە.', price: '' },
+    C: { x: 42, z: -12.5, rot: 0, w: 30, d: 33, f: 19, sty: ['side', 'rear', 'rear', 'rear'], plate: 'C', photo: 'gallery/g1.jpg', info: 'باڵی C: 8 شوقە لە هەر نهۆمێکدا — ' + L('1+1') + ' (104 م²)، ' + L('2+1') + ' (167 و 180 م²).', price: 'نرخ: ' + money(78520) + ' تا ' + money(136800) },
     D: { x: 42, z: 20, rot: 0, w: 30, d: 32, f: 19, sty: ['side', 'rear', 'front', 'rear'], plate: 'D', photo: 'gallery/g2.jpg', info: 'باڵی D: 7 شوقە لە هەر نهۆمێکدا — ' + L('1+1') + ' (104 م²)، ' + L('2+1') + ' (167 و 180 م²)، ' + L('3+1') + ' (207 م²).', price: 'نرخی شوقەکانی D لە لیستی نرخدا نییە.' },
-    E: { x: -60, z: -14.5, rot: 0, w: 30, d: 33, f: 19, sty: ['side', 'side', 'rear', 'rear'], photo: 'hero.jpg', info: 'نەخشەی نهۆم و نرخی تاوەری E لە کاتالۆگدا نییە.', price: '' },
+    E: { x: -60, z: -12.5, rot: 0, w: 30, d: 33, f: 19, sty: ['side', 'side', 'rear', 'rear'], photo: 'hero.jpg', info: 'نەخشەی نهۆم و نرخی تاوەری E لە کاتالۆگدا نییە.', price: '' },
     F: { x: -60, z: 20, rot: 0, w: 30, d: 32, f: 19, sty: ['side', 'side', 'front', 'rear'], photo: 'hero.jpg', info: 'تاوەری F لەسەر گۆشەی چەپی پێشەوەیە، بەرامبەر تاوەری D و لکاوە بە تاوەری E. نەخشەی نهۆم و نرخی لە کاتالۆگدا نییە.', price: '' }
   };
   const AM = {
@@ -254,9 +254,6 @@
     const lt = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 4.5), new THREE.MeshBasicMaterial({ map: letterTex(id) }));
     lt.position.set(t.w * .3, H - 2.6, t.d / 2 + .8); g.add(lt);
   });
-  // C+D and E+F are each one building: a recessed glass link joins them
-  add(siteG, new THREE.BoxGeometry(18, TW.F.h - BASE, 2.6), glassM, TW.F.x, BASE + (TW.F.h - BASE) / 2, (TW.F.z - TW.F.hd + TW.E.z + TW.E.hd) / 2, true);
-  add(siteG, new THREE.BoxGeometry(18, TW.D.h - BASE, 2.6), glassM, TW.D.x, BASE + (TW.D.h - BASE) / 2, (TW.D.z - TW.D.hd + TW.C.z + TW.C.hd) / 2, true);
 
   /* ================= podium, shops, entrance ================= */
   const shopTex = night => cnv(1024, 256, (x, W, H) => {
@@ -279,7 +276,7 @@
     return m;
   };
   // the shop podium joins the towers at street level
-  [[TW.C, TW.D], [TW.E, TW.F], [TW.A, TW.C], [TW.B, TW.A], [TW.E, TW.B]].forEach(([l, r]) => {
+  [].forEach(([l, r]) => {
     if (l === TW.C || l === TW.E && r === TW.F) { pod(r.x, (r.z - r.hd + l.z + l.hd) / 2, r.w - 4, Math.max(1, (r.z - r.hd) - (l.z + l.hd))); return; }
     const x0 = l.x + l.hw, x1 = r.x - r.hw, z0 = Math.max(l.z - l.hd, r.z - r.hd), z1 = Math.min(l.z + l.hd, r.z + r.hd);
     if (x1 - x0 > .5) pod((x0 + x1) / 2, (z0 + z1) / 2, x1 - x0, z1 - z0 - 4);
@@ -290,6 +287,16 @@
   [[-20, 37], [2, 37]].forEach(p => add(siteG, new THREE.BoxGeometry(1, 6.6, 1), bronzeM, p[0], 3.3, p[1], true));
   const entGlass = add(siteG, new THREE.BoxGeometry(20, .3, 5), glassM, -9, 7.95, 35); entGlass.userData.am = 'entrance';
   [ent, sg, entGlass].forEach(o => podium.push(o));
+  // the two corner openings between the lines of towers are gated passages into the garden
+  const gateM = new THREE.MeshStandardMaterial({ color: 0x2a2420, roughness: .5, metalness: .4, transparent: true, opacity: .85 });
+  [[(TW.E.x + TW.E.hw + TW.B.x - TW.B.hw) / 2, TW.B.hw * 0 + (TW.B.x - TW.B.hw) - (TW.E.x + TW.E.hw)], [(TW.A.x + TW.A.hw + TW.C.x - TW.C.hw) / 2, (TW.C.x - TW.C.hw) - (TW.A.x + TW.A.hw)]].forEach(([gx, gw]) => {
+    const z0 = TW.A.z - TW.A.hd, z1 = TW.C.z - TW.C.hd + 2, gz = z0 + 1.5;
+    add(siteG, new THREE.BoxGeometry(gw, .12, z1 - z0), S(0xd6ccbb, .9), gx, .1, (z0 + z1) / 2);
+    [-1, 1].forEach(sd => add(siteG, new THREE.BoxGeometry(.9, 7, .9), frameM, gx + sd * (gw / 2 - .45), 3.5, gz, true));
+    const beam = add(siteG, new THREE.BoxGeometry(gw, 1.1, 1.2), frameM, gx, 7, gz, true); beam.userData.am = 'entrance'; podium.push(beam);
+    add(siteG, new THREE.BoxGeometry(gw - 1.8, 4, .15), gateM, gx, 2.2, gz);
+    for (let i = 1; i < 8; i++) add(siteG, new THREE.BoxGeometry(.08, 4, .2), S(0x1a1614, .5, .4), gx - gw / 2 + .9 + i * (gw - 1.8) / 8, 2.2, gz);
+  });
 
   /* ================= courtyard garden ================= */
   // a long garden between the back row and the front street, with stepped pools, lawns and a sports court
@@ -441,8 +448,8 @@
 
   /* ---------- level: whole project ---------- */
   function siteTags() {
-    const t = Object.keys(TW).map(id => ({ p: new THREE.Vector3(TW[id].x, TW[id].h + 12, TW[id].z), html: 'تاوەری ' + id, go: () => goTower(id) }));
-    ['garden', 'padel', 'shops', 'entrance'].forEach(k => { const a = AM[k]; t.push({ p: new THREE.Vector3(a.p[0], a.p[1] + 6, a.p[2]), html: a.t.split(' (')[0], cls: 'am', go: () => goAm(k) }); });
+    const t = Object.keys(TW).map(id => ({ p: new THREE.Vector3(TW[id].x, TW[id].h + 10, TW[id].z), html: 'تاوەری ' + id, go: () => goTower(id) }));
+    (box.clientWidth < 560 ? [] : ['garden', 'padel', 'shops', 'entrance']).forEach(k => { const a = AM[k]; t.push({ p: new THREE.Vector3(a.p[0], a.p[1] + 6, a.p[2]), html: a.t.split(' (')[0], cls: 'am', go: () => goAm(k) }); });
     return t;
   }
   function goSite() {
