@@ -122,7 +122,7 @@
     return out;
   };
   const PAL = {
-    day: { cr: '#ebe1cf', fin: '#f4ede1', br: '#6e4632', brD: '#54351f', g0: '#5c6069', g1: '#2a2f37', rail: '#1c1b1b', rec: '#2c2824', lit: .035 },
+    day: { cr: '#ebe1cf', fin: '#f4ede1', br: '#664131', brD: '#4a2f20', g0: '#5c6069', g1: '#2a2f37', rail: '#1c1b1b', rec: '#2c2824', lit: .035 },
     night: { cr: '#3b3732', fin: '#433e38', br: '#291e16', brD: '#1e1610', g0: '#18202c', g1: '#0e141e', rail: '#0a0a0a', rec: '#13110f', lit: .55 }
   };
   const glassRect = (x, X, Y, WW, HH, P) => {
@@ -195,6 +195,10 @@
         }
       }
     });
+    // top floor: dark brown band with vertical wooden slats and a terrace railing
+    { const y0 = fy(f - 1); x.fillStyle = P.brD; x.fillRect(0, y0, W, hh);
+      x.fillStyle = night ? 'rgba(255,200,140,.25)' : 'rgba(150,100,60,.55)'; for (let i = 2; i < W; i += 5) x.fillRect(i, y0 + hh * .1, 2, hh * .8);
+      x.fillStyle = P.rail; x.fillRect(0, y0 + hh * .55, W, 1.5); x.fillStyle = P.fin; x.fillRect(0, y0 + hh - 3, W, 3); }
     // parapet line and the two-storey shop front
     x.fillStyle = P.fin; x.fillRect(0, 0, W, 3);
     const gy = H - BASE * py, gh = BASE * py, g = x.createLinearGradient(0, gy, 0, H);
@@ -213,6 +217,8 @@
   const roofM = S(0xc9bba6), frameM = S(0xf2ece2, .55), bronzeM = S(0x3f3026, .5), brownM = S(0x6a4430, .8), glassM = new THREE.MeshStandardMaterial({ color: 0x5d6b7a, roughness: .08, metalness: .55, transparent: true, opacity: .9 });
   const toW = (t, lx, lz) => { const c = Math.cos(t.rot), s = Math.sin(t.rot); return [t.x + lx * c + lz * s, t.z - lx * s + lz * c]; };
   const slabM = S(0xefe8dc, .7), slabGeo = new THREE.BoxGeometry(1, 1, 1);
+  const signM = new THREE.MeshStandardMaterial({ map: cnv(128, 32, (x, W, H) => { x.fillStyle = '#3a2a20'; x.fillRect(0, 0, W, H); x.fillStyle = '#f1e6d4'; x.font = 'bold 20px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('vana', W / 2, H / 2 + 1); }), roughness: .6, emissive: 0xffe2b0, emissiveIntensity: .25 });
+  const roofWood = S(0x7a5236, .8), sofaM = S(0xe2ddd4, .9), lights = [], signs = [];
   // a point on face i (0 = +x, 1 = −x, 2 = +z, 3 = −z), u metres from the left as seen from outside, `out` metres in front of it
   const onFace = (t, i, u, out) => [[t.w / 2 + out, t.d / 2 - u], [-t.w / 2 - out, -t.d / 2 + u], [-t.w / 2 + u, t.d / 2 + out], [t.w / 2 - u, -t.d / 2 - out]][i];
   Object.keys(TW).forEach(id => {
@@ -237,10 +243,20 @@
       }
     }));
     batch(slabGeo, slabM, sl, false, true, g);
+    [0, 1, 2, 3].forEach(i => { for (let u = 4; u < lens[i] - 3; u += 7) { const [lx, lz] = onFace(t, i, u, .45); signs.push(i < 2 ? { x: lx, y: BASE - 1.1, z: lz, sx: .2, sy: .8, sz: 3.4 } : { x: lx, y: BASE - 1.1, z: lz, sx: 3.4, sy: .8, sz: .2 }); } });
+    const sgn = batch(slabGeo, signM, signs.splice(0), false, false, g);
     batch(slabGeo, frameM, fins, false, true, g);
     add(g, new THREE.BoxGeometry(t.w + 2.6, .7, t.d + 2.6), frameM, 0, BASE + .35, 0, true);
     // roof: garden, a brown roof house and the thick white frame
-    add(g, new THREE.BoxGeometry(t.w - 2, .6, t.d - 2), S(0x58793a), 0, H + .3, 0);
+    add(g, new THREE.BoxGeometry(t.w - 2, .6, t.d - 2), S(0xcfc6b6, .9), 0, H + .3, 0);
+    { const sq0 = Math.min(t.w, t.d), cx = t.fr === 'x+' ? (t.w - sq0) / 2 : t.fr === 'x-' ? -(t.w - sq0) / 2 : 0, cz = t.fr === 'z+' ? (t.d - sq0) / 2 : t.fr === 'z-' ? -(t.d - sq0) / 2 : 0, h0 = H + .6, r = sq0 / 2 - 3;
+      [[-1, -1], [1, 1]].forEach(([a, b]) => add(g, new THREE.BoxGeometry(r * .8, .1, r * .7), S(0x5f8a3c, .95), cx + a * r * .5, h0 + .05, cz + b * r * .55));
+      [[-r * .7, r * .1], [r * .1, -r * .7], [r * .75, -r * .2], [-r * .2, r * .75]].forEach(([px, pz]) => { add(g, new THREE.BoxGeometry(2.6, 1, 1.4), roofWood, cx + px, h0 + .5, cz + pz, true); const [wx, wz] = toW(t, cx + px, cz + pz); tree(wx, wz, .55, null, h0 + .4); });
+      [[-1, 0], [0, 1]].forEach(([a, b]) => { const sx = cx + a * r * .45 + b * r * .1, sz = cz + b * r * .45 - .5; add(g, new THREE.BoxGeometry(3.4, .7, 1.1), sofaM, sx, h0 + .35, sz, true); add(g, new THREE.BoxGeometry(3.4, .6, .3), sofaM, sx, h0 + .9, sz - .55); add(g, new THREE.BoxGeometry(1.4, .45, .9), roofWood, sx, h0 + .25, sz + 1.6); });
+      add(g, new THREE.BoxGeometry(3.2, 1.2, 2.2), S(0x4a4440, .6), cx + r * .55, h0 + .6, cz + r * .55, true);
+      [-.7, .7].forEach(o => add(g, new THREE.CylinderGeometry(.5, .5, .08, 12), S(0x151515, .5), cx + r * .55 + o, h0 + 1.24, cz + r * .55));
+      for (let k = 0; k < 3; k++) for (let i = 0; i <= 22; i++) { const u = i / 22, a = -r + 2 * r * u; lights.push({ x: cx + (k === 1 ? a : -r + k * r), y: H + 3.4 - Math.sin(u * Math.PI) * .7, z: cz + (k === 1 ? -r * .2 : a), sx: .14, sy: .14, sz: .14 }); }
+      lights.forEach(o => { if (!o.tw) { const [wx, wz] = toW(t, o.x, o.z); o.x = wx; o.z = wz; o.tw = 1; } }); }
     const sq = Math.min(t.w, t.d), ex = t.fr === 'x+' ? (t.w - sq) / 2 : t.fr === 'x-' ? -(t.w - sq) / 2 : 0, ez = t.fr === 'z+' ? (t.d - sq) / 2 : t.fr === 'z-' ? -(t.d - sq) / 2 : 0;
     t.fx = ex; t.fz = ez;
     add(g, new THREE.BoxGeometry(sq * .42, 3.8, sq * .34), brownM, ex - sq * .14, H + 1.9, ez - sq * .12, true);
@@ -259,6 +275,9 @@
     const lt = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 4.5), new THREE.MeshBasicMaterial({ map: letterTex(id) }));
     if (t.fr === 'z-') { lt.position.set(0, H - 2.6, -t.d / 2 - .8); lt.rotation.y = Math.PI; } else lt.position.set(t.fr === 'z+' ? 0 : t.fx, H - 2.6, t.d / 2 + .8); g.add(lt);
   });
+
+  const bulbM = new THREE.MeshBasicMaterial({ color: 0xffd78a });
+  const bulbs = batch(new THREE.SphereGeometry(1, 6, 4), bulbM, lights, false, false);
 
   /* ================= podium, shops, entrance ================= */
   const shopTex = night => cnv(1024, 256, (x, W, H) => {
@@ -353,7 +372,10 @@
   for (let z = -380; z < 36; z += 20) (rnd() < .5 ? palm(112, z, 9 + rnd() * 2) : tree(112, z, 1.1, null));
   for (let z = -60; z < 34; z += 14) tree(98, z, 1.15, rnd() < .2 ? '#d77fa1' : null);
   // café umbrellas at the corner of tower D
-  for (let i = 0; i < 6; i++) { const ux = 68 + i * 4.6; add(siteG, new THREE.CylinderGeometry(.06, .06, 2.6, 5), S(0x333333), ux, 1.3, 38.5); add(siteG, new THREE.ConeGeometry(1.7, .8, 10), S(0xf1ece2, .8), ux, 2.8, 38.5, true); }
+  const cafe = (x, z) => { add(siteG, new THREE.CylinderGeometry(.06, .06, 2.6, 5), S(0x333333), x, 1.3, z); add(siteG, new THREE.ConeGeometry(1.7, .8, 10), S(0xf1ece2, .8), x, 2.8, z, true); add(siteG, new THREE.CylinderGeometry(.6, .6, .08, 10), roofWood, x, .8, z); [-1, 1].forEach(s2 => add(siteG, new THREE.BoxGeometry(.5, .5, .5), roofWood, x + s2 * 1, .3, z)); };
+  for (let i = 0; i < 6; i++) cafe(-92 + i * 4.6, 38.5);
+  for (let i = 0; i < 5; i++) { cafe(61, -6 + i * 5); cafe(-61, -6 + i * 5); }
+  for (let i = 0; i < 6; i++) { const ux = 68 + i * 4.6; add(siteG, new THREE.CylinderGeometry(.6, .6, .08, 10), roofWood, ux, .8, 38.5); add(siteG, new THREE.CylinderGeometry(.06, .06, 2.6, 5), S(0x333333), ux, 1.3, 38.5); add(siteG, new THREE.ConeGeometry(1.7, .8, 10), S(0xf1ece2, .8), ux, 2.8, 38.5, true); }
   // low villas around the project, as in the render
   const villaTex = cnv(128, 64, (x, W, H) => { x.fillStyle = '#e8dfce'; x.fillRect(0, 0, W, H); x.fillStyle = '#4a4744'; [[12, 10], [52, 10], [92, 10], [12, 38], [92, 38]].forEach(([a, b]) => x.fillRect(a, b, 22, 16)); x.fillStyle = '#7a5a40'; x.fillRect(56, 36, 16, 28); x.fillStyle = 'rgba(0,0,0,.15)'; x.fillRect(0, 30, W, 3); });
   const vSide = new THREE.MeshStandardMaterial({ map: villaTex, roughness: .85 }), vRoof = S(0xd9cfbd, .9), villas = [], vtops = [];
