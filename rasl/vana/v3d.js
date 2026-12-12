@@ -38,19 +38,19 @@
   };
   const BASE = 6, FH = 3.3;
   const TW = {
-    A: { x: 6, z: -28, rot: 0, w: 32, d: 26, f: 20, sty: ['side', 'rear', 'slab', 'rear'], plate: 'A', photo: 'hero.jpg', info: 'نەخشەی نهۆمی بلۆکی A: 10 شوقە لە هەر نهۆمێکدا — ' + L('2+1') + ' (169 م²)، ' + L('3+1') + ' (212 م²)، ' + L('4+1') + ' (227 م²).', price: 'نرخ: ' + money(128440) + ' تا ' + money(170250) },
-    B: { x: -29, z: -30, rot: 0, w: 28, d: 26, f: 20, sty: ['side', 'side', 'slab', 'rear'], photo: 'hero.jpg', info: 'تاوەری B لە پاڵ تاوەری A دایە. نەخشەی نهۆم و نرخی لە کاتالۆگدا نییە.', price: '' },
+    A: { x: 7, z: -40, rot: 0, w: 32, d: 26, f: 20, sty: ['side', 'rear', 'slab', 'rear'], plate: 'A', photo: 'hero.jpg', info: 'نەخشەی نهۆمی بلۆکی A: 10 شوقە لە هەر نهۆمێکدا — ' + L('2+1') + ' (169 م²)، ' + L('3+1') + ' (212 م²)، ' + L('4+1') + ' (227 م²).', price: 'نرخ: ' + money(128440) + ' تا ' + money(170250) },
+    B: { x: -25, z: -40, rot: 0, w: 28, d: 26, f: 20, sty: ['side', 'side', 'slab', 'rear'], photo: 'hero.jpg', info: 'تاوەری B لە پاڵ تاوەری A دایە. نەخشەی نهۆم و نرخی لە کاتالۆگدا نییە.', price: '' },
     C: { x: 42, z: -14.5, rot: 0, w: 30, d: 33, f: 19, sty: ['side', 'rear', 'rear', 'rear'], plate: 'C', photo: 'gallery/g1.jpg', info: 'باڵی C: 8 شوقە لە هەر نهۆمێکدا — ' + L('1+1') + ' (104 م²)، ' + L('2+1') + ' (167 و 180 م²).', price: 'نرخ: ' + money(78520) + ' تا ' + money(136800) },
     D: { x: 42, z: 20, rot: 0, w: 30, d: 32, f: 19, sty: ['side', 'rear', 'front', 'rear'], plate: 'D', photo: 'gallery/g2.jpg', info: 'باڵی D: 7 شوقە لە هەر نهۆمێکدا — ' + L('1+1') + ' (104 م²)، ' + L('2+1') + ' (167 و 180 م²)، ' + L('3+1') + ' (207 م²).', price: 'نرخی شوقەکانی D لە لیستی نرخدا نییە.' },
-    E: { x: -63, z: -33, rot: 0, w: 30, d: 24, f: 20, sty: ['side', 'rear', 'slab', 'rear'], photo: 'hero.jpg', info: 'نەخشەی نهۆم و نرخی تاوەری E لە کاتالۆگدا نییە.', price: '' },
-    F: { x: -95, z: -28, rot: 0, w: 34, d: 26, f: 20, sty: ['rear', 'side', 'front', 'rear'], photo: 'hero.jpg', info: 'تاوەری F لە لای چەپی پڕۆژەکەیە، لکاوە بە تاوەری E. نەخشەی نهۆم و نرخی لە کاتالۆگدا نییە.', price: '' }
+    E: { x: -60, z: -14.5, rot: 0, w: 30, d: 33, f: 19, sty: ['side', 'side', 'rear', 'rear'], photo: 'hero.jpg', info: 'نەخشەی نهۆم و نرخی تاوەری E لە کاتالۆگدا نییە.', price: '' },
+    F: { x: -60, z: 20, rot: 0, w: 30, d: 32, f: 19, sty: ['side', 'side', 'front', 'rear'], photo: 'hero.jpg', info: 'تاوەری F لەسەر گۆشەی چەپی پێشەوەیە، بەرامبەر تاوەری D و لکاوە بە تاوەری E. نەخشەی نهۆم و نرخی لە کاتالۆگدا نییە.', price: '' }
   };
   const AM = {
-    garden: { t: 'باخچەی ناوەڕاست', d: 'باخچەی پلەپلە بە کەناڵی ئاو، ڕێگای پیاسە، کورسی و دار لە نێوان تاوەرەکاندا.', img: 'gallery/g3.jpg', p: [-42, 0, -2] },
-    padel: { t: 'یاریگای وەرزشی (پادڵ)', d: 'یاریگایەکی پادڵ بە دیواری شووشە لە ناو باخچەکەدا.', img: 'gallery/g4.jpg', p: [-96, 0, 16] },
+    garden: { t: 'باخچەی ناوەڕاست', d: 'باخچەی پلەپلە بە کەناڵی ئاو، ڕێگای پیاسە، کورسی و دار لە نێوان تاوەرەکاندا.', img: 'gallery/g3.jpg', p: [-10, 0, 4] },
+    padel: { t: 'یاریگای وەرزشی (پادڵ)', d: 'یاریگایەکی پادڵ بە دیواری شووشە لە ناو باخچەکەدا.', img: 'gallery/g4.jpg', p: [-34, 0, 18] },
     shops: { t: 'دوکان و چێشتخانە', d: 'نهۆمی خوارەوەی پڕۆژەکە بۆ دوکان، چێشتخانە و کافێیە، ڕووەو باخچە و شەقام.', img: 'gallery/g3.jpg', p: [44, 3, 40] },
-    entrance: { t: 'دەروازەی سەرەکی', d: 'دەروازەی سەرەکی بە ناوی Vana Towers، بە باخچە و دار خورما لە بەردەمیدا.', img: 'lobby.jpg', p: [-18, 3, 36] },
-    roof: { t: 'باخچەی سەربان', d: 'گوڵ و دار خورما لەسەر سەربانی تاوەرەکان.', img: 'gallery/g2.jpg', p: [6, 74, -28] }
+    entrance: { t: 'دەروازەی سەرەکی', d: 'دەروازەی سەرەکی بە ناوی Vana Towers، بە باخچە و دار خورما لە بەردەمیدا.', img: 'lobby.jpg', p: [-9, 3, 36] },
+    roof: { t: 'باخچەی سەربان', d: 'گوڵ و دار خورما لەسەر سەربانی تاوەرەکان.', img: 'gallery/g2.jpg', p: [7, 74, -40] }
   };
   const priceRow = (t, no) => {
     if (t === 'A') return U.find(u => u[0] === 'A' && u[1] === no);
@@ -254,7 +254,8 @@
     const lt = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 4.5), new THREE.MeshBasicMaterial({ map: letterTex(id) }));
     lt.position.set(t.w * .3, H - 2.6, t.d / 2 + .8); g.add(lt);
   });
-  // C and D are one building in the render: a recessed glass link joins them
+  // C+D and E+F are each one building: a recessed glass link joins them
+  add(siteG, new THREE.BoxGeometry(18, TW.F.h - BASE, 2.6), glassM, TW.F.x, BASE + (TW.F.h - BASE) / 2, (TW.F.z - TW.F.hd + TW.E.z + TW.E.hd) / 2, true);
   add(siteG, new THREE.BoxGeometry(18, TW.D.h - BASE, 2.6), glassM, TW.D.x, BASE + (TW.D.h - BASE) / 2, (TW.D.z - TW.D.hd + TW.C.z + TW.C.hd) / 2, true);
 
   /* ================= podium, shops, entrance ================= */
@@ -278,22 +279,22 @@
     return m;
   };
   // the shop podium joins the towers at street level
-  [[TW.C, TW.D], [TW.A, TW.C], [TW.B, TW.A], [TW.E, TW.B]].forEach(([l, r]) => {
-    if (l === TW.C) { pod(r.x, (r.z - r.hd + l.z + l.hd) / 2, r.w - 4, Math.max(1, (r.z - r.hd) - (l.z + l.hd))); return; }
+  [[TW.C, TW.D], [TW.E, TW.F], [TW.A, TW.C], [TW.B, TW.A], [TW.E, TW.B]].forEach(([l, r]) => {
+    if (l === TW.C || l === TW.E && r === TW.F) { pod(r.x, (r.z - r.hd + l.z + l.hd) / 2, r.w - 4, Math.max(1, (r.z - r.hd) - (l.z + l.hd))); return; }
     const x0 = l.x + l.hw, x1 = r.x - r.hw, z0 = Math.max(l.z - l.hd, r.z - r.hd), z1 = Math.min(l.z + l.hd, r.z + r.hd);
     if (x1 - x0 > .5) pod((x0 + x1) / 2, (z0 + z1) / 2, x1 - x0, z1 - z0 - 4);
   });
   const signTex = cnv(512, 96, (x, W, H) => { x.fillStyle = '#3f3027'; x.fillRect(0, 0, W, H); x.fillStyle = '#efe4d2'; x.font = 'bold 54px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('VANA TOWERS', W / 2, H / 2 + 3); });
-  const ent = add(siteG, new THREE.BoxGeometry(24, 1.2, 6), frameM, -18, 7.2, 35, true); ent.userData.am = 'entrance';
-  const sg = add(siteG, new THREE.BoxGeometry(14, 2.6, .4), new THREE.MeshBasicMaterial({ map: signTex }), -18, 9.1, 38.2); sg.userData.am = 'entrance';
-  [[-29, 37], [-7, 37]].forEach(p => add(siteG, new THREE.BoxGeometry(1, 6.6, 1), bronzeM, p[0], 3.3, p[1], true));
-  const entGlass = add(siteG, new THREE.BoxGeometry(20, .3, 5), glassM, -18, 7.95, 35); entGlass.userData.am = 'entrance';
+  const ent = add(siteG, new THREE.BoxGeometry(24, 1.2, 6), frameM, -9, 7.2, 35, true); ent.userData.am = 'entrance';
+  const sg = add(siteG, new THREE.BoxGeometry(14, 2.6, .4), new THREE.MeshBasicMaterial({ map: signTex }), -9, 9.1, 38.2); sg.userData.am = 'entrance';
+  [[-20, 37], [2, 37]].forEach(p => add(siteG, new THREE.BoxGeometry(1, 6.6, 1), bronzeM, p[0], 3.3, p[1], true));
+  const entGlass = add(siteG, new THREE.BoxGeometry(20, .3, 5), glassM, -9, 7.95, 35); entGlass.userData.am = 'entrance';
   [ent, sg, entGlass].forEach(o => podium.push(o));
 
   /* ================= courtyard garden ================= */
   // a long garden between the back row and the front street, with stepped pools, lawns and a sports court
-  const GX0 = -112, GX1 = 25, GZ0 = -14, GZ1 = 34, PAD = [-96, 16];
-  const POOLS = [[-74, 2, 24, 9], [-48, 9, 18, 7], [-30, 17, 12, 6]];
+  const GX0 = -43, GX1 = 25, GZ0 = -25, GZ1 = 34, PAD = [-34, 16];
+  const POOLS = [[-14, -10, 20, 8], [8, 0, 14, 7], [-6, 13, 12, 6]];
   const inPool = (x, z, m) => POOLS.some(p => Math.abs(x - p[0]) < p[2] / 2 + m && Math.abs(z - p[1]) < p[3] / 2 + m);
   const free = (x, z, m) => { m = m === undefined ? 3 : m; for (const k in TW) { const t = TW[k]; if (Math.abs(x - t.x) < t.hw + m && Math.abs(z - t.z) < t.hd + m) return false; } if (Math.abs(x - PAD[0]) < 9 && Math.abs(z - PAD[1]) < 14) return false; return !inPool(x, z, 2); };
   const paveTex = rep(cnv(256, 256, (x, W, H) => { x.fillStyle = '#c4bcae'; x.fillRect(0, 0, W, H); x.strokeStyle = 'rgba(120,110,100,.25)'; x.lineWidth = 2; for (let i = 0; i <= 4; i++) { x.beginPath(); x.moveTo(i * 64, 0); x.lineTo(i * 64, H); x.stroke(); x.beginPath(); x.moveTo(0, i * 64); x.lineTo(W, i * 64); x.stroke(); } }), 40, 26);
@@ -301,7 +302,7 @@
   const waterM = new THREE.MeshStandardMaterial({ color: 0x4e9ccc, roughness: .05, metalness: .25 });
   const pools = POOLS.map(([x, z, w, d]) => { add(siteG, new THREE.BoxGeometry(w + 2, .4, d + 2), frameM, x, .2, z, true); const m = add(siteG, new THREE.BoxGeometry(w, .5, d), waterM, x, .3, z); m.userData.am = 'garden'; return m; });
   const w1 = pools[0], w2 = pools[1];
-  for (let gx = GX0 + 8; gx <= GX1 - 7; gx += 13) for (let gz = GZ0 + 5; gz <= GZ1 - 8; gz += 10) {
+  for (let gx = GX0 + 8; gx <= GX1 - 7; gx += 11) for (let gz = GZ0 + 5; gz <= GZ1 - 8; gz += 10) {
     if (!free(gx, gz, 5) || inPool(gx, gz, 6)) continue;
     const w = 8 + rnd() * 3, d = 5 + rnd() * 1.5;
     planters.push({ x: gx, y: .5, z: gz, sx: w, sy: 1, sz: d });
@@ -316,9 +317,9 @@
   const fenceM = new THREE.MeshStandardMaterial({ color: 0xcfe3ee, transparent: true, opacity: .22, roughness: .1 });
   const fence = add(siteG, new THREE.BoxGeometry(10.4, 3.5, 20.4), fenceM, PAD[0], 1.75, PAD[1]); fence.userData.am = 'padel';
   [[-5.2, -10.2], [5.2, -10.2], [-5.2, 10.2], [5.2, 10.2], [-5.2, 0], [5.2, 0]].forEach(p => add(siteG, new THREE.BoxGeometry(.18, 3.6, .18), S(0x222222), PAD[0] + p[0], 1.8, PAD[1] + p[1]));
-  for (let i = 0; i < 8; i++) { const bx = GX0 + 14 + i * 16; if (free(bx, 27, 1)) add(siteG, new THREE.BoxGeometry(2.4, .45, .6), S(0x9a7552), bx, .5, 27, true); }
-  for (let i = 0; i < 12; i++) { const px = GX0 + 4 + i * 11.5; if (free(px, 31, 1)) palm(px, 31, 8 + rnd() * 3); }
-  for (let i = 0; i < 6; i++) { const z = -10 + i * 8; if (free(-108, z, 1)) tree(-108, z, 1.1, null); }
+  for (let i = 0; i < 8; i++) { const bx = GX0 + 8 + i * 8; if (free(bx, 27, 1)) add(siteG, new THREE.BoxGeometry(2.4, .45, .6), S(0x9a7552), bx, .5, 27, true); }
+  for (let i = 0; i < 12; i++) { const px = GX0 + 3 + i * 6; if (free(px, 31, 1)) palm(px, 31, 8 + rnd() * 3); }
+  
 
   /* ================= streets, villas, park ================= */
   const roadTex = rep(cnv(256, 128, (x, W, H) => { x.fillStyle = '#3d3e40'; x.fillRect(0, 0, W, H); x.fillStyle = '#e8e8e8'; x.fillRect(0, H / 2 - 2, W * .55, 4); }), 30, 1);
@@ -326,7 +327,7 @@
   const roadAt = (x, z, len, wd, alongZ, off) => { const r = add(siteG, new THREE.PlaneGeometry(len, wd), roadM(len, off), x, .08, z); r.rotation.x = -Math.PI / 2; if (alongZ) r.rotation.z = Math.PI / 2; r.receiveShadow = true; return r; };
   // the front street (left in the render) and the right-hand boulevard meet at tower D
   const road = roadAt(-60, 52, 800, 24, false, 0), road2 = roadAt(78, -60, 800, 24, true, 1);
-  roadAt(-117, -58, 366, 14, false, 1); roadAt(-124, 0, 600, 16, true, 2);
+  roadAt(-117, -70, 366, 14, false, 1); roadAt(-92, 0, 600, 16, true, 2);
   const kerb = S(0xd8cfbf), medM = S(0x5a8638);
   [[-168, 38, 464, 4], [-168, 66, 464, 4], [246, 38, 312, 4], [246, 66, 312, 4]].forEach(([x, z, l, w]) => add(siteG, new THREE.BoxGeometry(l, .25, w), kerb, x, .15, z));
   [[61.5, -180, 9, 440], [94, -180, 4, 440], [61.5, 233, 9, 334], [94, 233, 4, 334]].forEach(([x, z, w, l]) => add(siteG, new THREE.BoxGeometry(w, .25, l), kerb, x, .15, z));
@@ -341,7 +342,7 @@
   const villaTex = cnv(128, 64, (x, W, H) => { x.fillStyle = '#e8dfce'; x.fillRect(0, 0, W, H); x.fillStyle = '#4a4744'; [[12, 10], [52, 10], [92, 10], [12, 38], [92, 38]].forEach(([a, b]) => x.fillRect(a, b, 22, 16)); x.fillStyle = '#7a5a40'; x.fillRect(56, 36, 16, 28); x.fillStyle = 'rgba(0,0,0,.15)'; x.fillRect(0, 30, W, 3); });
   const vSide = new THREE.MeshStandardMaterial({ map: villaTex, roughness: .85 }), vRoof = S(0xd9cfbd, .9), villas = [], vtops = [];
   const villaArea = (x0, x1, z0, z1) => { for (let x = x0; x <= x1; x += 19) for (let z = z0; z <= z1; z += 17) { if (rnd() < .1) continue; villas.push({ x, y: 3.6, z, sx: 13, sy: 7.2, sz: 11 }); vtops.push({ x: x + 3, y: 8.4, z: z - 2, sx: 5, sy: 2.4, sz: 5 }); if (rnd() < .5) tree(x - 8, z + 6, .9, null); } };
-  villaArea(104, 260, -200, 30); villaArea(104, 260, 76, 190); villaArea(-300, 52, -240, -72); villaArea(-300, -140, -50, 30);
+  villaArea(104, 260, -200, 30); villaArea(104, 260, 76, 190); villaArea(-300, 52, -250, -84); villaArea(-300, -110, -60, 30);
   batch(new THREE.BoxGeometry(1, 1, 1), [vSide, vSide, vRoof, vRoof, vSide, vSide], villas, false, true);
   batch(new THREE.BoxGeometry(1, 1, 1), [vSide, vSide, vRoof, vRoof, vSide, vSide], vtops, false, true);
   // the park across the front street
@@ -363,7 +364,7 @@
   hl.visible = false; siteG.add(hl);
 
   /* ================= camera ================= */
-  const cv = { tx: -24, ty: 26, tz: 0, az: .62, po: 1.12, di: 260 };
+  const cv = { tx: -9, ty: 26, tz: -2, az: .62, po: 1.12, di: 260 };
   let goal = null, lim = [60, 800];
   const fly = g => { goal = Object.assign({}, cv, g); };
   const upright = () => Math.round(cv.az / TAU) * TAU;
@@ -455,7 +456,7 @@
       ['garden', 'padel', 'shops', 'entrance', 'roof'].map(k => '<button type="button" data-am="' + k + '">' + AM[k].t.split(' (')[0] + '</button>').join('') + '</div>';
     panel.querySelectorAll('[data-t]').forEach(b => b.onclick = () => goTower(b.dataset.t));
     panel.querySelectorAll('[data-am]').forEach(b => b.onclick = () => goAm(b.dataset.am));
-    fly({ tx: -24, ty: 26, tz: 0, po: 1.12, az: near(.62), di: box.clientWidth < 560 ? 430 : 260 });
+    fly({ tx: -9, ty: 26, tz: -2, po: 1.12, az: near(.62), di: box.clientWidth < 560 ? 380 : 250 });
     setCrumb();
   }
 
