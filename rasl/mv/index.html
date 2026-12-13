@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>میرڤانۆس تاوەرز — پرۆژەی سێ ڕەهەندی</title>
+<meta name="claude:search" content="Interactive 3D explorer for the Mirvanos Towers residential project in Sulaymaniyah: tap a tower, pick a floor and an apartment to see its area, rooms, floor plan, price and payment plan. Includes the site master plan, a location map, a promo video and every catalogue page, in Kurdish Sorani with the brochure's maroon and gold colours. A real-estate brochure page and 3D site model.">
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&family=Josefin+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7efe4,#1c070d);--card:light-dark(#fffaf3,#2a0c15);--ink:light-dark(#2a0a12,#f6ead8);--mute:light-dark(#6e5059,#c9aeb3);--line:light-dark(#e7d5bd,#47202b);--mar:#5c1828;--deep:#3a0d18;--gold:#d4aa6e;--cream:#f6ead8;--acc:light-dark(#8e2b3f,#e7bf82)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Vazirmatn,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0}h2{font-size:clamp(26px,4vw,38px);font-weight:800}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+bdi,.n{unicode-bidi:isolate;direction:ltr;display:inline-block}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+section{padding:44px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+table{border-collapse:collapse;width:100%}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}th{font-weight:600;color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:13px}}
+.rst{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 8px;font-size:13px}
+.rbadge{display:inline-block;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 22%,transparent);border:1px solid var(--c);color:var(--ink);font-weight:600;font-size:12px}
+.rbook{display:block;width:100%;margin:10px 0 4px;padding:12px;border:0;border-radius:12px;background:var(--gold);color:#3a0d18;font-weight:800;font-size:15px}
+.rbook[disabled]{opacity:.55}
+</style>
+</head>
+<body>
+
+<style>
+.rev{background:var(--gold);color:#3a0d18;text-align:center;font-weight:800;padding:9px 12px;font-size:15px}
+.top{background:var(--mar);color:var(--cream)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding-block:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;margin-inline-end:auto}
+.brand b{font:300 26px/1 'Josefin Sans',sans-serif;letter-spacing:.06em;color:var(--gold);direction:ltr}
+.brand small{display:block;font:400 11px/1 'Josefin Sans';letter-spacing:.35em;color:var(--gold);direction:ltr;margin-top:4px}
+.brand span{font-size:14px;opacity:.85}@media(max-width:640px){.brand span{display:none}}
+.nav{display:flex;gap:6px}
+.nav a{color:var(--cream);text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid #ffffff2a;font-size:14px;white-space:nowrap}
+.nav a:hover{background:#ffffff18}
+</style>
+<div class="rev">ڕەشنووس بۆ پێداچوونەوە — دوای ئۆکەی بڵاو دەکرێتەوە</div>
+<header class="top">
+ <div class="wrap">
+  <div class="brand">
+   <svg width="34" height="44" viewBox="0 0 34 44" aria-hidden="true"><g fill="none" stroke="#d4aa6e" stroke-width="1.6"><rect x="2" y="12" width="10" height="31"/><rect x="11" y="2" width="11" height="41"/><rect x="21" y="8" width="10" height="35"/></g></svg>
+   <div><b>MIRVANOS</b><small>TOWERS</small></div>
+   <span>سلێمانی · شەقامی هەواری شار</span>
+  </div>
+  <nav class="nav scroll">
+   <a href="#x3d">سێ ڕەهەندی</a><a href="#prices">نرخەکان</a><a href="#loc">شوێن</a><a href="#video">ڤیدیۆ</a><a href="#cat">کاتالۆگ</a><a href="#contact">پەیوەندی</a>
+  </nav>
+ </div>
+</header>
+
+<style>
+#x3d{padding:0;background:var(--deep);color:var(--cream)}
+.ex{display:grid;grid-template-columns:minmax(0,1fr);max-width:1600px;margin:0 auto}
+@media(min-width:980px){.ex{grid-template-columns:400px minmax(0,1fr);height:min(86vh,860px)}}
+.stage{position:relative;height:62vh;min-height:380px;background:#cfe0ea;overflow:hidden;touch-action:none}
+@media(min-width:980px){.stage{height:auto;order:2}}
+#cv{display:block;width:100%;height:100%}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;left:0;top:0;transform:translate(-50%,-100%);white-space:nowrap;font-size:12px;font-weight:600;padding:2px 7px;border-radius:6px;background:#3a0d18e0;color:#f6ead8;pointer-events:auto;cursor:pointer;direction:ltr}
+.lb.am{background:#ffffffd9;color:#3a0d18;font-weight:400;pointer-events:none;direction:rtl}
+.lb.cell{background:none;color:#fff;text-shadow:0 1px 3px #000;font-size:11px;pointer-events:none}
+.lb.on{background:var(--gold);color:#3a0d18}
+.lb.dim{opacity:.35}
+.hud{position:absolute;top:10px;inset-inline-start:10px;display:flex;gap:6px;flex-wrap:wrap}
+.hud button{min-height:44px;padding:0 12px;border-radius:10px;border:0;background:#3a0d18d9;color:#f6ead8;font-size:14px}
+.hud button[aria-pressed=true]{background:var(--gold);color:#3a0d18}
+.cmp{position:absolute;bottom:12px;inset-inline-end:12px;width:46px;height:46px;border-radius:50%;background:#ffffffd0;display:grid;place-items:center}
+.cap3{position:absolute;bottom:10px;inset-inline-start:12px;margin:0;font-size:12px;color:#3a0d18;background:#ffffffc0;padding:2px 8px;border-radius:6px}
+.ld{position:absolute;inset:0;display:grid;place-items:center;background:#cfe0ea;color:#3a0d18;font-weight:600;text-align:center;padding:20px}
+.pn{background:var(--deep);color:var(--cream);padding:16px;overflow:auto}
+@media(min-width:980px){.pn{order:1;border-inline-start:1px solid #ffffff14}}
+.crumb{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px;font-size:14px}
+.crumb button{background:none;border:0;color:var(--gold);padding:6px 4px;min-height:36px}
+.crumb span{opacity:.5;align-self:center}
+.pn h3{font-size:28px;font-weight:800;color:#fff}
+.pn .sub{color:#e0c9cd;font-size:14px;margin:4px 0 14px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.kv div{background:#ffffff0d;border-radius:10px;padding:9px 11px}
+.kv small{display:block;color:#d6bfc3;font-size:12px}.kv b{font-size:18px}
+.big{font-size:34px;font-weight:800;color:var(--gold)}
+.pbtn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;background:#ffffff0d;border:1px solid #ffffff14;color:var(--cream);border-radius:10px;padding:8px 12px;margin-bottom:6px;text-align:start}
+.pbtn:hover{background:#ffffff1c}.pbtn b{color:var(--gold)}
+.chipsT{display:flex;gap:6px;padding:10px 12px;background:var(--mar);margin:-16px -16px 12px}
+.chipsT button{flex:none;min-width:58px;min-height:44px;border-radius:10px;border:1px solid #ffffff30;background:transparent;color:var(--cream);font-weight:600;direction:ltr}
+.chipsT button.on{background:var(--gold);color:#3a0d18;border-color:var(--gold)}
+.flr{display:flex;align-items:center;gap:8px;margin:12px 0}
+.flr button{width:44px;height:44px;border-radius:10px;border:0;background:var(--gold);color:#3a0d18;font-size:22px;font-weight:800}
+.flr input{flex:1;accent-color:var(--gold);height:44px}
+.flr output{min-width:84px;text-align:center;font-weight:800}
+.fp{width:100%;height:auto;display:block;margin:6px 0 4px}
+.fp text{font:600 11px Vazirmatn,sans-serif;pointer-events:none}
+.fp .u{cursor:pointer}
+.vw{display:flex;justify-content:space-between;font-size:12px;color:#d6bfc3}
+.pay{margin:12px 0}
+.pay .bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:8px 0}
+.pay .bar i{display:block}
+.pay p{display:flex;justify-content:space-between;margin:4px 0;font-size:15px}
+.rooms td{padding:6px 4px;border-color:#ffffff14;font-size:14px}.rooms td:last-child{text-align:end}
+.tilt{perspective:900px;margin:14px 0 6px;cursor:grab;touch-action:pan-y}
+.tilt img{width:100%;border-radius:10px;display:block;transform:rotateX(18deg);transition:transform .25s;box-shadow:0 18px 30px #0007}
+.note{font-size:13px;color:#d6bfc3;margin:8px 0}
+.callb{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:10px;background:var(--gold);color:#3a0d18;font-weight:800;text-decoration:none;margin-top:10px}
+.pn a{color:var(--gold)}
+</style>
+<section id="x3d" aria-label="مۆدێلی سێ ڕەهەندی">
+ <div class="ex">
+  <div class="stage" id="stage">
+   <canvas id="cv" aria-label="مۆدێلی سێ ڕەهەندی پرۆژەکە"></canvas>
+   <div id="labels"></div>
+   <div class="hud">
+    <button id="bHome" type="button">⌂ هەموو پرۆژە</button>
+    <button id="bNight" type="button" aria-pressed="false">شەو</button>
+    <button id="bSpin" type="button" aria-pressed="true">خولانەوەی 360°</button>
+   </div>
+   <div class="cmp" aria-label="باکوور"><svg id="cmpA" width="30" height="30" viewBox="0 0 30 30"><path d="M15 2 L21 17 L15 14 L9 17 Z" fill="#8e2b3f"/><path d="M15 28 L21 13 L15 16 L9 13 Z" fill="#bbb" opacity=".6"/><text x="15" y="12" text-anchor="middle" font-size="7" fill="#fff" font-family="sans-serif">N</text></svg></div>
+   <p class="cap3">مۆدێلی ڕوونکەرەوەیە، نەخشەی ئەندازیاری نییە</p>
+   <div class="ld" id="ld">مۆدێلی سێ ڕەهەندی بار دەکرێت…</div>
+  </div>
+  <aside class="pn" id="pn">
+   <div class="chipsT scroll" id="tchips" aria-label="تاوەرەکان"></div>
+   <nav class="crumb" id="crumb"></nav>
+   <div id="pbody"><h3>میرڤانۆس تاوەرز</h3><p class="sub">دەست لە تاوەرێک بدە بۆ بینینی نهۆم و شوقەکانی.</p></div>
+  </aside>
+ </div>
+</section>
+
+<style>
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:22px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.facts b{display:block;font-size:28px;font-weight:800;color:var(--acc)}
+.facts small{color:var(--mute);font-size:14px}
+.lead{max-width:70ch;color:var(--mute);margin:10px 0 0}
+</style>
+<section id="facts">
+ <div class="wrap">
+  <h2>14 تاوەر بەرامبەر پارکی هەواری شار</h2>
+  <p class="lead">پرۆژەیەکی نیشتەجێبوونی گەورەیە لە سلێمانی، لە شەقامی هەواری شار و بەرامبەر پارکی هەواری شار. دەریاچە و باخچەی ناوەڕاست، قوتابخانە، باخچەی ساوایان، مزگەوت و بنکەی تەندروستی لەناو پرۆژەکەدان.</p>
+  <div class="facts" id="factGrid"></div>
+ </div>
+</section>
+
+<style>
+#prices{background:var(--card);border-block:1px solid var(--line)}
+.tw{margin-top:20px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.tw td.p{font-weight:800;color:var(--acc)}
+.tw tr.g td{background:var(--mar);color:var(--cream);font-weight:800}
+.tw tbody tr:not(.g){cursor:pointer}
+.tw tbody tr:not(.g):hover td{background:light-dark(#f3e6d4,#3a1520)}
+.paynote{background:var(--mar);color:var(--cream);border-radius:14px;padding:16px 18px;margin-top:16px}
+.paynote b{color:var(--gold)}
+</style>
+<section id="prices">
+ <div class="wrap">
+  <h2>نرخ و پلانی پارەدان</h2>
+  <p class="lead">هەموو جۆرەکان: پێشەکی، پاشان مانگانە <bdi>$500</bdi>، و <bdi>$10,000</bdi> لە کاتی وەرگرتنی کلیل. دەست لە هەر ڕیزێک بدە بۆ بینینی لە مۆدێلەکەدا.</p>
+  <div class="tw scroll"><table id="ptab"><thead><tr><th>تاوەر</th><th>جۆر</th><th>ڕووبەر</th><th>نرخی گشتی</th><th>پێشەکی</th><th>کاتی کلیل</th><th>مانگانە</th><th>ماوە دوای پێشەکی و کلیل</th><th>ژمارەی مانگ</th><th>نرخی مەتر</th></tr></thead><tbody></tbody></table></div>
+  <div class="paynote">پلانی پارەدان بە وشە: <b>پێشەکی</b> لە کاتی گرێبەست دەدرێت (لە <bdi>$15,000</bdi> تا <bdi>$45,000</bdi> بەپێی جۆر)، <b>قیستی مانگانە <bdi>$500</bdi></b>، و <b><bdi>$10,000</bdi></b> لە کاتی وەرگرتنی کلیل. ژمارەی مانگەکان لێرە حیساب کراوە: (نرخ − پێشەکی − کلیل) ÷ 500.</div>
+  <h3 style="margin-top:30px;font-size:22px">شوقە لە هەر نهۆمێکدا</h3>
+  <div class="tw scroll"><table id="ftab"><thead><tr><th>تاوەر</th><th>شوقە لە نهۆمێکدا</th><th>جۆرەکان</th><th>دیمەنەکان</th></tr></thead><tbody></tbody></table></div>
+  <p class="note" style="color:var(--mute)">ژمارەی نهۆمەکان لە کاتالۆگدا نەنووسراوە، بۆیە کۆی گشتی شوقەکان لێرە نییە.</p>
+ </div>
+</section>
+
+<style>
+.loc{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.loc{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}}
+.locmap{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.locmap svg{width:100%;height:auto;display:block}
+.locmap text{font-family:Vazirmatn,sans-serif}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:12px;background:var(--mar);color:var(--cream);text-decoration:none;font-weight:600}
+.btn.alt{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.mp img{width:100%;border-radius:14px;display:block;border:1px solid var(--line)}
+.addr{font-size:20px;font-weight:600;margin:12px 0 4px}
+</style>
+<section id="loc">
+ <div class="wrap">
+  <h2>شوێنی پرۆژەکە</h2>
+  <div class="loc" style="margin-top:20px">
+   <div>
+    <p class="addr">سلێمانی، شەقامی هەواری شار، بەرامبەر پارکی هەواری شار</p>
+    <p class="lead" style="margin:0">پرۆژەکە لای ڕۆژاوای شەقامە گەورەکەیە و پارکی هەواری شار لای ڕۆژهەڵاتییەتی (بەپێی نەخشەی گشتی). پارکەکە نزیکەی 6–7 کیلۆمەتر باکووری ناوەندی شارە (هێڵی ڕاست، نزیکەیی).</p>
+    <div class="locmap" style="margin-top:14px">
+     <svg viewBox="0 0 400 300" role="img" aria-label="نەخشەی ڕوونکەرەوەی شوێن">
+      <rect width="400" height="300" fill="#efe6d6"/>
+      <path d="M262 0 L292 300" stroke="#9a9086" stroke-width="16"/>
+      <path d="M262 0 L292 300" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 6"/>
+      <path d="M300 10 C360 0 395 40 392 120 C390 190 340 210 312 190 C300 140 296 60 300 10Z" fill="#8fbf7a"/>
+      <text x="350" y="105" text-anchor="middle" font-size="13" fill="#1f4d1a" font-weight="600">پارکی</text>
+      <text x="350" y="122" text-anchor="middle" font-size="13" fill="#1f4d1a" font-weight="600">هەواری شار</text>
+      <rect x="178" y="58" width="74" height="54" rx="6" fill="#5c1828"/>
+      <text x="215" y="82" text-anchor="middle" font-size="12" fill="#f6ead8" font-weight="800">میرڤانۆس</text>
+      <text x="215" y="99" text-anchor="middle" font-size="11" fill="#d4aa6e">تاوەرز</text>
+      <path d="M200 270 C210 220 240 180 268 140" stroke="#b9a68c" stroke-width="5" fill="none" stroke-dasharray="2 6" stroke-linecap="round"/>
+      <circle cx="198" cy="272" r="10" fill="#d4aa6e"/>
+      <text x="198" y="296" text-anchor="middle" font-size="12" fill="#3a0d18">ناوەندی سلێمانی</text>
+      <text x="168" y="200" font-size="12" fill="#5c1828" font-weight="600">≈ 6–7 کم</text>
+      <text x="275" y="250" font-size="11" fill="#555" transform="rotate(84 275 250)">شەقامی هەواری شار</text>
+      <g transform="translate(36 40)"><path d="M0 -18 L7 6 L0 2 L-7 6Z" fill="#5c1828"/><text y="20" text-anchor="middle" font-size="11" fill="#5c1828">باکوور</text></g>
+     </svg>
+     <p class="note" style="color:var(--mute);margin:6px 4px 0">نەخشەی ڕوونکەرەوەیە و پێوانەی ورد نییە.</p>
+    </div>
+    <div class="btns">
+     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=35.6172512,45.4366593">پارکی هەواری شار لە Google Maps</a>
+     <a class="btn alt" href="https://www.google.com/maps/search/?api=1&query=Hawari+Shar+Sulaymaniyah">گەڕان بە ناوی شەقام</a>
+    </div>
+   </div>
+   <figure class="mp" style="margin:0">
+    <img src="p/p-30.jpg" alt="نەخشەی گشتی پرۆژە: تاوەرەکانی A و B و C و D، دەریاچە، قوتابخانە، مزگەوت و پارکی هەواری شار" loading="lazy">
+    <figcaption class="note" style="color:var(--mute)">نەخشەی گشتی لە کاتالۆگەوە. پارکی هەواری شار لای ڕاستە، ئەولای شەقامە گەورەکە.</figcaption>
+   </figure>
+  </div>
+ </div>
+</section>
+
+<style>
+#video{background:var(--mar);color:var(--cream)}
+#video video{width:100%;max-width:960px;display:block;margin:20px auto 0;border-radius:14px;background:#000;aspect-ratio:16/9}
+.am{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.am span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
+</style>
+<section id="video">
+ <div class="wrap">
+  <h2>ڤیدیۆی ناساندن</h2>
+  <p class="lead" style="color:#e9d3d7">نزیکەی یەک خولەک و نیو: زانیاری سەرەکی، نرخەکان، نەخشەی گشتی و هەموو لاپەڕەکانی کاتالۆگ.</p>
+  <video controls preload="none" poster="poster.jpg" src="promo.mp4" playsinline onerror="this.removeAttribute('src');this.load()"></video>
+ </div>
+</section>
+
+<section id="amen">
+ <div class="wrap">
+  <h2>خزمەتگوزارییەکانی ناو پرۆژە</h2>
+  <p class="lead">بەپێی نەخشەی گشتی کاتالۆگ.</p>
+  <div class="am" id="amList"></div>
+ </div>
+</section>
+
+<style>
+#cat{background:var(--card);border-top:1px solid var(--line)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:20px}
+.gal button{background:none;border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden;text-align:start;color:var(--ink)}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;display:block;background:#eee}
+.gal span{display:block;padding:8px 10px;font-size:14px}
+.lbx{position:fixed;inset:0;background:#000e;z-index:50;display:none;flex-direction:column}
+.lbx.on{display:flex}
+.lbx .bar{display:flex;gap:8px;padding:10px;justify-content:space-between;color:#fff;align-items:center}
+.lbx .bar button{min-height:44px;min-width:44px;border:0;border-radius:10px;background:#ffffff22;color:#fff;padding:0 14px}
+.lbx .im{flex:1;overflow:auto;display:flex;align-items:flex-start;justify-content:center}
+.lbx img{max-width:100%;height:auto}
+.lbx.z img{max-width:none;width:220%}
+</style>
+<section id="cat">
+ <div class="wrap">
+  <h2>هەموو لاپەڕەکانی کاتالۆگ</h2>
+  <div class="gal" id="gal"></div>
+ </div>
+ <div class="lbx" id="lbx" role="dialog" aria-label="لاپەڕەی کاتالۆگ">
+  <div class="bar"><button id="lbClose" type="button">داخستن ✕</button><span id="lbCap"></span><span><button id="lbPrev" type="button">›</button> <button id="lbZoom" type="button">زووم</button> <button id="lbNext" type="button">‹</button></span></div>
+  <div class="im"><img id="lbImg" alt=""></div>
+ </div>
+</section>
+
+<style>
+#contact{background:var(--deep);color:var(--cream)}
+.ph{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:20px}
+.ph a{display:block;background:#ffffff0d;border:1px solid #ffffff1c;border-radius:14px;padding:16px;color:var(--cream);text-decoration:none}
+.ph b{display:block;font-size:26px;direction:ltr;text-align:right;color:var(--gold)}
+.foot{font-size:13px;color:#cfb6bb;margin-top:28px;max-width:80ch}
+</style>
+<section id="contact">
+ <div class="wrap">
+  <h2>پەیوەندی</h2>
+  <div class="ph">
+   <a href="tel:07705345000"><small>ژمارەی سەرەکی</small><b>0770 534 5000</b></a>
+   <a href="tel:07705395000"><small>ژمارەی تر</small><b>0770 539 5000</b></a>
+   <a href="tel:07703349000"><small>ژمارەی تر (لاپەڕەی نرخی A1)</small><b>0770 334 9000</b></a>
+  </div>
+  <p class="addr">سلێمانی، شەقامی هەواری شار، بەرامبەر پارکی هەواری شار</p>
+  <p class="foot">تێبینی: مۆدێلی سێ ڕەهەندی ڕوونکەرەوەیە و لە نەخشەی گشتی و وێنەکانی کاتالۆگەوە دروست کراوە. ژمارەی نهۆمەکان لە کاتالۆگدا نییە؛ لە مۆدێلەکەدا بە نزیکەیی لە وێنەکانەوە دانراوە (A: 24، B و C و D: 19). کاتالۆگ نرخ و نەخشەی تاوەرەکانی D03 و D04 تێدا نییە. لە هەندێک جۆردا ڕووبەری لیستی نرخ و ڕووبەری نەخشە کەمێک جیاوازن (وەک 162 و 160)؛ هەردووکیان لە وردەکاری شوقەکەدا نووسراون. نرخەکان لە کاتالۆگەوەن و دەکرێت بگۆڕێن.</p>
+ </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+// ---------- data from the catalogue ----------
+const KEY = 10000, MON = 500;
+const RN = {LD:'دانیشتن و نانخواردن',L:'ژووری دانیشتن',D:'نانخواردن',K:'مەتبەخ',HK:'مەتبەخی گەرم',M:'ژووری نووستنی ماستەر',B:'ژووری نووستن',T:'ژووری نووستنی دووانی',S:'ژووری نووستنی تاک',G:'ژووری میوان',MD:'ژووری خزمەتگوزار',BA:'گەرماو',WC:'تەوالێت',LA:'لاوندری',ST:'کۆگا',SL:'کۆگا و لاوندری',DR:'ژووری جلگۆڕین',C:'ڕاڕەو',E:'مەدخەل',BL:'بالکۆن'};
+const R91 = 'LD 4.00×6.00;K 3.60×2.05;B 3.40×3.80;ST 2.00×3.20;BA 2.00×2.00;C 1.20;E 1.60;BL 4.00×1.20';
+const TY = {
+ 'A1-142':{a:142,pa:142,br:2,p:109000,d:25000,pg:3,r:'LD 4.00×7.50;M 3.90×3.40;B 3.60;K 2.65×3.05;BA 1.60×2.90;BA 1.60×2.90;LA 1.75×1.00;C 1.20;E 1.80;BL 9.40×1.50'},
+ 'A1-160':{a:162,pa:160,br:2,x:'ژووری خزمەتگوزار',p:120000,d:30000,pg:4,r:'LD 4.25×8.00;M 3.60×5.00;B 3.10×4.00;K 4.25×2.60;MD 3.00×2.40;BA 1.60×3.15;BA 1.60×2.70;LA 1.15;C 1.25×9.15;E 1.60;BL 7.70×1.90;BL 1.70×2.25'},
+ 'A1-199':{a:198,pa:199,br:3,p:145000,d:40000,pg:5,r:'LD 5.10×8.00;M 4.20×3.85;B 4.20×3.40;B 3.20×3.40;K 3.35×3.25;SL 2.30×1.80;BA 2.55×1.60;BA 2.55×1.60;C 1.30×3.75;E 1.60×3.80;BL 5.10×1.90'},
+ 'A-150':{a:150,pa:150,br:2,p:118000,d:35000,pg:9,r:'LD 5.50×8.20;M 3.80×5.60;T 4.20×3.00;K 2.70×3.80;BA 2.40×1.70;BA 1.90×3.10;LA 2.30×1.00;C 1.30;E 1.60×1.50;BL 4.00×1.80;BL 1.90×1.80'},
+ 'A-161':{a:162,pa:161,br:2,x:'ژووری جلگۆڕین، مەتبەخی گەرم',p:120000,d:40000,pg:8,r:'L 4.15×4.40;D;K 4.25×4.60;HK 3.60×1.95;M 3.10×6.20;DR 2.50×2.45;T 3.00×6.00;BA 2.40×1.95;BA 2.00×2.45;WC 1.45;LA 1.40×1.65;C 1.20;E 1.20×2.80;BL 3.00×1.60;BL 4.15×1.80'},
+ 'A-195':{a:195,pa:195,br:3,x:'ژووری میوان',p:140000,d:45000,pg:10,r:'G 4.50;D;L 4.50×4.40;M 4.90×3.20;T 4.90×3.00;S 3.50×3.00;K 4.80×3.05;LA 1.60×1.45;WC 1.40×1.60;BA 2.70×1.50;BA 2.70×1.60;C 1.20;E 2.40×2.00;BL 4.50×1.80;BL 1.60×3.00'},
+ 'A-201':{a:201,pa:201,br:3,x:'ژووری میوان، ژووری خزمەتگوزار',p:150000,d:45000,pg:7,r:'G 4.50;D;L 4.50×4.40;M 4.90×3.20;T 4.90×3.00;S 3.50×3.00;K 4.80×2.95;MD 2.45×1.80;LA 1.60×1.45;WC 1.40×1.60;BA 2.70×1.60;BA 2.70×1.50;C 1.20;E 2.40×2.00;BL 4.50×1.80;BL 1.60×3.00'},
+ 'B-172':{a:172,pa:172,br:3,p:129000,d:25000,pg:12,r:'L 7.60×4.40;D 4.40;K 3.05×2.55;M 3.60×3.45;B 3.60×3.10;B 4.60×3.25;BA 2.20×1.85;BA 2.20×1.85;WC 1.65×1.55;C 1.25×5.00;E 1.60×1.50;BL 7.60×1.40;BL 1.00×3.15'},
+ 'B-130':{a:130,pa:130,br:3,p:99000,d:20000,pg:14,r:'LD 5.10×6.20;K 3.50×2.20;B 4.40×3.15;B 3.45×3.00;B 3.00×3.00;BA 1.65;WC 1.30;C 1.20;E 1.60×1.60;BL 5.10×1.20;BL 1.10'},
+ 'B-105':{a:105,pa:105,br:1,x:'کۆگا',p:75000,d:17500,pg:13,r:'L 4.25×4.95;K 4.25×4.25;D;B 3.50×3.50;ST 2.05×3.05;BA 2.05×1.60;WC 1.30;C 1.30;E 1.60×2.40;BL 7.95×1.30'},
+ 'B-92':{a:92,pa:92,br:1,x:'کۆگا',p:73000,d:15000,pg:15,r:'LD 4.00;K 3.65×2.25;B 3.45×3.60;ST 2.05×2.25;BA 2.03×2.05;C 1.25;E 1.60;BL 7.60×1.20'},
+ 'B-91':{a:91,pa:91,br:1,x:'کۆگا',p:72000,d:15000,pg:23,r:R91,nt:'کاتالۆگ نەخشەی 91 مەتری بۆ B1/B2 تێدا نییە؛ ئەمە نەخشەی 91 مەتری تاوەرەکانی C ە.'},
+ 'B3-196':{t:'Type A',a:196,pa:196,br:3,p:140000,d:30000,pg:17,r:'LD 5.15×9.30;K 2.80;M 4.60×3.20;B 3.30×3.00;B 3.30×3.00;BA 3.00×1.60;BA 2.55×1.55;WC 1.55×1.40;LA 1.30;C 1.30×7.40;E 1.20×1.60;BL 1.20×7.55;BL 1.70'},
+ 'B3-161':{t:'Type B',a:161,pa:161,br:3,p:120000,d:25000,pg:19,r:'LD 5.00×7.00;K 2.50×4.65;M 3.30×3.35;B 3.10;B 4.60×3.10;BA 2.50×1.55;BA 2.50×1.55;LA 1.30;C 1.25;E 1.60;BL 2.00;BL 1.20×6.25'},
+ 'B3-154':{t:'Type C',a:154,pa:154,br:2,x:'ژووری خزمەتگوزار',p:120000,d:25000,pg:18,r:'LD 5.15×6.90;K 3.65×2.55;M 3.45×4.00;B 3.20×4.15;MD 2.00×3.25;BA 2.65×1.75;BA 2.00×1.60;LA 1.80;C 1.30;E 1.60×1.20;BL 1.70;BL 1.70'},
+ 'B3-156':{t:'Type D',a:156,pa:156,br:2,x:'ژووری جلگۆڕین',p:120000,d:25000,pg:20,r:'LD 5.00×7.70;K 2.30×3.60;M 3.00×4.00;DR 3.00×2.00;B 3.10×3.60;BA 1.50;BA 2.30×1.30;WC 1.60;LA 1.50;C 1.30;E 1.30;BL 1.30;BL 1.50'},
+ 'C-140':{a:140,al:'140 / 141',pa:'140 و 141',br:3,p:109000,d:20000,pg:22,r:'LD 5.10×7.00;K 3.30×2.20;B 3.00×3.20;B 3.20×3.00;B 4.20×3.10;BA 1.30×1.80;WC 1.35×2.00;C 1.20;E 1.60;BL 1.40;BL 1.20'},
+ 'C-128':{a:128,pa:128,br:2,x:'ژووری جلگۆڕین',p:99000,d:20000,pg:25,r:'LD 4.30×6.80;K 2.90×2.40;M 3.65×3.20;DR 1.80;B 3.10×3.50;BA 2.60×1.60;BA 2.60×1.60;LA 1.35×1.60;C 1.30;E 1.60;BL 1.20;BL 1.40'},
+ 'C-92':{a:92,pa:92,br:1,x:'کۆگا',p:73000,d:15000,pg:24,r:'LD 4.00×6.20;K 3.60×2.05;B 3.40×3.60;ST 2.00×2.20;BA 2.00×2.00;C 1.20;E 1.60;BL 7.60×1.20'},
+ 'C-91':{a:91,pa:91,br:1,x:'کۆگا',p:72000,d:15000,pg:23,r:R91},
+ 'D-146':{a:146.5,pa:146.5,br:3,p:109000,d:20000,pg:27,r:'LD 5.10×7.00;K 3.35×2.25;B 3.10×3.40;B 3.60×3.20;B 4.20×3.30;BA 1.40×2.05;WC 1.45×1.65;LA 1.10×1.85;C 1.25;E 1.60×1.85;BL 1.40;BL 1.60×1.80'},
+ 'D-129':{a:129,pa:129,br:2,x:'ژووری جلگۆڕین',p:99000,d:20000,pg:29,r:'LD 4.40×6.80;K 2.95×2.45;M 3.70×3.25;DR 2.30×1.80;B 3.15×3.55;BA 2.60×1.65;BA 2.70×1.65;LA 1.40×1.65;C 4.55×1.30;E 1.00;BL 1.20;BL 1.40'},
+ 'D-90':{a:90,pa:90,br:1,x:'کۆگا',p:72000,d:15000,pg:28,r:'LD 4.00×6.00;K 3.70×2.25;B 3.45×3.60;ST 2.10×2.25;BA 2.10×2.05;C 1.20×4.25;E 1.50;BL 1.20'},
+ 'X':{u:1,a:120,br:0}
+};
+const GR = {
+ A1:{n:'A1',tw:['A01'],fl:24,top:['A1-199','A1-160','A1-142','A1-160','A1-199'],bot:['A1-199','A1-160','A1-142','A1-160','A1-199'],bv:'سلێمانی',pg:2,col:'#ecebe7',gl:'#5d7486'},
+ A:{n:'A (A2 · A3)',tw:['A02','A03'],fl:24,top:['A-195','A-150','A-150','A-195'],bot:['A-201','A-161','A-161','A-201'],bv:'پارکی هەواری شار',pg:6,col:'#e9e8e4',gl:'#4f6576',nt:'لاپەڕەی نرخ ناوی «تاوەری A» ی لەسەرە؛ لێرە بۆ A02 و A03 دانراوە.'},
+ B12:{n:'B1 · B2',tw:['B01','B02'],fl:19,top:['B-130','B-91','B-92','B-91','B-130'],bot:['B-172','B-105','B-105','B-172'],bv:'شەقام',pg:11,col:'#cfbaa5',gl:'#79b2aa',nt:'شوێنی شوقەکانی 91 و 92 مەتر لە ڕیزی ناوەڕاستی دیمەنی پرۆژە بە نزیکەیی دانراوە.'},
+ B35:{n:'B3 · B4 · B5',tw:['B03','B04','B05'],fl:19,top:['B3-161','B3-156','B3-161'],bot:['B3-196','B3-154','B3-154','B3-196'],bv:'سلێمانی',pg:16,col:'#cbb6a0',gl:'#79b2aa'},
+ C:{n:'C1 · C2',tw:['C01','C02'],fl:19,top:['C-140','C-128','C-128','C-140'],bot:['C-140','C-91','C-92','C-91','C-140'],bv:'سلێمانی',pg:21,col:'#e4d8c8',gl:'#6c7f8c'},
+ D12:{n:'D1 · D2',tw:['D01','D02'],fl:19,top:['D-146','D-129','D-129','D-146'],bot:['D-146','X','D-90','X','D-146'],bv:'سلێمانی',pg:26,col:'#5a5e66',gl:'#a9bcc7',nt:'دوو شوقەی ڕیزی خوارەوە (لە نەخشەدا بێ پیت) نرخ و نەخشەیان لە کاتالۆگدا نییە.'},
+ D34:{n:'D3 · D4',tw:['D03','D04'],fl:19,none:1,col:'#5a5e66',gl:'#a9bcc7'}
+};
+// tower footprints read off the master plan (image px), long-axis angle, size in metres
+const TW = [
+ ['A01',1222,243,78,42,30],['A02',1272,368,78,36,34],['A03',1293,480,78,36,34],
+ ['B01',945,243,-2,42,26],['B02',1062,238,-2,42,26],
+ ['B03',1150,533,-18.7,42,24],['B04',1043,571,-18.7,42,24],['B05',937,606,-18.7,42,24],
+ ['C01',742,657,-9.5,43,27],['C02',628,676,-9.5,43,27],
+ ['D01',512,684,-1,43,27],['D02',396,686,-1,43,27],['D03',242,676,9.6,43,27],['D04',124,656,9.6,43,27]
+].map(([id,x,y,a,w,d])=>({id,x,y,a,w,d,g:Object.keys(GR).find(k=>GR[k].tw.includes(id))}));
+const AM = [
+ ['P. School','قوتابخانەی سەرەتایی',[[460,200],[722,196],[722,345],[470,345]],10],
+ ['Kindergarten','باخچەی ساوایان',[[725,200],[815,198],[815,300],[725,305]],8],
+ ['Nursery','دایەنگە',[[818,198],[880,196],[880,282],[818,282]],7],
+ ['F. School','قوتابخانە',[[155,500],[330,430],[330,610],[155,565]],10],
+ ['Health Center','بنکەی تەندروستی',[[75,505],[150,480],[150,565],[75,560]],8],
+ ['Kindergarten2','باخچەی ساوایان',[[335,470],[400,480],[400,615],[335,612]],8],
+ ['Nursery2','دایەنگە',[[402,525],[490,540],[490,618],[402,616]],7],
+ ['Mosque','مزگەوت',[[690,470],[760,470],[760,600],[690,600]],9],
+ ['Power Station','وێستگەی کارەبا',[[485,385],[600,392],[600,428],[485,422]],7],
+ ['LPG','وێستگەی غاز',[[428,370],[478,378],[478,402],[428,396]],4],
+ ['WWTP','چارەسەری ئاوی پیس',[[22,490],[72,490],[72,560],[22,560]],4],
+ ['Water Tank','تانکی ئاوی ژێر زەوی',[[520,560],[610,560],[610,595],[520,595]],1.5]
+];
+const AMN = ['دەریاچە و باخچەی ناوەڕاست','قوتابخانەی سەرەتایی','قوتابخانە','دوو باخچەی ساوایان','دوو دایەنگە','مزگەوت','بنکەی تەندروستی','دوکان لە ناو باخچە','ناوچەی دارستان و سەوزایی','وێستگەی کارەبا','وێستگەی غاز (LPG)','چارەسەری ئاوی پیس (WWTP)','تانکی ئاوی ژێر زەوی','شوێنی وەستانی ئۆتۆمبێل لە دەوری تاوەرەکان','نزیک پارکی هەواری شار'];
+const PG = ['بەرگ','نرخی تاوەری A1','A1 · 142 m²','A1 · 160 m²','A1 · 199 m²','نرخی تاوەری A','A · 201 m²','A · 161 m²','A · 150 m²','A · 195 m²','نرخی B1 · B2','B1/B2 · 172 m²','B1/B2 · 105 m²','B1/B2 · 130 m²','B1/B2 · 92 m²','نرخی B3 · B4 · B5','B3–B5 · 196 m²','B3–B5 · 154 m²','B3–B5 · 161 m²','B3–B5 · 156 m²','نرخی C1 · C2','C · 140 و 141 m²','C · 91 m²','C · 92 m²','C · 128 m²','نرخی D1 · D2','D · 146.5 m²','D · 90 m²','D · 129 m²','نەخشەی گشتی'];
+
+// ---------- helpers ----------
+const $ = s=>document.querySelector(s);
+const usd = n=>'<bdi>$'+Math.round(n).toLocaleString('en-US')+'</bdi>';
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brName = b=>b===1?'یەک ژووری نووستن':b===2?'دوو ژووری نووستن':'سێ ژووری نووستن';
+const rooms = t=>(t.r||'').split(';').filter(Boolean).map(s=>{const [c,dm]=s.split(' ');return [c,dm||''];});
+const cnt = (t,c)=>rooms(t).filter(r=>r[0]===c).length;
+const months = t=>(t.p-t.d-KEY)/MON;
+const area = t=>t.al||t.a;
+const BRC = {0:'#8a8a8a',1:'#e7c48a',2:'#c98552',3:'#a3324a'};
+const pad = n=>String(n).padStart(2,'0');
+const IN_RASL = (()=>{try{return window.parent!==window}catch(e){return false}})();
+let STS = {}; // 'A01-05-03' -> 'held' | 'sold' (sent by the Rasl app)
+const rcode = (tw,f,no)=>`${tw}-${pad(f)}-${pad(no)}`;
+const stOf = (tw,f,no)=>STS[rcode(tw,f,no)]||'av';
+const STL = {av:['بەردەستە','#2f9e6a'],held:['گیراوە','#d39b2a'],sold:['فرۆشراوە','#a3324a']};
+addEventListener('message',e=>{if(e.origin!==location.origin)return;const d=e.data||{};if(d.type==='rasl-st'){STS=d.units||{};try{if(st.u)panelUnit();else if(st.tw)panelTower();}catch(_){}}});
+if(IN_RASL)try{parent.postMessage({type:'rasl-ready'},location.origin)}catch(e){}
+const unitsOf = g=>{const G=GR[g];if(G.none)return [];const nb=G.bot.length,nt=G.top.length;
+ return [...G.bot.map((k,i)=>({k,row:'bot',i,no:i+1})),...G.top.map((k,i)=>({k,row:'top',i,no:nb+nt-i}))];};
+
+// ---------- facts, tables, gallery ----------
+{
+ const ts = Object.entries(TY).filter(([k,t])=>!t.u);
+ const ppm = ts.map(([k,t])=>t.p/t.a);
+ const perFloor = Object.values(GR).filter(g=>!g.none).reduce((s,g)=>s+(g.top.length+g.bot.length)*g.tw.length,0);
+ const F = [
+  ['14','تاوەر لە نەخشەی گشتیدا'],
+  ['<bdi>90–201 m²</bdi>','ڕووبەری شوقەکان'],
+  [usd(72000),'کەمترین نرخ'],
+  [usd(150000),'بەرزترین نرخ'],
+  [usd(Math.min(...ppm))+' – '+usd(Math.max(...ppm)),'نرخی هەر مەترێک (حیسابکراو)'],
+  [usd(15000)+' – '+usd(45000),'پێشەکی'],
+  [usd(500),'قیستی مانگانە'],
+  [usd(10000),'کاتی وەرگرتنی کلیل'],
+  ['<bdi>7–10</bdi>','شوقە لە هەر نهۆمێکدا'],
+  [String(perFloor),'شوقە لە یەک نهۆمی هەموو 12 تاوەرە نرخدارەکان'],
+  ['1، 2، 3','ژووری نووستن']
+ ];
+ $('#factGrid').innerHTML = F.map(([b,s])=>`<div><b>${b}</b><small>${s}</small></div>`).join('');
+ let h='';
+ for(const [gk,G] of Object.entries(GR)){ if(G.none) continue;
+  const keys=[...new Set([...G.bot,...G.top])].filter(k=>!TY[k].u).sort((a,b)=>TY[b].a-TY[a].a);
+  h+=`<tr class="g"><td colspan="10">تاوەری ${esc(G.n)} — ${G.tw.join('، ')}</td></tr>`;
+  for(const k of keys){const t=TY[k];
+   h+=`<tr data-g="${gk}" data-k="${k}"><td><bdi>${G.tw.join(' · ')}</bdi></td><td>${t.t?esc(t.t)+' · ':''}${brName(t.br)}</td><td><bdi>${area(t)} m²</bdi></td><td class="p">${usd(t.p)}</td><td>${usd(t.d)}</td><td>${usd(KEY)}</td><td>${usd(MON)}</td><td>${usd(t.p-t.d-KEY)}</td><td>${months(t)}</td><td>${usd(t.p/t.a)}</td></tr>`;}
+ }
+ $('#ptab tbody').innerHTML=h;
+ $('#ftab tbody').innerHTML=Object.values(GR).map(G=>{
+  if(G.none) return `<tr><td><bdi>${G.tw.join(' · ')}</bdi></td><td>—</td><td>لە کاتالۆگدا نییە</td><td>—</td></tr>`;
+  const n=G.top.length+G.bot.length;
+  const sz=[...new Set([...G.top,...G.bot])].filter(k=>!TY[k].u).map(k=>area(TY[k])).sort((a,b)=>parseFloat(a)-parseFloat(b));
+  return `<tr><td><bdi>${G.tw.join(' · ')}</bdi></td><td><b>${n}</b></td><td><bdi>${sz.join(' · ')} m²</bdi></td><td>پرۆژە · ${esc(G.bv)}</td></tr>`;}).join('');
+ $('#amList').innerHTML=AMN.map(a=>`<span>${a}</span>`).join('');
+ $('#gal').innerHTML=PG.map((c,i)=>`<button type="button" data-i="${i}"><img src="p/p-${pad(i+1)}.jpg" alt="${esc(c)}" loading="lazy"><span>${i+1}. ${esc(c)}</span></button>`).join('');
+ let li=0; const lbx=$('#lbx');
+ const show=i=>{li=(i+PG.length)%PG.length;$('#lbImg').src=`p/p-${pad(li+1)}.jpg`;$('#lbImg').alt=PG[li];$('#lbCap').textContent=`${li+1} / ${PG.length} · ${PG[li]}`;};
+ $('#gal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(+b.dataset.i);lbx.classList.add('on');$('#lbClose').focus();});
+ $('#lbClose').onclick=()=>{lbx.classList.remove('on','z');};
+ $('#lbNext').onclick=()=>show(li+1);$('#lbPrev').onclick=()=>show(li-1);
+ $('#lbZoom').onclick=()=>lbx.classList.toggle('z');
+ document.addEventListener('keydown',e=>{if(!lbx.classList.contains('on'))return;if(e.key==='Escape')lbx.classList.remove('on','z');if(e.key==='ArrowLeft')show(li+1);if(e.key==='ArrowRight')show(li-1);});
+}
+
+// ---------- panel ----------
+const st = {tw:null,fl:0,u:null};
+const pb = $('#pbody'), cr = $('#crumb');
+function crumb(){
+ const p=[`<button type="button" data-c="home">پرۆژە</button>`];
+ if(st.tw) p.push(`<span>‹</span><button type="button" data-c="tw">${st.tw.id}</button>`);
+ if(st.tw&&st.fl) p.push(`<span>‹</span><button type="button" data-c="fl">نهۆمی ${st.fl}</button>`);
+ if(st.u) p.push(`<span>‹</span><button type="button" data-c="u">شوقەی ${st.fl}${pad(st.u.no)}</button>`);
+ cr.innerHTML=p.join('');
+}
+cr.addEventListener('click',e=>{const c=e.target.closest('button')?.dataset.c;if(c==='home')goHome();if(c==='tw')pickTower(st.tw.id,0);if(c==='fl')pickTower(st.tw.id,st.fl);});
+function panelHome(){
+ crumb();
+ pb.innerHTML=`<h3>میرڤانۆس تاوەرز</h3><p class="sub">سلێمانی، شەقامی هەواری شار، بەرامبەر پارکی هەواری شار. دەست لە تاوەرێک بدە یان لە خوارەوە هەڵیبژێرە.</p>
+ <div class="kv"><div><small>تاوەر</small><b>14</b></div><div><small>ڕووبەر</small><b><bdi>90–201 m²</bdi></b></div><div><small>لە</small><b>${usd(72000)}</b></div><div><small>مانگانە</small><b>${usd(500)}</b></div></div>
+ ${Object.entries(GR).map(([k,G])=>{const ks=G.none?[]:[...G.top,...G.bot].filter(x=>!TY[x].u);const mn=ks.length?Math.min(...ks.map(x=>TY[x].p)):0;
+  return `<button type="button" class="pbtn" data-t="${G.tw[0]}"><span>تاوەری ${esc(G.n)}<br><small style="opacity:.75"><bdi>${G.tw.join(' · ')}</bdi></small></span><b>${mn?'لە '+usd(mn):'بێ زانیاری'}</b></button>`;}).join('')}
+ <p class="note">بەنجە ڕابکێشە بۆ سووڕاندن، دوو بەنجە بۆ نزیک و دوورکردنەوە.</p>`;
+}
+pb.addEventListener('click',e=>{
+ const b=e.target.closest('[data-t],[data-u],[data-k2],#fM,#fP,#fAll,#fPlan');if(!b)return;
+ if(b.dataset.t) pickTower(b.dataset.t, null);
+ else if(b.dataset.u) pickUnit(+b.dataset.u);
+ else if(b.dataset.k2){const us=unitsOf(st.tw.g);const u=us.find(x=>x.k===b.dataset.k2);if(u){if(!st.fl)st.fl=Math.ceil(GR[st.tw.g].fl/2);pickUnit(u.no);}}
+ else if(b.id==='fM') pickTower(st.tw.id,Math.max(1,(st.fl||1)-1));
+ else if(b.id==='fP') pickTower(st.tw.id,Math.min(GR[st.tw.g].fl,(st.fl||0)+1));
+ else if(b.id==='fAll') pickTower(st.tw.id,0);
+});
+pb.addEventListener('input',e=>{if(e.target.id==='fR'){pickTower(st.tw.id,+e.target.value,true);}});
+
+function floorSVG(g,f,sel){
+ const G=GR[g], W=360, H=170, pd=8, rh=(H-2*pd-22)/2;
+ const row=(ks,y,r)=>{const tot=ks.reduce((s,k)=>s+TY[k].a,0);let x=pd;return ks.map((k,i)=>{const t=TY[k],w=(W-2*pd)*t.a/tot;const u=unitsOf(g).find(q=>q.row===r&&q.i===i);const on=sel&&sel.no===u.no;
+  const s=`<g class="u" data-u="${u.no}" role="button" aria-label="شوقەی ${f}${pad(u.no)}"><rect x="${x+1.5}" y="${y}" width="${w-3}" height="${rh}" rx="4" fill="${on?'#ffd27a':(stOf(st.tw.id,f,u.no)==='sold'?'#5a2430':stOf(st.tw.id,f,u.no)==='held'?'#d39b2a':BRC[t.br])}" stroke="${on?'#fff':'#00000033'}" stroke-width="${on?2:1}"/><text x="${x+w/2}" y="${y+rh/2-3}" text-anchor="middle" fill="${t.br===1||on?'#3a0d18':'#fff'}">${f}${pad(u.no)}</text><text x="${x+w/2}" y="${y+rh/2+12}" text-anchor="middle" fill="${t.br===1||on?'#3a0d18':'#fff'}" style="font-weight:400">${t.u?'؟':area(t)}</text></g>`;x+=w;return s;}).join('');};
+ return `<div class="vw"><span>دیمەنی پرۆژە</span><span>↑</span></div><svg class="fp" viewBox="0 0 ${W} ${H}">${row(G.top,pd,'top')}<rect x="${pd}" y="${pd+rh+4}" width="${W-2*pd}" height="14" rx="3" fill="#ffffff22"/><text x="${W/2}" y="${pd+rh+15}" text-anchor="middle" fill="#e9d3d7" style="font-weight:400">ڕاڕەو و بەشی ناوەڕاست (لیفت و پلیکانە)</text>${row(G.bot,pd+rh+22,'bot')}</svg><div class="vw"><span>دیمەنی ${esc(G.bv)}</span><span>↓</span></div>`;
+}
+function panelTower(){
+ crumb(); const T=st.tw, G=GR[T.g];
+ if(G.none){pb.innerHTML=`<h3><bdi>${T.id}</bdi></h3><p class="sub">تاوەری ${esc(G.n)}</p><p>کاتالۆگ نرخ و نەخشەی نهۆمی ئەم تاوەرەی تێدا نییە. بۆ زانیاری پەیوەندی بکە.</p><a class="callb" href="tel:07705345000">پەیوەندی: <bdi>0770 534 5000</bdi></a>`;return;}
+ const n=G.top.length+G.bot.length, ks=[...new Set([...G.top,...G.bot])].filter(k=>!TY[k].u).sort((a,b)=>TY[a].a-TY[b].a);
+ let sold=0,held=0;for(const k in STS)if(k.startsWith(T.id+'-')){STS[k]==='sold'?sold++:held++}
+ pb.innerHTML=`<h3><bdi>${T.id}</bdi></h3><div class="rst"><span class="rbadge" style="--c:#2f9e6a">بەردەست ${n*G.fl-sold-held}</span><span class="rbadge" style="--c:#d39b2a">گیراو ${held}</span><span class="rbadge" style="--c:#a3324a">فرۆشراو ${sold}</span></div><p class="sub">تاوەری ${esc(G.n)} · ${n} شوقە لە هەر نهۆمێکدا · دیمەنی پرۆژە و ${esc(G.bv)}</p>
+ <div class="flr"><button id="fM" type="button" aria-label="نهۆمی خوارتر">−</button><input id="fR" type="range" min="1" max="${G.fl}" value="${st.fl||Math.ceil(G.fl/2)}" aria-label="هەڵبژاردنی نهۆم"><button id="fP" type="button" aria-label="نهۆمی سەرتر">+</button><output id="fO">${st.fl?'نهۆمی '+st.fl:'نهۆم هەڵبژێرە'}</output></div>
+ ${st.fl?floorSVG(T.g,st.fl,st.u):`<p class="note">نهۆمێک هەڵبژێرە بۆ بینینی ناو نهۆمەکە و شوقەکانی.</p>`}
+ ${st.fl?`<p class="note">دەست لە شوقەیەک بدە (لێرە یان لە مۆدێلەکەدا). <button type="button" id="fAll" style="background:none;border:0;color:var(--gold);padding:4px 0;text-decoration:underline">تاوەری تەواو ببینە</button></p>`:''}
+ <h4 style="margin:14px 0 8px">جۆرەکانی شوقە لەم تاوەرەدا</h4>
+ ${ks.map(k=>{const t=TY[k];return `<button type="button" class="pbtn" data-k2="${k}"><span><bdi>${area(t)} m²</bdi> · ${brName(t.br)}${t.t?' · <bdi>'+t.t+'</bdi>':''}</span><b>${usd(t.p)}</b></button>`;}).join('')}
+ ${G.nt?`<p class="note">${esc(G.nt)}</p>`:''}
+ <p class="note">ژمارەی نهۆم (${G.fl}) لە کاتالۆگدا نییە و بە نزیکەیی لە وێنەکانەوە دانراوە.</p>`;
+}
+function panelUnit(){
+ crumb(); const T=st.tw,G=GR[T.g],u=st.u,t=TY[u.k],code=`${st.fl}${pad(u.no)}`;
+ const view=u.row==='top'?'دیمەنی پرۆژە':'دیمەنی '+G.bv;
+ if(t.u){pb.innerHTML=`<h3>شوقەی <bdi>${code}</bdi></h3><p class="sub"><bdi>${T.id}</bdi> · نهۆمی ${st.fl} · ${esc(view)}</p><p>نرخ و نەخشەی ئەم شوقەیە لە کاتالۆگدا نییە.</p><a class="callb" href="tel:07705345000">پرسیار بکە: <bdi>0770 534 5000</bdi></a>`;return;}
+ const rem=t.p-t.d-KEY, m=months(t), ba=cnt(t,'BA'), wc=cnt(t,'WC'), bl=cnt(t,'BL'), rc=rcode(T.id,st.fl,u.no), ss=stOf(T.id,st.fl,u.no);
+ pb.innerHTML=`<h3>شوقەی <bdi>${code}</bdi></h3><p class="sub"><bdi>${T.id}</bdi> · نهۆمی ${st.fl} · ${esc(view)}${t.t?' · <bdi>'+t.t+'</bdi>':''}</p>
+ <div class="rst"><span class="rbadge" style="--c:${STL[ss][1]}">${STL[ss][0]}</span><span>کۆدی شوقە: <bdi>${rc}</bdi></span></div>
+ <div class="big">${usd(t.p)}</div>
+ ${IN_RASL?`<button type="button" class="rbook" data-rc="${T.id}-${st.fl}-${u.no}" ${ss==='sold'?'disabled':''}>${ss==='sold'?'ئەم شوقەیە فرۆشراوە':'کڕین، گرتن یان پێشنیار · CRM'}</button>`:''}
+ <div class="kv"><div><small>ڕووبەری گشتی</small><b><bdi>${area(t)} m²</bdi></b></div><div><small>نرخی مەتر</small><b>${usd(t.p/t.a)}</b></div>
+ <div><small>ژووری نووستن</small><b>${t.br}</b></div><div><small>گەرماو / تەوالێت</small><b>${ba}${wc?' + '+wc:''}</b></div>
+ <div><small>بالکۆن</small><b>${bl}</b></div><div><small>زیادە</small><b style="font-size:14px">${t.x?esc(t.x):'—'}</b></div></div>
+ ${t.pa!==t.a&&!t.al?`<p class="note">ڕووبەر لە نەخشەدا <bdi>${t.pa} m²</bdi> و لە لیستی نرخدا <bdi>${t.a} m²</bdi> نووسراوە.</p>`:''}
+ <div class="pay"><h4 style="margin:0">پلانی پارەدان</h4>
+  <div class="bar" aria-hidden="true"><i style="width:${t.d/t.p*100}%;background:#d4aa6e"></i><i style="width:${rem/t.p*100}%;background:#a3324a"></i><i style="width:${KEY/t.p*100}%;background:#f6ead8"></i></div>
+  <p><span>پێشەکی</span><b>${usd(t.d)}</b></p>
+  <p><span>مانگانە ${usd(MON)} × ${m} مانگ</span><b>${usd(rem)}</b></p>
+  <p><span>کاتی وەرگرتنی کلیل</span><b>${usd(KEY)}</b></p>
+  <p class="note">ژمارەی مانگ حیساب کراوە: (نرخ − پێشەکی − کلیل) ÷ 500 ≈ ${(m/12).toFixed(1)} ساڵ.</p></div>
+ <h4 style="margin:16px 0 4px">ژوورەکان (مەتر، لە نەخشەوە)</h4>
+ <table class="rooms"><tbody>${rooms(t).map(([c,dm])=>`<tr><td>${RN[c]||c}</td><td><bdi>${dm||'—'}</bdi></td></tr>`).join('')}</tbody></table>
+ <div class="tilt" id="tilt"><img src="p/p-${pad(t.pg)}.jpg" alt="نەخشەی شوقەی ${area(t)} مەتر" loading="lazy"></div>
+ <p class="note">نەخشەکە ڕابکێشە بۆ لاربوونەوە. <a href="p/p-${pad(t.pg)}.jpg">کردنەوەی نەخشە بە گەورەیی</a>${t.nt?'<br>'+esc(t.nt):''}</p>
+ <a class="callb" href="tel:07705345000">پەیوەندی بۆ ئەم شوقەیە: <bdi>0770 534 5000</bdi></a>`;
+ const rb=pb.querySelector('.rbook');if(rb)rb.onclick=()=>{try{parent.postMessage({type:'rasl-unit',code:rb.dataset.rc},location.origin)}catch(e){}};
+ const tl=$('#tilt'),im=tl.querySelector('img');let sx=0,sy=0,dn=false;
+ tl.addEventListener('pointerdown',e=>{dn=true;sx=e.clientX;sy=e.clientY;});
+ const up=()=>{dn=false;im.style.transform='rotateX(18deg)';};tl.addEventListener('pointerup',up);tl.addEventListener('pointerleave',up);
+ tl.addEventListener('pointermove',e=>{if(!dn)return;const dx=(e.clientX-sx)/4,dy=(e.clientY-sy)/4;im.style.transform=`rotateX(${Math.max(-10,Math.min(45,18-dy))}deg) rotateY(${Math.max(-35,Math.min(35,dx))}deg)`;});
+}
+
+// tower chips
+$('#tchips').innerHTML=TW.map(t=>`<button type="button" data-id="${t.id}">${t.id}</button>`).join('');
+$('#tchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickTower(b.dataset.id,null);});
+document.querySelector('#ptab tbody').addEventListener('click',e=>{const r=e.target.closest('tr[data-k]');if(!r)return;const g=r.dataset.g,G=GR[g];const u=unitsOf(g).find(x=>x.k===r.dataset.k);$('#x3d').scrollIntoView();pickTower(G.tw[0],Math.ceil(G.fl/2));if(u)pickUnit(u.no);});
+
+// ---------- 3D ----------
+function noGL(){const l=$('#ld')||document.createElement('div');l.className='ld';l.id='ld';l.textContent='مۆدێلی سێ ڕەهەندی لەم ئامێرەدا بار نەبوو. پەیوەندی ئینتەرنێت بپشکنە و لاپەڕەکە نوێ بکەرەوە؛ زانیاری تاوەر و نهۆم و شوقەکان لە پانێڵەکەدا کار دەکەن.';$('#stage').appendChild(l);
+ window.pickTower=(id,f)=>{const T=TW.find(t=>t.id===id),G=GR[T.g];if(f===null)f=G.none?0:Math.ceil(G.fl/2);st.tw=T;st.fl=f;st.u=null;panelTower();};
+ window.pickUnit=no=>{const u=unitsOf(st.tw.g).find(x=>x.no===no);if(!u)return;if(!st.fl)st.fl=Math.ceil(GR[st.tw.g].fl/2);st.u=u;panelUnit();};
+ window.goHome=()=>{st.tw=null;st.fl=0;st.u=null;panelHome();};
+ panelHome();}
+if(!window.THREE||!THREE.OrbitControls) noGL();
+else try{
+const S=0.45, P=(x,y)=>new THREE.Vector2((x-900)*S,(y-450)*S);
+const stage=$('#stage'), cv=$('#cv'), LB=$('#labels');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+R.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(42,1,2,4000);
+const ctl=new THREE.OrbitControls(cam,cv);
+ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.maxPolarAngle=1.42;ctl.minDistance=30;ctl.maxDistance=1400;ctl.autoRotate=true;ctl.autoRotateSpeed=.55;
+const hemi=new THREE.HemisphereLight(0xffffff,0x8a7f6a,.75);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xfff2dd,.85);sun.position.set(-300,500,250);scene.add(sun);
+const DAY=new THREE.Color('#cfe0ea'), NIGHT=new THREE.Color('#0d1424');
+scene.background=DAY.clone();scene.fog=new THREE.Fog(DAY.clone(),1300,3200);
+
+const lam=(c,o={})=>new THREE.MeshLambertMaterial(Object.assign({color:c},o));
+const flat=(pts,y,mat)=>{const sh=new THREE.Shape(pts.map(p=>new THREE.Vector2(p.x,-p.y)));const m=new THREE.Mesh(new THREE.ShapeGeometry(sh),mat);m.rotation.x=-Math.PI/2;m.position.y=y;scene.add(m);return m;};
+// ground
+const gnd=new THREE.Mesh(new THREE.PlaneGeometry(2600,1800),lam('#ddd5c3'));gnd.rotation.x=-Math.PI/2;scene.add(gnd);
+// roads
+const roadM=lam('#6f6c68'), medM=lam('#7da467');
+function road(pts,w,mat=roadM,y=.06){const v=pts.map(p=>P(...p));for(let i=0;i<v.length-1;i++){const a=v[i],b=v[i+1],l=a.distanceTo(b);const m=new THREE.Mesh(new THREE.PlaneGeometry(l+w*.9,w),mat);m.rotation.x=-Math.PI/2;m.rotation.z=-Math.atan2(b.y-a.y,b.x-a.x);m.position.set((a.x+b.x)/2,y,(a.y+b.y)/2);scene.add(m);}}
+road([[1350,-260],[1600,1160]],78);road([[1350,-260],[1600,1160]],7,medM,.09);
+road([[-200,470],[0,415],[300,300],[520,200],[610,150],[800,148],[1000,140],[1300,138]],18);
+road([[712,382],[760,325],[900,300],[1130,288],[1192,320],[1215,420],[1238,505],[1180,522],[1000,560],[840,600],[790,560],[742,450],[712,382]],12);
+road([[712,382],[440,322],[430,300]],13);
+road([[45,580],[300,596],[600,622],[790,600],[815,575]],12);
+road([[-200,735],[60,728],[400,742],[860,720],[1100,640],[1430,560]],16);
+road([[815,575],[860,718],[640,1000]],14);
+road([[1180,522],[1240,530],[1350,520]],12);
+road([[1110,150],[1180,170],[1230,170]],10);
+[[712,382],[815,575],[860,718],[610,150],[45,580]].forEach(([x,y])=>{const p=P(x,y);const r=new THREE.Mesh(new THREE.CircleGeometry(15,28),roadM);r.rotation.x=-Math.PI/2;r.position.set(p.x,.08,p.y);scene.add(r);const c=new THREE.Mesh(new THREE.CircleGeometry(8,24),medM);c.rotation.x=-Math.PI/2;c.position.set(p.x,.11,p.y);scene.add(c);});
+// greens
+const G1=[[760,340],[1120,300],[1180,330],[1200,480],[1000,540],[840,580],[780,520],[750,420]].map(p=>P(...p));
+const G2=[[250,435],[470,360],[700,420],[700,560],[480,560],[460,520]].map(p=>P(...p));
+const G3=[[1115,190],[1180,178],[1200,290],[1125,282]].map(p=>P(...p));
+const PK1=[[1560,-200],[2100,-200],[2100,420],[1640,470],[1590,380]].map(p=>P(...p));
+const PK2=[[1660,525],[2100,480],[2100,1100],[1740,1100]].map(p=>P(...p));
+const grassM=lam('#9cbf7f'), parkM=lam('#86b16d');
+[G1,G2,G3].forEach(g=>flat(g,.04,grassM));[PK1,PK2].forEach(g=>flat(g,.04,parkM));
+// lake
+const LK=[[835,402],[862,386],[902,396],[940,420],[972,448],[1002,438],[1030,404],[1066,394],[1095,410],[1100,442],[1080,470],[1040,478],[1000,482],[962,486],[936,470],[905,446],[868,436],[840,426]].map(p=>P(...p));
+{const sh=new THREE.Shape();sh.moveTo(LK[0].x,-LK[0].y);sh.splineThru(LK.slice(1).concat([LK[0]]).map(p=>new THREE.Vector2(p.x,-p.y)));
+ const rim=new THREE.Mesh(new THREE.ShapeGeometry(sh),lam('#e6d6b8'));rim.rotation.x=-Math.PI/2;rim.position.y=.12;rim.scale.set(1.06,1.06,1);
+ const c=LK.reduce((a,p)=>a.add(p),new THREE.Vector2()).multiplyScalar(1/LK.length);rim.position.x=-c.x*.06;rim.position.z=-c.y*.06;scene.add(rim);
+ const w=new THREE.Mesh(new THREE.ShapeGeometry(sh),lam('#4aa3d8',{emissive:'#0b3a5c'}));w.rotation.x=-Math.PI/2;w.position.y=.2;scene.add(w);}
+// trees
+const inPoly=(p,poly)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a.y>p.y)!==(b.y>p.y)&&p.x<(b.x-a.x)*(p.y-a.y)/(b.y-a.y)+a.x)c=!c;}return c;};
+{const pts=[];let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const fill=(poly,n,avoid)=>{const xs=poly.map(p=>p.x),ys=poly.map(p=>p.y);let k=0,g=0;while(k<n&&g<n*30){g++;const p=new THREE.Vector2(Math.min(...xs)+rnd()*(Math.max(...xs)-Math.min(...xs)),Math.min(...ys)+rnd()*(Math.max(...ys)-Math.min(...ys)));if(inPoly(p,poly)&&!(avoid&&inPoly(p,avoid))){pts.push(p);k++;}}};
+ const lakeBig=LK.map(p=>p.clone().multiplyScalar(1));fill(G1,120,lakeBig);fill(G2,160);fill(G3,25);fill(PK1,260);fill(PK2,200);
+ const tg=new THREE.ConeGeometry(3.2,9,7);tg.translate(0,6,0);
+ const tm=new THREE.InstancedMesh(tg,lam('#4f7d3e'),pts.length);const o=new THREE.Object3D();
+ pts.forEach((p,i)=>{const s=.7+rnd()*.7;o.position.set(p.x,0,p.y);o.scale.set(s,s,s);o.updateMatrix();tm.setMatrixAt(i,o.matrix);});scene.add(tm);}
+// amenities
+let pick=[]; const labels=[];
+function label(txt,pos,cls,obj){const d=document.createElement('div');d.className='lb '+cls;d.textContent=txt;LB.appendChild(d);const L={d,pos,obj};labels.push(L);return L;}
+AM.forEach(([en,ku,poly,h])=>{const v=poly.map(p=>P(...p));const sh=new THREE.Shape(v.map(p=>new THREE.Vector2(p.x,-p.y)));
+ const g=new THREE.ExtrudeGeometry(sh,{depth:h,bevelEnabled:false});const m=new THREE.Mesh(g,lam(en==='Mosque'?'#efe7d8':'#c2c8d3'));m.rotation.x=-Math.PI/2;scene.add(m);
+ const c=v.reduce((a,p)=>a.add(p),new THREE.Vector2()).multiplyScalar(1/v.length);
+ if(en==='Mosque'){const dm=new THREE.Mesh(new THREE.SphereGeometry(9,20,12,0,Math.PI*2,0,Math.PI/2),lam('#d4aa6e'));dm.position.set(c.x,h,c.y);scene.add(dm);const mn=new THREE.Mesh(new THREE.CylinderGeometry(1.4,1.6,32,10),lam('#efe7d8'));mn.position.set(c.x+12,16,c.y+20);scene.add(mn);}
+ label(ku,new THREE.Vector3(c.x,h+4,c.y),'am');});
+[[947,349],[925,494]].forEach(([x,y])=>{const p=P(x,y);const m=new THREE.Mesh(new THREE.CylinderGeometry(6,6,4,20),lam('#f1e3c8'));m.position.set(p.x,2,p.y);scene.add(m);label('دوکان',new THREE.Vector3(p.x,7,p.y),'am');});
+{const c=LK.reduce((a,p)=>a.add(p),new THREE.Vector2()).multiplyScalar(1/LK.length);label('دەریاچە',new THREE.Vector3(c.x,4,c.y),'am');}
+label('پارکی هەواری شار',new THREE.Vector3(P(1800,250).x,8,P(1800,250).y),'am');
+label('شەقامی هەواری شار',new THREE.Vector3(P(1440,300).x,3,P(1440,300).y),'am');
+
+// window textures per group
+function winCanvas(wall,glass,night){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle=night?'#000':wall;x.fillRect(0,0,256,256);
+ let s=11;const r=()=>(s=(s*48271)%2147483647)/2147483647;
+ for(let f=0;f<8;f++)for(let b=0;b<8;b++){const X=b*32+4,Y=f*32+6;if(night){const on=r()>.45;x.fillStyle=on?`rgba(255,${200+r()*40|0},${120+r()*60|0},${.7+r()*.3})`:'#000';x.fillRect(X,Y,24,19);}else{x.fillStyle=glass;x.fillRect(X,Y,24,19);x.fillStyle='rgba(255,255,255,.55)';x.fillRect(X-2,Y+21,28,3);}}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;}
+const TEX={};Object.entries(GR).forEach(([k,G])=>{TEX[k]={d:winCanvas(G.col,G.gl,false),n:winCanvas(G.col,G.gl,true)};});
+let night=false;
+const allBodyMats=[];
+function bodyMats(g,w,d,floors){const roof=lam('#b9b2a6');const mk=(fw)=>{const a=TEX[g].d.clone(),b=TEX[g].n.clone();a.needsUpdate=b.needsUpdate=true;a.repeat.set(fw/36,floors/8);b.repeat.copy(a.repeat);const m=lam('#ffffff',{map:a,emissiveMap:b,emissive:night?'#ffd9a0':'#000000'});allBodyMats.push(m);return m;};
+ const mx=mk(d),mz=mk(w);return [mx,mx,roof,roof,mz,mz];}
+const FH=3.2, POD=6;
+let cellMeshes=[], cellLabels=[];
+const site=new THREE.Vector2(P(900,430).x,P(900,430).y);
+TW.forEach(T=>{const G=GR[T.g];const p=P(T.x,T.y);T.pos=p;T.H=POD+G.fl*FH;
+ const grp=new THREE.Group();grp.position.set(p.x,0,p.y);grp.rotation.y=-T.a*Math.PI/180;scene.add(grp);T.grp=grp;
+ const ax=new THREE.Vector2(Math.cos(T.a*Math.PI/180),Math.sin(T.a*Math.PI/180));const nrm=new THREE.Vector2(-ax.y,ax.x);
+ // local +Z maps to world (sin(-θ)...) => (-sin a, cos a) == nrm
+ T.ps=nrm.dot(site.clone().sub(p))>0?1:-1; // project-view row sits at local z = ps*...
+ const right=new THREE.Vector2(-T.ps*nrm.y,T.ps*nrm.x);T.xs=right.dot(ax)>=0?1:-1;
+ const pod=new THREE.Mesh(new THREE.BoxGeometry(T.w+4,POD,T.d+4),lam('#8d8378'));pod.position.y=POD/2;grp.add(pod);
+ const crown=new THREE.Mesh(new THREE.BoxGeometry(T.w*.55,4,T.d*.5),lam('#d8d2c8'));crown.position.y=T.H+2;grp.add(crown);T.crown=crown;
+ T.body=null;T.parts=new THREE.Group();grp.add(T.parts);
+ pod.userData.tw=T;crown.userData.tw=T;pick.push(pod,crown);
+ T.lb=label(T.id,new THREE.Vector3(p.x,T.H+10,p.y),'',T);T.lb.d.addEventListener('click',()=>pickTower(T.id,null));
+ build(T,0);});
+// lobby blocks between paired towers
+[['B01','B02'],['B03','B04'],['B04','B05'],['C01','C02'],['D01','D02'],['D03','D04'],['A02','A03']].forEach(([a,b])=>{const A=TW.find(t=>t.id===a),B=TW.find(t=>t.id===b);const m=new THREE.Mesh(new THREE.BoxGeometry(A.pos.distanceTo(B.pos)-A.w+2,POD+2,12),lam('#7b2638'));m.position.set((A.pos.x+B.pos.x)/2,(POD+2)/2,(A.pos.y+B.pos.y)/2);m.rotation.y=-Math.atan2(B.pos.y-A.pos.y,B.pos.x-A.pos.x);scene.add(m);});
+
+function clearParts(T){while(T.parts.children.length){const c=T.parts.children[T.parts.children.length-1];T.parts.remove(c);c.geometry&&c.geometry.dispose();const ms=Array.isArray(c.material)?c.material:[c.material];ms.forEach(m=>{if(!m)return;m.map&&m.map.dispose();m.emissiveMap&&m.emissiveMap.dispose();const i=allBodyMats.indexOf(m);if(i>=0)allBodyMats.splice(i,1);m.dispose();});}pick=pick.filter(m=>m.parent);}
+function build(T,f,selNo){
+ const G=GR[T.g];clearParts(T);cellMeshes=cellMeshes.filter(m=>m.userData.tw!==T);
+ const box=(h,y0,mats)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(T.w,h,T.d),mats);m.position.y=y0+h/2;m.userData.tw=T;T.parts.add(m);pick.push(m);return m;};
+ if(!f||G.none){box(G.fl*FH,POD,bodyMats(T.g,T.w,T.d,G.fl));T.crown.visible=true;return;}
+ if(f>1) box((f-1)*FH,POD,bodyMats(T.g,T.w,T.d,f-1));
+ const y0=POD+(f-1)*FH;
+ const slab=new THREE.Mesh(new THREE.BoxGeometry(T.w,.4,T.d),lam('#efe9df'));slab.position.y=y0+.2;T.parts.add(slab);
+ const cor=3.2, rd=(T.d-cor)/2;
+ const core=new THREE.Mesh(new THREE.BoxGeometry(T.w*.92,.6,cor),lam('#a59d92'));core.position.y=y0+.6;T.parts.add(core);
+ unitsOf(T.g).forEach(u=>{const ks=u.row==='top'?G.top:G.bot;const tot=ks.reduce((s,k)=>s+TY[k].a,0);let off=0;for(let i=0;i<u.i;i++)off+=TY[ks[i]].a;const t=TY[u.k];
+  const w=T.w*t.a/tot, cx=(-T.w/2+T.w*off/tot+w/2)*T.xs, cz=(u.row==='top'?1:-1)*T.ps*(cor/2+rd/2);
+  const on=selNo===u.no;const hh=on?3.4:2.6;
+  const m=new THREE.Mesh(new THREE.BoxGeometry(w-.7,hh,rd-.7),lam(on?'#ffd27a':BRC[t.br],{emissive:on?'#5a3b00':'#000'}));
+  m.position.set(cx,y0+.4+hh/2,cz);m.userData={tw:T,unit:u};T.parts.add(m);cellMeshes.push(m);
+ });
+ const up=G.fl-f;
+ if(up>0){const gm=new THREE.Mesh(new THREE.BoxGeometry(T.w,up*FH,T.d),new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.1,depthWrite:false}));gm.position.y=y0+FH+up*FH/2;T.parts.add(gm);
+  const eg=new THREE.LineSegments(new THREE.EdgesGeometry(gm.geometry),new THREE.LineBasicMaterial({color:'#d4aa6e',transparent:true,opacity:.7}));eg.position.copy(gm.position);T.parts.add(eg);}
+ T.crown.visible=up<=0?true:false;
+}
+function cellLabelsFor(T){cellLabels.forEach(L=>{L.d.remove();labels.splice(labels.indexOf(L),1);});cellLabels=[];
+ if(!st.fl||GR[T.g].none)return;cellMeshes.filter(m=>m.userData.tw===T).forEach(m=>{const wp=new THREE.Vector3();m.getWorldPosition(wp);wp.y+=2.4;const t=TY[m.userData.unit.k];cellLabels.push(label(`${st.fl}${pad(m.userData.unit.no)} · ${t.u?'؟':area(t)}`,wp,'cell'));});}
+
+// camera flight
+let fly=null;
+function flyTo(target,pos,ms=1000){fly={t0:performance.now(),ms,fp:cam.position.clone(),ft:ctl.target.clone(),tp:pos,tt:target};}
+function homeView(){const a=stage.clientWidth/stage.clientHeight;const k=a<1?1.8:1;flyTo(new THREE.Vector3(-40,0,30),new THREE.Vector3(-180*k,330*k,480*k));}
+function towerView(T,f){const y=f?POD+(f-1)*FH:T.H*.5;const k=stage.clientWidth/stage.clientHeight<1?1.5:1;const tp=new THREE.Vector3(T.pos.x,y,T.pos.y);
+ const hd=cam.position.clone().sub(ctl.target);hd.y=0;if(hd.lengthSq()<1)hd.set(0,0,1);hd.normalize();
+ const d=(f?95:T.H*1.3+70)*k, el=f?.95:.42;const cp=tp.clone().add(hd.multiplyScalar(d*Math.cos(el))).add(new THREE.Vector3(0,d*Math.sin(el),0));flyTo(tp,cp,fly?500:1000);}
+
+// selection
+function setChips(){document.querySelectorAll('#tchips button').forEach(b=>b.classList.toggle('on',st.tw&&b.dataset.id===st.tw.id));TW.forEach(T=>{T.lb.d.classList.toggle('on',st.tw===T);T.lb.d.classList.toggle('dim',!!st.tw&&st.tw!==T);});}
+let selEdge=null;
+function edge(T){if(selEdge){selEdge.parent.remove(selEdge);selEdge=null;}if(!T)return;const g=new THREE.BoxGeometry(T.w+5,T.H+4,T.d+5);selEdge=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:'#d4aa6e'}));selEdge.position.y=(T.H+4)/2;T.grp.add(selEdge);}
+function amLabels(on){labels.forEach(L=>{if(L.d.classList.contains('am'))L.d.style.display=on?'':'none';});}
+window.pickTower=function(id,f,fromSlider){const T=TW.find(t=>t.id===id);const G=GR[T.g];
+ if(st.tw&&st.tw!==T)build(st.tw,0);
+ if(f===null) f=G.none?0:(st.tw===T&&st.fl?st.fl:Math.ceil(G.fl/2));
+ st.tw=T;st.fl=f;st.u=null;stopSpin();build(T,f);edge(f?null:T);setChips();amLabels(false);cellLabelsFor(T);
+ if(fromSlider){const fp=pb.querySelector('.fp');if(!fp){panelTower();towerView(T,f);return;}$('#fO').textContent='نهۆمی '+f;if(fp){const tmp=document.createElement('div');tmp.innerHTML=floorSVG(T.g,f,null);fp.parentNode.replaceChild(tmp.querySelector('svg'),fp);}crumb();towerView(T,f);return;}
+ panelTower();towerView(T,f);};
+window.pickUnit=function(no){const T=st.tw;const u=unitsOf(T.g).find(x=>x.no===no);if(!u)return;if(!st.fl)st.fl=Math.ceil(GR[T.g].fl/2);st.u=u;build(T,st.fl,no);cellLabelsFor(T);panelUnit();
+ const m=cellMeshes.find(m=>m.userData.unit&&m.userData.unit.no===no&&m.userData.tw===T);if(m){const wp=new THREE.Vector3();m.getWorldPosition(wp);const off=cam.position.clone().sub(ctl.target).normalize().multiplyScalar(60);flyTo(wp,wp.clone().add(off).add(new THREE.Vector3(0,12,0)),800);}
+ if(innerWidth<980)$('#pn').scrollIntoView({behavior:'smooth',block:'start'});};
+window.goHome=function(){if(st.tw)build(st.tw,0);st.tw=null;st.fl=0;st.u=null;edge(null);setChips();amLabels(true);cellLabelsFor({g:'D34'});panelHome();homeView();};
+
+// spin + night
+const bSpin=$('#bSpin'),bNight=$('#bNight');
+function stopSpin(){ctl.autoRotate=false;bSpin.setAttribute('aria-pressed','false');}
+bSpin.onclick=()=>{ctl.autoRotate=!ctl.autoRotate;bSpin.setAttribute('aria-pressed',String(ctl.autoRotate));};
+bNight.onclick=()=>{night=!night;bNight.setAttribute('aria-pressed',String(night));bNight.textContent=night?'ڕۆژ':'شەو';
+ scene.background.copy(night?NIGHT:DAY);scene.fog.color.copy(night?NIGHT:DAY);hemi.intensity=night?.28:.75;sun.intensity=night?.15:.85;
+ allBodyMats.forEach(m=>{m.emissive.set(night?'#ffd9a0':'#000000');});stage.style.background=night?'#0d1424':'#cfe0ea';};
+$('#bHome').onclick=()=>goHome();
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)stopSpin();
+
+// picking
+const ray=new THREE.Raycaster(),mv=new THREE.Vector2();let down=null;
+cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
+cv.addEventListener('pointerup',e=>{if(!down)return;const dx=e.clientX-down[0],dy=e.clientY-down[1];down=null;if(dx*dx+dy*dy>64)return;
+ const r=cv.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);
+ const hc=ray.intersectObjects(cellMeshes,false);if(hc.length){const m=hc[0].object;if(m.userData.tw===st.tw){pickUnit(m.userData.unit.no);return;}}
+ const ht=ray.intersectObjects(pick.filter(m=>m.parent),false);if(ht.length){const T=ht[0].object.userData.tw;if(T&&T!==st.tw)pickTower(T.id,null);}});
+ctl.addEventListener('start',stopSpin);
+
+// resize + loop
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+const ro=new ResizeObserver(size);ro.observe(stage);size();
+const ease=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
+const v3=new THREE.Vector3(), cmpA=$('#cmpA');
+function loop(now){requestAnimationFrame(loop);
+ if(fly){const k=Math.min(1,(now-fly.t0)/fly.ms),e=ease(k);cam.position.lerpVectors(fly.fp,fly.tp,e);ctl.target.lerpVectors(fly.ft,fly.tt,e);if(k>=1)fly=null;}
+ ctl.update();R.render(scene,cam);
+ const w=stage.clientWidth,h=stage.clientHeight;
+ for(const L of labels){if(L.d.style.display==='none')continue;v3.copy(L.pos).project(cam);if(v3.z>1||v3.x<-1.2||v3.x>1.2||v3.y<-1.2||v3.y>1.2){L.d.style.visibility='hidden';continue;}L.d.style.visibility='';L.d.style.transform=`translate(${(v3.x+1)/2*w}px,${(1-v3.y)/2*h}px) translate(-50%,-100%)`;}
+ cmpA.style.transform=`rotate(${ctl.getAzimuthalAngle()*180/Math.PI}deg)`;}
+cam.position.set(-260,420,720);ctl.target.set(0,0,0);
+panelHome();homeView();requestAnimationFrame(loop);
+$('#ld').remove();
+}catch(err){console.error(err);noGL();}
+}
+</script>
+</body>
+</html>
