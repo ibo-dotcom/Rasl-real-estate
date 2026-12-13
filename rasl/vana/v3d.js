@@ -110,11 +110,12 @@
   /* ================= facades ================= */
   // the facade vocabulary of the renders: f = cream fin, L = cream window frame, G = dark glass strip,
   // K = brown masonry with windows, W = large cream panel on the lower floors and brown above, B = recessed balcony bay
+  // C = blue glass curtain wall, P = cream stone frame around a grid of brown balconies with plants, S = dark slot between masses
   const STY = {
-    front: [['f', .9], ['W', 6], ['K', 5], ['f', 1.1], ['W', 6], ['G', 3.4], ['L', 4], ['f', .9]],
-    side: [['L', 4.4], ['G', 2.4], ['B', 5.4], ['G', 2.4], ['L', 4.4], ['f', 1]],
-    slab: [['K', 4.8], ['L', 4.4], ['B', 5.4], ['L', 4.4], ['G', 2.4], ['f', 1]],
-    rear: [['L', 4.4], ['G', 2.4], ['B', 5.4], ['G', 2.4]]
+    front: [['S', 1.2], ['P', 6.4], ['C', 6.4], ['S', 1.2], ['P', 6], ['S', 1.2], ['C', 6.4], ['P', 6.4], ['S', 1.2]],
+    side: [['P', 6.4], ['C', 6.4], ['S', 1.2]],
+    slab: [['S', 1.2], ['P', 6.4], ['C', 6.4], ['S', 1.2], ['P', 6], ['S', 1.2], ['C', 6.4], ['P', 6.4], ['S', 1.2]],
+    rear: [['C', 6.4], ['P', 6.4], ['S', 1.2]]
   };
   const layout = (sty, w) => {
     const seq = STY[sty], sum = seq.reduce((a, q) => a + q[1], 0), n = Math.max(1, Math.round(w / sum)), k = w / (n * sum), out = [];
@@ -136,6 +137,38 @@
     x.fillStyle = P.cr; x.fillRect(0, 0, W, H);
     layout(sty, w).forEach(([t, x0, ww]) => {
       const X = x0 * px, WW = ww * px, top = fy(f - 1), tall = f * hh;
+      if (t === 'S') {
+        x.fillStyle = night ? '#0d1016' : '#2b3038'; x.fillRect(X, top, WW, tall);
+        for (let k = 0; k < f; k++) { x.fillStyle = 'rgba(255,255,255,.06)'; x.fillRect(X, fy(k) + hh - 1, WW, 1); }
+        return;
+      }
+      if (t === 'C') {
+        const g = x.createLinearGradient(X, top, X + WW, top + tall);
+        if (night) { g.addColorStop(0, '#1a2a40'); g.addColorStop(1, '#0c1522'); } else { g.addColorStop(0, '#c9dcec'); g.addColorStop(.35, '#8fb2d4'); g.addColorStop(.7, '#5f88b4'); g.addColorStop(1, '#486f9a'); }
+        x.fillStyle = g; x.fillRect(X, top, WW, tall);
+        if (!night) for (let i = 0; i < 7; i++) { x.fillStyle = 'rgba(255,255,255,' + (.08 + rnd() * .12) + ')'; x.beginPath(); x.ellipse(X + rnd() * WW, top + rnd() * tall * .6, WW * (.2 + rnd() * .3), hh * (1 + rnd() * 2), 0, 0, 7); x.fill(); }
+        for (let k = 0; k < f; k++) { const y = fy(k); if (night && rnd() < .5) { x.fillStyle = 'rgba(255,205,130,.55)'; x.fillRect(X, y + 2, WW, hh - 4); } x.fillStyle = night ? 'rgba(120,140,170,.35)' : 'rgba(230,236,242,.55)'; x.fillRect(X, y + hh - 1.5, WW, 1.5); }
+        x.fillStyle = night ? 'rgba(120,140,170,.25)' : 'rgba(230,236,242,.4)'; for (let v = X + WW / 4; v < X + WW - 2; v += WW / 4) x.fillRect(v, top, 1, tall);
+        x.fillStyle = P.fin; x.fillRect(X, top, 3, tall); x.fillRect(X + WW - 3, top, 3, tall);
+        return;
+      }
+      if (t === 'P') {
+        const bw = Math.max(5, WW * .09); x.fillStyle = P.fin; x.fillRect(X, top, WW, tall);
+        const ix = X + bw, iw = WW - 2 * bw, col = iw / 3;
+        for (let k = 0; k < f; k++) {
+          const y = fy(k);
+          for (let c = 0; c < 3; c++) {
+            const cx = ix + c * col;
+            glassRect(x, cx + 2, y + 2, col - 4, hh - 5, P);
+            if (!night) { x.fillStyle = 'rgba(150,180,210,.35)'; x.fillRect(cx + 2, y + 2, col - 4, (hh - 5) * .4); }
+            if (rnd() < .65) { x.fillStyle = rnd() < .5 ? '#4f7a34' : '#6a9443'; x.beginPath(); x.arc(cx + col * (.3 + rnd() * .4), y + hh * .62, hh * (.14 + rnd() * .08), 0, 7); x.fill(); }
+            x.fillStyle = 'rgba(210,225,235,.45)'; x.fillRect(cx + 2, y + hh * .55, col - 4, hh * .32);
+          }
+          x.fillStyle = P.br; x.fillRect(ix, y + hh - 6, iw, 6); for (let c = 0; c <= 3; c++) x.fillRect(ix + c * col - 3, y, 6, hh);
+        }
+        x.fillStyle = 'rgba(0,0,0,.15)'; x.fillRect(X + WW - 2, top, 2, tall);
+        return;
+      }
       if (t === 'f') {
         x.fillStyle = P.fin; x.fillRect(X, top, WW, tall);
         x.fillStyle = 'rgba(255,255,255,.22)'; x.fillRect(X, top, 1.5, tall);
@@ -234,10 +267,10 @@
     const sl = [], fins = [], fh = H - BASE, fy = BASE + fh / 2;
     t.sty.forEach((sty, i) => layout(sty, lens[i]).forEach(([ty, u0, ww]) => {
       const nx = i < 2;
-      if (ty === 'L' || ty === 'f') (ty === 'f' ? [[u0 + ww / 2, ww]] : [[u0 + .25, .5], [u0 + ww - .25, .5]]).forEach(([u, fw]) => {
+      if (ty === 'L' || ty === 'f' || ty === 'P') (ty === 'f' ? [[u0 + ww / 2, ww]] : [[u0 + .3, .6], [u0 + ww - .3, .6]]).forEach(([u, fw]) => {
         const [lx, lz] = onFace(t, i, u, .6); fins.push(nx ? { x: lx, y: fy, z: lz, sx: 1.2, sy: fh, sz: fw } : { x: lx, y: fy, z: lz, sx: fw, sy: fh, sz: 1.2 });
       });
-      if (ty === 'B') for (let k = 1; k <= t.f; k++) {
+      if (ty === 'B' || ty === 'P') for (let k = 1; k <= t.f; k++) {
         const [lx, lz] = onFace(t, i, u0 + ww / 2, .7), y = BASE + k * FH - FH * .95;
         sl.push(nx ? { x: lx, y, z: lz, sx: 1.4, sy: .3, sz: ww } : { x: lx, y, z: lz, sx: ww, sy: .3, sz: 1.4 });
       }
