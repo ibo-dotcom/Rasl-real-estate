@@ -111,7 +111,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:9px 10px;border-bottom:1
 .lb.on{background:var(--gold);color:#3a0d18}
 .lb.dim{opacity:.35}
 .lb.fl{background:#3a0d18e6;color:#f6ead8;font-weight:700;font-size:11px;padding:2px 7px;border-radius:999px;pointer-events:auto;cursor:pointer;direction:rtl;border:1px solid #d4aa6e88}
-.lb.fl b{color:var(--gold);font-weight:800}
+.lb.fl b{color:var(--gold);font-weight:800;letter-spacing:.03em}
 #tchips button small{display:block;font-size:10px;opacity:.8;font-weight:400}
 .hud{position:absolute;top:10px;inset-inline-start:10px;display:flex;gap:6px;flex-wrap:wrap}
 .hud button{min-height:44px;padding:0 12px;border-radius:10px;border:0;background:#3a0d18d9;color:#f6ead8;font-size:14px}
@@ -176,7 +176,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:9px 10px;border-bottom:1
    <div id="labels"></div>
    <div class="hud">
     <button id="bHome" type="button">⌂ هەموو پرۆژە</button>
-    <button id="bFl" type="button" aria-pressed="true">نهۆمەکان</button>
+    <button id="bFl" type="button" aria-pressed="true">پیتەکان</button>
     <button id="bNight" type="button" aria-pressed="false">شەو</button>
     <button id="bSpin" type="button" aria-pressed="true">خولانەوەی 360°</button>
    </div>
@@ -786,7 +786,7 @@ TW.forEach(T=>{const G=GR[T.g];const p=P(T.x,T.y);T.pos=p;T.H=POD+G.fl*FH;
  T.body=null;T.parts=new THREE.Group();grp.add(T.parts);
  pod.userData.tw=T;pick.push(pod);
  build(T,0);
- T.flb=label('',new THREE.Vector3(p.x,T.H+(STY[T.g]==='B'?8:12),p.y),'fl am');T.flb.d.innerHTML=`<b>${G.fl}</b> نهۆم`;T.flb.d.title=`${T.id} · ${G.fl} نهۆم`;T.flb.d.addEventListener('click',()=>pickTower(T.id,null));});
+ T.flb=label('',new THREE.Vector3(p.x,T.H+(STY[T.g]==='B'?8:12),p.y),'fl am');T.flb.d.innerHTML=`<b>${T.id}</b>`;T.flb.d.title=`${T.id} · ${G.fl} نهۆم`;T.flb.d.addEventListener('click',()=>pickTower(T.id,null));});
 // lobby links between paired towers (dark red, as on the site plan)
 [['B01','B02'],['B03','B04'],['B04','B05'],['C01','C02'],['D01','D02'],['D03','D04'],['A02','A03']].forEach(([a,b])=>{const A=TW.find(t=>t.id===a),B=TW.find(t=>t.id===b);const m=new THREE.Mesh(new THREE.BoxGeometry(A.pos.distanceTo(B.pos)-A.w+2,POD+3,14),[lam('#6e2131'),lam('#6e2131'),lam('#e9e3d9'),lam('#6e2131'),lam('#6e2131'),lam('#6e2131')]);m.position.set((A.pos.x+B.pos.x)/2,(POD+3)/2,(A.pos.y+B.pos.y)/2);m.rotation.y=-Math.atan2(B.pos.y-A.pos.y,B.pos.x-A.pos.x);m.castShadow=true;scene.add(m);});
 
