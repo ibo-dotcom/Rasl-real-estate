@@ -424,6 +424,14 @@ svg text{font-family:Vazirmatn,Tahoma,sans-serif}
 @media(max-width:600px){header{gap:8px}.hb{width:38px;height:38px;flex:none}.logo{font-size:15px}.logo img{height:32px!important;width:auto}.logo>span{overflow:hidden;text-overflow:ellipsis}.app-btn{padding:6px 10px;font-size:13px}.viewer{height:calc(100vh - 190px);height:calc(100svh - 190px);min-height:440px;margin-inline:calc(-1 * max(4vw,16px));border-radius:0;border-inline:0}.legend{display:none}nav{flex-wrap:nowrap;overflow-x:auto;width:100%;margin:0}nav a{padding:6px 8px;font-size:14px;flex:none}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--mut)}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 .logo b{color:#f4f6fa!important}
+.pa-menu{margin:4px 0 12px}
+.pa-menu>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;border:1px solid var(--line,#ffffff22);background:#ffffff08;font-weight:700;font-size:15px}
+.pa-menu>summary::-webkit-details-marker{display:none}
+.pa-menu>summary b{white-space:nowrap}
+.pa-menu>summary small{font-weight:400;opacity:.65;font-size:12px;margin-inline-start:auto;text-align:end}
+@media(max-width:520px){.pa-menu>summary small{display:none}}
+.pa-menu>summary span{color:var(--gold2,#e3b04b);font-size:18px}
+.pa-menu[open]>summary{margin-bottom:10px;border-color:var(--gold2,#e3b04b)}
 </style>
 </head>
 <body>
@@ -596,7 +604,7 @@ svg text{font-family:Vazirmatn,Tahoma,sans-serif}
 <div class="modal lb" id="lb"><img id="lbimg" alt=""></div>
 <div class="toast" id="toast"></div>
 
-<script src="host-shim.js?v=90"></script>
+<script src="host-shim.js?v=91"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script>
@@ -1698,7 +1706,7 @@ document.addEventListener('click',async e=>{const cl=e.target.closest('[data-cla
   openM(`<h3>شێرکردن</h3><p class="small mut">ئەم لینکە بنێرە. بە هەر وێبگەڕێک دەکرێتەوە و پێویستی بە کلاود نییە.</p><input readonly value="${esc(url)}" style="direction:ltr" onclick="this.select()"><div class="row"><button class="btn gold" type="button" id="sh-cp">کۆپیکردن</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(text+' '+url)}">واتسئەپ</a><a class="btn" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}">تێلێگرام</a><button class="btn" type="button" data-close>داخستن</button></div>`);
   $('#sh-cp').onclick=()=>copy(url,'لینکەکە کۆپی کرا.')},true);
 /* ---------- auto-update: everyone who opens the website link gets the newest version without doing anything ---------- */
-const APPV='90';
+const APPV='91';
 (()=>{if(!HOSTED)return;let busy=false;
   const idle=()=>!document.querySelector('.modal.on,#modal.on,.ra-ov,#pf2')&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   const check=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.v&&String(j.v)!==APPV){
@@ -1997,11 +2005,11 @@ function renderProjects(){
     const adm=!m&&isAdmin&&!PUBLIC;
     return `<div class="pwrap">${adm?`<div class="pc-adm"><button type="button" class="pc-ed" data-pedit="${esc(p.id)}" aria-label="دەستکاری">✎</button><button type="button" class="pc-del" data-pdel="${esc(p.id)}" aria-label="سڕینەوە">🗑</button></div>`:''}<button class="pcard" data-page="${m?'manhattan':'proj'}" ${m?'data-sub="3d"':`data-proj="${esc(p.id)}"`}><img src="${esc(m?p.cover:projSrc(p))}" alt="" loading="lazy"><div class="pc-b"><span class="sl-cat">${esc(p.kind)}</span><h3>${esc(p.name)}</h3><div class="small mut">${esc(p.city||'')}</div><div class="row" style="justify-content:space-between;margin-top:6px"><b class="num" style="color:var(--gold2)">${p.priceFrom?'لە '+pfmt(p.priceFrom,p):''}</b><span class="small">${m?`${av} شوقەی بەردەست`:(p.villas?`${(p.villas.list||[]).filter(v=>pst(`${p.id}_V-${v.c}`)==='av').length} ڤێلای بەردەست`:p.bld&&bldTowers(p).length?`${bldCount(p).av} شوقەی بەردەست`:esc(p.status||'بەردەست'))}</span></div></div></button></div>`}).join('');
   const PA=$('#proj-admin'),paK=(isAdmin&&!PUBLIC?'a':HOSTED&&uid!=='anon'?'m':'v')+(window.LANG||'');
-  if(PA.dataset.k!==paK){PA.dataset.k=paK;PA.innerHTML=isAdmin&&!PUBLIC?`<div class="qlink"><b><span class="rai-mk">R</span> دروستکردنی پڕۆژە وەک مانهاتن</b><span class="small mut">لینک، PDF و وێنەکانی پڕۆژەکە دابنێ و «دروستکردن» دابگرە. لاپەڕەکانی PDF و وێنەکان دەبنە گالەری، فایلەکان و لینکەکان دەخرێنە ناو پڕۆژەکە، و زانیارییەکان پڕ دەکرێنەوە.</span>
+  if(PA.dataset.k!==paK){PA.dataset.k=paK;PA.innerHTML=isAdmin&&!PUBLIC?`<details class="pa-menu"><summary><span>☰</span><b>زیادکردنی پڕۆژە</b><small>دروستکردن وەک مانهاتن · دانان بە دەست</small></summary><div class="qlink"><b><span class="rai-mk">R</span> دروستکردنی پڕۆژە وەک مانهاتن</b><span class="small mut">لینک، PDF و وێنەکانی پڕۆژەکە دابنێ و «دروستکردن» دابگرە. لاپەڕەکانی PDF و وێنەکان دەبنە گالەری، فایلەکان و لینکەکان دەخرێنە ناو پڕۆژەکە، و زانیارییەکان پڕ دەکرێنەوە.</span>
     <label class="small" style="margin-top:6px">🔗 لینک (کاتالۆگ، Google Drive، یوتیوب، نەخشە)</label><input id="ql-u" type="url" inputmode="url" placeholder="https://…" style="direction:ltr;width:100%">
     <div class="row" style="gap:6px;margin-top:8px"><label class="btn rai-up ql-pdf" style="flex:1">📄 PDF<input id="ql-f" type="file" multiple accept="application/pdf,text/plain,.txt,.csv"></label><label class="btn rai-up ql-pdf" style="flex:1">🖼 وێنە و ڤیدیۆ<input id="ql-i" type="file" multiple accept="image/*,video/*"></label></div>
     <div id="ql-c" class="small" style="margin-top:6px"></div>
-    <button type="button" class="btn gold" id="ql-go" style="width:100%;margin-top:8px;font-size:16px">دروستکردنی پڕۆژە</button></div><button class="btn" id="proj-add" style="font-size:15px;padding:10px 16px;margin-top:10px">+ دانانی پڕۆژە بە دەست</button>`:(HOSTED&&uid!=='anon'?`<div class="qlink own-q"><b>🔑 دانانی پڕۆژە تەنها بۆ خاوەنی ئەپە</b><span class="small mut">ئەگەر خاوەنی ئەپیت، کۆدی خاوەن لێرە بنووسە و «چالاککردن» دابگرە. پاشان شوێنی لینک، PDF و وێنە بۆ دروستکردنی پڕۆژە لێرە دەردەکەوێت.</span><div class="row" style="gap:6px;margin-top:8px;flex-wrap:nowrap"><input id="own-c" dir="ltr" autocomplete="off" placeholder="RASL-XXXXXX-XXXXXX" style="flex:1;min-width:0;text-transform:uppercase"><button type="button" class="btn gold" id="own-go">چالاککردن</button></div><div class="small" id="own-s"></div></div>`:(HOSTED?`<div class="qlink"><b>🔑 دانانی پڕۆژە</b><span class="small mut">بۆ دانانی پڕۆژە، سەرەتا بچۆ ژوورەوە.</span><button type="button" class="btn gold" data-rauth="in" style="margin-top:8px">چوونەژوورەوە</button></div>`:''));qlChips()}
+    <button type="button" class="btn gold" id="ql-go" style="width:100%;margin-top:8px;font-size:16px">دروستکردنی پڕۆژە</button></div><button class="btn" id="proj-add" style="font-size:15px;padding:10px 16px;margin-top:10px">+ دانانی پڕۆژە بە دەست</button></details>`:(HOSTED&&uid!=='anon'?`<div class="qlink own-q"><b>🔑 دانانی پڕۆژە تەنها بۆ خاوەنی ئەپە</b><span class="small mut">ئەگەر خاوەنی ئەپیت، کۆدی خاوەن لێرە بنووسە و «چالاککردن» دابگرە. پاشان شوێنی لینک، PDF و وێنە بۆ دروستکردنی پڕۆژە لێرە دەردەکەوێت.</span><div class="row" style="gap:6px;margin-top:8px;flex-wrap:nowrap"><input id="own-c" dir="ltr" autocomplete="off" placeholder="RASL-XXXXXX-XXXXXX" style="flex:1;min-width:0;text-transform:uppercase"><button type="button" class="btn gold" id="own-go">چالاککردن</button></div><div class="small" id="own-s"></div></div>`:(HOSTED?`<div class="qlink"><b>🔑 دانانی پڕۆژە</b><span class="small mut">بۆ دانانی پڕۆژە، سەرەتا بچۆ ژوورەوە.</span><button type="button" class="btn gold" data-rauth="in" style="margin-top:8px">چوونەژوورەوە</button></div>`:''));qlChips()}
 }
 let qlF=[];
 /* full-screen progress while a project is being created, so it is always clear what is happening */
