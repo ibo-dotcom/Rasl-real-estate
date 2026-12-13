@@ -177,6 +177,8 @@ body.sopen .top .brand{opacity:0;pointer-events:none}
 .tml button b{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 4px;border-radius:11px;background:#e2c27f;color:#1a1408;font:700 10.5px/1 Arial,sans-serif;letter-spacing:0}
 .tml button.ku{font-family:'Noto Sans Arabic',Tahoma,sans-serif;letter-spacing:0;direction:rtl;justify-content:flex-start}
 .tml button.on{background:#e2c27f;color:#1a1408}.tml button.on b{background:#1a1408;color:#e2c27f}
+.lbl.dot{padding:3px;gap:0;background:rgba(9,14,26,.7)}
+.lbl.dot b{min-width:22px;height:22px;border-radius:11px;font-size:11px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script type="importmap">
@@ -190,7 +192,7 @@ body.sopen .top .brand{opacity:0;pointer-events:none}
 </head>
 <body>
 <canvas id="c" tabindex="0"></canvas>
-<div id="labels" class="off"></div>
+<div id="labels"></div>
 
 <div class="top">
   <div class="brand glass">
@@ -250,7 +252,7 @@ body.sopen .top .brand{opacity:0;pointer-events:none}
 </section>
 
 <div id="tmenu" class="glass" role="menu" aria-label="تاوەرەکان">
-  <div class="tmh"><b>تاوەرەکان</b><button id="tmLbl" class="tmsw">نیشاندانی ناو لەسەر مۆدێل</button></div>
+  <div class="tmh"><b>تاوەرەکان</b><button id="tmLbl" class="tmsw on">پیتەکان لەسەر مۆدێل</button></div>
   <div id="tmList" class="tml"></div>
 </div>
 
@@ -1131,10 +1133,11 @@ const labelsEl = $('#labels');
 const LABELS = [];
 function addLabel(id, html, pos, ku) {
   const el = document.createElement('div');
-  el.className = 'lbl' + (ku ? ' ku' : ''); el.innerHTML = html;
+  el.className = 'lbl dot' + (ku ? ' ku' : ''); const m = /^<b>[^<]*<\/b>/.exec(html); el.innerHTML = m ? m[0] : '';
+  if (!m) el.classList.add('hid');
   el.addEventListener('click', e => { e.stopPropagation(); select(id); });
   labelsEl.appendChild(el);
-  LABELS.push({ id, el, pos });
+  LABELS.push({ id, el, pos, full: html, ku: !!ku });
 }
 TOWERS.forEach(t => addLabel(t.id, t.kind === 'twin' ? '<b>G·F</b>TWIN TOWER' : `<b>${t.id}</b>${t.name}`, new THREE.Vector3(t.pos.x, t.H + (t.kind === 'wave' ? 4.5 : 6.2), t.pos.z)));
 addLabel('PY', 'جیم · پیرامید', new THREE.Vector3(pyramid.position.x, 7.2, pyramid.position.z), true);
@@ -1146,7 +1149,7 @@ function updateLabels() {
   LABELS.forEach(l => {
     tmpV.copy(l.pos).project(camera);
     if (tmpV.z > 1 || tmpV.x < -1.2 || tmpV.x > 1.2 || tmpV.y < -1.2 || tmpV.y > 1.2) { l.el.style.display = 'none'; return; }
-    l.el.style.display = '';
+    l.el.style.display = l.el.classList.contains('hid') ? 'none' : '';
     l.el.style.transform = `translate(${((tmpV.x + 1) / 2 * w).toFixed(1)}px,${((1 - tmpV.y) / 2 * h).toFixed(1)}px) translate(-50%,-100%)`;
   });
 }
@@ -1430,7 +1433,7 @@ $('#bRot').addEventListener('click', () => { anim = null; setAutoRotate(!control
 const tmenu = $('#tmenu');
 function closeTM() { tmenu.classList.remove('open'); $('#bLbl').classList.remove('on'); }
 function openTM() {
-  $('#tmList').innerHTML = LABELS.map(l => `<button data-id="${l.id}" class="${l.el.classList.contains('ku') ? 'ku' : ''} ${selected === l.id ? 'on' : ''}">${l.el.innerHTML}</button>`).join('');
+  $('#tmList').innerHTML = LABELS.map(l => `<button data-id="${l.id}" class="${l.ku ? 'ku' : ''} ${selected === l.id ? 'on' : ''}">${l.full}</button>`).join('');
   ['info', 'prices', 'search'].forEach(id => { const e = $('#' + id); if (e && e.classList.contains('open') && id !== 'info') closeSheet(id); });
   $('#info').classList.add('min');
   tmenu.classList.add('open'); $('#bLbl').classList.add('on');
