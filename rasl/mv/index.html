@@ -67,6 +67,16 @@ table{border-collapse:collapse;width:100%}th,td{padding:9px 10px;border-bottom:1
 .ubar span{flex:1;line-height:1.4}
 .ubar button{border:0;border-radius:10px;padding:9px 11px;font-weight:800;font-size:12.5px;background:var(--gold);color:#3a0d18;white-space:nowrap}
 .ubar button.ghost{background:#3a0d1814}
+#iLabels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.ilb{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 9px;border-radius:12px;background:#fffdf8ee;color:#3a0d18;border:1.5px solid #b8873f;box-shadow:0 3px 10px #0003;white-space:nowrap;font-size:11.5px;line-height:1.25;will-change:transform}
+.ilb b{font-size:12px}
+.ilb span{font-weight:800;color:#8e2b3f;font-size:12.5px}
+.ilb small{color:#5b4a3a;font-size:10.5px}
+.ilb.cur{border-color:#3a0d18;background:#fff4dc}
+.ilb.k-bath,.ilb.k-wc{border-color:#4f9cc4}
+.ilb.k-bed{border-color:#8e2b3f}
+.ilb.k-kitchen{border-color:#c48a3a}
+.ilb.k-bal{border-color:#5f8f3c}
 </style>
 </head>
 <body>
@@ -868,15 +878,15 @@ const v3=new THREE.Vector3(), cmpA=$('#cmpA');
 const RK={LD:'living',L:'living',D:'living',K:'kitchen',HK:'kitchen2',M:'master',B:'bed',T:'bedT',S:'bedS',G:'bedG',MD:'bedMD',BA:'bath',WC:'wc',LA:'laundry',SL:'laundry',ST:'storage',DR:'dressing',C:'corridor',E:'entrance',BL:'balcony'};
 function unitRooms(t){const out=[];let liv=null;rooms(t).forEach(([c,dim])=>{const k=RK[c];if(!k)return;const ds=String(dim||'').split('×').map(Number).filter(x=>x>0);
  let a=ds.length>1?ds[0]*ds[1]:ds.length?ds[0]*({corridor:5,entrance:1.8,balcony:4,laundry:1.6}[k]||ds[0]):6;a=Math.round(a*10)/10;
- if(k==='living'){if(liv){liv[2]=Math.round((liv[2]+a)*10)/10;liv[3]='دانیشتن و نانخواردن';return;}liv=[0,'living',a,RN[c]];out.push(liv);return;}
- out.push([0,k,a,RN[c]]);});out.forEach((r,i)=>r[0]=i+1);return {rooms:out};}
+ if(k==='living'){if(liv){liv[2]=Math.round((liv[2]+a)*10)/10;liv[3]='دانیشتن و نانخواردن';if(dim)liv[4]=liv[4]?liv[4]+' + '+dim:dim;return;}liv=[0,'living',a,RN[c],dim||''];out.push(liv);return;}
+ out.push([0,k,a,RN[c],dim||'']);});out.forEach((r,i)=>r[0]=i+1);return {rooms:out};}
 const IN = window.IN = { open: false, tick() {} };
 (() => {
   const ov = document.createElement('div'); ov.id = 'inside';
   ov.innerHTML = `<canvas id="ic"></canvas>
     <div class="itop glass"><button class="x" id="iClose" aria-label="داخستن">×</button><div class="it"><b id="iTitle"></b><span id="iRoom"></span></div></div>
     <div class="ihint glass" id="iHint">پەنجە ڕابکێشە بۆ سەیرکردنی دەوروبەر · دوو جار دەست لە زەوی بدە بۆ ڕۆیشتن</div>
-    <div class="itabs glass" id="iTabs"></div>`;
+    <div class="itabs glass" id="iTabs"></div><div id="iLabels"></div>`;
   document.body.appendChild(ov);
   const H = 2.8, T = 0.12, EYE = 1.6;
   const KIND = k => /^(bed|master)/.test(k) ? 'bed' : /^bath/.test(k) ? 'bath' : /^balcony/.test(k) ? 'bal' : /^kitchen/.test(k) ? 'kitchen' : k;
@@ -908,7 +918,7 @@ const IN = window.IN = { open: false, tick() {} };
 
   /* rooms placed in rows: balcony, living + bedrooms (facade), corridor, kitchen + baths (core side) */
   function layout(ut) {
-    const rs = ut.rooms.map(([n, k, a, nm]) => ({ n, k, a, nm, kind: KIND(k) }));
+    const rs = ut.rooms.map(([n, k, a, nm, dim]) => ({ n, k, a, nm, dim, kind: KIND(k) }));
     const front = rs.filter(r => r.kind === 'living' || r.kind === 'bed');
     const mid = rs.filter(r => r.k === 'corridor' || r.k === 'entrance');
     const back = rs.filter(r => ['kitchen', 'bath', 'wc', 'laundry', 'storage', 'dressing'].includes(r.kind));
@@ -1009,10 +1019,16 @@ const IN = window.IN = { open: false, tick() {} };
     wall(g, M.wall, true, L.Df + L.Dm, 0, L.W, L.back.map(r => [(r.x0 + r.x1) / 2, r.kind === 'kitchen' ? Math.min(1.6, r.x1 - r.x0 - 0.3) : Math.min(0.8, r.x1 - r.x0 - 0.25)]));
     L.back.forEach((r, i) => { if (i) wall(g, M.wall, false, r.x0, L.Df + L.Dm, L.D); });
     L.rs.forEach(r => furnish(g, M, r, L));
+    const ICON = r => r.kind === 'living' ? '🛋️' : r.kind === 'bed' ? '🛏️' : r.kind === 'bath' ? '🛁' : r.kind === 'wc' ? '🚽' : r.kind === 'kitchen' ? '🍳' : r.kind === 'bal' ? '🌿' : r.kind === 'laundry' ? '🧺' : r.kind === 'storage' ? '📦' : r.kind === 'dressing' ? '👔' : r.k === 'entrance' ? '🚪' : '↔';
+    const il = $('#iLabels'); il.innerHTML = ''; const tags = [];
+    L.rs.forEach(r => { if (r.x1 - r.x0 < 0.5 || r.z1 - r.z0 < 0.5) return; const d = document.createElement('div'); d.className = 'ilb k-' + r.kind;
+      const dm = (r.dim || '').replace(/×/g, ' × ');
+      d.innerHTML = `<b>${ICON(r)} ${r.nm}</b>${dm ? `<span dir="ltr">${dm} m</span>` : ''}<small dir="ltr">${r.a} m²</small>`; il.appendChild(d);
+      tags.push({ d, r, p: new THREE.Vector3((r.x0 + r.x1) / 2, 1.1, (r.z0 + r.z1) / 2) }); });
     // ceiling with lights
     const ceil = new THREE.Mesh(new THREE.PlaneGeometry(L.W, L.D + L.Dbal), M.ceil); ceil.rotation.x = Math.PI / 2; ceil.position.set(L.W / 2, H, (L.D - L.Dbal) / 2); g.add(ceil);
     const lamps = new THREE.Group(); L.rs.forEach(r => { if (r.kind === 'bal') return; const m = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.03, 16), M.lamp); m.position.set((r.x0 + r.x1) / 2, H - 0.02, (r.z0 + r.z1) / 2); lamps.add(m); }); g.add(lamps);
-    return { g, L, floors, ceil, lamps, M };
+    return { g, L, floors, ceil, lamps, M, tags };
   }
 
   function outside(scene) {
@@ -1062,7 +1078,7 @@ const IN = window.IN = { open: false, tick() {} };
     if (r.z0 >= 0 && r.z1 <= R.b.L.Df + 0.01) return [cx, r.z1 - 0.8, 0]; // facade rooms: stand by the door, look at the window
     return [cx, Math.max(r.z0 + 0.6, cz - 0.3), Math.PI];              // core rooms: look in from the doorway
   }
-  function showRoom(r) { R.cur = r; $('#iRoom').textContent = `${r.n ?? '·'} · ${r.nm} · ${r.a} m²`; [...$('#iTabs').children].forEach(b => b.classList.toggle('on', b.dataset.i === String(R.b.L.rs.indexOf(r)))); }
+  function showRoom(r) { R.cur = r; $('#iRoom').textContent = `${r.n ?? '·'} · ${r.nm}${r.dim ? ' · \u2066' + r.dim.replace(/×/g, ' × ') + ' m\u2069' : ''} · \u2066${r.a} m²\u2069`; R.tourI = R.b.L.rs.indexOf(r); [...$('#iTabs').children].forEach(b => b.classList.toggle('on', b.dataset.i === String(R.b.L.rs.indexOf(r)))); }
   function goRoom(i) {
     const r = R.b.L.rs[i]; if (!r) return;
     if (R.mode !== 'walk') setMode('walk');
@@ -1079,16 +1095,17 @@ const IN = window.IN = { open: false, tick() {} };
     if (!R) setup();
     if (R.b) { R.scene.remove(R.b.g); R.b.g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
     const ut = u; R.b = build(ut); R.scene.add(R.b.g);
-    $('#iTitle').textContent = code; R.sub = sub;
-    $('#iTabs').innerHTML = `<button data-doll="1">🏠 پلانی 3D</button>` + R.b.L.rs.map((r, i) => `<button data-i="${i}"><b>${r.n ?? '·'}</b>${r.nm}</button>`).join('');
+    $('#iTitle').textContent = code; R.sub = sub; R.tour = false;
+    $('#iTabs').innerHTML = `<button data-doll="1">🏠 پلانی 3D</button><button data-tour="1">▶ گەڕان</button>` + R.b.L.rs.map((r, i) => `<button data-i="${i}"><b>${r.n ?? '·'}</b>${r.nm}</button>`).join('');
     ov.classList.add('open'); IN.open = true; size(); $('#iHint').classList.remove('hide');
     const L = R.b.L, liv = L.rs.findIndex(r => r.kind === 'living');
     R.cam.position.set(L.W / 2, EYE, L.Df + L.Dm / 2); R.yaw = 0; R.pitch = 0; setMode('walk'); goRoom(liv < 0 ? 0 : liv);
   };
-  $('#iTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.doll) setMode(R.mode === 'doll' ? 'walk' : 'doll'); else goRoom(+b.dataset.i); });
-  $('#iClose').addEventListener('click', () => { ov.classList.remove('open'); IN.open = false; });
+  $('#iTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.tour) { R.tour = !R.tour; R.tourT = 99; b.classList.toggle('on', R.tour); b.textContent = R.tour ? '❚❚ وەستان' : '▶ گەڕان'; return; } if (R.tour) { R.tour = false; const tb = $('#iTabs [data-tour]'); tb.classList.remove('on'); tb.textContent = '▶ گەڕان'; } if (b.dataset.doll) setMode(R.mode === 'doll' ? 'walk' : 'doll'); else goRoom(+b.dataset.i); });
+  $('#iClose').addEventListener('click', () => { ov.classList.remove('open'); IN.open = false; R.tour = false; });
   IN.tick = dt => {
     if (!R) return;
+    if (R.tour && !R.anim) { R.tourT = (R.tourT || 0) + dt; if (R.tourT > 3.6) { R.tourT = 0; const n = R.b.L.rs.length; let i = ((R.tourI ?? -1) + 1) % n; goRoom(i); } }
     if (R.mode === 'walk') {
       if (R.anim) { const a = R.anim; a.t = Math.min(1, a.t + dt / 0.8); const k = a.t < 0.5 ? 2 * a.t * a.t : 1 - Math.pow(-2 * a.t + 2, 2) / 2; R.cam.position.x = a.x0 + (a.x1 - a.x0) * k; R.cam.position.z = a.z0 + (a.z1 - a.z0) * k; let dy = a.y1 - a.y0; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); R.yaw = a.y0 + dy * k; if (a.t >= 1) R.anim = null; }
       R.cam.position.y = EYE;
@@ -1096,6 +1113,11 @@ const IN = window.IN = { open: false, tick() {} };
       R.cam.lookAt(R.cam.position.clone().add(dir));
     } else R.orbit.update();
     R.ren.render(R.scene, R.cam);
+    const W = innerWidth, Hh = innerHeight, v = new THREE.Vector3(), doll = R.mode === 'doll';
+    R.b.tags.forEach(t => { v.copy(t.p); if (!doll) v.y = 0.9; const dist = R.cam.position.distanceTo(v); v.project(R.cam);
+      const show = v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1 && (doll || (dist < 9 && dist > 0.9));
+      t.d.style.display = show ? '' : 'none'; if (!show) return;
+      t.d.style.transform = `translate(${(v.x + 1) / 2 * W}px,${(1 - v.y) / 2 * Hh}px) translate(-50%,-50%) scale(${doll ? .86 : Math.max(.7, Math.min(1.1, 3 / dist))})`; t.d.classList.toggle('cur', t.r === R.cur && !doll); });
   };
 })();
 
