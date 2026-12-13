@@ -477,7 +477,7 @@ svg text{font-family:Vazirmatn,Tahoma,sans-serif}
       </div>
       <aside class="side" id="side" aria-live="polite"></aside>
     </div>
-    <p class="small" style="color:#b6c0d6;margin-top:10px">وەشانی 89 · مۆدێلەکە شێوەیەکی سادەکراوی نەخشەی پڕۆژەیە. شوێنی تاوەرەکان و ژمارەی شوقەکان وەک نەخشەی کاتالۆگەکەن.</p>
+    <p class="small" style="color:#b6c0d6;margin-top:10px">وەشانی 90 · مۆدێلەکە شێوەیەکی سادەکراوی نەخشەی پڕۆژەیە. شوێنی تاوەرەکان و ژمارەی شوقەکان وەک نەخشەی کاتالۆگەکەن.</p>
   </div>
 </section></div><div class="sub" data-sub="search"><section class="band" id="search">
   <div class="wrap">
@@ -536,7 +536,7 @@ svg text{font-family:Vazirmatn,Tahoma,sans-serif}
       <img src="img/siteplan.jpg" alt="نەخشەی 9 تاوەرەکە و باخچەکە" style="border-radius:12px;cursor:zoom-in" data-zoom>
     </div>
     <div class="stats">
-      <div><b class="num">9</b>تاوەر</div><div><b class="num">26</b>نهۆم: 22 نیشتەجێ، 2 بازرگانی، 2 گەراج</div><div><b class="num">198</b>شوقە لە هەر تاوەرێک</div><div><b class="num">1,782</b>کۆی شوقەکان</div><div><b class="num">+100</b>یەکەی بازرگانی</div><div><b class="num">20,000 m²</b>ڕووبەری بازرگانی</div><div><b class="num">39,000 m²</b>سەوزایی و شوێنی پیاسە</div><div><b class="num">2,700</b>شوێنی پارکینگ</div>
+      <div><b class="num">9</b>تاوەر</div><div><b class="num">26</b>نهۆم: 22 نیشتەجێ، 2 بازرگانی، 2 گەراج</div><div><b class="num">198</b>شوقە لە هەر تاوەرێک</div><div><b class="num">1,804</b>کۆی شوقەکان (M3: 220)</div><div><b class="num">+100</b>یەکەی بازرگانی</div><div><b class="num">20,000 m²</b>ڕووبەری بازرگانی</div><div><b class="num">39,000 m²</b>سەوزایی و شوێنی پیاسە</div><div><b class="num">2,700</b>شوێنی پارکینگ</div>
     </div>
     <h3>وێنەکان</h3>
     <div class="gal" id="gallery"></div>
@@ -596,7 +596,7 @@ svg text{font-family:Vazirmatn,Tahoma,sans-serif}
 <div class="modal lb" id="lb"><img id="lbimg" alt=""></div>
 <div class="toast" id="toast"></div>
 
-<script src="host-shim.js?v=89"></script>
+<script src="host-shim.js?v=90"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script>
@@ -615,23 +615,32 @@ const TYPES={
  B:{rooms:'2+1 A',bed:2,area:147.62,col:'#8a7a55',plan:'plan-B',ph:['living4','kitchen','suite'],sp:[['پێشوازی',4.8],['هۆڵی دانیشتن و نانخواردن',23],['چێشتخانە',12.5],['گەرماو',4.1],['ڕاڕەو',7],['ژووری نووستن ١',14.2],['سویتی نووستن',18.2],['گەرماوی سویت',5.8],['بەلەکۆن',17.8]]},
  C:{rooms:'2+1 B',bed:2,area:151.16,col:'#d9533b',plan:'plan-C',ph:['living3','kitchen2','dining2'],sp:[['پێشوازی',3.5],['هۆڵی دانیشتن و نانخواردن',26.5],['ژووری جلشۆردن',1.8],['گەرماو',6.5],['چێشتخانەی سارد',7.2],['چێشتخانەی گەرم',6.2],['ڕاڕەو',4],['ژووری نووستن ١',14.2],['سویتی نووستن',16],['گەرماوی سویت',3.85],['بەلەکۆن ١',11.2],['بەلەکۆن ٢',6.6]]},
  D:{rooms:'2+1 C',bed:2,area:116.51,col:'#6f8fa8',plan:'plan-D',ph:['dining2','kitchen','living5'],sp:[['پێشوازی',2.7],['هۆڵی دانیشتن و نانخواردن',25],['چێشتخانە',9.5],['ڕاڕەو',3.2],['گەرماو',4.8],['ژووری نووستن ١',12],['ژووری نووستن ٢',13.5],['بەلەکۆن',11.6]]},
+ F:{rooms:'1+1 B',bed:1,area:109,col:'#c9877a',plan:'plan-F',ph:['living2','kitchen','suite'],sp:[]},
+ G:{rooms:'1+1 C',bed:1,area:95,col:'#b9a64a',plan:'plan-G',ph:['living5','kitchen2','living3'],sp:[]},
  E:{rooms:'1+1',bed:1,area:101.26,col:'#5b6678',plan:'plan-E',ph:['living5','living2','kitchen'],sp:[['پێشوازی',1.8],['هۆڵی دانیشتن و نانخواردن',24.5],['چێشتخانە',8.5],['گەرماو',2.4],['سویتی نووستن',18],['گەرماوی سویت',5.2],['بەلەکۆن',12.2]]}
 };
 const UT={1:'A',2:'C',3:'E',4:'B',5:'D',6:'B',7:'E',8:'C',9:'A'};
 /* [price per m², total, down, monthly x120, delivery, annual x8] */
 const PR={in:{E:[900,91134,3000,350,20000,3267],D:[900,104859,3500,400,22000,3920],B:[895,132120,4500,450,29000,5577],C:[895,135288,4500,450,29000,5974],A:[890,189686,6500,500,39000,10523]},
           out:{E:[920,93159,3000,350,20000,3520],B:[915,135072,4500,450,29000,5947],C:[915,138311,4500,450,29000,6351],A:[890,189686,6500,500,39000,10523]}};
+/* M3 has its own floor (plan from the M3 sales file): 10 apartments, numbered clockwise from Type A */
+const UT3={1:'A',2:'B',3:'E',4:'C',5:'D',6:'C',7:'E',8:'B',9:'F',10:'G'};
+const RECT3={1:[9,21,0,16],2:[-1.7,9,5,16],3:[-9,-1.7,5,16],4:[-21,-9,3.5,16],5:[-21,-9,-3.8,3.5],6:[-21,-9,-16,-3.8],7:[-9,-1.7,-16,-5],8:[-1.7,9,-16,-5],9:[9,21,-16,-7],10:[9,21,-7,0]};
+/* [price per m², total, down, monthly x120, at key handover 22%, annual x7] */
+const PR3={in:{C:[895,135288,5500,450,29000,6755],B:[895,132120,5000,450,29000,6374],F:[900,98100,4000,350,20000,4586],E:[900,91134,3500,350,20000,3662],G:[900,85500,3000,350,20000,2929]},
+           out:{A:[890,189686,6500,500,39000,12027],C:[915,138311,5500,450,29000,7116],B:[915,135072,5000,450,29000,6725],D:[920,107189,4500,400,22000,4670],E:[920,93159,3500,350,20000,3951]}};
+const isM3=t=>t==='M3', NU=t=>isM3(t)?10:9, utOf=(t,u)=>isM3(t)?UT3[u]:UT[u], rectOf=(t,u)=>isM3(t)?RECT3[u]:RECT[u], rectsOf=t=>isM3(t)?RECT3:RECT;
 const TW=[{id:'M1',px:1780,py:527,a:0,m:0},{id:'M2',px:1575,py:527,a:0,m:1},{id:'M3',px:1365,py:527,a:0,m:0},{id:'M4',px:1232,py:378,a:35,m:1},{id:'M5',px:1157,py:215,a:63,m:0},{id:'M6',px:1330,py:100,a:0,m:0},{id:'M7',px:1530,py:100,a:0,m:1},{id:'M8',px:1735,py:100,a:0,m:0},{id:'M9',px:1790,py:292,a:-90,m:1}];
 const TOPROW=['M6','M7','M8'], FLOORS=22, DELM=24;
 const RECT={6:[-21,-11,-16,-4],7:[-11,-4,-16,-4],8:[-4,6,-16,-4],9:[6,21,-16,0],5:[-21,-11,-4,4],4:[-21,-11,4,16],3:[-11,-4,4,16],2:[-4,6,4,16],1:[6,21,0,16]};
-const faOf=(t,u)=>u===5?'in':((TOPROW.includes(t)?u<=5:u>=5)?'in':'out');
+const faOf=(t,u)=>isM3(t)?(u<=5?'out':'in'):u===5?'in':((TOPROW.includes(t)?u<=5:u>=5)?'in':'out');
 const FA={in:'ناوەوە (بەرەو باخچە)',out:'دەرەوە (بەرەو شەقام)'};
-function U(t,f,u){const ty=UT[u],fa=faOf(t,u),p0=(PR[fa][ty]||PR.in[ty]),k=1+(+twCfg(t).adj||0)/100,p=k===1?p0:p0.map(v=>Math.round(v*k));return{code:`${t}-${f}-${u}`,t,f,u,ty,T:TYPES[ty],fa,ppm:p[0],total:p[1],down:p[2],mon:p[3],del:p[4],ann:p[5],adj:k!==1?+twCfg(t).adj:0}}
+function U(t,f,u){const ty=utOf(t,u),fa=faOf(t,u),P=isM3(t)?PR3:PR,p0=(P[fa][ty]||P.in[ty]||P.out[ty]),k=1+(+twCfg(t).adj||0)/100,p=k===1?p0:p0.map(v=>Math.round(v*k));return{code:`${t}-${f}-${u}`,t,f,u,ty,T:TYPES[ty],fa,ppm:p[0],total:p[1],down:p[2],mon:p[3],del:p[4],ann:p[5],adj:k!==1?+twCfg(t).adj:0,...(isM3(t)?{months:120,annN:7,delM:36}:{})}}
 function twCfg(t){try{return (S.settings&&S.settings.towers&&S.settings.towers[t])||{}}catch(e){return {}}}
 const TWS={sell:['دەست بە فرۆشتن کراوە','#2f8f5b'],soon:['هێشتا نەکراوەتە فرۆشتن','#5b6670'],hold:['ڕاگیراوە · نافرۆشرێت','#6b5aa8'],out:['نەماوە · هەمووی فرۆشراوە','#b2443a']};
 function twState(t){const c=twCfg(t).st||'sell';if(c==='sell'&&ALL.length&&ALL.filter(x=>x.t===t).every(x=>(S.units[x.code]?.s)==='sold'))return 'out';return c}
-function rebuildAll(){ALL.length=0;for(const t of TW)for(let f=1;f<=FLOORS;f++)for(let u=1;u<=9;u++)ALL.push(U(t.id,f,u))}
-const parse=c=>{const m=/^(M[1-9])-(\d{1,2})-([1-9])$/.exec(c||'');return m&&+m[2]>=1&&+m[2]<=FLOORS?U(m[1],+m[2],+m[3]):null};
+function rebuildAll(){ALL.length=0;for(const t of TW)for(let f=1;f<=FLOORS;f++)for(let u=1;u<=NU(t.id);u++)ALL.push(U(t.id,f,u))}
+const parse=c=>{const m=/^(M[1-9])-(\d{1,2})-(\d{1,2})$/.exec(c||'');return m&&+m[2]>=1&&+m[2]<=FLOORS&&+m[3]>=1&&+m[3]<=NU(m[1])?U(m[1],+m[2],+m[3]):null};
 const ALL=[];rebuildAll();window.__rasl={parse:c=>parse(c),stOf:c=>stOf(c),twState:t=>twState(t),ALL};
 
 /* ---------- shared state (db) ---------- */
@@ -893,12 +902,12 @@ function init3D(){
   function setNight(on){scene.background=on?SKY.night:SKY.day;scene.fog.color.set(on?0x3c3a5a:0xdfe6ea);hemi.color.set(on?0x7d82b8:0xe4eef8);hemi.groundColor.set(on?0x2a2430:0x8b7b63);hemi.intensity=on?.5:.62;sun.intensity=on?.15:1.15;sun.color.set(on?0xa8b4ff:0xfff2df);renderer.toneMappingExposure=on?1.1:.92;nightMats.forEach(m=>{m.emissive.set(on?0xffffff:0x000000)});lampMats.forEach(m=>m.color.set(on?0xffdf9a:0x6f6f6f));carLights.forEach(m=>m.visible=on);photoMats.forEach(m=>{m.map=on?m.userData.night:m.userData.day;m.emissiveMap=m.map;m.emissive.set(on?0xe0e0e0:0x262626)});}
   // number textures for unit tops
   const numTex={};
-  for(let u=1;u<=9;u++)for(const mir of [0,1]){const [x0,x1,z0,z1]=RECT[u],cw=Math.round((x1-x0)*40),ch=Math.round((z1-z0)*40),c=document.createElement('canvas');c.width=cw;c.height=ch;const x=c.getContext('2d'),T=TYPES[UT[u]];
+  for(const tk of ['','M3'])for(let u=1;u<=NU(tk);u++)for(const mir of [0,1]){const [x0,x1,z0,z1]=rectOf(tk,u),cw=Math.round((x1-x0)*40),ch=Math.round((z1-z0)*40),c=document.createElement('canvas');c.width=cw;c.height=ch;const x=c.getContext('2d'),T=TYPES[utOf(tk,u)];
     x.fillStyle='#fffaf0';x.fillRect(0,0,cw,ch);x.strokeStyle=T.col;x.lineWidth=14;x.strokeRect(7,7,cw-14,ch-14);x.textAlign='center';x.textBaseline='middle';x.fillStyle='#14231d';
     const fz=Math.min(cw*.42,ch*.34);x.font=`bold ${fz}px Vazirmatn,Arial`;x.fillText(u,cw/2,ch*.3);
     const rz=Math.min(cw*.3,ch*.2);x.font=`800 ${rz}px Vazirmatn,Arial`;x.fillStyle='#b8432e';x.fillText(T.bed+'+1',cw/2,ch*.62);
     x.font=`600 ${rz*.55}px Vazirmatn,Arial`;x.fillStyle='#14231d';x.fillText(T.area+' m²',cw/2,ch*.84);
-    const tx=new THREE.CanvasTexture(c);if(mir){tx.wrapS=THREE.RepeatWrapping;tx.repeat.x=-1}numTex[u+'_'+mir]=tx}
+    const tx=new THREE.CanvasTexture(c);if(mir){tx.wrapS=THREE.RepeatWrapping;tx.repeat.x=-1}numTex[tk+u+'_'+mir]=tx}
   Object.values(SKY).forEach(t=>t.encoding=THREE.sRGBEncoding);Object.values(numTex).forEach(t=>t.encoding=THREE.sRGBEncoding);
   R={renderer,scene,camera,controls,dolly,towers,pick,hl,numTex,M,anim:null,saved:null,setNight,night:false};setNight(false);fixEnc(scene);
   const ro=new ResizeObserver(()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;setFov()});ro.observe(el);
@@ -927,7 +936,7 @@ function hover(e,h){
   if(d.room!=null&&R.inside){const r=R.inside.rooms[d.room];txt=`${r.n} · ${areaOf(R.inside.x.ty,r.n,r.w*r.d)}`;tip.textContent=txt;tip.style.display='block';const x=e.clientX-el.left,y=e.clientY-el.top;tip.style.left=Math.min(x+14,el.width-tip.offsetWidth-6)+'px';tip.style.top=Math.max(y-34,4)+'px';return}
   if(d.unit){const x=parse(d.unit);txt=`شوقەی ${x.u} · ${x.T.rooms} · ${x.T.area} m² · ${fmt(x.total)} · ${stShow(stOf(x.code))[0]}`;R.hl.visible=false}
   else if(d.tower!==sel.t){txt=`${d.tower} · ${avail(d.tower)} شوقەی بەردەست`;R.hl.visible=false}
-  else if(d.floor>0){txt=`نهۆمی ${d.floor} · ${avail(d.tower,d.floor)}/9 بەردەست`;const tw=R.towers[d.tower];tw.g.add(R.hl);R.hl.position.set(0,POD+(d.floor-1)*FH+FH/2,0);R.hl.visible=d.floor!==sel.f}
+  else if(d.floor>0){txt=`نهۆمی ${d.floor} · ${avail(d.tower,d.floor)}/${NU(d.tower)} بەردەست`;const tw=R.towers[d.tower];tw.g.add(R.hl);R.hl.position.set(0,POD+(d.floor-1)*FH+FH/2,0);R.hl.visible=d.floor!==sel.f}
   tip.textContent=txt;tip.style.display='block';
   const x=e.clientX-el.left,y=e.clientY-el.top;tip.style.left=Math.min(x+14,el.width-tip.offsetWidth-6)+'px';tip.style.top=Math.max(y-34,4)+'px';
 }
@@ -947,8 +956,8 @@ function towerView(){
 function buildUnits(tw){
   if(tw.units){tw.units.forEach(m=>{tw.g.remove(m);m.geometry.dispose()});tw.units=null}
   const t=TW.find(x=>R.towers[x.id]===tw),list=[];
-  for(let u=1;u<=9;u++){const [x0,x1,z0,z1]=RECT[u];const g=new THREE.BoxGeometry(x1-x0-.5,FH-.4,z1-z0-.5);
-    const side=()=>R.M(0xffffff);const top=new THREE.MeshLambertMaterial({color:0xffffff,map:R.numTex[u+'_'+t.m],emissive:0x9a9a9a,emissiveMap:R.numTex[u+'_'+t.m]});
+  for(let u=1;u<=NU(t.id);u++){const [x0,x1,z0,z1]=rectOf(t.id,u);const g=new THREE.BoxGeometry(x1-x0-.5,FH-.4,z1-z0-.5);const nk=(isM3(t.id)?'M3':'')+u+'_'+t.m;
+    const side=()=>R.M(0xffffff);const top=new THREE.MeshLambertMaterial({color:0xffffff,map:R.numTex[nk],emissive:0x9a9a9a,emissiveMap:R.numTex[nk]});
     const mats=[side(),side(),top,side(),side(),side()];const m=new THREE.Mesh(g,mats);const y0=POD+(sel.f-1)*FH+FH/2;
     m.position.set((x0+x1)/2,y0,(z0+z1)/2);m.userData={unit:`${t.id}-${sel.f}-${u}`,y0};m.castShadow=true;tw.g.add(m);list.push(m)}
   list.f=sel.f;tw.units=list;
@@ -963,7 +972,7 @@ function flyTo(level){
   else{const m=tw.units?.find(m=>m.userData.unit.endsWith('-'+sel.u));if(!m)return;const q=m.getWorldPosition(new THREE.Vector3());fly(q.clone().addScaledVector(tw.toG,40*kf).add(new THREE.Vector3(0,34*kf,0)),q)}
 }
 function balcony(){
-  const tw=R.towers[sel.t],[x0,x1,z0,z1]=RECT[sel.u],cx=(x0+x1)/2,cz=(z0+z1)/2;
+  const tw=R.towers[sel.t],[x0,x1,z0,z1]=rectOf(sel.t,sel.u),cx=(x0+x1)/2,cz=(z0+z1)/2;
   const n=new THREE.Vector2(cx,cz);if(n.length()<.1)n.set(1,0);n.normalize();
   const tx=n.x?((n.x>0?21:-21)-cx)/n.x:1e9,tz=n.y?((n.y>0?16:-16)-cz)/n.y:1e9,t=Math.min(Math.abs(tx),Math.abs(tz))+1.8;
   const y=POD+(sel.f-1)*FH+1.7;const eye=tw.g.localToWorld(new THREE.Vector3(cx+n.x*t,y,cz+n.y*t));
@@ -1017,10 +1026,11 @@ const LAY={
  D:{bal:[1,0],r:[['ژووری نووستن ٢',0,0,3.25,3.15,'bed'],['گەرماو',3.25,0,6.8,2.1,'bath'],['ڕاڕەو',3.25,2.1,6.8,3.15,'hall'],['ژووری نووستن ١',6.8,0,10.2,3.15,'bed'],['چێشتخانە',0,3.15,4.4,4.6,'kit'],['هۆڵی دانیشتن',4.4,3.15,10.2,7.0,'liv'],['نانخواردن',0,4.6,4.4,7.0,'liv'],['بەلەکۆن',10.2,0,12.1,7.0,'bal'],['پێشوازی',-1.5,2.6,0,7.0,'hall']]},
  E:{bal:[0,-1],r:[['بەلەکۆن',0,0,7.15,1.8,'bal'],['هۆڵی دانیشتن و نانخواردن',0,1.8,4.0,9.2,'liv'],['سویتی نووستن',4.0,1.8,7.15,7.7,'bed'],['گەرماوی سویت',4.0,7.7,7.15,9.2,'bath'],['چێشتخانە',0,9.2,2.5,11.1,'kit'],['پێشوازی',2.5,9.2,5.1,11.1,'hall'],['گەرماو',5.1,9.2,7.15,11.1,'bath']]}
 };
+LAY.F=LAY.E;LAY.G=LAY.E; /* F and G (M3 only) walk through the 1+1 layout: no room plan was given for them */
 const KFILL={liv:'#efe2c8',bed:'#e4d3b6',kit:'#dfe3da',bath:'#d3e3e8',hall:'#f5efe3',dress:'#e0cfb8',bal:'#d2e4c6'};
 function areaOf(ty,n,calc){const s=TYPES[ty].sp.find(p=>p[0]===n);return s?s[1]+' m²':'≈'+calc.toFixed(1)+' m²'}
 const PB={A:[.0033,.0931,.995,.9994],B:[0,.0049,.9993,.9958],C:[0,.0049,.9958,.9993],D:[0,0,.9955,.9988],E:[0,.005,.9989,.9957]};
-function planViewer(ty,act){const rs=LAY[ty].r,xs=rs.flatMap(r=>[r[1],r[3]]),ys=rs.flatMap(r=>[r[2],r[4]]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),[a,b,c,d]=PB[ty];
+function planViewer(ty,act){if(!PB[ty])return `<div class="pv"><div class="pv-box"><img src="img/plan-${ty}-hq.jpg" alt="پلانی شوقەی Type ${ty}"></div><div class="row pv-tools"><button class="btn sm" data-zoom-src="img/plan-${ty}-hq.jpg">گەورەکردنی پلان</button><span class="small mut">Type ${ty} · <bdi dir="ltr">${TYPES[ty].bed}+1</bdi> · <span class="num">${TYPES[ty].area} m²</span></span></div></div>`;const rs=LAY[ty].r,xs=rs.flatMap(r=>[r[1],r[3]]),ys=rs.flatMap(r=>[r[2],r[4]]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),[a,b,c,d]=PB[ty];
   const ls=rs.map((r,i)=>{const cx=((r[1]+r[3])/2-x0)/(x1-x0),cy=((r[2]+r[4])/2-y0)/(y1-y0),w=r[3]-r[1];return `<button class="pv-l ${act===i?'on':''} ${w<2.2?'sm':''}" data-room="${i}" style="left:${((a+cx*(c-a))*100).toFixed(2)}%;top:${((b+cy*(d-b))*100).toFixed(2)}%">${r[0]}<small>${areaOf(ty,r[0],(r[3]-r[1])*(r[4]-r[2]))}</small></button>`}).join('');
   return `<div class="pv"><div class="pv-box"><img src="img/plan-${ty}-hq.jpg" alt="پلانی شوقەی Type ${ty}"><div class="pv-ls">${ls}</div></div>
   <div class="row pv-tools"><button class="btn sm" data-pvt>شاردنەوەی ناوی ژوورەکان</button><button class="btn sm" data-zoom-src="img/plan-${ty}-hq.jpg">گەورەکردنی پلان</button><span class="small mut">Type ${ty} · <bdi dir="ltr">${TYPES[ty].bed}+1</bdi> · <span class="num">${TYPES[ty].area} m²</span></span></div></div>`}
@@ -1097,7 +1107,7 @@ function enterInside(room){
   const code=`${sel.t}-${sel.f}-${sel.u}`;
   if(!R.inside||R.inside.code!==code){
     if(R.inside)R.scene.remove(R.inside.g);
-    const x=parse(code),tw=R.towers[sel.t],[x0,x1,z0,z1]=RECT[sel.u],lc=new THREE.Vector3((x0+x1)/2,0,(z0+z1)/2);
+    const x=parse(code),tw=R.towers[sel.t],[x0,x1,z0,z1]=rectOf(sel.t,sel.u),lc=new THREE.Vector3((x0+x1)/2,0,(z0+z1)/2);
     const nl=lc.clone();if(nl.length()<.1)nl.set(1,0,0);nl.normalize();
     const wc=tw.g.localToWorld(lc.clone()),n=tw.g.localToWorld(lc.clone().add(nl)).sub(wc).setY(0).normalize();
     const {g,rooms}=buildInterior(x),b=LAY[x.ty].bal;
@@ -1244,13 +1254,13 @@ function crumbs(){
 }
 function planSVG(t){
   const tw=TW.find(x=>x.id===t),mir=tw.m?-1:1,inTop=!TOPROW.includes(t);
-  const cells=Object.entries(RECT).map(([u,[x0,x1,z0,z1]])=>{u=+u;const x=U(t,sel.f,u),st=stOf(x.code),a=mir>0?x0:-x1,w=x1-x0,on=sel.u===u;
+  const cells=Object.entries(rectsOf(t)).map(([u,[x0,x1,z0,z1]])=>{u=+u;const x=U(t,sel.f,u),st=stOf(x.code),a=mir>0?x0:-x1,w=x1-x0,on=sel.u===u;
     const fill=unitColor(x);
     return `<g data-u="${x.code}" style="cursor:pointer"><rect x="${a+.3}" y="${z0+.3}" width="${w-.6}" height="${z1-z0-.6}" rx=".8" fill="${fill}" stroke="${on?'#d9533b':'#1a2638'}" stroke-width="${on?1:.3}"/>${st!=='av'?`<path d="M${a+.8} ${z0+.8}L${a+w-.8} ${z1-.8}" stroke="#fff" stroke-width=".35" opacity=".7"/>`:''}<text x="${a+w/2}" y="${(z0+z1)/2}" text-anchor="middle" font-size="4.2" font-weight="700" fill="#fff">${u}</text><text x="${a+w/2}" y="${(z0+z1)/2+3.4}" text-anchor="middle" font-size="${Math.min(1.9,w/6.2)}" fill="#fff" direction="ltr">${x.T.bed}+1 · ${x.T.area}</text></g>`}).join('');
   const lblY=inTop?-18.6:19.6;
-  return `<svg viewBox="-23 -21 46 43" width="100%" role="img" aria-label="پلانی نهۆم">${cells}<rect x="-11" y="-4" width="17" height="8" rx=".6" fill="var(--bg)" stroke="var(--line)" stroke-width=".3" transform="scale(${mir},1)"/><text x="${mir>0?-2.5:2.5}" y=".9" text-anchor="middle" font-size="2" fill="currentColor">ئاسانسۆر و پلیکانە</text><text x="0" y="${lblY}" text-anchor="middle" font-size="2.1" fill="var(--gold2)">↕ ڕووی باخچە</text></svg>`;
+  return `<svg viewBox="-23 -21 46 43" width="100%" role="img" aria-label="پلانی نهۆم">${cells}${isM3(t)?'<rect x="-9" y="-5" width="17.5" height="10" rx=".6" fill="var(--bg)" stroke="var(--line)" stroke-width=".3"/>':`<rect x="-11" y="-4" width="17" height="8" rx=".6" fill="var(--bg)" stroke="var(--line)" stroke-width=".3" transform="scale(${mir},1)"/>`}<text x="${mir>0?-2.5:2.5}" y=".9" text-anchor="middle" font-size="2" fill="currentColor">ئاسانسۆر و پلیکانە</text><text x="0" y="${lblY}" text-anchor="middle" font-size="2.1" fill="var(--gold2)">↕ ڕووی باخچە</text></svg>`;
 }
-function schedule(x,start,delM=DELM){
+function schedule(x,start,delM){delM=delM??x.delM??DELM;
   const d0=new Date(start||today()),add=m=>{const d=new Date(d0);d.setMonth(d.getMonth()+m);return d.toISOString().slice(0,10)};
   const it=[{m:0,d:add(0),k:'پێشەکی',a:x.down}];
   for(let m=1;m<=(x.months??120);m++)it.push({m,d:add(m),k:'مانگانە',a:x.mon});
@@ -1283,16 +1293,17 @@ function unitHTML(x){
   <h3 style="margin-top:16px">پلانی شوقەکە</h3>
   <p class="small mut" style="margin:0 0 6px">کلیک لە هەر ژوورێک بکە بۆ ئەوەی بچیتە ناوی لە مۆدێلی 3Dدا.</p>
   ${planViewer(x.ty,act)}
-  <div class="scroll"><table><thead><tr><th>ژوور</th><th class="n">ڕووبەر</th></tr></thead><tbody>${x.T.sp.map(([n,a])=>`<tr><td>${n}</td><td class="n">${a} m²</td></tr>`).join('')}<tr><th>کۆی ڕووبەری ناوەوە و بەلەکۆن</th><th class="n">${x.T.sp.reduce((q,p)=>q+p[1],0).toFixed(2)} m²</th></tr><tr><th>ڕووبەری گشتی (لەگەڵ دیوار و بەشی هاوبەش)</th><th class="n">${x.T.area} m²</th></tr></tbody></table></div>
+  ${x.T.sp.length?'':`<p class="small mut">ڕووبەری ژوورەکانی ئەم جۆرە لە نەخشەکەدا نەنووسراوە. ڕووبەری گشتی: <span class="num">${x.T.area} m²</span>.</p>`}<div class="scroll" ${x.T.sp.length?'':'hidden'}><table><thead><tr><th>ژوور</th><th class="n">ڕووبەر</th></tr></thead><tbody>${x.T.sp.map(([n,a])=>`<tr><td>${n}</td><td class="n">${a} m²</td></tr>`).join('')}<tr><th>کۆی ڕووبەری ناوەوە و بەلەکۆن</th><th class="n">${x.T.sp.reduce((q,p)=>q+p[1],0).toFixed(2)} m²</th></tr><tr><th>ڕووبەری گشتی (لەگەڵ دیوار و بەشی هاوبەش)</th><th class="n">${x.T.area} m²</th></tr></tbody></table></div>
   
   <h3 style="margin-top:14px">پارەدانی قیست</h3>
   <div class="scroll"><table><thead><tr><th>بەش</th><th class="n">بڕ</th><th class="n">ڕێژە</th></tr></thead><tbody>
   <tr><td>پێشەکی (لە کاتی گرێبەست)</td><td class="n">${fmt(x.down)}</td><td class="n">${pc(x.down)}</td></tr>
   <tr><td>مانگانە: ${fmt(x.mon)} × 120 مانگ</td><td class="n">${fmt(x.mon*120)}</td><td class="n">${pc(x.mon*120)}</td></tr>
   <tr><td>لە کاتی وەرگرتنی شوقە</td><td class="n">${fmt(x.del)}</td><td class="n">${pc(x.del)}</td></tr>
-  <tr><td>ساڵانە: ${fmt(x.ann)} × 8 ساڵ دوای وەرگرتن</td><td class="n">${fmt(x.ann*8)}</td><td class="n">${pc(x.ann*8)}</td></tr>
+  <tr><td>ساڵانە: ${fmt(x.ann)} × ${x.annN??8} ساڵ دوای وەرگرتن</td><td class="n">${fmt(x.ann*(x.annN??8))}</td><td class="n">${pc(x.ann*(x.annN??8))}</td></tr>
   <tr><th>کۆ</th><th class="n">${fmt(sum)}</th><th class="n">${pc(sum)}</th></tr></tbody></table></div>
-  <details style="margin:8px 0"><summary>خشتەی ساڵ بە ساڵ</summary>${yearTable(x)}<p class="small mut">گریمانە: وەرگرتن لە مانگی ${DELM}. لە لیستی نرخەکەدا کاتی وەرگرتن نەنووسراوە.</p></details>
+  <details style="margin:8px 0"><summary>خشتەی ساڵ بە ساڵ</summary>${yearTable(x)}<p class="small mut">گریمانە: وەرگرتن لە مانگی ${x.delM??DELM}. لە لیستی نرخەکەدا کاتی وەرگرتن نەنووسراوە.</p></details>
+  ${isM3(x.t)?`<h3 style="margin-top:14px">وێنەی 3Dی شوقە و نەخشەی نهۆمی M3</h3><div class="strip">${'ABCDE'.includes(x.ty)?`<img src="img/m3/type-${x.ty}.jpg" alt="Type ${x.ty} 3D" data-zoom loading="lazy">`:''}<img src="img/m3/floor.jpg" alt="نەخشەی نهۆمی M3" data-zoom loading="lazy"></div>`:''}
   <h3 style="margin-top:14px">وێنەی ناوەوە</h3>
   <div class="strip">${x.T.ph.map(p=>`<img src="img/${p}.jpg" alt="ناوەوەی شوقە" data-zoom loading="lazy">`).join('')}</div>`;
 }
@@ -1325,8 +1336,8 @@ function renderSide(){renderBars();
     <div class="facts" style="margin-top:14px"><div><span>کۆی شوقەکان</span><b class="num">${ALL.length.toLocaleString('en-US')}</b></div><div><span>بەردەست</span><b class="num">${ALL.filter(x=>stOf(x.code)==='av').length.toLocaleString('en-US')}</b></div><div><span>کەمترین نرخ</span><b class="num">${fmt(91134)}</b></div><div><span>زۆرترین نرخ</span><b class="num">${fmt(189686)}</b></div></div>
     <div class="small">${legendHTML()}</div>`;
   }else if(!sel.f){
-    h=`<div class="row" style="justify-content:space-between"><h3 style="margin:0">تاوەری ${sel.t}</h3><span class="small mut">${avail(sel.t)} لە 198 بەردەست</span></div><p class="small mut">نهۆمێک هەڵبژێرە. ژمارەی خوارەوە شوقە بەردەستەکانی ئەو نهۆمەیە.</p>
-    <div class="floors">${Array.from({length:FLOORS},(_,i)=>FLOORS-i).map(f=>`<button class="fl" data-f="${f}">نهۆمی ${f}<small>${avail(sel.t,f)}/9 بەردەست</small></button>`).join('')}</div>
+    h=`<div class="row" style="justify-content:space-between"><h3 style="margin:0">تاوەری ${sel.t}</h3><span class="small mut">${avail(sel.t)} لە ${NU(sel.t)*FLOORS} بەردەست</span></div><p class="small mut">نهۆمێک هەڵبژێرە. ژمارەی خوارەوە شوقە بەردەستەکانی ئەو نهۆمەیە.</p>
+    <div class="floors">${Array.from({length:FLOORS},(_,i)=>FLOORS-i).map(f=>`<button class="fl" data-f="${f}">نهۆمی ${f}<small>${avail(sel.t,f)}/${NU(sel.t)} بەردەست</small></button>`).join('')}</div>
     <p class="small mut" style="margin-top:10px">نهۆمی 1 و 2ی خوارەوە بازرگانین و 2 نهۆم گەراجن، لەسەروو ئەوانەوە 22 نهۆمی نیشتەجێبوون هەیە.</p>`;
   }else if(!sel.u){
     const us=Array.from({length:9},(_,i)=>U(sel.t,sel.f,i+1));
@@ -1422,8 +1433,8 @@ function renderMarket(){
 $('#listings').addEventListener('click',e=>{const o=e.target.closest('[data-of]');if(o)offerForm('offer',o.dataset.of);const r=e.target.closest('[data-rmL]');if(r)put('listings',r.dataset.rml,null)});
 
 /* ---------- price tables (as in the price list) ---------- */
-const ptab=(fa,title)=>`<div class="card"><h3>${title}</h3><div class="scroll"><table><thead><tr><th class="n">ڕووبەر</th><th class="n">نرخی مەتر</th><th class="n">کۆی نرخ</th><th class="n">پێشەکی 3٪</th><th class="n">مانگانە</th><th class="n">وەرگرتن 22٪</th><th class="n">ساڵانە ×8</th></tr></thead><tbody>${Object.entries(PR[fa]).sort((a,b)=>a[1][1]-b[1][1]).map(([k,p])=>`<tr><td class="n">${TYPES[k].area}</td>${p.map(v=>`<td class="n">${fmt(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
-$('#pricetables').innerHTML=ptab('in','ڕووی ناوەوە (الواجهة الداخلية)')+ptab('out','ڕووی دەرەوە (الواجهة الخارجية)')+`<div class="note" style="grid-column:1/-1">ڕووی هەر شوقەیەک لە نەخشەی پڕۆژەکەوە دیاری کراوە: ئەو شوقانەی بەرەو باخچەن «ناوەوە»ن. شوقەی 116.51 m² تەنها لە ڕووی ناوەوە هەیە. شوقەی 213.13 m² لە هەردوو ڕوودا هەمان نرخی هەیە.</div>`;
+const ptab=(fa,title,P=PR,an=8)=>`<div class="card"><h3>${title}</h3><div class="scroll"><table><thead><tr><th class="n">ڕووبەر</th><th class="n">نرخی مەتر</th><th class="n">کۆی نرخ</th><th class="n">پێشەکی 3٪</th><th class="n">مانگانە</th><th class="n">وەرگرتن 22٪</th><th class="n">ساڵانە ×${an}</th></tr></thead><tbody>${Object.entries(P[fa]).sort((a,b)=>a[1][1]-b[1][1]).map(([k,p])=>`<tr><td class="n">${TYPES[k].area}</td>${p.map(v=>`<td class="n">${fmt(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+$('#pricetables').innerHTML=ptab('in','ڕووی ناوەوە (الواجهة الداخلية)')+ptab('out','ڕووی دەرەوە (الواجهة الخارجية)')+ptab('in','تاوەری M3 · ڕووی ناوەوە',PR3,7)+ptab('out','تاوەری M3 · ڕووی دەرەوە',PR3,7)+`<div class="note" style="grid-column:1/-1">تاوەری M3 نەخشە و نرخی تایبەتی خۆی هەیە: 10 شوقە لە هەر نهۆمێک (جۆرەکانی A تا G)، پارەدان بە 10 ساڵ، 22٪ لە کاتی وەرگرتنی کلیل و قیستی ساڵانە بۆ 7 ساڵ دوای وەرگرتن.</div><div class="card" style="grid-column:1/-1"><h3>نەخشەی نهۆمی M3</h3><img src="img/m3/floor.jpg" alt="نەخشەی نهۆمی M3" data-zoom style="width:100%;border-radius:10px" loading="lazy"><div class="strip" style="margin-top:8px">${'ABCDE'.split('').map(k=>`<img src="img/m3/type-${k}.jpg" alt="Type ${k}" data-zoom loading="lazy">`).join('')}</div></div>`+`<div class="note" style="grid-column:1/-1">ڕووی هەر شوقەیەک لە نەخشەی پڕۆژەکەوە دیاری کراوە: ئەو شوقانەی بەرەو باخچەن «ناوەوە»ن. شوقەی 116.51 m² تەنها لە ڕووی ناوەوە هەیە. شوقەی 213.13 m² لە هەردوو ڕوودا هەمان نرخی هەیە.</div>`;
 $('#gallery').innerHTML=['hero','aerial','gardenAerial','garden','balcony','promenade','night','gardenNight','fountain','cycling','lobby','living1','living3','living4','dining','kitchen2','suite'].map(p=>`<img src="img/${p}.jpg" alt="مانهاتن تاوەرز" data-zoom loading="lazy">`).join('');
 
 /* ---------- accounting ---------- */
@@ -1476,13 +1487,13 @@ function inventoryHTML(){
   return `<h3>کۆگای شوقەکان: چەند ماوە و کامانە ماوە</h3>
   <div class="kpis">${['av','res','sold','na'].map(k=>`<div class="kpi"><span><span class="sw" style="background:${ST[k][2]}"></span>${ST[k][0]}</span><b class="num">${tot[k].toLocaleString('en-US')}</b></div>`).join('')}</div>
   <div class="cols"><div><div class="scroll"><table class="inv stack">${head}<tbody>${Object.keys(TYPES).map(k=>{const o=cnt(x=>x.ty===k);return `<tr><td data-l="جۆر"><b><bdi dir="ltr">${TYPES[k].rooms}</bdi></b> <span class="num small">${TYPES[k].area} m²</span></td>${cells(o)}<td class="n" data-l="کۆ">${ALL.filter(x=>x.ty===k).length}</td></tr>`}).join('')}</tbody></table></div></div>
-  <div><div class="scroll"><table class="inv stack">${head}<tbody>${TW.map(t=>t.id).sort().map(id=>{const o=cnt(x=>x.t===id);return `<tr><td data-l="تاوەر"><b>${id}</b></td>${cells(o)}<td class="n" data-l="کۆ">198</td></tr>`}).join('')}</tbody></table></div></div></div>
+  <div><div class="scroll"><table class="inv stack">${head}<tbody>${TW.map(t=>t.id).sort().map(id=>{const o=cnt(x=>x.t===id);return `<tr><td data-l="تاوەر"><b>${id}</b></td>${cells(o)}<td class="n" data-l="کۆ">${NU(id)*FLOORS}</td></tr>`}).join('')}</tbody></table></div></div></div>
   <div class="card" style="margin-top:14px"><h3>لیستی بەردەست بۆ ناردن بۆ کڕیار</h3><div class="row">${Object.keys(TYPES).map(k=>`<button class="btn sm" data-avl="${k}"><bdi dir="ltr">${TYPES[k].rooms}</bdi> · ${TYPES[k].area} m² (${cnt(x=>x.ty===k).av})</button>`).join('')}</div><p class="small mut">لیستی شوقە بەردەستەکانی ئەو جۆرە بە نرخ و نهۆمەوە کۆپی دەکات، بۆ ناردن لە واتسئەپ.</p></div>
   <div class="card" style="margin-top:14px"><h3>گۆڕینی دۆخ بە کۆمەڵ</h3><div class="f2">
    <label>تاوەر<select id="bk-t"><option value="">هەموو تاوەرەکان</option>${TW.map(t=>t.id).sort().map(id=>`<option>${id}</option>`).join('')}</select></label>
    <label>لە نهۆمی<input id="bk-f1" type="number" min="1" max="22" value="1"></label><label>تا نهۆمی<input id="bk-f2" type="number" min="1" max="22" value="22"></label>
    <label>دۆخی نوێ<select id="bk-s">${Object.entries(ST).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select></label></div>
-   <div class="row" style="margin:4px 0 10px">${[1,2,3,4,5,6,7,8,9].map(u=>`<label style="display:flex;gap:6px;align-items:center;margin:0;color:var(--ink)"><input type="checkbox" class="bk-u" value="${u}" checked style="width:20px;min-height:20px;margin:0">${u} <span class="small mut">(<bdi dir="ltr">${TYPES[UT[u]].rooms}</bdi>)</span></label>`).join('')}</div>
+   <div class="row" style="margin:4px 0 10px">${[1,2,3,4,5,6,7,8,9,10].map(u=>`<label style="display:flex;gap:6px;align-items:center;margin:0;color:var(--ink)"><input type="checkbox" class="bk-u" value="${u}" checked style="width:20px;min-height:20px;margin:0">${u} <span class="small mut">(<bdi dir="ltr">${u<10?TYPES[UT[u]].rooms:'M3: '+TYPES[UT3[10]].rooms}</bdi>)</span></label>`).join('')}</div>
    <button class="btn gold" id="bk-go">جێبەجێکردن</button> <span class="small mut" id="bk-n"></span></div>
   <div class="card" style="margin-top:14px"><h3>نرخی نەقد</h3><div class="row"><label style="margin:0">داشکاندن بۆ پارەدانی نەقد (%)<input id="cash-d" type="number" min="0" max="50" step="0.5" value="${+S.settings.cash||0}" style="max-width:160px"></label><button class="btn pri" id="cash-go">پاشەکەوتکردن</button></div><p class="small mut">لە پەنجەرەی هەموو شوقەکاندا نرخی نەقد بەم ڕێژەیە دەردەکەوێت.</p></div>`;
 }
@@ -1687,7 +1698,7 @@ document.addEventListener('click',async e=>{const cl=e.target.closest('[data-cla
   openM(`<h3>شێرکردن</h3><p class="small mut">ئەم لینکە بنێرە. بە هەر وێبگەڕێک دەکرێتەوە و پێویستی بە کلاود نییە.</p><input readonly value="${esc(url)}" style="direction:ltr" onclick="this.select()"><div class="row"><button class="btn gold" type="button" id="sh-cp">کۆپیکردن</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(text+' '+url)}">واتسئەپ</a><a class="btn" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}">تێلێگرام</a><button class="btn" type="button" data-close>داخستن</button></div>`);
   $('#sh-cp').onclick=()=>copy(url,'لینکەکە کۆپی کرا.')},true);
 /* ---------- auto-update: everyone who opens the website link gets the newest version without doing anything ---------- */
-const APPV='89';
+const APPV='90';
 (()=>{if(!HOSTED)return;let busy=false;
   const idle=()=>!document.querySelector('.modal.on,#modal.on,.ra-ov,#pf2')&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   const check=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.v&&String(j.v)!==APPV){
