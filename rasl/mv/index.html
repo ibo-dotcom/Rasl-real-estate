@@ -72,6 +72,9 @@ table{border-collapse:collapse;width:100%}th,td{padding:9px 10px;border-bottom:1
 .lb.cell{background:none;color:#fff;text-shadow:0 1px 3px #000;font-size:11px;pointer-events:none}
 .lb.on{background:var(--gold);color:#3a0d18}
 .lb.dim{opacity:.35}
+.lb.fl{background:#3a0d18e6;color:#f6ead8;font-weight:700;font-size:11px;padding:2px 7px;border-radius:999px;pointer-events:auto;cursor:pointer;direction:rtl;border:1px solid #d4aa6e88}
+.lb.fl b{color:var(--gold);font-weight:800}
+#tchips button small{display:block;font-size:10px;opacity:.8;font-weight:400}
 .hud{position:absolute;top:10px;inset-inline-start:10px;display:flex;gap:6px;flex-wrap:wrap}
 .hud button{min-height:44px;padding:0 12px;border-radius:10px;border:0;background:#3a0d18d9;color:#f6ead8;font-size:14px}
 .hud button[aria-pressed=true]{background:var(--gold);color:#3a0d18}
@@ -120,6 +123,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:9px 10px;border-bottom:1
    <div id="labels"></div>
    <div class="hud">
     <button id="bHome" type="button">⌂ هەموو پرۆژە</button>
+    <button id="bFl" type="button" aria-pressed="true">نهۆمەکان</button>
     <button id="bNight" type="button" aria-pressed="false">شەو</button>
     <button id="bSpin" type="button" aria-pressed="true">خولانەوەی 360°</button>
    </div>
@@ -433,12 +437,13 @@ function crumb(){
  cr.innerHTML=p.join('');
 }
 cr.addEventListener('click',e=>{const c=e.target.closest('button')?.dataset.c;if(c==='home')goHome();if(c==='tw')pickTower(st.tw.id,0);if(c==='fl')pickTower(st.tw.id,st.fl);});
+const POD_=6,FH_=3.2;
 function panelHome(){
  crumb();
  pb.innerHTML=`<h3>میرڤانۆس تاوەرز</h3><p class="sub">سلێمانی، شەقامی هەواری شار، بەرامبەر پارکی هەواری شار. دەست لە تاوەرێک بدە یان لە خوارەوە هەڵیبژێرە.</p>
  <div class="kv"><div><small>تاوەر</small><b>14</b></div><div><small>ڕووبەر</small><b><bdi>90–201 m²</bdi></b></div><div><small>لە</small><b>${usd(72000)}</b></div><div><small>مانگانە</small><b>${usd(500)}</b></div></div>
  ${Object.entries(GR).map(([k,G])=>{const ks=G.none?[]:[...G.top,...G.bot].filter(x=>!TY[x].u);const mn=ks.length?Math.min(...ks.map(x=>TY[x].p)):0;
-  return `<button type="button" class="pbtn" data-t="${G.tw[0]}"><span>تاوەری ${esc(G.n)}<br><small style="opacity:.75"><bdi>${G.tw.join(' · ')}</bdi></small></span><b>${mn?'لە '+usd(mn):'بێ زانیاری'}</b></button>`;}).join('')}
+  return `<button type="button" class="pbtn" data-t="${G.tw[0]}"><span>تاوەری ${esc(G.n)}<br><small style="opacity:.75"><bdi>${G.tw.join(' · ')}</bdi> · ${G.fl} نهۆم · نزیکەی ${Math.round(POD_+G.fl*FH_)} مەتر</small></span><b>${mn?'لە '+usd(mn):'بێ زانیاری'}</b></button>`;}).join('')}
  <p class="note">بەنجە ڕابکێشە بۆ سووڕاندن، دوو بەنجە بۆ نزیک و دوورکردنەوە.</p>`;
 }
 pb.addEventListener('click',e=>{
@@ -460,10 +465,10 @@ function floorSVG(g,f,sel){
 }
 function panelTower(){
  crumb(); const T=st.tw, G=GR[T.g];
- if(G.none){pb.innerHTML=`<h3><bdi>${T.id}</bdi></h3><p class="sub">تاوەری ${esc(G.n)}</p><p>کاتالۆگ نرخ و نەخشەی نهۆمی ئەم تاوەرەی تێدا نییە. بۆ زانیاری پەیوەندی بکە.</p><a class="callb" href="tel:07705345000">پەیوەندی: <bdi>0770 534 5000</bdi></a>`;return;}
+ if(G.none){pb.innerHTML=`<h3><bdi>${T.id}</bdi></h3><p class="sub"><b>${G.fl} نهۆم</b> · نزیکەی ${Math.round(POD_+G.fl*FH_)} مەتر · تاوەری ${esc(G.n)}</p><p>کاتالۆگ نرخ و نەخشەی نهۆمی ئەم تاوەرەی تێدا نییە. بۆ زانیاری پەیوەندی بکە.</p><a class="callb" href="tel:07705345000">پەیوەندی: <bdi>0770 534 5000</bdi></a>`;return;}
  const n=G.top.length+G.bot.length, ks=[...new Set([...G.top,...G.bot])].filter(k=>!TY[k].u).sort((a,b)=>TY[a].a-TY[b].a);
  let sold=0,held=0;for(const k in STS)if(k.startsWith(T.id+'-')){STS[k]==='sold'?sold++:held++}
- pb.innerHTML=`<h3><bdi>${T.id}</bdi></h3><div class="rst"><span class="rbadge" style="--c:#2f9e6a">بەردەست ${n*G.fl-sold-held}</span><span class="rbadge" style="--c:#d39b2a">گیراو ${held}</span><span class="rbadge" style="--c:#a3324a">فرۆشراو ${sold}</span></div><p class="sub">تاوەری ${esc(G.n)} · ${n} شوقە لە هەر نهۆمێکدا · دیمەنی پرۆژە و ${esc(G.bv)}</p>
+ pb.innerHTML=`<h3><bdi>${T.id}</bdi></h3><div class="rst"><span class="rbadge" style="--c:#2f9e6a">بەردەست ${n*G.fl-sold-held}</span><span class="rbadge" style="--c:#d39b2a">گیراو ${held}</span><span class="rbadge" style="--c:#a3324a">فرۆشراو ${sold}</span></div><p class="sub"><b>${G.fl} نهۆم</b> (+ 2 نهۆمی دوکان) · نزیکەی ${Math.round(POD_+G.fl*FH_)} مەتر بەرزی · ${n} شوقە لە هەر نهۆمێکدا · تاوەری ${esc(G.n)} · دیمەنی پرۆژە و ${esc(G.bv)}</p>
  <div class="flr"><button id="fM" type="button" aria-label="نهۆمی خوارتر">−</button><input id="fR" type="range" min="1" max="${G.fl}" value="${st.fl||Math.ceil(G.fl/2)}" aria-label="هەڵبژاردنی نهۆم"><button id="fP" type="button" aria-label="نهۆمی سەرتر">+</button><output id="fO">${st.fl?'نهۆمی '+st.fl:'نهۆم هەڵبژێرە'}</output></div>
  ${st.fl?floorSVG(T.g,st.fl,st.u):`<p class="note">نهۆمێک هەڵبژێرە بۆ بینینی ناو نهۆمەکە و شوقەکانی.</p>`}
  ${st.fl?`<p class="note">دەست لە شوقەیەک بدە (لێرە یان لە مۆدێلەکەدا). <button type="button" id="fAll" style="background:none;border:0;color:var(--gold);padding:4px 0;text-decoration:underline">تاوەری تەواو ببینە</button></p>`:''}
@@ -504,7 +509,7 @@ function panelUnit(){
 }
 
 // tower chips
-$('#tchips').innerHTML=TW.map(t=>`<button type="button" data-id="${t.id}">${t.id}</button>`).join('');
+$('#tchips').innerHTML=TW.map(t=>`<button type="button" data-id="${t.id}">${t.id}<small>${GR[t.g].fl} نهۆم</small></button>`).join('');
 $('#tchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickTower(b.dataset.id,null);});
 document.querySelector('#ptab tbody').addEventListener('click',e=>{const r=e.target.closest('tr[data-k]');if(!r)return;const g=r.dataset.g,G=GR[g];const u=unitsOf(g).find(x=>x.k===r.dataset.k);$('#x3d').scrollIntoView();pickTower(G.tw[0],Math.ceil(G.fl/2));if(u)pickUnit(u.no);});
 
@@ -699,7 +704,8 @@ TW.forEach(T=>{const G=GR[T.g];const p=P(T.x,T.y);T.pos=p;T.H=POD+G.fl*FH;
  const cap=new THREE.Mesh(new THREE.BoxGeometry(T.w+7,.6,T.d+7),stoneW);cap.position.y=POD+.3;grp.add(cap);
  T.body=null;T.parts=new THREE.Group();grp.add(T.parts);
  pod.userData.tw=T;pick.push(pod);
- build(T,0);});
+ build(T,0);
+ T.flb=label('',new THREE.Vector3(p.x,T.H+(STY[T.g]==='B'?8:12),p.y),'fl am');T.flb.d.innerHTML=`<b>${G.fl}</b> نهۆم`;T.flb.d.title=`${T.id} · ${G.fl} نهۆم`;T.flb.d.addEventListener('click',()=>pickTower(T.id,null));});
 // lobby links between paired towers (dark red, as on the site plan)
 [['B01','B02'],['B03','B04'],['B04','B05'],['C01','C02'],['D01','D02'],['D03','D04'],['A02','A03']].forEach(([a,b])=>{const A=TW.find(t=>t.id===a),B=TW.find(t=>t.id===b);const m=new THREE.Mesh(new THREE.BoxGeometry(A.pos.distanceTo(B.pos)-A.w+2,POD+3,14),[lam('#6e2131'),lam('#6e2131'),lam('#e9e3d9'),lam('#6e2131'),lam('#6e2131'),lam('#6e2131')]);m.position.set((A.pos.x+B.pos.x)/2,(POD+3)/2,(A.pos.y+B.pos.y)/2);m.rotation.y=-Math.atan2(B.pos.y-A.pos.y,B.pos.x-A.pos.x);m.castShadow=true;scene.add(m);});
 
@@ -738,7 +744,9 @@ function towerView(T,f){const y=f?POD+(f-1)*FH:T.H*.5;const k=stage.clientWidth/
 function setChips(){document.querySelectorAll('#tchips button').forEach(b=>b.classList.toggle('on',st.tw&&b.dataset.id===st.tw.id));}
 let selEdge=null;
 function edge(T){if(selEdge){selEdge.parent.remove(selEdge);selEdge=null;}if(!T)return;const g=new THREE.BoxGeometry(T.w+5,T.H+4,T.d+5);selEdge=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:'#d4aa6e'}));selEdge.position.y=(T.H+4)/2;T.grp.add(selEdge);}
-function amLabels(on){labels.forEach(L=>{if(L.d.classList.contains('am'))L.d.style.display=on?'':'none';});}
+let flOn=true;
+function amLabels(on){labels.forEach(L=>{if(L.d.classList.contains('am'))L.d.style.display=on&&flOn?'':'none';});}
+$('#bFl').onclick=()=>{flOn=!flOn;$('#bFl').setAttribute('aria-pressed',String(flOn));amLabels(!st.tw);};
 window.pickTower=function(id,f,fromSlider){const T=TW.find(t=>t.id===id);const G=GR[T.g];
  if(st.tw&&st.tw!==T)build(st.tw,0);
  if(f===null) f=G.none?0:(st.tw===T&&st.fl?st.fl:Math.ceil(G.fl/2));
