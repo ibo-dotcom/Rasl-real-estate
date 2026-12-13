@@ -432,6 +432,21 @@ svg text{font-family:Vazirmatn,Tahoma,sans-serif}
 @media(max-width:520px){.pa-menu>summary small{display:none}}
 .pa-menu>summary span{color:var(--gold2,#e3b04b);font-size:18px}
 .pa-menu[open]>summary{margin-bottom:10px;border-color:var(--gold2,#e3b04b)}
+.bl-adm{display:grid;gap:8px;margin:10px 0;padding:12px;border-radius:14px;border:1px solid var(--gold2,#e3b04b);background:rgba(227,176,75,.07)}
+.bl-ar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px solid var(--line,#ffffff1a);font-size:14px}
+.bl-ar>div{display:flex;gap:6px}
+.bl-list{margin:8px 0 12px;border:1px solid var(--line,#ffffff1a);border-radius:14px;overflow:hidden}
+.bl-list>summary{cursor:pointer;padding:11px 14px;font-weight:700;list-style:none}
+.bl-list>summary::-webkit-details-marker{display:none}
+.bl-tbl{max-height:360px;overflow:auto}
+.bl-tbl table{width:100%;border-collapse:collapse;font-size:13px}
+.bl-tbl th{position:sticky;top:0;background:var(--card,#141a28);padding:7px 3px;font-weight:600;font-size:11px;white-space:nowrap;text-align:center}
+.bl-tbl th i,.bst-d{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:4px;vertical-align:middle}
+.bl-tbl td{padding:5px 3px;text-align:center;white-space:nowrap;border-top:1px solid var(--line,#ffffff12)}
+.bl-tbl tr{cursor:pointer}
+.bl-tbl tr.on td{background:rgba(227,176,75,.16)}
+.bl-tbl tr.cl td{opacity:.7}
+.bl-tact .btn{min-width:38px;padding:4px 8px}
 </style>
 </head>
 <body>
@@ -604,7 +619,7 @@ svg text{font-family:Vazirmatn,Tahoma,sans-serif}
 <div class="modal lb" id="lb"><img id="lbimg" alt=""></div>
 <div class="toast" id="toast"></div>
 
-<script src="host-shim.js?v=92"></script>
+<script src="host-shim.js?v=93"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script>
@@ -657,7 +672,7 @@ const PUBLIC=!(window.claude&&window.claude.use)&&!/claude/i.test(location.hostn
 if(PUBLIC)document.documentElement.classList.add('public');
 let db=null,user=null,uid=window.RASL_HOSTED?'anon':'local',isAdmin=!PUBLIC&&!window.RASL_HOSTED,demo=!PUBLIC&&!window.RASL_HOSTED;
 const stOf=c=>{const r=S.units[c]?.s||'av';if(r==='av'){const s2=twCfg(String(c).split('-')[0]).st;if(s2==='hold'||s2==='soon'||s2==='out')return 'hold'}return r};
-const ST={av:['بەردەست','b-av','#2f8f5b'],res:['حجزکراو','b-res','#e0b44a'],sold:['فرۆشراو','b-sold','#b2443a'],na:['دیار نییە','b-na','#5b6670'],hold:['ڕاگیراوە','b-hold','#6b5aa8']};
+const ST={av:['بەردەست','b-av','#2f8f5b'],res:['حجزکراو','b-res','#e0b44a'],sold:['فرۆشراو','b-sold','#b2443a'],na:['بەردەست نییە','b-na','#5b6670'],hold:['ڕاگیراوە','b-hold','#6b5aa8']};
 const stShow=s=>ST[s];
 const badge=c=>{const v=stShow(stOf(c));return `<span class="badge ${v[1]}">${v[0]}</span>`};
 let colorMode='type';
@@ -1706,7 +1721,7 @@ document.addEventListener('click',async e=>{const cl=e.target.closest('[data-cla
   openM(`<h3>شێرکردن</h3><p class="small mut">ئەم لینکە بنێرە. بە هەر وێبگەڕێک دەکرێتەوە و پێویستی بە کلاود نییە.</p><input readonly value="${esc(url)}" style="direction:ltr" onclick="this.select()"><div class="row"><button class="btn gold" type="button" id="sh-cp">کۆپیکردن</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(text+' '+url)}">واتسئەپ</a><a class="btn" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}">تێلێگرام</a><button class="btn" type="button" data-close>داخستن</button></div>`);
   $('#sh-cp').onclick=()=>copy(url,'لینکەکە کۆپی کرا.')},true);
 /* ---------- auto-update: everyone who opens the website link gets the newest version without doing anything ---------- */
-const APPV='92';
+const APPV='93';
 (()=>{if(!HOSTED)return;let busy=false;
   const idle=()=>!document.querySelector('.modal.on,#modal.on,.ra-ov,#pf2')&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   const check=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.v&&String(j.v)!==APPV){
@@ -2267,6 +2282,8 @@ function bldType(p,area){let best=null,d=1e9;for(const t of p.types||[]){const d
 function bldFloor(p,tw,f){const pl=bldPlans(p).find(x=>f>=x.from&&f<=x.to&&(!x.tw||x.tw.includes(tw)));if(!pl)return[];
   return pl.units.map((a,i)=>{const t=bldType(p,a),price=t?(t.cash||t.inst||0):0;return{n:i+1,area:a,t,rooms:t?.rooms||'',price,mon:t?.mon||0,code:`${tw}-${String(f).padStart(2,'0')}-${String(i+1).padStart(2,'0')}`,key:`${p.id}_${tw}-${f}-${i+1}`}})}
 const pst=k=>S.units[k]?.s||'av';
+async function bldBulk(p,tws,fl,from,to){const F=+p.bld.floors||0;for(const tw of tws){const keys=[];for(let f=0;f<F;f++){if(fl!=null&&f!==fl)continue;bldFloor(p,tw,f).forEach(u=>{if(from.includes(pst(u.key)))keys.push(`${f}-${u.n}`)})}if(keys.length&&!await setPStatus(p,tw,keys,to))return false}return true}
+const bldOpen=c=>c.av===0&&c.na>0?'closed':c.na===0?'open':'part';
 function bldCount(p,tw){const o={av:0,res:0,sold:0,na:0,all:0};for(const t of tw?[tw]:bldTowers(p))for(let f=0;f<(+p.bld.floors||0);f++)bldFloor(p,t,f).forEach(u=>{o[pst(u.key)]++;o.all++});return o}
 async function setPStatus(p,tw,keys,st){const doc=`${p.id}_${tw}`,m={};for(const c in S.units)if(c.startsWith(doc+'-'))m[c.slice(doc.length+1)]=S.units[c].s;
   keys.forEach(k=>{if(st==='av')delete m[k];else m[k]=st});
@@ -2387,8 +2404,15 @@ function bldHTML(p){const T=bldTowers(p),F=+p.bld.floors||0;if(!T.length||!F)ret
   const c=bldCount(p,bT),fl=f=>f===0?'زەوی':f;
   let rows='';for(let f=F-1;f>=0;f--){const U=bldFloor(p,bT,f);rows+=`<button type="button" class="bl-row ${f===bF?'on':''}" data-bf="${f}"><span class="bl-f">${fl(f)}</span><span class="bl-cells">${U.map(u=>`<i style="background:${ST[pst(u.key)][2]}"></i>`).join('')}</span><span class="bl-n num">${U.filter(u=>pst(u.key)==='av').length}</span></button>`}
   const U=bldFloor(p,bT,bF);
-  return `<div class="bl-top">${T.length>1?`<div class="tchips">${T.map(t=>`<button class="tchip ${t===bT?'on':''}" data-bt="${esc(t)}">تاوەری <bdi dir="ltr">${esc(t)}</bdi></button>`).join('')}</div>`:''}
-   <div class="bl-kpi">${['av','res','sold'].map(k=>`<span><i style="background:${ST[k][2]}"></i>${ST[k][0]} <b class="num">${c[k]}</b></span>`).join('')}<span>کۆ <b class="num">${c.all}</b></span></div></div>
+  return `<div class="bl-top">${T.length>1?`<div class="tchips">${T.map(t=>{const o=bldOpen(bldCount(p,t));return `<button class="tchip ${t===bT?'on':''}" data-bt="${esc(t)}">${o==='closed'?'🔒 ':''}تاوەری <bdi dir="ltr">${esc(t)}</bdi></button>`}).join('')}</div>`:''}
+   <div class="bl-kpi">${['av','res','sold','na'].filter(k=>k!=='na'||c.na).map(k=>`<span><i style="background:${ST[k][2]}"></i>${ST[k][0]} <b class="num">${c[k]}</b></span>`).join('')}<span>کۆ <b class="num">${c.all}</b></span></div></div>
+   ${(()=>{const adm=isAdmin&&!PUBLIC,o=bldOpen(c),oc=bldOpen({av:U.filter(u=>pst(u.key)==='av').length,na:U.filter(u=>pst(u.key)==='na').length});const L={open:'🟢 فرۆشتن کراوەیە',closed:'🔒 فرۆشتن داخراوە',part:'🟡 بەشێکی کراوەیە'};
+     const btn=(sc,f)=>`<button type="button" class="btn sm gold" data-bsale="open" data-scope="${sc}"${f!=null?` data-f="${f}"`:''}>🔓 کردنەوە</button><button type="button" class="btn sm" data-bsale="close" data-scope="${sc}"${f!=null?` data-f="${f}"`:''}>🔒 داخستن</button>`;
+     const list=`<details class="bl-list"${adm?' open':''}><summary>📋 لیستی هەموو نهۆمەکانی تاوەری <bdi dir="ltr">${esc(bT)}</bdi></summary><div class="bl-tbl"><table><thead><tr><th>نهۆم</th><th><i style="background:${ST.av[2]}"></i>بەردەست</th><th><i style="background:${ST.res[2]}"></i>حجز</th><th><i style="background:${ST.sold[2]}"></i>فرۆشراو</th><th><i style="background:${ST.na[2]}"></i>داخراو</th>${adm?'<th></th>':''}</tr></thead><tbody>${Array.from({length:F},(_,i)=>F-1-i).map(f=>{const V=bldFloor(p,bT,f);if(!V.length)return '';const n=k=>V.filter(u=>pst(u.key)===k).length;const cl=n('av')===0&&n('na')>0;return `<tr data-bf="${f}" class="${f===bF?'on':''}${cl?' cl':''}"><td><b>${fl(f)}</b>${cl?' 🔒':''}</td><td class="num">${n('av')}</td><td class="num">${n('res')}</td><td class="num">${n('sold')}</td><td class="num">${n('na')}</td>${adm?`<td class="bl-tact">${cl?`<button type="button" class="btn sm gold" data-bsale="open" data-scope="fl" data-f="${f}">🔓</button>`:`<button type="button" class="btn sm" data-bsale="close" data-scope="fl" data-f="${f}">🔒</button>`}</td>`:''}</tr>`}).join('')}</tbody></table></div></details>`;
+     return (adm?`<div class="bl-adm"><b>🔑 بەڕێوەبردنی فرۆشتن</b><span class="small mut">خۆت دیاری بکە کام تاوەر و نهۆم بۆ فرۆشتن کراوەیە. «داخستن» شوقە بەردەستەکان دەکاتە «بەردەست نییە»؛ فرۆشراو و حجزکراو وەک خۆیان دەمێننەوە.</span>
+      <div class="bl-ar"><span>تاوەری <bdi dir="ltr">${esc(bT)}</bdi> · ${L[o]}</span><div>${btn('tw')}</div></div>
+      <div class="bl-ar"><span>نهۆمی ${fl(bF)} · ${L[oc]}</span><div>${btn('fl',bF)}</div></div>
+      ${T.length>1?`<div class="bl-ar"><span>هەموو ${T.length} تاوەرەکان</span><div>${btn('all')}</div></div>`:''}</div>`:'')+list})()}
    <div class="bl-wrap"><div class="bl-elev" aria-label="نهۆمەکان">${rows}</div>
    <div class="bl-plate"><h3>تاوەری <bdi dir="ltr">${esc(bT)}</bdi> · نهۆمی ${fl(bF)}</h3><p class="small mut">${U.length} شوقە · لێی بدە بۆ زانیاری، نرخ، کڕین و پێشنیار</p>
    <div class="bl-units">${U.map(u=>{const st=pst(u.key);return `<button type="button" class="bl-u st-${st}" data-bu="${u.n}" style="--uc:${ST[st][2]}"><b class="num">${u.n}</b><span dir="ltr">${esc(u.rooms||'')}</span><span class="num">${u.area} m²</span>${u.price?`<em class="num">${pfmt(u.price,p)}</em>`:''}<small>${ST[st][0]}</small></button>`}).join('')||'<p class="mut">بۆ ئەم نهۆمە شوقە دیاری نەکراوە.</p>'}</div></div></div>`}
@@ -2412,8 +2436,8 @@ function bldUnitSheet(p,u){setTimeout(()=>villaCalcRun(document.querySelector('#
    <div class="facts">${u.price?`<div><span>نرخ</span><b class="num">${pfmt(u.price,p)}</b></div>`:''}${u.mon?`<div><span>قیستی مانگانە</span><b class="num">${pfmt(u.mon,p)}</b></div>`:''}${down?`<div><span>پێشەکی ${pay.down}%</span><b class="num">${pfmt(down,p)}</b></div>`:''}${del?`<div><span>لە وەرگرتن ${pay.del}%</span><b class="num">${pfmt(del,p)}</b></div>`:''}</div>
    ${u.tw==='V'?villaCalc(p,u):''}
    ${pay.note?lstHTML(pay.note,'small'):''}
-   <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:10px"><a class="btn gold" href="https://wa.me/${CT().agent?CT().wa:wa}?text=${encodeURIComponent(msg)}">داواکاری بە واتسئەپ</a><a class="btn" href="tel:${esc(CT().agent?CT().phone:tel)}">پەیوەندی</a>${PUBLIC?'':`<button class="btn" id="bu-offer">پێشنیاری نرخ</button><button class="btn" id="bu-buy">داوای کڕین</button>`}</div>
-   ${adm?`<div class="card" style="margin-top:12px"><b>بەڕێوەبردن</b><div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">${st!=='sold'?`<button class="btn gold sm" id="bu-sell">گرێبەستی فرۆشتن</button>`:''}${['av','res','sold'].filter(k=>k!==st).map(k=>`<button class="btn sm" data-bst="${k}">بیکە ${ST[k][0]}</button>`).join('')}</div></div>`:''}
+   <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:10px"><a class="btn gold" href="https://wa.me/${CT().agent?CT().wa:wa}?text=${encodeURIComponent(msg)}">داواکاری بە واتسئەپ</a><a class="btn" href="tel:${esc(CT().agent?CT().phone:tel)}">پەیوەندی</a>${PUBLIC||st==='na'||st==='sold'?'':`<button class="btn" id="bu-offer">پێشنیاری نرخ</button><button class="btn" id="bu-buy">داوای کڕین</button>`}</div>${st==='na'?'<p class="small mut" style="margin-top:8px">ئەم شوقەیە هێشتا بۆ فرۆشتن نەکراوەتەوە. بۆ زانیاری پەیوەندی بکە.</p>':''}
+   ${adm?`<div class="card" style="margin-top:12px"><b>بەڕێوەبردن</b><div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">${st!=='sold'?`<button class="btn gold sm" id="bu-sell">گرێبەستی فرۆشتن</button>`:''}${['av','res','sold','na'].filter(k=>k!==st).map(k=>`<button class="btn sm" data-bst="${k}"><i class="bst-d" style="background:${ST[k][2]}"></i>بیکە ${ST[k][0]}</button>`).join('')}</div></div>`:''}
    <div class="row" style="margin-top:12px"><button class="btn" type="button" data-close>داخستن</button></div>`);
   const tw=u.tw||u.code.split('-')[0],fk=u.fk||u.key.slice(p.id.length+1+tw.length+1);
   const o=$('#bu-offer');if(o)o.onclick=()=>offerForm('offer',full);const b=$('#bu-buy');if(b)b.onclick=()=>offerForm('buy',full);
@@ -2421,7 +2445,7 @@ function bldUnitSheet(p,u){setTimeout(()=>villaCalcRun(document.querySelector('#
   $$('[data-bst]').forEach(x=>x.onclick=async()=>{if(await setPStatus(p,tw,[fk],x.dataset.bst)){closeM();renderProject();toast('دۆخ گۆڕا.')}})}
 
 /* ---------- full 3D / 360 page of a project (embedded) ---------- */
-function t3dUnits(p){const o={},pre=p.id+'_';for(const k in S.units)if(k.startsWith(pre)){const m=k.slice(pre.length).match(/^(.+)-(\d+)-(\d+)$/);if(m){const s=S.units[k].s;if(s==='res'||s==='sold')o[`${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}`]=s==='res'?'held':'sold'}}return o}
+function t3dUnits(p){const o={},pre=p.id+'_';for(const k in S.units)if(k.startsWith(pre)){const m=k.slice(pre.length).match(/^(.+)-(\d+)-(\d+)$/);if(m){const s=S.units[k].s;if(s==='res'||s==='sold'||s==='na')o[`${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}`]=s==='res'?'held':s}}return o}
 function t3dSync(){const f=$('#t3d-f');const p=f&&S.projects.find(x=>x.id===f.dataset.pid);if(p&&f.contentWindow)try{f.contentWindow.postMessage({type:'rasl-st',units:t3dUnits(p),villas:p.villas?Object.fromEntries((p.villas.list||[]).map(v=>[v.c,pst(`${p.id}_V-${v.c}`)]).filter(([,s])=>s==='res'||s==='sold').map(([c,s])=>[c,s==='res'?'held':'sold'])):{}},location.origin)}catch(e){}}
 function open3D(p,hash){let o=$('#t3d');if(!o){o=document.createElement('div');o.id='t3d';o.innerHTML='<div class="t3d-bar"><button type="button" class="btn" id="t3d-x">‹ گەڕانەوە بۆ پڕۆژە</button><b id="t3d-t"></b></div><iframe id="t3d-f" title="3D" allow="fullscreen; xr-spatial-tracking; accelerometer; gyroscope"></iframe>';document.body.appendChild(o);
   $('#t3d-x').onclick=()=>{o.classList.remove('on');document.body.classList.remove('t3d-open');$('#t3d-f').src='about:blank';renderProject()}}
@@ -2494,7 +2518,11 @@ function renderProject(){const p=S.projects.find(x=>x.id===curProj),el=$('#gproj
     if(e.target.closest('[data-rvback]')){rvT=null;renderProject();return}
     const rt=e.target.closest('[data-rvt]');if(rt){rvT=bT=rt.dataset.rvt;bF=null;renderProject();$('.rv-stage')?.scrollIntoView({behavior:'smooth',block:'start'});return}
     const rf=e.target.closest('[data-rvf]');if(rf){bF=+rf.dataset.rvf;renderProject();$('#rv-plate')?.scrollIntoView({behavior:'smooth',block:'start'});return}
-    const pt=e.target.closest('.pjbody [data-ptab],.t3d-cta [data-ptab]');if(pt){pTab=pt.dataset.ptab;renderProject();scrollTo({top:0,behavior:'smooth'});return}const t3=e.target.closest('[data-t3d]');if(t3){open3D(p,t3.dataset.t3d);return}const t=e.target.closest('[data-bt]');if(t){bT=t.dataset.bt;bF=null;renderProject();return}const r=e.target.closest('[data-bf]');if(r){bF=+r.dataset.bf;renderProject();const pl=$('.bl-plate');if(pl&&innerWidth<760)pl.scrollIntoView({behavior:'smooth',block:'start'});return}
+    const pt=e.target.closest('.pjbody [data-ptab],.t3d-cta [data-ptab]');if(pt){pTab=pt.dataset.ptab;renderProject();scrollTo({top:0,behavior:'smooth'});return}const t3=e.target.closest('[data-t3d]');if(t3){open3D(p,t3.dataset.t3d);return}
+    const bs=e.target.closest('[data-bsale]');if(bs){e.stopPropagation();const sc=bs.dataset.scope,op=bs.dataset.bsale==='open',tws=sc==='all'?bldTowers(p):[bT],fl=sc==='fl'?+(bs.dataset.f??bF):null,what=sc==='all'?'هەموو تاوەرەکان':sc==='fl'?`نهۆمی ${fl===0?'زەوی':fl} لە تاوەری ${bT}`:`تاوەری ${bT}`;
+      if(!confirm(op?`فرۆشتن بۆ ${what} بکرێتەوە؟\nشوقە «بەردەست نییە»کان دەبنە «بەردەست».`:`فرۆشتن بۆ ${what} دابخرێت؟\nشوقە بەردەستەکان دەبنە «بەردەست نییە». فرۆشراو و حجزکراو وەک خۆیان دەمێننەوە.`))return;
+      bs.disabled=true;bldBulk(p,tws,fl,op?['na']:['av'],op?'av':'na').then(ok=>{renderProject();if(ok){toast(op?'فرۆشتن کرایەوە.':'فرۆشتن داخرا.');try{t3dSync()}catch(_){}}});return}
+    const t=e.target.closest('[data-bt]');if(t){bT=t.dataset.bt;bF=null;renderProject();return}const r=e.target.closest('[data-bf]');if(r){bF=+r.dataset.bf;renderProject();const pl=$('.bl-plate');if(pl&&innerWidth<760)pl.scrollIntoView({behavior:'smooth',block:'start'});return}
     const u=e.target.closest('[data-bu]');if(u){const U=bldFloor(p,bT,bF).find(x=>x.n===+u.dataset.bu);if(U)bldUnitSheet(p,U)}};
   const ge=$('#gp-edit');if(ge)ge.onclick=()=>projectForm(p);const gs=$('#gp-sell');if(gs)gs.onclick=()=>contractForm(p.name,{project:p.id});const go=$('#gp-offer');if(go)go.onclick=()=>offerForm('offer',p.name);
 }

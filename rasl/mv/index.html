@@ -453,7 +453,7 @@ const IN_RASL = (()=>{try{return window.parent!==window}catch(e){return false}})
 let STS = {}; // 'A01-05-03' -> 'held' | 'sold' (sent by the Rasl app)
 const rcode = (tw,f,no)=>`${tw}-${pad(f)}-${pad(no)}`;
 const stOf = (tw,f,no)=>STS[rcode(tw,f,no)]||'av';
-const STL = {av:['بەردەستە','#2f9e6a'],held:['گیراوە','#d39b2a'],sold:['فرۆشراوە','#a3324a']};
+const STL = {av:['بەردەستە','#2f9e6a'],held:['گیراوە','#d39b2a'],sold:['فرۆشراوە','#a3324a'],na:['بەردەست نییە','#6b7280']};
 addEventListener('message',e=>{if(e.origin!==location.origin)return;const d=e.data||{};if(d.type==='rasl-st'){STS=d.units||{};try{if(st.u)panelUnit();else if(st.tw)panelTower();}catch(_){}}});
 if(IN_RASL)try{parent.postMessage({type:'rasl-ready'},location.origin)}catch(e){}
 const unitsOf = g=>{const G=GR[g];if(G.none)return [];const nb=G.bot.length,nt=G.top.length;
@@ -557,15 +557,15 @@ pb.addEventListener('input',e=>{if(e.target.id==='fR'){pickTower(st.tw.id,+e.tar
 function floorSVG(g,f,sel){
  const G=GR[g], W=360, H=170, pd=8, rh=(H-2*pd-22)/2;
  const row=(ks,y,r)=>{const tot=ks.reduce((s,k)=>s+TY[k].a,0);let x=pd;return ks.map((k,i)=>{const t=TY[k],w=(W-2*pd)*t.a/tot;const u=unitsOf(g).find(q=>q.row===r&&q.i===i);const on=sel&&sel.no===u.no;
-  const s=`<g class="u" data-u="${u.no}" role="button" aria-label="شوقەی ${f}${pad(u.no)}"><rect x="${x+1.5}" y="${y}" width="${w-3}" height="${rh}" rx="4" fill="${on?'#ffd27a':(stOf(st.tw.id,f,u.no)==='sold'?'#5a2430':stOf(st.tw.id,f,u.no)==='held'?'#d39b2a':BRC[t.br])}" stroke="${on?'#fff':'#00000033'}" stroke-width="${on?2:1}"/><text x="${x+w/2}" y="${y+rh/2-3}" text-anchor="middle" fill="${t.br===1||on?'#3a0d18':'#fff'}">${f}${pad(u.no)}</text><text x="${x+w/2}" y="${y+rh/2+12}" text-anchor="middle" fill="${t.br===1||on?'#3a0d18':'#fff'}" style="font-weight:400">${t.u?'؟':area(t)}</text></g>`;x+=w;return s;}).join('');};
+  const s=`<g class="u" data-u="${u.no}" role="button" aria-label="شوقەی ${f}${pad(u.no)}"><rect x="${x+1.5}" y="${y}" width="${w-3}" height="${rh}" rx="4" fill="${on?'#ffd27a':(stOf(st.tw.id,f,u.no)==='sold'?'#5a2430':stOf(st.tw.id,f,u.no)==='held'?'#d39b2a':stOf(st.tw.id,f,u.no)==='na'?'#7b818a':BRC[t.br])}" stroke="${on?'#fff':'#00000033'}" stroke-width="${on?2:1}"/><text x="${x+w/2}" y="${y+rh/2-3}" text-anchor="middle" fill="${t.br===1||on?'#3a0d18':'#fff'}">${f}${pad(u.no)}</text><text x="${x+w/2}" y="${y+rh/2+12}" text-anchor="middle" fill="${t.br===1||on?'#3a0d18':'#fff'}" style="font-weight:400">${t.u?'؟':area(t)}</text></g>`;x+=w;return s;}).join('');};
  return `<div class="vw"><span>دیمەنی پرۆژە</span><span>↑</span></div><svg class="fp" viewBox="0 0 ${W} ${H}">${row(G.top,pd,'top')}<rect x="${pd}" y="${pd+rh+4}" width="${W-2*pd}" height="14" rx="3" fill="#ffffff22"/><text x="${W/2}" y="${pd+rh+15}" text-anchor="middle" fill="#e9d3d7" style="font-weight:400">ڕاڕەو و بەشی ناوەڕاست (لیفت و پلیکانە)</text>${row(G.bot,pd+rh+22,'bot')}</svg><div class="vw"><span>دیمەنی ${esc(G.bv)}</span><span>↓</span></div>`;
 }
 function panelTower(){
  crumb();overlays(); const T=st.tw, G=GR[T.g];
  if(G.none){pb.innerHTML=`<h3><bdi>${T.id}</bdi></h3><p class="sub"><b>${G.fl} نهۆم</b> · نزیکەی ${Math.round(POD_+G.fl*FH_)} مەتر · تاوەری ${esc(G.n)}</p><p>کاتالۆگ نرخ و نەخشەی نهۆمی ئەم تاوەرەی تێدا نییە. بۆ زانیاری پەیوەندی بکە.</p><a class="callb" href="tel:07705345000">پەیوەندی: <bdi>0770 534 5000</bdi></a>`;return;}
  const n=G.top.length+G.bot.length, ks=[...new Set([...G.top,...G.bot])].filter(k=>!TY[k].u).sort((a,b)=>TY[a].a-TY[b].a);
- let sold=0,held=0;for(const k in STS)if(k.startsWith(T.id+'-')){STS[k]==='sold'?sold++:held++}
- pb.innerHTML=`<h3><bdi>${T.id}</bdi></h3><div class="rst"><span class="rbadge" style="--c:#2f9e6a">بەردەست ${n*G.fl-sold-held}</span><span class="rbadge" style="--c:#d39b2a">گیراو ${held}</span><span class="rbadge" style="--c:#a3324a">فرۆشراو ${sold}</span></div><p class="sub"><b>${G.fl} نهۆم</b> (+ 2 نهۆمی دوکان) · نزیکەی ${Math.round(POD_+G.fl*FH_)} مەتر بەرزی · ${n} شوقە لە هەر نهۆمێکدا · تاوەری ${esc(G.n)} · دیمەنی پرۆژە و ${esc(G.bv)}</p>
+ let sold=0,held=0,na=0;for(const k in STS)if(k.startsWith(T.id+'-')){STS[k]==='sold'?sold++:STS[k]==='na'?na++:held++}
+ pb.innerHTML=`<h3><bdi>${T.id}</bdi></h3><div class="rst"><span class="rbadge" style="--c:#2f9e6a">بەردەست ${n*G.fl-sold-held-na}</span>${na?`<span class="rbadge" style="--c:#6b7280">بەردەست نییە ${na}</span>`:''}<span class="rbadge" style="--c:#d39b2a">گیراو ${held}</span><span class="rbadge" style="--c:#a3324a">فرۆشراو ${sold}</span></div><p class="sub"><b>${G.fl} نهۆم</b> (+ 2 نهۆمی دوکان) · نزیکەی ${Math.round(POD_+G.fl*FH_)} مەتر بەرزی · ${n} شوقە لە هەر نهۆمێکدا · تاوەری ${esc(G.n)} · دیمەنی پرۆژە و ${esc(G.bv)}</p>
  <div class="flr"><button id="fM" type="button" aria-label="نهۆمی خوارتر">−</button><input id="fR" type="range" min="1" max="${G.fl}" value="${st.fl||Math.ceil(G.fl/2)}" aria-label="هەڵبژاردنی نهۆم"><button id="fP" type="button" aria-label="نهۆمی سەرتر">+</button><output id="fO">${st.fl?'نهۆمی '+st.fl:'نهۆم هەڵبژێرە'}</output></div>
  ${st.fl?floorSVG(T.g,st.fl,st.u):`<p class="note">نهۆمێک هەڵبژێرە بۆ بینینی ناو نهۆمەکە و شوقەکانی.</p>`}
  ${st.fl?`<p class="note">دەست لە شوقەیەک بدە (لێرە یان لە مۆدێلەکەدا). <button type="button" id="fAll" style="background:none;border:0;color:var(--gold);padding:4px 0;text-decoration:underline">تاوەری تەواو ببینە</button></p>`:''}
@@ -583,7 +583,7 @@ function panelUnit(){
  <div class="rst"><span class="rbadge" style="--c:${STL[ss][1]}">${STL[ss][0]}</span><span>کۆدی شوقە: <bdi>${rc}</bdi></span></div>
  <div class="big">${usd(t.p)}</div>
  ${t.u?'':'<button type="button" class="rbook" id="bIn2" style="background:#3a0d18;color:#f6ead8">🚪 چوونە ناو شوقە بە 3D</button>'}
- ${IN_RASL?`<button type="button" class="rbook" data-rc="${T.id}-${st.fl}-${u.no}" ${ss==='sold'?'disabled':''}>${ss==='sold'?'ئەم شوقەیە فرۆشراوە':'کڕین، گرتن یان پێشنیار · CRM'}</button>`:''}
+ ${IN_RASL?`<button type="button" class="rbook" data-rc="${T.id}-${st.fl}-${u.no}" ${ss==='sold'||ss==='na'?'disabled':''}>${ss==='sold'?'ئەم شوقەیە فرۆشراوە':ss==='na'?'هێشتا بۆ فرۆشتن نەکراوەتەوە':'کڕین، گرتن یان پێشنیار · CRM'}</button>`:''}
  <div class="kv"><div><small>ڕووبەری گشتی</small><b><bdi>${area(t)} m²</bdi></b></div><div><small>نرخی مەتر</small><b>${usd(t.p/t.a)}</b></div>
  <div><small>ژووری نووستن</small><b>${t.br}</b></div><div><small>گەرماو / تەوالێت</small><b>${ba}${wc?' + '+wc:''}</b></div>
  <div><small>بالکۆن</small><b>${bl}</b></div><div><small>زیادە</small><b style="font-size:14px">${t.x?esc(t.x):'—'}</b></div></div>
