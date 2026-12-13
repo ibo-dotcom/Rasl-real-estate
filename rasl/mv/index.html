@@ -68,11 +68,18 @@ table{border-collapse:collapse;width:100%}th,td{padding:9px 10px;border-bottom:1
 .ubar button{border:0;border-radius:10px;padding:9px 11px;font-weight:800;font-size:12.5px;background:var(--gold);color:#3a0d18;white-space:nowrap}
 .ubar button.ghost{background:#3a0d1814}
 #iLabels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.ilb{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 9px;border-radius:12px;background:#fffdf8ee;color:#3a0d18;border:1.5px solid #b8873f;box-shadow:0 3px 10px #0003;white-space:nowrap;font-size:11.5px;line-height:1.25;will-change:transform}
-.ilb b{font-size:12px}
-.ilb span{font-weight:800;color:#8e2b3f;font-size:12.5px}
-.ilb small{color:#5b4a3a;font-size:10.5px}
-.ilb.cur{border-color:#3a0d18;background:#fff4dc}
+.ilb{position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fffdf8;color:#3a0d18;border:3px solid #b8873f;box-shadow:0 3px 10px #0004;font:800 14px system-ui,Arial,sans-serif;pointer-events:auto;cursor:pointer;will-change:transform}
+.ilb.cur{background:#3a0d18;color:#f6ead8}
+#inside .ilist{position:absolute;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 72px);max-height:55vh;overflow-y:auto;border-radius:16px;padding:6px;z-index:2}
+#inside .ilist[hidden]{display:none}
+#inside .ilist button{display:grid;grid-template-columns:30px 1fr auto;grid-template-areas:'n nm dm' 'n nm a';align-items:center;column-gap:10px;width:100%;border:0;background:none;color:#e9ecf3;padding:8px 6px;border-radius:10px;text-align:start;font:inherit}
+#inside .ilist button+button{border-top:1px solid #ffffff14}
+#inside .ilist button.on{background:#e2c27f22}
+#inside .ilist b{grid-area:n;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#e2c27f;color:#1a1408;font:800 13px system-ui,Arial,sans-serif}
+#inside .ilist .nm{grid-area:nm;font-size:13.5px}
+#inside .ilist .dm{grid-area:dm;font-weight:800;color:#e2c27f;font-size:13px}
+#inside .ilist small{grid-area:a;color:#aeb6c4;font-size:11.5px;text-align:end}
+#inside .ilist .k-bed b{background:#c9586f;color:#fff}#inside .ilist .k-bath b,#inside .ilist .k-wc b{background:#4f9cc4;color:#fff}#inside .ilist .k-kitchen b{background:#d39b4a}#inside .ilist .k-bal b{background:#6fa04a;color:#fff}
 .ilb.k-bath,.ilb.k-wc{border-color:#4f9cc4}
 .ilb.k-bed{border-color:#8e2b3f}
 .ilb.k-kitchen{border-color:#c48a3a}
@@ -886,7 +893,7 @@ const IN = window.IN = { open: false, tick() {} };
   ov.innerHTML = `<canvas id="ic"></canvas>
     <div class="itop glass"><button class="x" id="iClose" aria-label="داخستن">×</button><div class="it"><b id="iTitle"></b><span id="iRoom"></span></div></div>
     <div class="ihint glass" id="iHint">پەنجە ڕابکێشە بۆ سەیرکردنی دەوروبەر · دوو جار دەست لە زەوی بدە بۆ ڕۆیشتن</div>
-    <div class="itabs glass" id="iTabs"></div><div id="iLabels"></div>`;
+    <div class="itabs glass" id="iTabs"></div><div id="iLabels"></div><div class="ilist glass" id="iList" hidden></div>`;
   document.body.appendChild(ov);
   const H = 2.8, T = 0.12, EYE = 1.6;
   const KIND = k => /^(bed|master)/.test(k) ? 'bed' : /^bath/.test(k) ? 'bath' : /^balcony/.test(k) ? 'bal' : /^kitchen/.test(k) ? 'kitchen' : k;
@@ -1023,7 +1030,7 @@ const IN = window.IN = { open: false, tick() {} };
     const il = $('#iLabels'); il.innerHTML = ''; const tags = [];
     L.rs.forEach(r => { if (r.x1 - r.x0 < 0.5 || r.z1 - r.z0 < 0.5) return; const d = document.createElement('div'); d.className = 'ilb k-' + r.kind;
       const dm = (r.dim || '').replace(/×/g, ' × ');
-      d.innerHTML = `<b>${ICON(r)} ${r.nm}</b>${dm ? `<span dir="ltr">${dm} m</span>` : ''}<small dir="ltr">${r.a} m²</small>`; il.appendChild(d);
+      d.textContent = r.n; d.title = r.nm; d.dataset.i = L.rs.indexOf(r); il.appendChild(d);
       tags.push({ d, r, p: new THREE.Vector3((r.x0 + r.x1) / 2, 1.1, (r.z0 + r.z1) / 2) }); });
     // ceiling with lights
     const ceil = new THREE.Mesh(new THREE.PlaneGeometry(L.W, L.D + L.Dbal), M.ceil); ceil.rotation.x = Math.PI / 2; ceil.position.set(L.W / 2, H, (L.D - L.Dbal) / 2); g.add(ceil);
@@ -1078,7 +1085,7 @@ const IN = window.IN = { open: false, tick() {} };
     if (r.z0 >= 0 && r.z1 <= R.b.L.Df + 0.01) return [cx, r.z1 - 0.8, 0]; // facade rooms: stand by the door, look at the window
     return [cx, Math.max(r.z0 + 0.6, cz - 0.3), Math.PI];              // core rooms: look in from the doorway
   }
-  function showRoom(r) { R.cur = r; $('#iRoom').textContent = `${r.n ?? '·'} · ${r.nm}${r.dim ? ' · \u2066' + r.dim.replace(/×/g, ' × ') + ' m\u2069' : ''} · \u2066${r.a} m²\u2069`; R.tourI = R.b.L.rs.indexOf(r); [...$('#iTabs').children].forEach(b => b.classList.toggle('on', b.dataset.i === String(R.b.L.rs.indexOf(r)))); }
+  function showRoom(r) { R.cur = r; $('#iRoom').textContent = `${r.n ?? '·'} · ${r.nm}${r.dim ? ' · \u2066' + r.dim.replace(/×/g, ' × ') + ' m\u2069' : ''} · \u2066${r.a} m²\u2069`; R.tourI = R.b.L.rs.indexOf(r); [...$('#iList').children].forEach(b => b.classList.toggle('on', b.dataset.i === String(R.b.L.rs.indexOf(r)))); }
   function goRoom(i) {
     const r = R.b.L.rs[i]; if (!r) return;
     if (R.mode !== 'walk') setMode('walk');
@@ -1096,12 +1103,17 @@ const IN = window.IN = { open: false, tick() {} };
     if (R.b) { R.scene.remove(R.b.g); R.b.g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
     const ut = u; R.b = build(ut); R.scene.add(R.b.g);
     $('#iTitle').textContent = code; R.sub = sub; R.tour = false;
-    $('#iTabs').innerHTML = `<button data-doll="1">🏠 پلانی 3D</button><button data-tour="1">▶ گەڕان</button>` + R.b.L.rs.map((r, i) => `<button data-i="${i}"><b>${r.n ?? '·'}</b>${r.nm}</button>`).join('');
+    $('#iTabs').innerHTML = `<button data-menu="1">☰ ژوورەکان · ${R.b.L.rs.length}</button><button data-doll="1">🏠 پلانی 3D</button><button data-tour="1">▶ گەڕان</button>`;
+    const IC = r => ({ living: '🛋️', bed: '🛏️', bath: '🛁', wc: '🚽', kitchen: '🍳', bal: '🌿', laundry: '🧺', storage: '📦', dressing: '👔' })[r.kind] || (r.k === 'entrance' ? '🚪' : '↔');
+    $('#iList').innerHTML = R.b.L.rs.map((r, i) => `<button type="button" data-i="${i}" class="k-${r.kind}"><b>${r.n}</b><span class="nm">${IC(r)} ${r.nm}</span><span class="dm" dir="ltr">${r.dim ? r.dim.replace(/×/g, ' × ') + ' m' : ''}</span><small dir="ltr">${r.a} m²</small></button>`).join('');
+    $('#iList').hidden = true;
     ov.classList.add('open'); IN.open = true; size(); $('#iHint').classList.remove('hide');
     const L = R.b.L, liv = L.rs.findIndex(r => r.kind === 'living');
     R.cam.position.set(L.W / 2, EYE, L.Df + L.Dm / 2); R.yaw = 0; R.pitch = 0; setMode('walk'); goRoom(liv < 0 ? 0 : liv);
   };
-  $('#iTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.tour) { R.tour = !R.tour; R.tourT = 99; b.classList.toggle('on', R.tour); b.textContent = R.tour ? '❚❚ وەستان' : '▶ گەڕان'; return; } if (R.tour) { R.tour = false; const tb = $('#iTabs [data-tour]'); tb.classList.remove('on'); tb.textContent = '▶ گەڕان'; } if (b.dataset.doll) setMode(R.mode === 'doll' ? 'walk' : 'doll'); else goRoom(+b.dataset.i); });
+  $('#iList').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; $('#iList').hidden = true; $('#iTabs [data-menu]').classList.remove('on'); goRoom(+b.dataset.i); });
+  $('#iLabels').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) goRoom(+b.dataset.i); });
+  $('#iTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.menu) { const l = $('#iList'); l.hidden = !l.hidden; b.classList.toggle('on', !l.hidden); return; } if (b.dataset.tour) { R.tour = !R.tour; R.tourT = 99; b.classList.toggle('on', R.tour); b.textContent = R.tour ? '❚❚ وەستان' : '▶ گەڕان'; return; } if (R.tour) { R.tour = false; const tb = $('#iTabs [data-tour]'); tb.classList.remove('on'); tb.textContent = '▶ گەڕان'; } if (b.dataset.doll) setMode(R.mode === 'doll' ? 'walk' : 'doll'); else goRoom(+b.dataset.i); });
   $('#iClose').addEventListener('click', () => { ov.classList.remove('open'); IN.open = false; R.tour = false; });
   IN.tick = dt => {
     if (!R) return;
