@@ -179,6 +179,23 @@ body.sopen .top .brand{opacity:0;pointer-events:none}
 .tml button.on{background:#e2c27f;color:#1a1408}.tml button.on b{background:#1a1408;color:#e2c27f}
 .lbl.dot{padding:3px;gap:0;background:rgba(9,14,26,.7)}
 .lbl.dot b{min-width:22px;height:22px;border-radius:11px;font-size:11px}
+.sec{margin-top:12px;padding:10px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+.sech{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.sech b{font-size:13px;color:#ecd9ab}.sech .muted{font-size:11px}
+.fstrip{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;direction:ltr;padding-bottom:4px;scrollbar-width:thin;scroll-snap-type:x proximity}
+.fstrip button{flex:0 0 40px;height:38px;appearance:none;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.06);color:#e9ecf3;font:600 13px/1 Arial,sans-serif;border-radius:10px;cursor:pointer;scroll-snap-align:start}
+.fstrip button.on{background:#e2c27f;color:#1a1408;border-color:#e2c27f}
+.ulist{display:grid;gap:4px}
+.uh,.ur{display:grid;grid-template-columns:1.1fr 1fr .8fr 1.2fr;align-items:center;gap:6px;padding:7px 9px}
+.uh{font-size:10.5px;color:#9aa3b5;padding-top:0;padding-bottom:2px}
+.ur{appearance:none;width:100%;border:0;border-radius:10px;background:rgba(255,255,255,.05);color:#f3efe6;font:inherit;font-size:13px;cursor:pointer;text-align:right}
+.ur:nth-child(odd){background:rgba(255,255,255,.08)}
+.ur span{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.ut{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.ut i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.up{color:#e2c27f;font-weight:700}
+.pfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(226,194,127,.08)}
+.small2{font-size:11px;margin-top:8px;line-height:1.7}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script type="importmap">
@@ -1264,18 +1281,18 @@ function towerHTML() {
   const kind = t.kind === 'wave' ? 'تاوەری شەپۆلی' : t.kind === 'twin' ? 'دوو تاوەری پێکەوەلکاو' : 'تاوەری نیشتەجێبوون';
   const title = t.kind === 'twin' ? 'G · F' : t.name;
   const sub = t.kind === 'twin' ? `باڵەخانەی G و F · ${kind}` : `باڵەخانەی <span class="ltr">${t.id}</span> · ${kind}`;
-  const rows = [[21, 30], [11, 20], [1, 10]].map(([a, b]) => { let h = ''; for (let f = a; f <= b; f++) h += `<button data-floor="${f}" class="${st.floor === f ? 'on' : ''}">${f}</button>`; return h; }).join('');
+  const fl = Array.from({ length: NF }, (_, k) => k + 1).map(f => `<button data-floor="${f}" class="${st.floor === f ? 'on' : ''}">${f}</button>`).join('');
+  const list = [...units].sort((a, b) => a[1] - b[1]).map(([ty, sz, n]) => { const p = PRICES.find(x => x.size === sz);
+    return `<button class="ur" data-act="prices"><span class="ut"><i style="background:${TYPE_COL[ty]}"></i>${ty}</span><span class="us">${sz} m²</span><span class="un">×${n}</span><span class="up">${p ? money(p.total) : '—'}</span></button>`; }).join('');
   return grab + `<div class="t-name">${title}</div>
     <div class="t-sub">${sub}</div>
     ${t.kind === 'twin' ? `<div class="seg">${['G', 'F'].map(s => `<button data-sub="${s}" class="${st.sub === s ? 'on' : ''}">${s}</button>`).join('')}</div>` : ''}
-    <div class="t-h">نهۆمێک هەڵبژێرە</div>
-    <div class="floors">${rows}</div>
-    <div class="muted" style="margin-top:7px">نهۆمی 1 تا ${NF}، لە سەرووی 2 نهۆمی دوکانەوە. ژمارەی نهۆمەکان لە کاتالۆگەکەدا نییە و نزیکەییە.</div>
-    <div class="t-h">شوقەکانی هەر نهۆمێک${t.kind === 'twin' ? ' (لە هەر تاوەرێکیان)' : ''}: <b>${total}</b></div>
-    <div class="chips">${units.map(u => `<span class="chip"><i>${u[0]}</i> · ${u[1]} m² ×${u[2]}</span>`).join('')}</div>
-    <div class="row"><div>نرخ لە <span class="gold ltr">${money(Math.min(...listed.map(p => p.total)))}</span> دەست پێدەکات</div>
-    <button class="btn" data-act="prices">نرخەکانی ئەم تاوەرە</button></div>
-    ${missing.length ? `<div class="muted" style="margin-top:8px">قەبارەی <span class="ltr">${missing.join(' / ')} m²</span> لە لیستی نرخەکەدا نییە</div>` : ''}`;
+    <div class="sec"><div class="sech"><b>١ · نهۆمێک هەڵبژێرە</b><span class="muted">${NF} نهۆم · بیخلیسکێنە</span></div>
+    <div class="fstrip">${fl}</div></div>
+    <div class="sec"><div class="sech"><b>٢ · جۆری شوقەکان</b><span class="muted">${total} شوقە لە هەر نهۆمێک${t.kind === 'twin' ? ' (لە هەر تاوەرێک)' : ''}</span></div>
+    <div class="ulist"><div class="uh"><span>جۆر</span><span>ڕووبەر</span><span>لە نهۆمێک</span><span>نرخ</span></div>${list}</div></div>
+    <div class="sec pfoot"><div>نرخ لە <span class="gold ltr">${money(Math.min(...listed.map(p => p.total)))}</span> دەست پێدەکات</div><button class="btn" data-act="prices">هەموو نرخەکان</button></div>
+    <div class="muted small2">نهۆمەکان لە سەرووی 2 نهۆمی دوکانەوەن؛ ژمارەکەیان نزیکەییە.${missing.length ? ` نرخی <span class="ltr">${missing.join(' / ')} m²</span> لە لیستەکەدا نییە.` : ''}</div>`;
 }
 function fpHTML(selN, mini) {
   const cls = clsOf(), fp = FLOORPLAN[cls];
