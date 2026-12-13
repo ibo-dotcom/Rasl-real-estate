@@ -470,7 +470,7 @@ function setUnit(t, k, v) {
 
 /* lightbox */
 let lbI = 1;
-function showPage(i) { lbI = (i + 65) % 66 + 1; $('#lbi').src = 'p/' + String(lbI).padStart(2, '0') + '.jpg'; $('#lbn').textContent = 'لاپەڕە ' + lbI + ' / 66'; $('#lbx').classList.add('on'); }
+function showPage(i) { lbI = (i + 65) % 66 + 1; let src = 'p/' + String(lbI).padStart(2, '0') + '.jpg'; if (IN_RASL && lbI > 7) { const pl = Object.values(PL).find(x => x.page === lbI); if (!pl) { toast('ئەم لاپەڕەیە لە پەڕەی تەواوی لاڤێندەردایە (لینک لە بەشی فایل و لینک)'); return; } src = 't/' + pl.id + '.jpg'; } $('#lbi').src = src; $('#lbn').textContent = 'لاپەڕە ' + lbI + ' / 66'; $('#lbx').classList.add('on'); }
 $('#lbc').onclick = () => $('#lbx').classList.remove('on'); $('#lbN').onclick = () => showPage(lbI + 1); $('#lbP').onclick = () => showPage(lbI - 1);
 async function copyText(s) { try { await navigator.clipboard.writeText(s); toast('کۆپی کرا'); } catch (e) { toast('کۆپی نەکرا — دەقەکە هەڵبژێرە'); } }
 
