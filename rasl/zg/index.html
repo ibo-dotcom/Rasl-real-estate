@@ -27,7 +27,7 @@ h2{font-size:clamp(22px,4vw,30px);margin:0 0 6px;color:var(--nv)}
 .btn.sm{min-height:36px;padding:0 11px;font-size:14px;border-radius:10px}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
 /* hero */
-#hero{position:relative;min-height:min(78vh,640px);display:flex;align-items:flex-end;color:#fff;padding:0;background:var(--dp)}
+#hero{position:relative;min-height:min(46vh,420px);display:flex;align-items:flex-end;color:#fff;padding:0;background:var(--dp)}
 #hero .bgi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
 #hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#151a3d22 20%,#151a3df0 92%)}
 #hero .wrap{position:relative;z-index:1;padding-bottom:36px;width:100%}
@@ -161,7 +161,14 @@ summary{cursor:pointer;color:var(--nv);font-weight:700;padding:6px 0}
 #vrui .mid{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#000;z-index:1}
 #vrmsg{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);color:#fff;background:#0009;border-radius:10px;padding:6px 12px;font-size:13px;z-index:2;text-align:center}
 .glass{background:rgba(12,18,32,.80);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.09);box-shadow:0 8px 28px rgba(0,0,0,.35)}
-.embed #hero{min-height:44vh}
+.embed #hero{min-height:34vh}
+.hbar{display:flex;gap:8px;flex-wrap:wrap}
+.hmenu{margin-top:10px;background:#151a3df2;border:1px solid #ffffff22;border-radius:16px;padding:6px;display:grid;grid-template-columns:1fr 1fr;gap:4px;backdrop-filter:blur(8px)}
+.hmenu[hidden]{display:none}
+.hmenu a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:10px;font-size:15px;min-height:44px;display:flex;align-items:center}
+.hmenu a:hover{background:#ffffff1a}
+.hst{grid-column:1/-1;margin:4px 8px 6px;font-size:13px;color:#cfd4ee}
+.lb.tw{display:none!important}
 #phbar{left:10px;right:118px;bottom:10px;display:none;gap:6px;overflow-x:auto;padding:6px;background:#151a3ddd;border-radius:14px;z-index:4}
 #phbar.on{display:flex}
 #phbar button{flex:none;width:64px;height:64px;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:#000}
@@ -240,13 +247,16 @@ summary{cursor:pointer;color:var(--nv);font-weight:700;padding:6px 0}
 </head>
 <body>
 <section id="hero">
- <img class="bgi" src="" data-k="r_sunset" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='img/r_sunset.jpg'}">
+ <img class="bgi" data-k="r_sunset" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='img/r_sunset.jpg'}">
  <div class="wrap">
   <div class="lg">ZAGROS TOWERS · ERBIL</div>
   <h1>زاگرۆس تاوەر</h1>
-  <p class="tg">لێرە ژیان مانایەکی نوێ وەردەگرێت · هەولێر، شەقامی 100 مەتری، چوارڕیانی عەنکاوە</p>
-  <div class="stats"><span><b>3</b> تاوەر</span><span><b>41</b> نهۆم</span><span><b>35</b> نهۆمی نیشتەجێبوون</span><span><b>2</b> نهۆمی بازرگانی</span><span><b>4</b> نهۆمی پارکینگ</span><span><b id="nAll"></b> شوقە</span><span><b>40%</b> سەوزایی</span></div>
-  <div class="btns"><a class="btn pri" href="#m3d">مۆدێلی 3D · 360° · VR</a><a class="btn" href="#price">نرخ و پلانی پارەدان</a><a class="btn" href="#plans">نەخشەی نهۆمەکان</a><a class="btn" href="#gallery">وێنەکان</a></div>
+  <p class="tg">هەولێر · شەقامی 100 مەتری، چوارڕیانی عەنکاوە</p>
+  <div class="hbar"><a class="btn pri" href="#m3d">مۆدێلی 3D · 360° · VR</a><button type="button" class="btn" id="hMenuB" aria-expanded="false">☰ مینیو</button></div>
+  <nav class="hmenu" id="hMenu" hidden>
+   <a href="#price">💰 نرخ و پلانی پارەدان</a><a href="#plans">📐 نەخشەی نهۆمەکان</a><a href="#gallery">🖼 وێنەکان</a><a href="#amen">✨ خزمەتگوزارییەکان</a><a href="#loc">📍 شوێن</a><a href="#contact">📞 پەیوەندی</a>
+   <p class="hst">3 تاوەر · 41 نهۆم (35 نیشتەجێبوون، 2 بازرگانی، 4 پارکینگ) · <b id="nAll"></b> شوقە · 40% سەوزایی</p>
+  </nav>
  </div>
 </section>
 
@@ -433,6 +443,7 @@ const stOf = (tw, f, n) => STS[scode(tw, f, n)] || 'av';
 const STL = { av: ['بەردەستە', '#2f9e6a'], held: ['حجزکراوە', '#d39b2a'], sold: ['فرۆشراوە', '#c0392b'], na: ['بەردەست نییە', '#7b8194'] };
 addEventListener('message', e => { if (e.origin !== location.origin) return; const d = e.data || {}; if (d.type === 'rasl-st') { STS = d.units || {}; refreshStatus(); } });
 const toRasl = code => { try { parent.postMessage({ type: 'rasl-unit', code }, location.origin); } catch (e) { } };
+{ const b = $('#hMenuB'), m = $('#hMenu'); b.onclick = () => { m.hidden = !m.hidden; b.setAttribute('aria-expanded', !m.hidden); }; m.addEventListener('click', e => { if (e.target.closest('a')) { m.hidden = true; b.setAttribute('aria-expanded', 'false'); } }); }
 $('#nAll').textContent = ALLN.toLocaleString('en-US');
 $('#hero .bgi').src = IMG('r_sunset');
 
