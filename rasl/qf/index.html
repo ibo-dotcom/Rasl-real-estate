@@ -197,6 +197,11 @@ body.sopen .top .brand{opacity:0;pointer-events:none}
 .pfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(226,194,127,.08)}
 .small2{font-size:11px;margin-top:8px;line-height:1.7}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.uc{position:relative}.uc .sd{position:absolute;top:5px;inset-inline-end:5px;width:8px;height:8px;border-radius:50%}
+.uc.s-sold,.uc.s-na{opacity:.55}
+.slg{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:12px}.slg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:4px}
+.sbadge{display:inline-block;margin:8px 0 2px;padding:4px 12px;border-radius:999px;border:1px solid var(--c);background:color-mix(in srgb,var(--c) 22%,transparent);font-weight:700;font-size:13px}
+.rasl-b{display:block;width:100%;margin:8px 0;background:#e3b04b;color:#2a1a08;font-weight:800}.rasl-b[disabled]{opacity:.55}
 </style>
 <script type="importmap">
 {
@@ -1220,6 +1225,11 @@ function openPrices(towerId) {
 $('#filterAll').addEventListener('click', () => openPrices(null));
 
 const st = { id: null, sub: 'G', floor: null, unit: null, view: null };
+const IN_RASL = (() => { try { return window.parent !== window; } catch (e) { return false; } })();
+let SALE = {};   // 'D-12-05' -> 'held' | 'sold' | 'na' (sent by the Rasl app)
+const SL = { av: ['بەردەستە', '#3fbf7f'], held: ['حجزکراوە', '#e0a93a'], sold: ['فرۆشراوە', '#d0566e'], na: ['بەردەست نییە', '#7b818a'] };
+const saleOf = (L, f, n) => SALE[`${L}-${pad2(f)}-${pad2(n)}`] || 'av';
+addEventListener('message', e => { if (e.origin !== location.origin) return; const d = e.data || {}; if (d.type !== 'rasl-st') return; SALE = d.units || {}; if (st.view === 'floor' || st.view === 'apt' || st.view === 'tower') render(st.view); });
 const letterOf = () => st.id === 'GF' ? st.sub : st.id;
 const clsOf = () => towerById[st.id].cls;
 const unitsOf = () => FLOORPLAN[clsOf()].u;
@@ -1311,7 +1321,8 @@ function floorHTML() {
     <div class="t-name"><span class="ltr">${nameOf(t)}</span> · <span class="kf">نهۆمی ${f}</span></div>
     <div class="t-sub">دەست لە ژمارەی شوقەیەک بدە · ${us.length} شوقە لەم نهۆمەدا</div>
     ${fpHTML(null, false)}
-    <div class="units">${us.map(u => `<button class="uc" data-unit="${u.n}" style="--c:${TYPE_COL[u.t]}"><b>${u.n}</b>${u.t} · ${u.s} m²</button>`).join('')}</div>
+    <div class="units">${us.map(u => { const ss = saleOf(letterOf(), f, u.n); return `<button class="uc s-${ss}" data-unit="${u.n}" style="--c:${TYPE_COL[u.t]}"><b>${u.n}</b>${u.t} · ${u.s} m²<i class="sd" style="background:${SL[ss][1]}" title="${SL[ss][0]}"></i></button>`; }).join('')}</div>
+    <div class="slg">${Object.keys(SL).map(k => { const c = us.filter(u => saleOf(letterOf(), f, u.n) === k).length; return c ? `<span><i style="background:${SL[k][1]}"></i>${SL[k][0]} ${c}</span>` : ''; }).join('')}</div>
     <div class="muted" style="margin-top:8px">هەموو نهۆمەکان هەمان نەخشەیان هەیە (نهۆمی نموونەیی لە کاتالۆگی پڕۆژەکەدا).</div>`;
 }
 function aptHTML() {
@@ -1340,6 +1351,8 @@ function aptHTML() {
       <div class="kpi"><b>${ut.net} m²</b><span>ڕووبەری ناوەوە</span></div>
       <div class="kpi"><b>${ut.code}</b><span>نموونە</span></div>
     </div>
+    <div class="sbadge" style="--c:${SL[saleOf(letterOf(), f, u.n)][1]}">${SL[saleOf(letterOf(), f, u.n)][0]}</div>
+    ${IN_RASL ? `<button class="btn rasl-b" data-act="rasl" ${['sold', 'na'].includes(saleOf(letterOf(), f, u.n)) ? 'disabled' : ''}>${saleOf(letterOf(), f, u.n) === 'sold' ? 'ئەم شوقەیە فرۆشراوە' : saleOf(letterOf(), f, u.n) === 'na' ? 'هێشتا بۆ فرۆشتن نەکراوەتەوە' : 'کڕین · حجزکردن · CRM'}</button>` : ''}
     <button class="btn big3d" data-act="inside">🚪 چوونە ناو شوقە · 3D</button>
     <div class="plan" data-act="zoom" data-src="img/unit-${u.s}.jpg"><img src="img/unit-${u.s}.jpg" alt="نەخشەی شوقەکە"><button class="zb" data-act="zoom" data-src="img/unit-${u.s}.jpg">گەورەکردن</button></div>
     <div class="muted" style="margin-top:6px">نەخشە لە کاتالۆگی پڕۆژەکەوەیە؛ ژمارەکانی سەر نەخشەکە بەرامبەر بە لیستی خوارەوەن. لەوانەیە شوقەکە بە شێوەی ئاوێنەیی (پێچەوانە) بێت.</div>
@@ -1377,6 +1390,7 @@ function routeHash() {
   if (FLOORPLAN[towerById[id].cls].u.some(u => u.n === n)) pickUnit(n); else render('floor');
 }
 addEventListener('hashchange', routeHash);
+if (IN_RASL) try { parent.postMessage({ type: 'rasl-ready' }, location.origin); } catch (_) {}
 
 function pickFloor(f) { st.floor = f; st.unit = null; $('#info').classList.remove('min'); showBand(); flyToFloor(); render('floor'); setHash(''); }
 function pickUnit(n) { if (!findUnit(n)) return; st.unit = n; $('#info').classList.remove('min'); render('apt'); setHash(`apt-${letterOf()}-${st.floor}-${n}`); }
@@ -1390,6 +1404,7 @@ $('#infoBody').addEventListener('click', e => {
   else if (d.unit) pickUnit(+d.unit);
   else if (d.sub) { st.sub = d.sub; if (st.floor) { showBand(); flyToFloor(); } render('tower'); }
   else if (d.act === 'min') $('#info').classList.toggle('min');
+  else if (d.act === 'rasl') { try { parent.postMessage({ type: 'rasl-unit', code: `${letterOf()}-${st.floor}-${st.unit}` }, location.origin); } catch (_) {} }
   else if (d.act === 'tower') { st.unit = null; setHash(''); render('tower'); }
   else if (d.act === 'floor') { st.unit = null; setHash(''); render('floor'); }
   else if (d.act === 'up') pickFloor(Math.min(NF, st.floor + 1));
