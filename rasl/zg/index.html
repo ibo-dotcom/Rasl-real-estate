@@ -875,22 +875,41 @@ $('#bVR').onclick = () => startVR();
     for (let i = -len / 2; i < len / 2; i += 12) { const off = median ? [-w / 4, w / 4] : [0]; off.forEach(o => plane(alongX ? 5 : .4, alongX ? .4 : 5, alongX ? x + i : x + o, alongX ? z + o : z + i, markM, .07)); }
     ROADS.push({ x, z, w, len, alongX, median });
   }
-  road(0, 108, 64, 2400, true, true);    // 100 m street (south)
+  road(0, 90, 64, 2400, true, true);     // 100 m street (south)
   road(-88, -40, 26, 1200, false, false); // west street
-  road(96, -40, 26, 1200, false, false);  // east street
+  road(72, -40, 26, 1200, false, false);  // east street (corner with the 100 m street)
   road(0, -84, 22, 2400, true, false);    // north street
   // plot: paving + garden (40 %)
-  plane(170, 172, 4, -6, paveM, .03);
+  plane(146, 156, -6, -12, paveM, .03);
   // cars
   { const cs = []; ROADS.forEach(r => { const n = Math.round(r.len / 9); for (let i = 0; i < n; i++) { if (rnd() > .42) continue; const t = -r.len / 2 + i * 9; const lanes = r.median ? [-r.w / 2 + 4, -r.w / 2 + 9, -r.w / 2 + 14, r.w / 2 - 4, r.w / 2 - 9, r.w / 2 - 14] : [-r.w / 4, r.w / 4]; const o = lanes[(rnd() * lanes.length) | 0]; cs.push(r.alongX ? [r.x + t, r.z + o, 0] : [r.x + o, r.z + t, Math.PI / 2]); } });
     const g = new THREE.BoxGeometry(4.4, 1.4, 1.9); g.translate(0, .95, 0); const im = new THREE.InstancedMesh(g, phong('#fff', { shininess: 60 }), cs.length); const o = new THREE.Object3D();
     const pal = ['#f4f4f2', '#1b1d22', '#9aa1a8', '#2a3a55', '#7a1d24', '#d9d4c7', '#4b4f55', '#ffffff'].map(c => new THREE.Color(c));
     cs.forEach(([x, z, r], i) => { o.position.set(x, 0, z); o.rotation.y = r; o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, pal[i % pal.length]); }); scene.add(im); }
   // surrounding city (low-rise Erbil blocks, Ankawa across the 100 m street)
-  { const bs = []; for (let i = 0; i < 520; i++) { const x = (rnd() - .5) * 1500, z = (rnd() - .5) * 1500; if (Math.abs(x - 4) < 125 && Math.abs(z + 6) < 120) continue; if (Math.abs(z - 108) < 45) continue; if (Math.abs(x + 88) < 22 || Math.abs(x - 96) < 22 || Math.abs(z + 84) < 20) continue; const big = rnd() < .06; bs.push([x, z, big ? 18 + rnd() * 20 : 10 + rnd() * 16, big ? 18 + rnd() * 16 : 10 + rnd() * 14, big ? 20 + rnd() * 50 : 4 + rnd() * 12]); }
+  { const bs = []; for (let i = 0; i < 520; i++) { const x = (rnd() - .5) * 1500, z = (rnd() - .5) * 1500; if (x > -82 && x < 62 && z > -76 && z < 60) continue; if (Math.abs(z - 90) < 46) continue; if (Math.abs(x + 88) < 24 || Math.abs(x - 72) < 24 || Math.abs(z + 84) < 22) continue; const near = Math.hypot(x, z) < 380, big = rnd() < (near ? .16 : .05); bs.push([x, z, big ? 18 + rnd() * 26 : 10 + rnd() * 16, big ? 14 + rnd() * 16 : 10 + rnd() * 14, big ? 14 + rnd() * 26 : 4 + rnd() * 10]); }
     const g = new THREE.BoxGeometry(1, 1, 1); g.translate(0, .5, 0); const im = new THREE.InstancedMesh(g, lam('#fff'), bs.length); const o = new THREE.Object3D(); const pal = ['#e8dfcf', '#d9cdb6', '#efe9dd', '#cbbfa8', '#e2d6c1', '#f3eee4'].map(c => new THREE.Color(c));
     bs.forEach(([x, z, w, d, h], i) => { o.position.set(x, 0, z); o.scale.set(w, h, d); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, pal[i % pal.length]); }); im.receiveShadow = true; scene.add(im); }
 
+  // ---------- street: palms, lamps, crosswalks, fountain (as around the real building) ----------
+  const lampM = new THREE.MeshBasicMaterial({ color: '#d8d2c2' });
+  { const palms = [], lamps = [];
+    for (let x = -60; x <= 56; x += 9) palms.push([x, 57.5]);           // 100 m street sidewalk
+    for (let z = -60; z <= 50; z += 9) palms.push([55.5, z]);           // east street sidewalk
+    for (let x = -1100; x <= 1100; x += 28) { lamps.push([x, 90 - 33.5, 0]); lamps.push([x, 90, 0]); lamps.push([x, 90 + 33.5, 0]); }
+    for (let z = -560; z <= 560; z += 26) { lamps.push([72 - 14.5, z, 1]); lamps.push([72 + 14.5, z, 1]); lamps.push([-88 + 14.5, z, 1]); }
+    const tr = new THREE.CylinderGeometry(.28, .42, 8.5, 6); tr.translate(0, 4.25, 0);
+    const fr = new THREE.IcosahedronGeometry(2.6, 0); fr.scale(1.2, .42, 1.2); fr.translate(0, 8.8, 0);
+    const o = new THREE.Object3D(), ti = new THREE.InstancedMesh(tr, lam('#8a7356'), palms.length), fi = new THREE.InstancedMesh(fr, lam('#4f7d3c'), palms.length);
+    palms.forEach(([x, z], i) => { o.position.set(x, 0, z); o.rotation.y = i * 1.3; o.updateMatrix(); ti.setMatrixAt(i, o.matrix); fi.setMatrixAt(i, o.matrix); }); fi.castShadow = true; scene.add(ti, fi);
+    const pg = new THREE.CylinderGeometry(.14, .2, 9, 5); pg.translate(0, 4.5, 0); const hg = new THREE.BoxGeometry(1.6, .35, .5); hg.translate(0, 9, 0);
+    const pi = new THREE.InstancedMesh(pg, lam('#5d6168'), lamps.length), hi = new THREE.InstancedMesh(hg, lampM, lamps.length);
+    lamps.forEach(([x, z, r], i) => { o.position.set(x, 0, z); o.rotation.y = r ? Math.PI / 2 : 0; o.updateMatrix(); pi.setMatrixAt(i, o.matrix); hi.setMatrixAt(i, o.matrix); }); scene.add(pi, hi);
+    // zebra crossings at the corner
+    for (let i = 0; i < 9; i++) { plane(1.4, 7, 50 + i * 2.6, 90 - 36, markM, .075); plane(1.4, 7, 50 + i * 2.6, 90 + 36, markM, .075); plane(7, 1.4, 72 - 18, 60 + i * 2.6 - 2, markM, .075); plane(7, 1.4, 72 + 18, 60 + i * 2.6 - 2, markM, .075); }
+    // fountain pool in front of the entrance
+    const fp = new THREE.Mesh(new THREE.BoxGeometry(18, .7, 7), lam('#2a3646')); fp.position.set(-30, .35, 56); scene.add(fp);
+    const fw = new THREE.Mesh(new THREE.BoxGeometry(17, .2, 6), phong('#2f8fd0', { emissive: '#06304f', shininess: 140 })); fw.position.set(-30, .72, 56); scene.add(fw); }
   // ---------- shared materials / helpers ----------
   const blob = (pts, y, mat, grp) => { const v = pts.map(([x, z]) => new THREE.Vector2(x, -z)); const s = new THREE.Shape(); s.moveTo(v[0].x, v[0].y); s.splineThru(v.slice(1).concat([v[0]])); const m = new THREE.Mesh(new THREE.ShapeGeometry(s, 40), mat); m.rotation.x = -Math.PI / 2; m.position.y = y; m.receiveShadow = true; grp.add(m); return m; };
   const waterM = phong('#4cc2d4', { emissive: '#06303a', shininess: 120, specular: '#d8f3ff' });
@@ -924,7 +943,7 @@ $('#bVR').onclick = () => startVR();
   const pick = [], labels = [];
   function label(txt, cls, pos, data) { const d = document.createElement('div'); d.className = 'lb ' + cls; d.dir = 'ltr'; d.textContent = txt; LBL.appendChild(d); const L = { d, pos, data }; labels.push(L); return L; }
   const podM = (() => { const a = shopTex.clone(); a.needsUpdate = true; a.repeat.set(1 / 16, 1); return phong('#fff', { map: a, shininess: 60 }); })();
-  const marketTex = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 96; const x = c.getContext('2d'); x.fillStyle = '#1e6b45'; x.fillRect(0, 0, 512, 96); x.fillStyle = '#fff'; x.font = 'bold 60px Montserrat,Arial'; x.textAlign = 'center'; x.fillText('ZAGROS  MARKET', 256, 70); return new THREE.CanvasTexture(c); })();
+  const marketTex = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 96; const x = c.getContext('2d'); x.fillStyle = '#20343a'; x.fillRect(0, 0, 512, 96); x.fillStyle = '#fff'; x.font = 'bold 40px Montserrat,Arial'; x.textAlign = 'center'; x.fillText('ZAGROS TOWER · SALES CENTER', 256, 66); return new THREE.CanvasTexture(c); })();
 
   // ---------- the two designs ----------
   // u   : three towers in a U around a raised courtyard on one podium (the aerial photos)
@@ -932,7 +951,7 @@ $('#bVR').onclick = () => startVR();
   const DES = {
     u: { name: 'وەک بیناکە', style: 'wave', A: [0, -30, 0], B: [-28, 10, -Math.PI / 2], C: [28, 4, Math.PI / 2],
       view: { A: { top: 'شەقامی باکوور', bot: 'حەوشەی ناوەڕاست و شەقامی 100 مەتری' }, B: { top: 'حەوشەی ناوەڕاست', bot: 'شەقامی ڕۆژئاوا', end: 'شەقامی 100 مەتری' }, C: { top: 'حەوشەی ناوەڕاست', bot: 'شەقامی ڕۆژهەڵات' } } },
-    cat: { name: 'وەک کاتالۆگ', style: 'wave', A: [-6, 46, 0], B: [52, -6, Math.PI / 2], C: [-22, -46, 0],
+    cat: { name: 'وەک کاتالۆگ', style: 'wave', A: [-26, 36, 0], B: [32, -16, Math.PI / 2], C: [-42, -56, 0],
       view: { A: { top: 'باخچە و حەوزی ناوەڕاست', bot: 'شەقامی 100 مەتری', end: 'شەقامی لاتەنیشت' }, B: { top: 'شەقامی ڕۆژهەڵات', bot: 'باخچە و حەوزی ناوەڕاست', end: 'شەقامی 100 مەتری' }, C: { top: 'شەقامی باکوور', bot: 'باخچە و حەوزی ناوەڕاست' } } }
   };
   let site = null, curDes = null;
@@ -945,21 +964,21 @@ $('#bVR').onclick = () => startVR();
     for (const id in TW) { const T = TW[id]; [T.x, T.z, T.rot] = D[id]; T.view = D.view[id]; }
     // garden, pond, trees, playground
     const gg = site;
-    if (curDes === 'cat') { blob([[-40, -26], [-6, -32], [30, -24], [34, 4], [22, 26], [-14, 28], [-44, 18], [-52, -6]], .07, grassM, gg);
-      const PD = [[-26, -4], [-14, -12], [0, -8], [10, -16], [22, -10], [18, 2], [6, 4], [-4, 12], [-18, 10], [-30, 6]];
-      blob(PD.map(([x, z]) => [x * 1.12, z * 1.25]), .09, lam('#d8d2c6'), gg); blob(PD, .14, waterM, gg); }
+    const SH = ([x, z]) => [x - 20, z - 10];
+    if (curDes === 'cat') { blob([[-40, -26], [-6, -32], [30, -24], [34, 4], [22, 26], [-14, 28], [-44, 18], [-52, -6]].map(SH), .07, grassM, gg);
+      const PD = [[-26, -4], [-14, -12], [0, -8], [10, -16], [22, -10], [18, 2], [6, 4], [-4, 12], [-18, 10], [-30, 6]].map(SH);
+      blob(PD.map(([x, z]) => [(x + 20) * 1.12 - 20, (z + 10) * 1.25 - 10]), .09, lam('#d8d2c6'), gg); blob(PD, .14, waterM, gg); }
     else { // podium courtyard roof garden + pond on top of the podium
       const top = POD + .75, PD = [[-10, 8], [-2, 2], [8, 6], [12, 16], [6, 26], [-4, 30], [-12, 22]];
       blob([[-15, -16], [15, -16], [15, 44], [-15, 44]], top, grassM, gg); blob(PD.map(([x, z]) => [x * 1.15, (z - 16) * 1.15 + 16]), top + .02, lam('#d8d2c6'), gg); blob(PD, top + .05, waterM, gg); }
     { const pts = [], ty = curDes === 'u' ? POD + .7 : 0; let s2 = 21; const r2 = () => (s2 = (s2 * 16807) % 2147483647) / 2147483647;
-      if (curDes === 'cat') { for (let i = 0; i < 90; i++) { const a = r2() * Math.PI * 2, r = 20 + r2() * 30; const x = Math.cos(a) * r * 1.2 - 6, z = Math.sin(a) * r * .8; if (Math.abs(z + 2) < 18 && Math.abs(x + 4) < 32) continue; if (!inTower(x, z, 7)) pts.push([x, z, 0]); } for (let i = 0; i < 46; i++) pts.push([-60 + r2() * 4, -60 + i / 46 * 120, 0]); }
-      else { for (let i = 0; i < 26; i++) { const x = -13 + r2() * 26, z = -14 + r2() * 56; if (x > -12 && x < 14 && z > 0 && z < 34) continue; pts.push([x, z, ty]); } for (let i = 0; i < 36; i++) pts.push([-60, -50 + i * 3.4, 0]); for (let i = 0; i < 36; i++) pts.push([60, -50 + i * 3.4, 0]); }
-      for (let i = 0; i < 40; i++) pts.push([-70 + i * 4.2, 70 + r2() * 2, 0]);
+      if (curDes === 'cat') { for (let i = 0; i < 90; i++) { const a = r2() * Math.PI * 2, r = 20 + r2() * 30; const x = Math.cos(a) * r * 1.2 - 26, z = Math.sin(a) * r * .8 - 10; if (Math.abs(z + 12) < 18 && Math.abs(x + 24) < 32) continue; if (!inTower(x, z, 7)) pts.push([x, z, 0]); } for (let i = 0; i < 40; i++) pts.push([-72 + r2() * 3, -66 + i / 40 * 110, 0]); }
+      else { for (let i = 0; i < 26; i++) { const x = -13 + r2() * 26, z = -14 + r2() * 56; if (x > -12 && x < 14 && z > 0 && z < 34) continue; pts.push([x, z, ty]); } }
       const cg = new THREE.IcosahedronGeometry(2.8, 1); cg.translate(0, 5.4, 0); const tg = new THREE.CylinderGeometry(.3, .45, 3.4, 6); tg.translate(0, 1.7, 0);
       const cm = new THREE.InstancedMesh(cg, lam('#fff'), pts.length), tm = new THREE.InstancedMesh(tg, lam('#6b5440'), pts.length); const o = new THREE.Object3D(); const gr = ['#4f7f3a', '#5d8f42', '#6b9a4a', '#3f6e33', '#7aa354'].map(c => new THREE.Color(c));
       pts.forEach(([x, z, y], i) => { const s = (y ? .5 : .7) + r2() * .6; o.position.set(x, y, z); o.scale.set(s, s * (.9 + r2() * .4), s); o.rotation.y = r2() * 6; o.updateMatrix(); cm.setMatrixAt(i, o.matrix); tm.setMatrixAt(i, o.matrix); cm.setColorAt(i, gr[i % gr.length]); });
       cm.castShadow = true; gg.add(cm, tm); }
-    { const px = curDes === 'u' ? -66 : -36, pz = curDes === 'u' ? 40 : 22; const pg = new THREE.Mesh(new THREE.CircleGeometry(9, 32), lam('#c9a7d8')); pg.rotation.x = -Math.PI / 2; pg.position.set(px, .1, pz); gg.add(pg); for (let i = 0; i < 3; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(2, 2 + i, 2), lam(['#e85d4a', '#f2c14e', '#3fa7d6'][i])); b.position.set(px - 2 + i * 3, 1 + i / 2, pz); gg.add(b); } }
+    { const px = curDes === 'u' ? -66 : -60, pz = curDes === 'u' ? -30 : 10; const pg = new THREE.Mesh(new THREE.CircleGeometry(9, 32), lam('#c9a7d8')); pg.rotation.x = -Math.PI / 2; pg.position.set(px, .1, pz); gg.add(pg); for (let i = 0; i < 3; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(2, 2 + i, 2), lam(['#e85d4a', '#f2c14e', '#3fa7d6'][i])); b.position.set(px - 2 + i * 3, 1 + i / 2, pz); gg.add(b); } }
     // shared podium for the U design (shops on the outside, garden roof in the courtyard)
     if (curDes === 'u') { const P = new THREE.Mesh(extr(rrect(96, 98, 8), POD), [lam('#e8e6e0'), podM]); P.position.set(0, 0, 3); P.castShadow = P.receiveShadow = true; site.add(P); pick.push(P);
       const cap = new THREE.Mesh(extr(rrect(97, 99, 8.5), .7), whiteM); cap.position.set(0, POD, 3); site.add(cap);
@@ -1055,7 +1074,7 @@ $('#bVR').onclick = () => startVR();
 
   // ---------- night ----------
   let night = false;
-  nightApply = () => { stage.classList.toggle('night', night); hemi.intensity = night ? .22 : .62; sun.intensity = night ? .12 : .85; nightMats.forEach(([m, c]) => m.emissive.set(night ? c : (m === greenM ? '#063d1c' : m === glassM ? '#0c2a33' : '#000'))); };
+  nightApply = () => { stage.classList.toggle('night', night); hemi.intensity = night ? .22 : .62; sun.intensity = night ? .12 : .85; lampM.color.set(night ? '#ffb04a' : '#d8d2c2'); podM.emissive && podM.emissive.set(night ? '#6a4a1a' : '#000000'); nightMats.forEach(([m, c]) => m.emissive.set(night ? c : (m === greenM ? '#063d1c' : m === glassM ? '#0c2a33' : '#000'))); };
   $('#bNight').onclick = () => { night = !night; $('#bNight').setAttribute('aria-pressed', night); nightApply(); };
   $('#bSpin').onclick = () => { if (balc) { ctl.autoRotate = !ctl.autoRotate; $('#bSpin').setAttribute('aria-pressed', ctl.autoRotate); return; } spinOn = !spinOn; ctl.autoRotate = spinOn; $('#bSpin').setAttribute('aria-pressed', spinOn); if (spinOn && !st.tw) flyTo(new THREE.Vector3(10, 50, 0), cam.position.clone()); };
 
@@ -1069,7 +1088,7 @@ $('#bVR').onclick = () => startVR();
 
   // ---------- VR: WebXR headsets, or phone split-screen with the gyroscope ----------
   const VPS = () => { const v = []; const b = balconyPose(); if (b) v.push({ n: `بالکۆنی شوقەی ${scode(st.tw.id, st.f, st.u.n)}`, p: b.p, yaw: Math.atan2(-b.d.x, -b.d.z) });
-    v.push({ n: 'باخچەی ناوەڕاست', p: curDes === 'u' ? new THREE.Vector3(0, POD + 2.4, 18) : new THREE.Vector3(-6, 1.7, -4), yaw: curDes === 'u' ? Math.PI : 0 }, { n: 'شەقامی 100 مەتری', p: new THREE.Vector3(-30, 1.7, 84), yaw: Math.PI - .2 }, { n: 'سەربانی بلۆکی A', p: new THREE.Vector3(TW.A.x, TOPH + 4, TW.A.z), yaw: Math.PI * .9 }); return v; };
+    v.push({ n: 'باخچەی ناوەڕاست', p: curDes === 'u' ? new THREE.Vector3(0, POD + 2.4, 18) : new THREE.Vector3(-26, 1.7, -14), yaw: curDes === 'u' ? Math.PI : 0 }, { n: 'شەقامی 100 مەتری', p: new THREE.Vector3(-20, 1.7, 64), yaw: .25 }, { n: 'چوارڕیانەکە', p: new THREE.Vector3(66, 1.7, 66), yaw: .75 }, { n: 'سەربانی بلۆکی A', p: new THREE.Vector3(TW.A.x, TOPH + 4, TW.A.z), yaw: Math.PI * .9 }); return v; };
   const vcam = new THREE.PerspectiveCamera(80, 1, .1, 5000), rig = new THREE.Group(); rig.add(vcam); scene.add(rig);
   const stereo = new THREE.StereoCamera(); stereo.eyeSep = .064;
   const q1 = new THREE.Quaternion(-Math.sqrt(.5), 0, 0, Math.sqrt(.5)), zee = new THREE.Vector3(0, 0, 1), eu = new THREE.Euler(), q0 = new THREE.Quaternion();
