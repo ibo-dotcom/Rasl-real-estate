@@ -56,9 +56,14 @@ h2{font-size:clamp(22px,4vw,30px);margin:0 0 6px;color:var(--nv)}
 #tchips button{min-width:44px;height:44px;border-radius:12px;border:2px solid #fff;background:#151a3dcc;color:#fff;font:700 17px Montserrat,sans-serif;backdrop-filter:blur(6px)}
 #tchips button.on{background:#fff;color:var(--nv)}
 #tools{top:10px;left:10px;display:flex;flex-direction:column;gap:6px}
-#tools button{width:46px;height:46px;border-radius:12px;border:0;background:#151a3dcc;color:#fff;font-size:12px;line-height:1.1;backdrop-filter:blur(6px);display:grid;place-items:center;padding:2px}
-#tools button[aria-pressed=true]{background:#fff;color:var(--nv)}
-#tools button span{font-size:18px;display:block}
+#bMenu{width:44px;height:44px;border-radius:12px;border:0;background:#151a3dcc;color:#fff;font-size:20px;backdrop-filter:blur(6px);display:grid;place-items:center}
+#tools.open #bMenu{background:#fff;color:var(--nv)}
+#tmenu{display:none;flex-direction:column;gap:2px;padding:6px;background:#151a3dee;border-radius:14px;backdrop-filter:blur(8px);box-shadow:0 8px 24px #0005;min-width:150px}
+#tools.open #tmenu{display:flex}
+#tmenu button{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;border:0;border-radius:10px;background:none;color:#fff;font-size:14px;padding:0 10px;text-align:start}
+#tmenu button:hover{background:#ffffff1a}
+#tmenu button[aria-pressed=true]{background:#fff;color:var(--nv)}
+#tmenu button span{font-size:17px;width:22px;text-align:center;display:inline-block}
 #flist{top:62px;right:10px;bottom:64px;width:98px;overflow-y:auto;background:#151a3ddd;border-radius:14px;padding:6px;display:none;backdrop-filter:blur(6px)}
 #flist.on{display:block}
 #flist button{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;color:#e6e9f6;border-radius:9px;padding:5px 8px;font-size:13px;min-height:34px}
@@ -175,7 +180,7 @@ summary{cursor:pointer;color:var(--nv);font-weight:700;padding:6px 0}
 .phi img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#e5e7ef}
 .phi span{display:block;padding:6px 9px;font-size:13px}
 @media (max-width:600px){#phbar{right:80px}#phcard{width:40%}#phcard img{max-height:26vh}#phcard .pc{font-size:11px;padding:4px 6px}#phcard .pc button{min-height:28px;padding:2px 7px}}
-@media (max-width:600px){#flist{width:62px;bottom:70px;padding:4px}#flist button{padding:3px 6px;min-height:30px}#ubar{right:80px}#v360{right:80px}#tools button{width:42px;height:42px}}
+@media (max-width:600px){#flist{width:62px;bottom:70px;padding:4px}#flist button{padding:3px 6px;min-height:30px}#ubar{right:80px}#v360{right:80px}}
 </style>
 <style>
 #inside{position:fixed;inset:0;z-index:40;background:#0b111c;display:none}
@@ -253,13 +258,16 @@ summary{cursor:pointer;color:var(--nv);font-weight:700;padding:6px 0}
    <div id="ld">مۆدێلی 3D ئامادە دەکرێت…</div>
    <div class="ov" id="tchips"></div>
    <div class="ov" id="tools">
-    <button type="button" id="bSpin" aria-pressed="false" title="خولانەوەی 360°"><span>⟳</span>360°</button>
-    <button type="button" id="bNight" aria-pressed="false" title="شەو / ڕۆژ"><span>☾</span>شەو</button>
+    <button type="button" id="bMenu" aria-expanded="false" aria-label="مینیو"><span>☰</span></button>
+    <div class="tm" id="tmenu">
+    <button type="button" id="bSpin" aria-pressed="false" title="خولانەوەی 360°"><span>⟳</span>خولانەوەی 360°</button>
+    <button type="button" id="bNight" aria-pressed="false" title="شەو / ڕۆژ"><span>☾</span>شەو / ڕۆژ</button>
     <button type="button" id="bDes" title="دیزاین"><span>🏢</span>وێنە</button>
-    <button type="button" id="bPh" aria-pressed="false" title="بەراوردی وێنەکان"><span>📷</span>وێنەکان</button>
-    <button type="button" id="bVR" title="VR"><span>👓</span>VR</button>
-    <button type="button" id="bFull" aria-pressed="false" title="پڕبەشاشە"><span>⛶</span>گەورە</button>
-    <button type="button" id="bHome" title="هەموو پڕۆژە"><span>⌂</span>سەرەتا</button>
+    <button type="button" id="bPh" aria-pressed="false" title="بەراوردی وێنەکان"><span>📷</span>بەراوردی وێنەکان</button>
+    <button type="button" id="bVR" title="VR"><span>👓</span>VR (چاویلکە)</button>
+    <button type="button" id="bFull" aria-pressed="false" title="پڕبەشاشە"><span>⛶</span>پڕبەشاشە</button>
+    <button type="button" id="bHome" title="هەموو پڕۆژە"><span>⌂</span>هەموو پڕۆژە</button>
+    </div>
    </div>
    <div class="ov" id="flist"></div>
    <div class="ov" id="v360"></div>
@@ -342,7 +350,7 @@ summary{cursor:pointer;color:var(--nv);font-weight:700;padding:6px 0}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
-window.ZG_BLOB={"pg01":"6487e8fbdb22c90335c2ecd67450abde","pg02":"05e5e52e4066a2c642961fdd1172966f","pg03":"422e1fdd391e9b954959be7653e936c8","pg04":"a30fa38712ce4f073934171cc11ea766","pg05":"7ff80de5e893df2f2119e5166efc0a34","pg06":"ca4c27b496e2a4a8ffcb8fe110253b78","pg07":"7b9d90f56bdbdf44609e1559c327be0a","pg08":"8b36acc5df0239c84723356c29ca084b","pg09":"e1a3528398f736766b4a4b9a17e40b07","pg10":"3e00c5b2477104590fd0a69838cb380c","pg11":"3e053ac5e04cc6d50f385a8a99bea035","pg12":"fb1f0974da78e65a5d220ecb6995fdc8","pg13":"585b3356263b7fff0938527d38b8dc32","pg14":"cfe669a0a1eb8a49b97d06e092b4c4cf","pg15":"8cb51785a4859029b3e0e63538b0b113","pg16":"4f2a34c4a06eba6ecbd1bb870709a804","pg17":"9c334cd6f7f3c8f03b4119ffdb9f108e","pg18":"cbf07fc311f90cc48ba01c6e22f9a5e2","pg19":"2c076556063fbbb576e2a25749d28940","planA":"be5236efb89bc9661ca2ae8dfb8932ef","planB":"c5a6bf4be24f7fa0ba3f21265292ca62","planC":"29be4113359efbe4e8fa0211f85860d0","r_aerial":"48edaa8bbb5f3ac483ad419eba71c2b9","r_bath":"dd8fb777f2e9f183a8c15791d584bb21","r_bed":"13660b2bd5103c9bd60e0f4034d85d0a","r_garden":"883c345686918ac4b93e757a719fd4c9","r_gym":"a08e8162a3eafcc01ce973a23b204615","r_kitchen":"2c9fbdbf9b59a9f4126147a45fbf2702","r_kitchen2":"fc19b1231cf5a5952f31fc690fa5413c","r_living":"fa0a2a39de10c87f538f9746007566d4","r_living2":"036c249fd23e2fff764a9ca3ce8575ec","r_market":"0e3295883439f3448c7e7772b689a3e4","r_pool":"625dcf68de28f74ede236b6cf3776e76","r_street":"3b6ae9f467dfcae3a23e1006012302d3","r_sunset":"e7507459e39daa5f02fb616f4bf60f61","r_tower":"79d192d96dc9d968452084be5c298f95","tA1":"39899a413664489a5740f47271675b6a","tA2":"d07cd8513276d1ad60678ccca66b314d","tA3":"b7c74c3bb185f5f9704fce5734f5c6bf","tA4":"cbb8c1dd5f9dd59e74a45938adb00200","tB1":"adb3d3e91dbbf8efef1dd81af888ba92","tB2":"0461d35ddb44d7c5bb7cc6ea758fd5f0","tB3":"614f0bf7aefc28ca7343b1f7fb5e8448","tB4":"773c12b95aae301110e3c08fb9bfe9f6","tC1":"9acc45496818ccb6f6be3c5abd1e6a98","tD1":"972678e1c6e506caac352edf00856f9b","tD2":"9f52573311ad9b03dc8230c68036cbf1","tE1":"031282a355f41474735c25beb7b47ce1","ph01":"f9ff39d1e40acd6185b25a94baf522b4","ph02":"c45f4ac09c6a6ec2462115240dfdb1f4","ph03":"127a19641391e627e8596513045f98c9","ph04":"126e33ee47c6ce7aa6894c05c29b4431","ph05":"57bbd9943189520b3c51011b96780c05","ph06":"35a98c42f311257407c3d639d156eefa","ph07":"3c22c5fb26b525f981138c90f0673e2d","ph09":"ec1d914c48b77fba6cc78ece13d4e68e","ph10":"28687da38dbe351c4548852801a0e218"};
+window.ZG_BLOB={"pg01":"6487e8fbdb22c90335c2ecd67450abde","pg02":"05e5e52e4066a2c642961fdd1172966f","pg03":"422e1fdd391e9b954959be7653e936c8","pg04":"a30fa38712ce4f073934171cc11ea766","pg05":"7ff80de5e893df2f2119e5166efc0a34","pg06":"ca4c27b496e2a4a8ffcb8fe110253b78","pg07":"7b9d90f56bdbdf44609e1559c327be0a","pg08":"8b36acc5df0239c84723356c29ca084b","pg09":"e1a3528398f736766b4a4b9a17e40b07","pg10":"3e00c5b2477104590fd0a69838cb380c","pg11":"3e053ac5e04cc6d50f385a8a99bea035","pg12":"fb1f0974da78e65a5d220ecb6995fdc8","pg13":"585b3356263b7fff0938527d38b8dc32","pg14":"cfe669a0a1eb8a49b97d06e092b4c4cf","pg15":"8cb51785a4859029b3e0e63538b0b113","pg16":"4f2a34c4a06eba6ecbd1bb870709a804","pg17":"9c334cd6f7f3c8f03b4119ffdb9f108e","pg18":"cbf07fc311f90cc48ba01c6e22f9a5e2","pg19":"2c076556063fbbb576e2a25749d28940","planA":"be5236efb89bc9661ca2ae8dfb8932ef","planB":"c5a6bf4be24f7fa0ba3f21265292ca62","planC":"29be4113359efbe4e8fa0211f85860d0","r_aerial":"48edaa8bbb5f3ac483ad419eba71c2b9","r_bath":"dd8fb777f2e9f183a8c15791d584bb21","r_bed":"13660b2bd5103c9bd60e0f4034d85d0a","r_garden":"883c345686918ac4b93e757a719fd4c9","r_gym":"a08e8162a3eafcc01ce973a23b204615","r_kitchen":"2c9fbdbf9b59a9f4126147a45fbf2702","r_kitchen2":"fc19b1231cf5a5952f31fc690fa5413c","r_living":"fa0a2a39de10c87f538f9746007566d4","r_living2":"036c249fd23e2fff764a9ca3ce8575ec","r_market":"0e3295883439f3448c7e7772b689a3e4","r_pool":"625dcf68de28f74ede236b6cf3776e76","r_street":"3b6ae9f467dfcae3a23e1006012302d3","r_sunset":"e7507459e39daa5f02fb616f4bf60f61","r_tower":"79d192d96dc9d968452084be5c298f95","tA1":"39899a413664489a5740f47271675b6a","tA2":"d07cd8513276d1ad60678ccca66b314d","tA3":"b7c74c3bb185f5f9704fce5734f5c6bf","tA4":"cbb8c1dd5f9dd59e74a45938adb00200","tB1":"adb3d3e91dbbf8efef1dd81af888ba92","tB2":"0461d35ddb44d7c5bb7cc6ea758fd5f0","tB3":"614f0bf7aefc28ca7343b1f7fb5e8448","tB4":"773c12b95aae301110e3c08fb9bfe9f6","tC1":"9acc45496818ccb6f6be3c5abd1e6a98","tD1":"972678e1c6e506caac352edf00856f9b","tD2":"9f52573311ad9b03dc8230c68036cbf1","tE1":"031282a355f41474735c25beb7b47ce1","ph01":"f9ff39d1e40acd6185b25a94baf522b4","ph02":"c45f4ac09c6a6ec2462115240dfdb1f4","ph03":"127a19641391e627e8596513045f98c9","ph04":"126e33ee47c6ce7aa6894c05c29b4431","ph05":"57bbd9943189520b3c51011b96780c05","ph06":"35a98c42f311257407c3d639d156eefa","ph07":"3c22c5fb26b525f981138c90f0673e2d","ph09":"ec1d914c48b77fba6cc78ece13d4e68e","ph10":"28687da38dbe351c4548852801a0e218","rl01":"427aaa97a01ac2e750e6c0e8b0eb40d2","rl02":"088a92f6f64ddbb7fa8eab44151c87f6","rl03":"7f1d394b2b5999231782e2eac889ea04","rl04":"3e1187ab1878a0bb96be7ab8c1e27fbf"};
 // ---------- Zagros Towers: data from the catalogue and the price list ----------
 const B = window.ZG_BLOB || {};
 const IMG = k => B[k] ? '/_blob/' + B[k] : 'img/' + k + '.jpg';
@@ -449,6 +457,10 @@ $('#planTabs').addEventListener('click', e => { const b = e.target.closest('butt
 const GAL = [['r_aerial', 'دیمەنی ئاسمانی تاوەرەکان'], ['r_sunset', 'زاگرۆس تاوەر لە کاتی خۆرئاوابوون'], ['r_street', 'دەروازە و شەقامی سەرەکی'], ['r_tower', 'تاوەر'], ['r_garden', 'باخچە و حەوزی ناوەڕاست'], ['r_pool', 'ڕێڕەوی ئاو لە تەنیشت دوکانەکان'], ['r_market', 'سوپەرمارکێت و ئێسکەلەیتەر'], ['r_gym', 'هۆڵی وەرزشی (Gym)'], ['r_living', 'ژووری دانیشتن'], ['r_bed', 'ژووری نووستن'], ['r_kitchen', 'مەتبەخ و نانخواردن'], ['r_bath', 'گەرماو'], ['r_kitchen2', 'مەتبەخ'], ['r_living2', 'دانیشتن و نانخواردن']];
 const PGS = ['بەرگ', 'زاگرۆس تاوەر', 'شوێن', 'دیمەنی شار', 'دەربارەی پڕۆژە', 'پێکهاتە و خزمەتگوزاری', 'دەروازە', 'ژووری نووستن و دانیشتن', 'مەتبەخ و گەرماو', 'بازاڕ', 'هۆڵی وەرزش', 'بلۆکی A', 'بلۆکی A · جۆرەکان', 'بلۆکی B', 'بلۆکی B · جۆرەکان', 'بلۆکی C', 'بلۆکی C · دیمەنی ئاسمانی', 'باخچە و ئاو', 'ناوەوە'];
 const PH = [
+  { k: 'rl01', t: 'وێنەی ڕاستەقینە · دەروازە و بنکەی فرۆشتن', des: 'u', az: 30, el: 6, d: 150 },
+  { k: 'rl02', t: 'وێنەی ڕاستەقینە · گۆشەی شەقامەکە', des: 'u', az: 60, el: 5, d: 140 },
+  { k: 'rl03', t: 'وێنەی ڕاستەقینە · باڵکۆنە شەپۆلییەکان', des: 'u', az: 95, el: 4, d: 150 },
+  { k: 'rl04', t: 'وێنەی ڕاستەقینە · شووشە و تاوەری دووەم', des: 'u', az: 75, el: 7, d: 170 },
   { k: 'ph01', t: 'شەو · سێ تاوەرەکە لە گۆشەی چوارڕیانەکەوە', des: 'u', az: 140, el: 42 },
   { k: 'ph02', t: 'شەو · نزیکتر لە گۆشەی شووشە ڕەشەکە', des: 'u', az: 135, el: 38, d: 260 },
   { k: 'ph03', t: 'ڕۆژ · گۆشەی چوارڕیانەکە', des: 'u', az: 145, el: 48 },
@@ -539,6 +551,10 @@ function enterUnit() { if (!st.u || !window.IN) return; const t = TY[st.u.k]; st
 const RN = { LD: 'دانیشتن و نانخواردن', L: 'ژووری دانیشتن', D: 'نانخواردن', K: 'مەتبەخ', HK: 'مەتبەخی گەرم', M: 'ژووری نووستنی ماستەر', B: 'ژووری نووستن', T: 'ژووری نووستنی دووانی', S: 'ژووری نووستنی تاک', G: 'ژووری میوان', MD: 'ژووری خزمەتگوزار', BA: 'گەرماو', WC: 'تەوالێت', LA: 'لاوندری', ST: 'کۆگا', SL: 'کۆگا و لاوندری', DR: 'ژووری جلگۆڕین', C: 'ڕاڕەو', E: 'مەدخەل', BL: 'بالکۆن' };
 const rooms = t => (t.r || '').split(';').filter(Boolean).map(s => { const [c, dm] = s.split(' '); return [c, dm || '']; });
 
+// ---------- tools menu ----------
+$('#bMenu').onclick = e => { e.stopPropagation(); const t = $('#tools'), on = !t.classList.contains('open'); t.classList.toggle('open', on); $('#bMenu').setAttribute('aria-expanded', on); };
+$('#tmenu').addEventListener('click', () => setTimeout(() => { $('#tools').classList.remove('open'); $('#bMenu').setAttribute('aria-expanded', 'false'); }, 120));
+document.addEventListener('pointerdown', e => { if (!e.target.closest('#tools')) { $('#tools').classList.remove('open'); $('#bMenu').setAttribute('aria-expanded', 'false'); } });
 // ---------- overlays: tower chips, floor list, unit bar ----------
 $('#tchips').innerHTML = Object.keys(TW).map(id => `<button type="button" data-id="${id}" aria-label="بلۆکی ${id}">${id}</button>`).join('');
 $('#tchips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pickTower(b.dataset.id, 0); });
@@ -881,9 +897,11 @@ $('#bVR').onclick = () => startVR();
   const GT = { d: glassTex(false), n: glassTex(true), gd: gridTex(false), gn: gridTex(true) };
   function bodyMat(style) { const a = (style === 'grid' ? GT.gd : GT.d).clone(), b = (style === 'grid' ? GT.gn : GT.n).clone(); a.needsUpdate = b.needsUpdate = true; a.repeat.set(style === 'grid' ? 1 / 6 : 1 / 12, 1 / FH); b.repeat.copy(a.repeat); const m = phong('#ffffff', { map: a, emissiveMap: b, emissive: '#000000', shininess: style === 'grid' ? 20 : 80, specular: '#9fb6cc' }); nightMats.push([m, '#ffdba8']); return m; }
   const whiteM = lam('#f6f6f3'), greenM = phong('#16a04d', { emissive: '#063d1c', shininess: 120, specular: '#b8ffd2', transparent: true, opacity: .93 });
+  const glassM = phong('#7fbccb', { emissive: '#0c2a33', shininess: 160, specular: '#e6fbff', transparent: true, opacity: .96 });
+  nightMats.push([glassM, '#3fb7d6']);
   const darkM = phong('#10151d', { emissive: '#000000', shininess: 140, specular: '#8fa3b8' });
   nightMats.push([greenM, '#1ed760'], [darkM, '#3a2a10']);
-  const shopTex = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 128; const x = c.getContext('2d'); x.fillStyle = '#0f3a2a'; x.fillRect(0, 0, 512, 128); for (let i = 0; i < 16; i++) { x.fillStyle = i % 5 === 2 ? '#1d8a4e' : '#29455c'; x.fillRect(i * 32 + 2, 8, 28, 112); } x.fillStyle = '#f4f4f2'; x.fillRect(0, 0, 512, 6); x.fillRect(0, 62, 512, 4); const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; return t; })();
+  const shopTex = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 128; const x = c.getContext('2d'); x.fillStyle = '#1d4a55'; x.fillRect(0, 0, 512, 128); for (let i = 0; i < 16; i++) { x.fillStyle = i % 5 === 2 ? '#6aa9b6' : '#3f7887'; x.fillRect(i * 32 + 2, 8, 28, 112); } x.fillStyle = '#f4f4f2'; x.fillRect(0, 0, 512, 6); x.fillRect(0, 62, 512, 4); const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; return t; })();
   function rrect(L, D, r, grow = 0, wave = null) { const pts = [], hw = L / 2 + grow, hd = D / 2 + grow, rr = r + grow;
     const add = (x, z) => pts.push(new THREE.Vector2(x, z));
     const side = (x0, x1, z, sgn) => { const n = 36; for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n; add(x, z + sgn * (wave ? wave(x, sgn) : 0)); } };
@@ -901,7 +919,7 @@ $('#bVR').onclick = () => startVR();
   // u   : three towers in a U around a raised courtyard on one podium (the aerial photos)
   // cat : the catalogue render (wavy white balconies, green glass, separate towers around a garden)
   const DES = {
-    u: { name: 'وەک وێنەکان', style: 'grid', A: [0, -30, 0], B: [-28, 10, -Math.PI / 2], C: [28, 4, Math.PI / 2],
+    u: { name: 'وەک بیناکە', style: 'wave', A: [0, -30, 0], B: [-28, 10, -Math.PI / 2], C: [28, 4, Math.PI / 2],
       view: { A: { top: 'شەقامی باکوور', bot: 'حەوشەی ناوەڕاست و شەقامی 100 مەتری' }, B: { top: 'حەوشەی ناوەڕاست', bot: 'شەقامی ڕۆژئاوا', end: 'شەقامی 100 مەتری' }, C: { top: 'حەوشەی ناوەڕاست', bot: 'شەقامی ڕۆژهەڵات' } } },
     cat: { name: 'وەک کاتالۆگ', style: 'wave', A: [-6, 46, 0], B: [52, -6, Math.PI / 2], C: [-22, -46, 0],
       view: { A: { top: 'باخچە و حەوزی ناوەڕاست', bot: 'شەقامی 100 مەتری', end: 'شەقامی لاتەنیشت' }, B: { top: 'شەقامی ڕۆژهەڵات', bot: 'باخچە و حەوزی ناوەڕاست', end: 'شەقامی 100 مەتری' }, C: { top: 'شەقامی باکوور', bot: 'باخچە و حەوزی ناوەڕاست' } } }
@@ -933,7 +951,12 @@ $('#bVR').onclick = () => startVR();
     { const px = curDes === 'u' ? -66 : -36, pz = curDes === 'u' ? 40 : 22; const pg = new THREE.Mesh(new THREE.CircleGeometry(9, 32), lam('#c9a7d8')); pg.rotation.x = -Math.PI / 2; pg.position.set(px, .1, pz); gg.add(pg); for (let i = 0; i < 3; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(2, 2 + i, 2), lam(['#e85d4a', '#f2c14e', '#3fa7d6'][i])); b.position.set(px - 2 + i * 3, 1 + i / 2, pz); gg.add(b); } }
     // shared podium for the U design (shops on the outside, garden roof in the courtyard)
     if (curDes === 'u') { const P = new THREE.Mesh(extr(rrect(96, 98, 8), POD), [lam('#e8e6e0'), podM]); P.position.set(0, 0, 3); P.castShadow = P.receiveShadow = true; site.add(P); pick.push(P);
-      const cap = new THREE.Mesh(extr(rrect(97, 99, 8.5), .7), whiteM); cap.position.set(0, POD, 3); site.add(cap); }
+      const cap = new THREE.Mesh(extr(rrect(97, 99, 8.5), .7), whiteM); cap.position.set(0, POD, 3); site.add(cap);
+      // layered curved bands of the podium (white edge, grey fascia, dark line), as in the photos
+      const greyM = lam('#9298a1'), lineM = lam('#2b2f36');
+      [[3.2, 2.2], [6.3, 3.2], [9.2, 4.2], [12.6, 3]].forEach(([y, g]) => { const w = new THREE.Mesh(extr(rrect(96 + g * 2, 98 + g * 2, 8 + g), .55), whiteM); w.position.set(0, y, 3); w.castShadow = true; site.add(w);
+        const f = new THREE.Mesh(extr(rrect(96 + g * 2 - .3, 98 + g * 2 - .3, 8 + g), 1.1), greyM); f.position.set(0, y - 1.1, 3); site.add(f);
+        const l = new THREE.Mesh(extr(rrect(96 + g * 2 - .2, 98 + g * 2 - .2, 8 + g), .14), lineM); l.position.set(0, y - .6, 3); site.add(l); }); }
     for (const id in TW) {
       const T = TW[id], g = new THREE.Group(); g.position.set(T.x, 0, T.z); g.rotation.y = T.rot; site.add(g); T.g = g; T.full = [];
       const R0 = D.style === 'grid' ? 1.2 : 5;
@@ -946,9 +969,9 @@ $('#bVR').onclick = () => startVR();
       T.bands = []; const H = FLOORS * FH;
       if (D.style === 'wave') {
         for (let f = 1; f <= FLOORS; f++) { const ph = f * .33 + (id === 'B' ? 1.7 : id === 'C' ? 3.1 : 0);
-          const wave = (x, sgn) => { const u = (x + T.L / 2) / T.L; const k = Math.sin(u * Math.PI * 2.2 + ph * (sgn > 0 ? 1 : -1)); return .5 + 1.6 * Math.max(0, k); };
+          const wave = (x, sgn) => { const u = (x + T.L / 2) / T.L; const k = Math.sin(u * Math.PI * 2.2 + ph * (sgn > 0 ? 1 : -1)); return curDes === 'u' ? .6 + 2.3 * Math.max(0, k) : .5 + 1.6 * Math.max(0, k); };
           const m = new THREE.Mesh(extr(rrect(T.L, T.D, 5, .8, wave), .38), whiteM); m.position.y = POD + f * FH - .38; m.castShadow = true; g.add(m); T.bands.push(m); }
-        const sx = -T.L / 2 + 12; const gs = new THREE.Mesh(new THREE.BoxGeometry(7, H + 6, 1.2), greenM); gs.position.set(sx, POD + (H + 6) / 2, T.D / 2 + .9); g.add(gs); const gs2 = gs.clone(); gs2.position.z = -T.D / 2 - .9; g.add(gs2); T.full.push(gs, gs2);
+        const sx = -T.L / 2 + 12; const gs = new THREE.Mesh(new THREE.BoxGeometry(curDes === 'u' ? 9 : 7, H + 6, curDes === 'u' ? 1.6 : 1.2), curDes === 'u' ? glassM : greenM); gs.position.set(sx, POD + (H + 6) / 2, T.D / 2 + .9); g.add(gs); const gs2 = gs.clone(); gs2.position.z = -T.D / 2 - .9; g.add(gs2); T.full.push(gs, gs2);
         const crown = new THREE.Mesh(extr(rrect(T.L - 4, T.D - 4, 4), 5), lam('#eceae4')); crown.position.y = POD + H; crown.castShadow = true; g.add(crown);
         const fr = new THREE.Mesh(extr(rrect(T.L + 1.5, T.D + 1.5, 5.5), 1.2), whiteM); fr.position.y = POD + H + 4.2; g.add(fr); T.full.push(crown, fr);
       } else {
@@ -1021,7 +1044,7 @@ $('#bVR').onclick = () => startVR();
 
   // ---------- night ----------
   let night = false;
-  nightApply = () => { stage.classList.toggle('night', night); hemi.intensity = night ? .22 : .62; sun.intensity = night ? .12 : .85; nightMats.forEach(([m, c]) => m.emissive.set(night ? c : (m === greenM ? '#063d1c' : '#000'))); };
+  nightApply = () => { stage.classList.toggle('night', night); hemi.intensity = night ? .22 : .62; sun.intensity = night ? .12 : .85; nightMats.forEach(([m, c]) => m.emissive.set(night ? c : (m === greenM ? '#063d1c' : m === glassM ? '#0c2a33' : '#000'))); };
   $('#bNight').onclick = () => { night = !night; $('#bNight').setAttribute('aria-pressed', night); nightApply(); };
   $('#bSpin').onclick = () => { if (balc) { ctl.autoRotate = !ctl.autoRotate; $('#bSpin').setAttribute('aria-pressed', ctl.autoRotate); return; } spinOn = !spinOn; ctl.autoRotate = spinOn; $('#bSpin').setAttribute('aria-pressed', spinOn); if (spinOn && !st.tw) flyTo(new THREE.Vector3(10, 50, 0), cam.position.clone()); };
 
@@ -1084,7 +1107,7 @@ $('#bVR').onclick = () => startVR();
   // ---------- design switch + photo comparison ----------
   let saved = 'u'; try { saved = localStorage.getItem('zg-design') || 'u'; } catch (e) { }
   buildSite(saved);
-  const desBtn = () => { $('#bDes').innerHTML = `<span>🏢</span>${curDes === 'u' ? 'وێنە' : 'کاتالۆگ'}`; $('#bDes').title = 'دیزاین: ' + DES[curDes].name; };
+  const desBtn = () => { $('#bDes').innerHTML = `<span>🏢</span>دیزاین: ${curDes === 'u' ? 'وەک بیناکە' : 'کاتالۆگ'}`; $('#bDes').title = 'دیزاین: ' + DES[curDes].name; };
   function setDesign(dk) { if (dk === curDes) return; const tw = st.tw && st.tw.id, f = st.f, u = st.u && st.u.n; if (balc) endBal(); buildSite(dk); try { localStorage.setItem('zg-design', dk); } catch (e) { } desBtn(); if (tw) { pickTower(tw, f); if (u) pickUnit(u); } }
   $('#bDes').onclick = () => { setDesign(curDes === 'u' ? 'cat' : 'u'); };
   desBtn();
