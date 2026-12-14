@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rasl Estate Global</title>
+<meta name="claude:search" content="Real-estate office app for Rasl Estate Global in Erbil: residential projects with towers, floors, unit prices, installment plans and 3D building and apartment views. Visitors browse projects, pick a tower and floor, open a unit for its floor plan in 3D, rooms and payment plan, and ask on WhatsApp. Dark navy interface in Kurdish, Arabic and English, like a property listings and CRM portal.">
 <link rel="icon" href="img/icon-192.png?v=3"><link rel="apple-touch-icon" href="img/icon-180.png?v=3">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Rasl Estate">
@@ -214,6 +215,7 @@ button.ph-post,button.ph-lv{border:0;font:inherit;cursor:pointer}button.ph-lv{co
 .t3d-mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.t3d-mgrid .btn{justify-content:center;min-height:44px;text-align:center}.t3d-cta{display:grid;gap:10px;padding:14px;border-radius:14px;margin-bottom:14px;background:linear-gradient(135deg,#1b2a44,#121b2c);color:#fff;border:1px solid #d9533b66}.t3d-cta b{font-size:17px;display:block}.t3d-cta .small{color:#c8d0dc}
 #t3d{position:fixed;inset:0;z-index:45;background:#0f1522;display:none;flex-direction:column}#t3d.on{display:flex}body.t3d-open{overflow:hidden}
 .t3d-bar{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:#121b2c;color:#fff;border-bottom:1px solid #ffffff22}.t3d-bar b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t3d-bar{padding:calc(5px + env(safe-area-inset-top)) 8px 5px;gap:8px}.t3d-bar .btn{min-height:28px;padding:0 11px;font-size:12px;border-radius:14px}.t3d-bar b{font-size:13px}
 #t3d-f{flex:1;width:100%;border:0;background:#0f1522}
 .bl-top{display:grid;gap:10px;margin-bottom:12px}.bl-kpi{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px}.bl-kpi i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-inline-end:5px;vertical-align:middle}
 .bl-wrap{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:14px;align-items:start}@media(max-width:760px){.bl-wrap{grid-template-columns:1fr}}
@@ -623,7 +625,7 @@ svg text{font-family:Vazirmatn,Tahoma,sans-serif}
 <div class="modal lb" id="lb"><img id="lbimg" alt=""></div>
 <div class="toast" id="toast"></div>
 
-<script src="host-shim.js?v=95"></script>
+<script src="host-shim.js?v=96"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script>
@@ -1727,7 +1729,7 @@ document.addEventListener('click',async e=>{const cl=e.target.closest('[data-cla
   openM(`<h3>شێرکردن</h3><p class="small mut">ئەم لینکە بنێرە. بە هەر وێبگەڕێک دەکرێتەوە و پێویستی بە کلاود نییە.</p><input readonly value="${esc(url)}" style="direction:ltr" onclick="this.select()"><div class="row"><button class="btn gold" type="button" id="sh-cp">کۆپیکردن</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(text+' '+url)}">واتسئەپ</a><a class="btn" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}">تێلێگرام</a><button class="btn" type="button" data-close>داخستن</button></div>`);
   $('#sh-cp').onclick=()=>copy(url,'لینکەکە کۆپی کرا.')},true);
 /* ---------- auto-update: everyone who opens the website link gets the newest version without doing anything ---------- */
-const APPV='95';
+const APPV='96';
 (()=>{if(!HOSTED)return;let busy=false;
   const idle=()=>!document.querySelector('.modal.on,#modal.on,.ra-ov,#pf2')&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   const check=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.v&&String(j.v)!==APPV){
