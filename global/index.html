@@ -949,7 +949,7 @@ return '';}
 async function resolveLoc(s){var ll=parseLoc(s);if(ll)return ll;s=String(s||'').trim();if(!/^https:\/\//i.test(s)||!SB||!SB.functions)return null;
 try{var r=await SB.functions.invoke('resolve-map',{body:{url:s}});if(r&&r.data&&r.data.lat!=null)return [Number(r.data.lat),Number(r.data.lng)];}catch(e){}return null;}
 // Turn a server error into a sentence the person can act on.
-function errText(e){var s=String((e&&(e.message||e.error_description||e.details))||e||'');if(/account_frozen/.test(s)){if(me){me.frozen=true;frozenCheck();}return mt13('fz_t');}if(/row-level security|not_allowed|permission denied/i.test(s))secReport(s);var _L={en:0,ku:1,ar:2,tr:3}[st.lang]||0;if(/kyc_doc_unique/.test(s))return ['This ID number is already registered to another account. One person can only have one account.','ئەم ژمارەی ناسنامەیە پێشتر بۆ ئەکاونتێکی تر تۆمار کراوە. هەر کەسێک تەنها یەک ئەکاونتی دەبێت.','رقم الهوية هذا مسجل لحساب آخر. لكل شخص حساب واحد فقط.','Bu kimlik numarası başka bir hesaba kayıtlı. Bir kişinin tek hesabı olabilir.'][_L];if(/office_not_approved/.test(s))return mt3('only');if(/meeting_url_bad/.test(s))return mt3('meet_bad');if(/name_required/.test(s))return mt4('nc_short');
+function errText(e){var s=String((e&&(e.message||e.error_description||e.details))||e||'');if(/account_frozen/.test(s)){if(me){me.frozen=true;frozenCheck();}return mt13('fz_t');}if(/row-level security|not_allowed|permission denied/i.test(s))secReport(s);var _L={en:0,ku:1,ar:2,tr:3}[st.lang]||0;if(/payment_missing/.test(s))return st.lang==='ku'?'ئەم فرۆشتنە پارەدانی تۆمار نەکراوە، ناتوانرێت پەسەند بکرێت. ڕەتی بکەرەوە.':'No payment recorded for this sale; it cannot be approved.';if(/kyc_doc_unique/.test(s))return ['This ID number is already registered to another account. One person can only have one account.','ئەم ژمارەی ناسنامەیە پێشتر بۆ ئەکاونتێکی تر تۆمار کراوە. هەر کەسێک تەنها یەک ئەکاونتی دەبێت.','رقم الهوية هذا مسجل لحساب آخر. لكل شخص حساب واحد فقط.','Bu kimlik numarası başka bir hesaba kayıtlı. Bir kişinin tek hesabı olabilir.'][_L];if(/office_not_approved/.test(s))return mt3('only');if(/meeting_url_bad/.test(s))return mt3('meet_bad');if(/name_required/.test(s))return mt4('nc_short');
 if(/place_check/.test(s))return T('er_place');if(/details_check/.test(s))return T('er_details');if(/title_check/.test(s))return T('er_title');if(/images_check/.test(s))return T('er_images');if(/price_check/.test(s))return T('er_price');
 if(/row-level security|not_allowed|permission/i.test(s))return T('er_perm');if(/Failed to fetch|NetworkError|network/i.test(s))return T('er_net');if(/Payload too large|exceeded|too large/i.test(s))return T('er_big');
 return T('p_err')+(s?' ('+s.slice(0,120)+')':'');}
@@ -2141,7 +2141,7 @@ async function meCall(body){var r=await SB.functions.invoke('edit-member',{body:
 
 // ---- New commission plan: buyer code, buyer discount, buyer's sponsor ----
 function buyerField(id){return '<div style="display: flex; flex-direction: column; gap: 6px">'+field(id,'by_code',st[id]||'','dir="ltr" autocomplete="off" autocapitalize="characters" placeholder="RASL-01"')+'<span style="font-size: 12px; color: #718096; line-height: 1.5">'+esc(T('by_hint').replace('{p}',num(cfg.buyer_pct==null?25:cfg.buyer_pct)))+'</span></div>';}
-function byErr(e){var s=String((e&&e.message)||'');return /buyer_code_required/.test(s)?T('by_need'):/buyer_code_bad/.test(s)?T('by_bad'):(typeof errText==='function'?errText(e):T('p_err'));}
+function byErr(e){var s=String((e&&e.message)||''),ku=st.lang==='ku';if(/payment_required|deposit_required|deposit_payment_required|payment_missing/.test(s))return ku?'بێ پارەدان تۆمار ناکرێت. شێوازی پارەدان هەڵبژێرە.':'Payment is required first.';if(/pay_ref_required/.test(s))return ku?'ژمارەی گواستنەوە یان وەسڵ بنووسە.':'Enter the transfer or receipt number.';return /buyer_code_required/.test(s)?T('by_need'):/buyer_code_bad/.test(s)?T('by_bad'):(typeof errText==='function'?errText(e):T('p_err'));}
 function cpct(k,d){var v=cfg[k];return v==null?d:Number(v);}
 function earnLines(amt,pct){var c=amt*pct/100,lv=st.plan.levels||[];
  var row=function(k,v,gold){return '<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; padding: 4px 0"><span style="color: #718096">'+k+'</span><b dir="ltr" style="color: '+(gold?'#1E7A4C':'#172B3A')+'; font-size: '+(gold?'17px':'13px')+'">'+v+'</b></div>';};
@@ -3071,5 +3071,5 @@ loadMe().then(function(){if(isRec&&me){location.hash='#Profile';setTimeout(funct
 </body>
 </html>
 
-<script src="rasl-bridge.js?v=3"></script>
+<script src="rasl-bridge.js?v=4"></script>
 </body></html>
