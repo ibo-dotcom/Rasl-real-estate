@@ -420,7 +420,11 @@ var a=await SB.from('plan_ranks').select('*').order('position'),b=await SB.from(
 if(a.data&&a.data.length&&b.data){st.plan={ranks:a.data.map(function(x){return {name:x.name,pv:x.pv,pct:x.bonus_pct};}),levels:b.data.map(function(x){return x.pct;})};}
 }catch(e){}
 }
-async function loadAds(){if(!SB)return;try{var r=await SB.from('ads').select('*').eq('active',true).order('position').order('created_at',{ascending:false});ads=r.data||[];}catch(e){}}
+async function loadAds(){if(!SB)return;try{var r=await SB.from('ads').select('*').eq('active',true).order('position').order('created_at',{ascending:false});ads=r.data||[];}catch(e){}try{ads=ads.concat(await raslAds());}catch(e){}}
+// Projects of the Rasl app (3D, units, payment plans) run in the same top ad strip; a tap opens the project inside this app.
+var RASL_SB='https://wmdegnafpgzhnpplnxqo.supabase.co/storage/v1/object/public/rasl/';
+function raslImg(d){var c=String(d.cover||d.coverAid||d.local||'');if(!c&&d.gallery&&d.gallery[0])c=String(d.gallery[0].local||d.gallery[0].url||d.gallery[0].aid||'');var m=c.match(/^\/_blob\/(u\/.+)$/)||c.match(/^(u\/.+)$/);if(m)return RASL_SB+m[1];m=c.match(/([0-9a-f]{32})/);if(m)return '../rasl/blob/'+m[1]+'.jpg';if(/^https?:/.test(c))return c;return c?'../rasl/'+c.replace(/^\.?\//,''):'';}
+async function raslAds(){var r=await SB.from('rasl_docs').select('id,data').eq('col','projects');return (r.data||[]).filter(function(x){var d=x.data||{};return d.ad&&d.name&&d.kind!=='شوقە'&&(d.types||[]).length&&raslImg(d);}).map(function(x){var d=x.data,pf=Number(d.priceFrom||0);return {id:'rasl-'+x.id,title:d.name,place:d.city||'',price:pf?(d.cur==='IQD'?pf.toLocaleString('en-US')+' IQD':'$'+pf.toLocaleString('en-US')):'',image_url:raslImg(d),video_url:'',slot:'top',active:true,paid:true,position:900,link_url:'rasl:'+x.id,created_at:new Date(d.ts||Date.now()).toISOString()};});}
 // Photos are made small on the phone before they are sent, so they load fast for everyone.
 async function loadListings(){if(!SB)return;try{var r=await SB.from('listings').select('*').eq('active',true).order('featured',{ascending:false}).order('created_at',{ascending:false});listings=r.data||[];}catch(e){}if(MAP.gl)placePins();}
 // Several chosen pictures are made small one after another, in the order they were chosen.
@@ -3067,4 +3071,5 @@ loadMe().then(function(){if(isRec&&me){location.hash='#Profile';setTimeout(funct
 </body>
 </html>
 
+<script src="rasl-bridge.js?v=1"></script>
 </body></html>
