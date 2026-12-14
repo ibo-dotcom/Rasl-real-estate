@@ -37,6 +37,7 @@
     box.classList.add('on'); document.body.style.overflow = 'hidden'; go(hash || 'projects');
     if (!pushed) { try { history.pushState({ rbx: 1 }, '', location.href); pushed = true; } catch (e) { } }
   }
+  window.closeRasl = function () { close(); };
   function close(fromPop) { box.classList.remove('on'); document.body.style.overflow = ''; if (pushed && !fromPop) { pushed = false; try { history.back(); } catch (e) { } } pushed = false; }
   window.addEventListener('popstate', function () { if (box.classList.contains('on')) close(true); });
   box.addEventListener('click', function (e) { var b = e.target.closest('[data-rb]'); if (!b) return; var k = b.getAttribute('data-rb'); if (k === 'x') close(); else go(k); });
@@ -82,6 +83,7 @@
   });
   sheet.addEventListener('click', async function (e) {
     if (e.target === sheet) { sheet.classList.remove('on'); return; }
+    var g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); sheet.classList.remove('on'); if (window.closeRasl) window.closeRasl(); setTimeout(function () { location.hash = '#Sales'; }, 60); return; }
     var b = e.target.closest('[data-s]'); if (!b) return; if (b.getAttribute('data-s') === 'x') { sheet.classList.remove('on'); return; }
     var m = document.getElementById('rb_m'); m.className = 'm';
     var title = document.getElementById('rb_t').value.trim(), amount = Number(String(document.getElementById('rb_a').value).replace(/[^0-9.]/g, '')) || 0, buyer = document.getElementById('rb_b').value.trim().toUpperCase();
@@ -90,8 +92,11 @@
     var c = client(); if (!c) { m.textContent = 'پەیوەندی نییە، دووبارە هەوڵ بدەوە.'; return; }
     var s = await c.auth.getSession(); if (!s.data || !s.data.session) { m.textContent = 'سەرەتا بچۆ ژوورەوە.'; return; }
     b.disabled = true; m.textContent = 'چاوەڕێ بکە…';
+    var uid = s.data.session.user.id;
+    var dup = await c.from('sales').select('id').eq('member_id', uid).eq('title', title).in('status', ['pending', 'approved']).limit(1);
+    if (dup.data && dup.data.length) { m.innerHTML = 'ئەم شوقەیە پێشتر تۆمار کراوە. <a href="#Sales" data-go="1" style="color:#173F63;font-weight:700;text-decoration:underline">بینینی فرۆشتنەکان ›</a>'; return; }
     var r = await c.from('sales').insert({ title: title, amount: amount, buyer_code: buyer });
     if (r.error) { b.disabled = false; var x = String(r.error.message || ''); m.textContent = /buyer_code_bad/.test(x) ? 'ئەم کۆدە هی هیچ ئەندامێک نییە. نموونە: RASL-02 یان IBO-1' : /frozen/.test(x) ? 'هەژمارەکەت ڕاگیراوە.' : 'تۆمار نەکرا: ' + x.slice(0, 120); return; }
-    m.className = 'm ok'; m.textContent = '✓ تۆمار کرا. چاوەڕێی پەسەندکردنی خاوەنە.'; setTimeout(function () { sheet.classList.remove('on'); }, 1600);
+    m.className = 'm ok'; m.innerHTML = '✓ تۆمار کرا. چاوەڕێی پەسەندکردنی خاوەنە. <a href="#Sales" data-go="1" style="color:#173F63;font-weight:700;text-decoration:underline">بینینی فرۆشتنەکان ›</a>';
   });
 })();
