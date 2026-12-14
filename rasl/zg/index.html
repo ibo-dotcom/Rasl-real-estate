@@ -157,6 +157,24 @@ summary{cursor:pointer;color:var(--nv);font-weight:700;padding:6px 0}
 #vrmsg{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);color:#fff;background:#0009;border-radius:10px;padding:6px 12px;font-size:13px;z-index:2;text-align:center}
 .glass{background:rgba(12,18,32,.80);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.09);box-shadow:0 8px 28px rgba(0,0,0,.35)}
 .embed #hero{min-height:44vh}
+#phbar{left:10px;right:118px;bottom:10px;display:none;gap:6px;overflow-x:auto;padding:6px;background:#151a3ddd;border-radius:14px;z-index:4}
+#phbar.on{display:flex}
+#phbar button{flex:none;width:64px;height:64px;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:#000}
+#phbar button.on{border-color:#ffd27a}
+#phbar img{width:100%;height:100%;object-fit:cover;display:block}
+#phcard{top:62px;left:66px;width:min(42%,300px);display:none;background:#151a3dee;border-radius:14px;overflow:hidden;color:#fff;box-shadow:0 8px 24px #0006}
+#phcard.on{display:block}
+#phcard img{width:100%;max-height:46vh;object-fit:cover;display:block}
+#phcard .pc{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:6px 8px;font-size:12.5px}
+#phcard .pc span{flex:1 1 100%}
+#phcard .pc button{border:0;border-radius:8px;background:#ffffff26;color:#fff;padding:4px 10px;min-height:32px}
+#phbar.on~#hint{display:none}
+.phg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.phi{display:flex;flex-direction:column;gap:6px}
+.phi button:first-child{border:0;padding:0;background:#fff;border-radius:12px;overflow:hidden;text-align:start;color:var(--ink)}
+.phi img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#e5e7ef}
+.phi span{display:block;padding:6px 9px;font-size:13px}
+@media (max-width:600px){#phbar{right:80px}#phcard{width:40%}#phcard img{max-height:26vh}#phcard .pc{font-size:11px;padding:4px 6px}#phcard .pc button{min-height:28px;padding:2px 7px}}
 @media (max-width:600px){#flist{width:62px;bottom:70px;padding:4px}#flist button{padding:3px 6px;min-height:30px}#ubar{right:80px}#v360{right:80px}#tools button{width:42px;height:42px}}
 </style>
 <style>
@@ -237,6 +255,8 @@ summary{cursor:pointer;color:var(--nv);font-weight:700;padding:6px 0}
    <div class="ov" id="tools">
     <button type="button" id="bSpin" aria-pressed="false" title="خولانەوەی 360°"><span>⟳</span>360°</button>
     <button type="button" id="bNight" aria-pressed="false" title="شەو / ڕۆژ"><span>☾</span>شەو</button>
+    <button type="button" id="bDes" title="دیزاین"><span>🏢</span>وێنە</button>
+    <button type="button" id="bPh" aria-pressed="false" title="بەراوردی وێنەکان"><span>📷</span>وێنەکان</button>
     <button type="button" id="bVR" title="VR"><span>👓</span>VR</button>
     <button type="button" id="bFull" aria-pressed="false" title="پڕبەشاشە"><span>⛶</span>گەورە</button>
     <button type="button" id="bHome" title="هەموو پڕۆژە"><span>⌂</span>سەرەتا</button>
@@ -244,6 +264,8 @@ summary{cursor:pointer;color:var(--nv);font-weight:700;padding:6px 0}
    <div class="ov" id="flist"></div>
    <div class="ov" id="v360"></div>
    <div class="ov" id="ubar"></div>
+   <div class="ov" id="phbar"></div>
+   <div class="ov" id="phcard"></div>
    <div id="vrui"><div class="mid"></div><button id="vrx" type="button">دەرچوون لە VR ✕</button><div id="vrmsg"></div></div>
    <div class="ov" id="hint">دەست لە تاوەرێک بدە (A، B یان C) · بە پەنجە بیسووڕێنە و زووم بکە</div>
   </div>
@@ -271,7 +293,10 @@ summary{cursor:pointer;color:var(--nv);font-weight:700;padding:6px 0}
 
 <section id="gallery">
  <div class="wrap">
-  <h2>وێنەکانی پڕۆژە</h2>
+  <h2>وێنەکانی دیزاینی تاوەرەکان</h2>
+  <p class="lead">بۆ هەر وێنەیەک «بینین لە 3D» دابگرە: مۆدێلەکە لە هەمان لایەنەوە دەردەکەوێت، بۆ ئەوەی بەراوردیان بکەیت. دوگمەی 🏢 لە مۆدێلەکەدا لە نێوان دیزاینی وێنەکان و دیزاینی کاتالۆگ دەگۆڕێت.</p>
+  <div class="phg" id="phg"></div>
+  <h2 style="margin-top:30px">وێنەکانی پڕۆژە</h2>
   <p class="lead">وێنەی دەرەوە، ناوەوە، بازاڕ، هۆڵی وەرزش و باخچە، لە کاتالۆگەوە.</p>
   <div class="gal" id="gal"></div>
   <h2 style="margin-top:30px">هەموو لاپەڕەکانی کاتالۆگ</h2>
@@ -317,7 +342,7 @@ summary{cursor:pointer;color:var(--nv);font-weight:700;padding:6px 0}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
-window.ZG_BLOB={"pg01":"6487e8fbdb22c90335c2ecd67450abde","pg02":"05e5e52e4066a2c642961fdd1172966f","pg03":"422e1fdd391e9b954959be7653e936c8","pg04":"a30fa38712ce4f073934171cc11ea766","pg05":"7ff80de5e893df2f2119e5166efc0a34","pg06":"ca4c27b496e2a4a8ffcb8fe110253b78","pg07":"7b9d90f56bdbdf44609e1559c327be0a","pg08":"8b36acc5df0239c84723356c29ca084b","pg09":"e1a3528398f736766b4a4b9a17e40b07","pg10":"3e00c5b2477104590fd0a69838cb380c","pg11":"3e053ac5e04cc6d50f385a8a99bea035","pg12":"fb1f0974da78e65a5d220ecb6995fdc8","pg13":"585b3356263b7fff0938527d38b8dc32","pg14":"cfe669a0a1eb8a49b97d06e092b4c4cf","pg15":"8cb51785a4859029b3e0e63538b0b113","pg16":"4f2a34c4a06eba6ecbd1bb870709a804","pg17":"9c334cd6f7f3c8f03b4119ffdb9f108e","pg18":"cbf07fc311f90cc48ba01c6e22f9a5e2","pg19":"2c076556063fbbb576e2a25749d28940","planA":"be5236efb89bc9661ca2ae8dfb8932ef","planB":"c5a6bf4be24f7fa0ba3f21265292ca62","planC":"29be4113359efbe4e8fa0211f85860d0","r_aerial":"48edaa8bbb5f3ac483ad419eba71c2b9","r_bath":"dd8fb777f2e9f183a8c15791d584bb21","r_bed":"13660b2bd5103c9bd60e0f4034d85d0a","r_garden":"883c345686918ac4b93e757a719fd4c9","r_gym":"a08e8162a3eafcc01ce973a23b204615","r_kitchen":"2c9fbdbf9b59a9f4126147a45fbf2702","r_kitchen2":"fc19b1231cf5a5952f31fc690fa5413c","r_living":"fa0a2a39de10c87f538f9746007566d4","r_living2":"036c249fd23e2fff764a9ca3ce8575ec","r_market":"0e3295883439f3448c7e7772b689a3e4","r_pool":"625dcf68de28f74ede236b6cf3776e76","r_street":"3b6ae9f467dfcae3a23e1006012302d3","r_sunset":"e7507459e39daa5f02fb616f4bf60f61","r_tower":"79d192d96dc9d968452084be5c298f95","tA1":"39899a413664489a5740f47271675b6a","tA2":"d07cd8513276d1ad60678ccca66b314d","tA3":"b7c74c3bb185f5f9704fce5734f5c6bf","tA4":"cbb8c1dd5f9dd59e74a45938adb00200","tB1":"adb3d3e91dbbf8efef1dd81af888ba92","tB2":"0461d35ddb44d7c5bb7cc6ea758fd5f0","tB3":"614f0bf7aefc28ca7343b1f7fb5e8448","tB4":"773c12b95aae301110e3c08fb9bfe9f6","tC1":"9acc45496818ccb6f6be3c5abd1e6a98","tD1":"972678e1c6e506caac352edf00856f9b","tD2":"9f52573311ad9b03dc8230c68036cbf1","tE1":"031282a355f41474735c25beb7b47ce1"};
+window.ZG_BLOB={"pg01":"6487e8fbdb22c90335c2ecd67450abde","pg02":"05e5e52e4066a2c642961fdd1172966f","pg03":"422e1fdd391e9b954959be7653e936c8","pg04":"a30fa38712ce4f073934171cc11ea766","pg05":"7ff80de5e893df2f2119e5166efc0a34","pg06":"ca4c27b496e2a4a8ffcb8fe110253b78","pg07":"7b9d90f56bdbdf44609e1559c327be0a","pg08":"8b36acc5df0239c84723356c29ca084b","pg09":"e1a3528398f736766b4a4b9a17e40b07","pg10":"3e00c5b2477104590fd0a69838cb380c","pg11":"3e053ac5e04cc6d50f385a8a99bea035","pg12":"fb1f0974da78e65a5d220ecb6995fdc8","pg13":"585b3356263b7fff0938527d38b8dc32","pg14":"cfe669a0a1eb8a49b97d06e092b4c4cf","pg15":"8cb51785a4859029b3e0e63538b0b113","pg16":"4f2a34c4a06eba6ecbd1bb870709a804","pg17":"9c334cd6f7f3c8f03b4119ffdb9f108e","pg18":"cbf07fc311f90cc48ba01c6e22f9a5e2","pg19":"2c076556063fbbb576e2a25749d28940","planA":"be5236efb89bc9661ca2ae8dfb8932ef","planB":"c5a6bf4be24f7fa0ba3f21265292ca62","planC":"29be4113359efbe4e8fa0211f85860d0","r_aerial":"48edaa8bbb5f3ac483ad419eba71c2b9","r_bath":"dd8fb777f2e9f183a8c15791d584bb21","r_bed":"13660b2bd5103c9bd60e0f4034d85d0a","r_garden":"883c345686918ac4b93e757a719fd4c9","r_gym":"a08e8162a3eafcc01ce973a23b204615","r_kitchen":"2c9fbdbf9b59a9f4126147a45fbf2702","r_kitchen2":"fc19b1231cf5a5952f31fc690fa5413c","r_living":"fa0a2a39de10c87f538f9746007566d4","r_living2":"036c249fd23e2fff764a9ca3ce8575ec","r_market":"0e3295883439f3448c7e7772b689a3e4","r_pool":"625dcf68de28f74ede236b6cf3776e76","r_street":"3b6ae9f467dfcae3a23e1006012302d3","r_sunset":"e7507459e39daa5f02fb616f4bf60f61","r_tower":"79d192d96dc9d968452084be5c298f95","tA1":"39899a413664489a5740f47271675b6a","tA2":"d07cd8513276d1ad60678ccca66b314d","tA3":"b7c74c3bb185f5f9704fce5734f5c6bf","tA4":"cbb8c1dd5f9dd59e74a45938adb00200","tB1":"adb3d3e91dbbf8efef1dd81af888ba92","tB2":"0461d35ddb44d7c5bb7cc6ea758fd5f0","tB3":"614f0bf7aefc28ca7343b1f7fb5e8448","tB4":"773c12b95aae301110e3c08fb9bfe9f6","tC1":"9acc45496818ccb6f6be3c5abd1e6a98","tD1":"972678e1c6e506caac352edf00856f9b","tD2":"9f52573311ad9b03dc8230c68036cbf1","tE1":"031282a355f41474735c25beb7b47ce1","ph01":"f9ff39d1e40acd6185b25a94baf522b4","ph02":"c45f4ac09c6a6ec2462115240dfdb1f4","ph03":"127a19641391e627e8596513045f98c9","ph04":"126e33ee47c6ce7aa6894c05c29b4431","ph05":"57bbd9943189520b3c51011b96780c05","ph06":"35a98c42f311257407c3d639d156eefa","ph07":"3c22c5fb26b525f981138c90f0673e2d","ph09":"ec1d914c48b77fba6cc78ece13d4e68e","ph10":"28687da38dbe351c4548852801a0e218"};
 // ---------- Zagros Towers: data from the catalogue and the price list ----------
 const B = window.ZG_BLOB || {};
 const IMG = k => B[k] ? '/_blob/' + B[k] : 'img/' + k + '.jpg';
@@ -423,13 +448,25 @@ const setPlan = p => { $('#planImg').innerHTML = imgTag('plan' + p, 'نەخشە�
 $('#planTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setPlan(b.dataset.p); }); setPlan('A');
 const GAL = [['r_aerial', 'دیمەنی ئاسمانی تاوەرەکان'], ['r_sunset', 'زاگرۆس تاوەر لە کاتی خۆرئاوابوون'], ['r_street', 'دەروازە و شەقامی سەرەکی'], ['r_tower', 'تاوەر'], ['r_garden', 'باخچە و حەوزی ناوەڕاست'], ['r_pool', 'ڕێڕەوی ئاو لە تەنیشت دوکانەکان'], ['r_market', 'سوپەرمارکێت و ئێسکەلەیتەر'], ['r_gym', 'هۆڵی وەرزشی (Gym)'], ['r_living', 'ژووری دانیشتن'], ['r_bed', 'ژووری نووستن'], ['r_kitchen', 'مەتبەخ و نانخواردن'], ['r_bath', 'گەرماو'], ['r_kitchen2', 'مەتبەخ'], ['r_living2', 'دانیشتن و نانخواردن']];
 const PGS = ['بەرگ', 'زاگرۆس تاوەر', 'شوێن', 'دیمەنی شار', 'دەربارەی پڕۆژە', 'پێکهاتە و خزمەتگوزاری', 'دەروازە', 'ژووری نووستن و دانیشتن', 'مەتبەخ و گەرماو', 'بازاڕ', 'هۆڵی وەرزش', 'بلۆکی A', 'بلۆکی A · جۆرەکان', 'بلۆکی B', 'بلۆکی B · جۆرەکان', 'بلۆکی C', 'بلۆکی C · دیمەنی ئاسمانی', 'باخچە و ئاو', 'ناوەوە'];
-const LB = [...GAL.map(([k, t]) => [k, t]), ...PGS.map((t, i) => ['pg' + pad(i + 1), `لاپەڕەی ${i + 1} · ${t}`])];
-$('#gal').innerHTML = GAL.map(([k, t], i) => `<button type="button" data-i="${i}">${imgTag(k, t)}<span>${t}</span></button>`).join('');
-$('#pgs').innerHTML = PGS.map((t, i) => `<button type="button" data-i="${GAL.length + i}">${imgTag('pg' + pad(i + 1), t)}<span>${i + 1} · ${t}</span></button>`).join('');
+const PH = [
+  { k: 'ph01', t: 'شەو · سێ تاوەرەکە لە گۆشەی چوارڕیانەکەوە', des: 'u', az: 140, el: 42 },
+  { k: 'ph02', t: 'شەو · نزیکتر لە گۆشەی شووشە ڕەشەکە', des: 'u', az: 135, el: 38, d: 260 },
+  { k: 'ph03', t: 'ڕۆژ · گۆشەی چوارڕیانەکە', des: 'u', az: 145, el: 48 },
+  { k: 'ph04', t: 'ڕۆژ · حەوشەی ناوەڕاست لە پێشەوە', des: 'u', az: 25, el: 42 },
+  { k: 'ph05', t: 'ڕۆژ · دوو باڵ و تاوەری پشتەوە', des: 'u', az: 30, el: 46 },
+  { k: 'ph06', t: 'ڕۆژ · لە لای ڕۆژئاواوە', des: 'u', az: -60, el: 40 },
+  { k: 'ph07', t: 'لە سەرەوە · شێوەی U', des: 'u', az: 0, el: 68 },
+  { k: 'ph09', t: 'ڕۆژ · گۆشەی باکووری ڕۆژهەڵات', des: 'u', az: 125, el: 44, d: 300 },
+  { k: 'ph10', t: 'وێنەی کاتالۆگ', des: 'cat', az: -35, el: 24, d: 360 }];
+const LB = [...PH.map(p => [p.k, p.t]), ...GAL.map(([k, t]) => [k, t]), ...PGS.map((t, i) => ['pg' + pad(i + 1), `لاپەڕەی ${i + 1} · ${t}`])];
+$('#phg').innerHTML = PH.map((p, i) => `<div class="phi"><button type="button" data-i="${i}">${imgTag(p.k, p.t)}<span>${p.t}</span></button><button type="button" class="btn sm pri" data-p3="${i}">بینین لە 3D</button></div>`).join('');
+$('#phg').addEventListener('click', e => { const b = e.target.closest('[data-p3]'); if (b && window.zgShowPhoto) { e.stopPropagation(); zgShowPhoto(+b.dataset.p3); } });
+$('#gal').innerHTML = GAL.map(([k, t], i) => `<button type="button" data-i="${PH.length + i}">${imgTag(k, t)}<span>${t}</span></button>`).join('');
+$('#pgs').innerHTML = PGS.map((t, i) => `<button type="button" data-i="${PH.length + GAL.length + i}">${imgTag('pg' + pad(i + 1), t)}<span>${i + 1} · ${t}</span></button>`).join('');
 let li = 0; const lbx = $('#lbx');
 const lbShow = i => { li = (i + LB.length) % LB.length; const [k, t] = LB[li]; const im = $('#lbImg'); im.dataset.k = k; im.dataset.f = ''; im.onerror = () => { if (!im.dataset.f) { im.dataset.f = 1; im.src = 'img/' + k + '.jpg'; } }; im.src = IMG(k); im.alt = t; $('#lbCap').textContent = t; };
 const lbOpen = k => { const i = LB.findIndex(x => x[0] === k); lbShow(i < 0 ? 0 : i); lbx.classList.add('on'); };
-document.addEventListener('click', e => { const b = e.target.closest('.gal button'); if (b) { lbShow(+b.dataset.i); lbx.classList.add('on'); } const z = e.target.closest('[data-zoom]'); if (z) { if (z.dataset.zoom.startsWith('t') || z.dataset.zoom.startsWith('plan')) { LB.push([z.dataset.zoom, z.alt || '']); lbShow(LB.length - 1); LB.pop(); lbx.classList.add('on'); } } });
+document.addEventListener('click', e => { const b = e.target.closest('.gal button, .phi button[data-i]'); if (b) { lbShow(+b.dataset.i); lbx.classList.add('on'); } const z = e.target.closest('[data-zoom]'); if (z) { if (z.dataset.zoom.startsWith('t') || z.dataset.zoom.startsWith('plan')) { LB.push([z.dataset.zoom, z.alt || '']); lbShow(LB.length - 1); LB.pop(); lbx.classList.add('on'); } } });
 $('#lbClose').onclick = () => { lbx.classList.remove('on', 'z'); }; $('#lbNext').onclick = () => lbShow(li + 1); $('#lbPrev').onclick = () => lbShow(li - 1); $('#lbZoom').onclick = () => lbx.classList.toggle('z');
 addEventListener('keydown', e => { if (!lbx.classList.contains('on')) return; if (e.key === 'Escape') $('#lbClose').click(); if (e.key === 'ArrowLeft') lbShow(li + 1); if (e.key === 'ArrowRight') lbShow(li - 1); });
 $('#amList').innerHTML = [['مەلەوانگەی مۆدێرن', ''], ['هۆڵی وەرزشی (Gym)', ''], ['سوپەرمارکێت', 'لە نهۆمە بازرگانییەکان'], ['ڕێستورانت و کافتریا', ''], ['براندە جیهانییەکان', 'دوو نهۆمی بازرگانی'], ['پارک و سەوزایی', '40%ی ڕووبەری پڕۆژە'], ['شوێنی یاریکردنی منداڵان', ''], ['وەستانگەی ئۆتۆمبێلی فراوان', '4 نهۆمی ژێرزەمین'], ['ساردی و گەرمی', 'لە هەموو بەشەکانی پڕۆژە'], ['سیستەمی ئاگرکوژێنەوە', 'هەستیاری دووکەڵ لە هەموو شوێنێک'], ['کەل و پەلی مەتبەخ', 'لە هەموو شوقەکان'], ['سیستەمی گاربەیج شووتە', 'فڕێدانی خۆڵ و خاشاک'], ['کامێرای 24 کاتژمێر', 'چاودێری ڤیدیۆیی بەردەوام'], ['سکیوریتی 24/7', 'تیمی پڕۆفیشناڵ'], ['خاوێنکردنەوەی ئاوەڕۆ', 'ئامێری سەردەمیانە'], ['کوانتەر و دووکەڵکێش', 'بێ بەرامبەر']].map(([a, b]) => `<div><b>${a}</b>${b ? `<small>${b}</small>` : ''}</div>`).join('');
@@ -515,7 +552,7 @@ function overlays() {
 $('#flist').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) pickTower(st.tw.id, +b.dataset.f); });
 $('#ubar').addEventListener('click', e => { const b = e.target.closest('[data-u]'); if (b) pickUnit(+b.dataset.u); });
 function refreshStatus() { try { overlays(); if (st.u) panelUnit(); else if (st.tw) panelTower(); else panelHome(); if (window.SC) SC.paintCells(); } catch (e) { } }
-window.pickTower = (id, f) => { st.tw = TW[id]; st.f = f || 0; st.u = null; endBalcony(); panelTower(); overlays(); if (window.SC) SC.showTower(st.tw, st.f); };
+window.pickTower = (id, f) => { $('#phcard').classList.remove('on'); $('#phbar').classList.remove('on'); const bp = $('#bPh'); if (bp) bp.setAttribute('aria-pressed', 'false'); st.tw = TW[id]; st.f = f || 0; st.u = null; endBalcony(); panelTower(); overlays(); if (window.SC) SC.showTower(st.tw, st.f); };
 window.pickUnit = n => { if (!st.tw) return; if (!st.f) st.f = 15; st.u = st.tw.units.find(u => u.n === n); endBalcony(); panelUnit(); overlays(); if (window.SC) SC.showUnit(st.tw, st.f, st.u); if (innerWidth <= 900) setTimeout(() => $('#side').scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); };
 function goHome() { st.tw = null; st.f = 0; st.u = null; endBalcony(); panelHome(); overlays(); if (window.SC) SC.home(); }
 panelHome(); overlays();
@@ -827,35 +864,26 @@ $('#bVR').onclick = () => startVR();
     const g = new THREE.BoxGeometry(1, 1, 1); g.translate(0, .5, 0); const im = new THREE.InstancedMesh(g, lam('#fff'), bs.length); const o = new THREE.Object3D(); const pal = ['#e8dfcf', '#d9cdb6', '#efe9dd', '#cbbfa8', '#e2d6c1', '#f3eee4'].map(c => new THREE.Color(c));
     bs.forEach(([x, z, w, d, h], i) => { o.position.set(x, 0, z); o.scale.set(w, h, d); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, pal[i % pal.length]); }); im.receiveShadow = true; scene.add(im); }
 
-  // garden: curvy pond, lawns, trees, playground
-  const blob = (pts, y, mat) => { const v = pts.map(([x, z]) => new THREE.Vector2(x, -z)); const s = new THREE.Shape(); s.moveTo(v[0].x, v[0].y); s.splineThru(v.slice(1).concat([v[0]])); const m = new THREE.Mesh(new THREE.ShapeGeometry(s, 40), mat); m.rotation.x = -Math.PI / 2; m.position.y = y; m.receiveShadow = true; scene.add(m); return m; };
-  blob([[-40, -26], [-6, -32], [30, -24], [34, 4], [22, 26], [-14, 28], [-44, 18], [-52, -6]], .07, grassM);
+  // ---------- shared materials / helpers ----------
+  const blob = (pts, y, mat, grp) => { const v = pts.map(([x, z]) => new THREE.Vector2(x, -z)); const s = new THREE.Shape(); s.moveTo(v[0].x, v[0].y); s.splineThru(v.slice(1).concat([v[0]])); const m = new THREE.Mesh(new THREE.ShapeGeometry(s, 40), mat); m.rotation.x = -Math.PI / 2; m.position.y = y; m.receiveShadow = true; grp.add(m); return m; };
   const waterM = phong('#4cc2d4', { emissive: '#06303a', shininess: 120, specular: '#d8f3ff' });
-  const PD = [[-26, -4], [-14, -12], [0, -8], [10, -16], [22, -10], [18, 2], [6, 4], [-4, 12], [-18, 10], [-30, 6]];
-  blob(PD.map(([x, z]) => [x * 1.12, z * 1.25]), .09, lam('#d8d2c6')); blob(PD, .14, waterM);
-  { const pts = []; for (let i = 0; i < 70; i++) { const a = rnd() * Math.PI * 2, r = 20 + rnd() * 30; const x = Math.cos(a) * r * 1.2 - 6, z = Math.sin(a) * r * .8; if (Math.abs(z + 2) < 18 && Math.abs(x + 4) < 32) continue; pts.push([x, z]); }
-    for (let i = 0; i < 46; i++) { const t = i / 46; pts.push([-60 + rnd() * 4, -60 + t * 120]); }
-    for (let i = 0; i < 40; i++) pts.push([-70 + i * 4.2, 70 + rnd() * 2]);
-    const cg = new THREE.IcosahedronGeometry(2.8, 1); cg.translate(0, 5.4, 0); const tg = new THREE.CylinderGeometry(.3, .45, 3.4, 6); tg.translate(0, 1.7, 0);
-    const cm = new THREE.InstancedMesh(cg, lam('#fff'), pts.length), tm = new THREE.InstancedMesh(tg, lam('#6b5440'), pts.length); const o = new THREE.Object3D(); const gr = ['#4f7f3a', '#5d8f42', '#6b9a4a', '#3f6e33', '#7aa354'].map(c => new THREE.Color(c));
-    pts.forEach(([x, z], i) => { const s = .7 + rnd() * .7; o.position.set(x, 0, z); o.scale.set(s, s * (.9 + rnd() * .4), s); o.rotation.y = rnd() * 6; o.updateMatrix(); cm.setMatrixAt(i, o.matrix); tm.setMatrixAt(i, o.matrix); cm.setColorAt(i, gr[i % gr.length]); });
-    cm.castShadow = true; scene.add(cm, tm); }
-  { const pg = new THREE.Mesh(new THREE.CircleGeometry(9, 32), lam('#c9a7d8')); pg.rotation.x = -Math.PI / 2; pg.position.set(-36, .1, 22); scene.add(pg); for (let i = 0; i < 3; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(2, 2 + i, 2), lam(['#e85d4a', '#f2c14e', '#3fa7d6'][i])); b.position.set(-38 + i * 3, 1 + i / 2, 22); scene.add(b); } }
-
-  // facade textures
   function glassTex(night) { const c = document.createElement('canvas'); c.width = 256; c.height = 128; const x = c.getContext('2d'); let s = 5; const r = () => (s = (s * 48271) % 2147483647) / 2147483647;
     for (let b = 0; b < 4; b++) { const X = b * 64; if (night) { x.fillStyle = r() > .45 ? `rgba(255,${200 + r() * 45 | 0},${130 + r() * 70 | 0},1)` : '#0b0f1c'; x.fillRect(X, 0, 64, 128); }
       else { const g = x.createLinearGradient(X, 0, X + 64, 128); g.addColorStop(0, '#5c7896'); g.addColorStop(.5, '#2d4560'); g.addColorStop(1, '#7d97b2'); x.fillStyle = g; x.fillRect(X, 0, 64, 128); }
       x.fillStyle = night ? '#000' : '#e9ecef'; x.fillRect(X, 0, 3, 128); }
     x.fillStyle = night ? '#000' : '#f4f5f7'; x.fillRect(0, 0, 256, 10);
     const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t; }
-  const GT = { d: glassTex(false), n: glassTex(true) };
-  function bodyMat() { const a = GT.d.clone(), b = GT.n.clone(); a.needsUpdate = b.needsUpdate = true; a.repeat.set(1 / 12, 1 / FH); b.repeat.copy(a.repeat); const m = phong('#ffffff', { map: a, emissiveMap: b, emissive: '#000000', shininess: 80, specular: '#9fb6cc' }); nightMats.push([m, '#ffdba8']); return m; }
+  // white punched-window grid (the look of the photos)
+  function gridTex(night) { const c = document.createElement('canvas'); c.width = 256; c.height = 128; const x = c.getContext('2d'); let s = 9; const r = () => (s = (s * 48271) % 2147483647) / 2147483647;
+    x.fillStyle = night ? '#2a2c33' : '#f1efe9'; x.fillRect(0, 0, 256, 128);
+    for (let b = 0; b < 4; b++) { const X = b * 64 + 12, lit = r() > .5; if (night) { x.fillStyle = lit ? `rgb(255,${205 + r() * 40 | 0},${140 + r() * 60 | 0})` : '#07090f'; } else { const g = x.createLinearGradient(X, 20, X + 40, 120); g.addColorStop(0, '#5b6673'); g.addColorStop(1, '#262d36'); x.fillStyle = g; } x.fillRect(X + 3, 30, 34, 70); if (!night) { x.fillStyle = '#ffffff30'; x.fillRect(X + 3, 30, 34, 6); } }
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t; }
+  const GT = { d: glassTex(false), n: glassTex(true), gd: gridTex(false), gn: gridTex(true) };
+  function bodyMat(style) { const a = (style === 'grid' ? GT.gd : GT.d).clone(), b = (style === 'grid' ? GT.gn : GT.n).clone(); a.needsUpdate = b.needsUpdate = true; a.repeat.set(style === 'grid' ? 1 / 6 : 1 / 12, 1 / FH); b.repeat.copy(a.repeat); const m = phong('#ffffff', { map: a, emissiveMap: b, emissive: '#000000', shininess: style === 'grid' ? 20 : 80, specular: '#9fb6cc' }); nightMats.push([m, '#ffdba8']); return m; }
   const whiteM = lam('#f6f6f3'), greenM = phong('#16a04d', { emissive: '#063d1c', shininess: 120, specular: '#b8ffd2', transparent: true, opacity: .93 });
-  nightMats.push([greenM, '#1ed760']);
+  const darkM = phong('#10151d', { emissive: '#000000', shininess: 140, specular: '#8fa3b8' });
+  nightMats.push([greenM, '#1ed760'], [darkM, '#3a2a10']);
   const shopTex = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 128; const x = c.getContext('2d'); x.fillStyle = '#0f3a2a'; x.fillRect(0, 0, 512, 128); for (let i = 0; i < 16; i++) { x.fillStyle = i % 5 === 2 ? '#1d8a4e' : '#29455c'; x.fillRect(i * 32 + 2, 8, 28, 112); } x.fillStyle = '#f4f4f2'; x.fillRect(0, 0, 512, 6); x.fillRect(0, 62, 512, 4); const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; return t; })();
-
-  // rounded footprint
   function rrect(L, D, r, grow = 0, wave = null) { const pts = [], hw = L / 2 + grow, hd = D / 2 + grow, rr = r + grow;
     const add = (x, z) => pts.push(new THREE.Vector2(x, z));
     const side = (x0, x1, z, sgn) => { const n = 36; for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n; add(x, z + sgn * (wave ? wave(x, sgn) : 0)); } };
@@ -864,40 +892,83 @@ $('#bVR').onclick = () => startVR();
     side(hw - rr, -hw + rr, hd, 1); arc(-hw + rr, hd - rr, Math.PI / 2); add(-hw, hd - rr); add(-hw, -hd + rr); arc(-hw + rr, -hd + rr, Math.PI);
     return new THREE.Shape(pts.map(p => new THREE.Vector2(p.x, -p.y))); }
   const extr = (shape, h) => { const g = new THREE.ExtrudeGeometry(shape, { depth: h, bevelEnabled: false, curveSegments: 4 }); g.rotateX(-Math.PI / 2); return g; };
-
-  // towers
   const pick = [], labels = [];
   function label(txt, cls, pos, data) { const d = document.createElement('div'); d.className = 'lb ' + cls; d.dir = 'ltr'; d.textContent = txt; LBL.appendChild(d); const L = { d, pos, data }; labels.push(L); return L; }
   const podM = (() => { const a = shopTex.clone(); a.needsUpdate = true; a.repeat.set(1 / 16, 1); return phong('#fff', { map: a, shininess: 60 }); })();
-  for (const id in TW) {
-    const T = TW[id], g = new THREE.Group(); g.position.set(T.x, 0, T.z); g.rotation.y = T.rot; scene.add(g); T.g = g;
-    // podium (2 commercial floors)
-    const pod = new THREE.Mesh(extr(rrect(T.L + 10, T.D + 10, 6), POD), [lam('#e8e6e0'), podM]); pod.castShadow = pod.receiveShadow = true; g.add(pod); pod.userData.tw = T; pick.push(pod);
-    const cap = new THREE.Mesh(extr(rrect(T.L + 11, T.D + 11, 6.5), .7), whiteM); cap.position.y = POD; g.add(cap);
-    // glass body (unit height, scaled)
-    const shape = rrect(T.L, T.D, 5);
-    const body = new THREE.Mesh(extr(shape, 1), [lam('#d9dde3'), bodyMat()]); body.position.y = POD; body.scale.y = FLOORS * FH; body.castShadow = true; body.receiveShadow = true; body.userData.tw = T; g.add(body); pick.push(body); T.body = body;
-    const ghost = new THREE.Mesh(extr(shape, 1), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .14, depthWrite: false })); ghost.visible = false; g.add(ghost); T.ghost = ghost;
-    const ge = new THREE.LineSegments(new THREE.EdgesGeometry(extr(rrect(T.L, T.D, 5), 1), 30), new THREE.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: .55 })); ghost.add(ge);
-    // flowing white balcony bands, one per floor
-    T.bands = [];
-    for (let f = 1; f <= FLOORS; f++) {
-      const ph = f * .33 + (id === 'B' ? 1.7 : id === 'C' ? 3.1 : 0);
-      const wave = (x, sgn) => { const u = (x + T.L / 2) / T.L; const k = Math.sin(u * Math.PI * 2.2 + ph * (sgn > 0 ? 1 : -1)); return .5 + 1.6 * Math.max(0, k); };
-      const m = new THREE.Mesh(extr(rrect(T.L, T.D, 5, .8, wave), .38), whiteM); m.position.y = POD + f * FH - .38; m.castShadow = true; g.add(m); T.bands.push(m);
+  const marketTex = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 96; const x = c.getContext('2d'); x.fillStyle = '#1e6b45'; x.fillRect(0, 0, 512, 96); x.fillStyle = '#fff'; x.font = 'bold 60px Montserrat,Arial'; x.textAlign = 'center'; x.fillText('ZAGROS  MARKET', 256, 70); return new THREE.CanvasTexture(c); })();
+
+  // ---------- the two designs ----------
+  // u   : three towers in a U around a raised courtyard on one podium (the aerial photos)
+  // cat : the catalogue render (wavy white balconies, green glass, separate towers around a garden)
+  const DES = {
+    u: { name: 'وەک وێنەکان', style: 'grid', A: [0, -30, 0], B: [-28, 10, -Math.PI / 2], C: [28, 4, Math.PI / 2],
+      view: { A: { top: 'شەقامی باکوور', bot: 'حەوشەی ناوەڕاست و شەقامی 100 مەتری' }, B: { top: 'حەوشەی ناوەڕاست', bot: 'شەقامی ڕۆژئاوا', end: 'شەقامی 100 مەتری' }, C: { top: 'حەوشەی ناوەڕاست', bot: 'شەقامی ڕۆژهەڵات' } } },
+    cat: { name: 'وەک کاتالۆگ', style: 'wave', A: [-6, 46, 0], B: [52, -6, Math.PI / 2], C: [-22, -46, 0],
+      view: { A: { top: 'باخچە و حەوزی ناوەڕاست', bot: 'شەقامی 100 مەتری', end: 'شەقامی لاتەنیشت' }, B: { top: 'شەقامی ڕۆژهەڵات', bot: 'باخچە و حەوزی ناوەڕاست', end: 'شەقامی 100 مەتری' }, C: { top: 'شەقامی باکوور', bot: 'باخچە و حەوزی ناوەڕاست' } } }
+  };
+  let site = null, curDes = null;
+  const inTower = (x, z, pad) => Object.values(TW).some(T => { const dx = x - T.x, dz = z - T.z, c = Math.cos(T.rot), s = Math.sin(T.rot); const lx = dx * c - dz * s, lz = dx * s + dz * c; return Math.abs(lx) < T.L / 2 + pad && Math.abs(lz) < T.D / 2 + pad; });
+  function buildSite(dk) {
+    const D = DES[dk] || DES.u; curDes = dk in DES ? dk : 'u';
+    if (site) { scene.remove(site); site.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
+    Object.values(TW).forEach(T => { if (T.lab) { T.lab.d.remove(); labels.splice(labels.indexOf(T.lab), 1); T.lab = null; } });
+    pick.length = 0; site = new THREE.Group(); scene.add(site);
+    for (const id in TW) { const T = TW[id]; [T.x, T.z, T.rot] = D[id]; T.view = D.view[id]; }
+    // garden, pond, trees, playground
+    const gg = site;
+    if (curDes === 'cat') { blob([[-40, -26], [-6, -32], [30, -24], [34, 4], [22, 26], [-14, 28], [-44, 18], [-52, -6]], .07, grassM, gg);
+      const PD = [[-26, -4], [-14, -12], [0, -8], [10, -16], [22, -10], [18, 2], [6, 4], [-4, 12], [-18, 10], [-30, 6]];
+      blob(PD.map(([x, z]) => [x * 1.12, z * 1.25]), .09, lam('#d8d2c6'), gg); blob(PD, .14, waterM, gg); }
+    else { // podium courtyard roof garden + pond on top of the podium
+      const top = POD + .75, PD = [[-10, 8], [-2, 2], [8, 6], [12, 16], [6, 26], [-4, 30], [-12, 22]];
+      blob([[-15, -16], [15, -16], [15, 44], [-15, 44]], top, grassM, gg); blob(PD.map(([x, z]) => [x * 1.15, (z - 16) * 1.15 + 16]), top + .02, lam('#d8d2c6'), gg); blob(PD, top + .05, waterM, gg); }
+    { const pts = [], ty = curDes === 'u' ? POD + .7 : 0; let s2 = 21; const r2 = () => (s2 = (s2 * 16807) % 2147483647) / 2147483647;
+      if (curDes === 'cat') { for (let i = 0; i < 90; i++) { const a = r2() * Math.PI * 2, r = 20 + r2() * 30; const x = Math.cos(a) * r * 1.2 - 6, z = Math.sin(a) * r * .8; if (Math.abs(z + 2) < 18 && Math.abs(x + 4) < 32) continue; if (!inTower(x, z, 7)) pts.push([x, z, 0]); } for (let i = 0; i < 46; i++) pts.push([-60 + r2() * 4, -60 + i / 46 * 120, 0]); }
+      else { for (let i = 0; i < 26; i++) { const x = -13 + r2() * 26, z = -14 + r2() * 56; if (x > -12 && x < 14 && z > 0 && z < 34) continue; pts.push([x, z, ty]); } for (let i = 0; i < 36; i++) pts.push([-60, -50 + i * 3.4, 0]); for (let i = 0; i < 36; i++) pts.push([60, -50 + i * 3.4, 0]); }
+      for (let i = 0; i < 40; i++) pts.push([-70 + i * 4.2, 70 + r2() * 2, 0]);
+      const cg = new THREE.IcosahedronGeometry(2.8, 1); cg.translate(0, 5.4, 0); const tg = new THREE.CylinderGeometry(.3, .45, 3.4, 6); tg.translate(0, 1.7, 0);
+      const cm = new THREE.InstancedMesh(cg, lam('#fff'), pts.length), tm = new THREE.InstancedMesh(tg, lam('#6b5440'), pts.length); const o = new THREE.Object3D(); const gr = ['#4f7f3a', '#5d8f42', '#6b9a4a', '#3f6e33', '#7aa354'].map(c => new THREE.Color(c));
+      pts.forEach(([x, z, y], i) => { const s = (y ? .5 : .7) + r2() * .6; o.position.set(x, y, z); o.scale.set(s, s * (.9 + r2() * .4), s); o.rotation.y = r2() * 6; o.updateMatrix(); cm.setMatrixAt(i, o.matrix); tm.setMatrixAt(i, o.matrix); cm.setColorAt(i, gr[i % gr.length]); });
+      cm.castShadow = true; gg.add(cm, tm); }
+    { const px = curDes === 'u' ? -66 : -36, pz = curDes === 'u' ? 40 : 22; const pg = new THREE.Mesh(new THREE.CircleGeometry(9, 32), lam('#c9a7d8')); pg.rotation.x = -Math.PI / 2; pg.position.set(px, .1, pz); gg.add(pg); for (let i = 0; i < 3; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(2, 2 + i, 2), lam(['#e85d4a', '#f2c14e', '#3fa7d6'][i])); b.position.set(px - 2 + i * 3, 1 + i / 2, pz); gg.add(b); } }
+    // shared podium for the U design (shops on the outside, garden roof in the courtyard)
+    if (curDes === 'u') { const P = new THREE.Mesh(extr(rrect(96, 98, 8), POD), [lam('#e8e6e0'), podM]); P.position.set(0, 0, 3); P.castShadow = P.receiveShadow = true; site.add(P); pick.push(P);
+      const cap = new THREE.Mesh(extr(rrect(97, 99, 8.5), .7), whiteM); cap.position.set(0, POD, 3); site.add(cap); }
+    for (const id in TW) {
+      const T = TW[id], g = new THREE.Group(); g.position.set(T.x, 0, T.z); g.rotation.y = T.rot; site.add(g); T.g = g; T.full = [];
+      const R0 = D.style === 'grid' ? 1.2 : 5;
+      if (curDes !== 'u') { const pod = new THREE.Mesh(extr(rrect(T.L + 10, T.D + 10, 6), POD), [lam('#e8e6e0'), podM]); pod.castShadow = pod.receiveShadow = true; g.add(pod); pod.userData.tw = T; pick.push(pod);
+        const cap = new THREE.Mesh(extr(rrect(T.L + 11, T.D + 11, 6.5), .7), whiteM); cap.position.y = POD; g.add(cap); }
+      const shape = rrect(T.L, T.D, R0);
+      const body = new THREE.Mesh(extr(shape, 1), [lam(D.style === 'grid' ? '#e9e6df' : '#d9dde3'), bodyMat(D.style)]); body.position.y = POD; body.scale.y = FLOORS * FH; body.castShadow = true; body.receiveShadow = true; body.userData.tw = T; g.add(body); pick.push(body); T.body = body;
+      const ghost = new THREE.Mesh(extr(shape, 1), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .14, depthWrite: false })); ghost.visible = false; g.add(ghost); T.ghost = ghost;
+      ghost.add(new THREE.LineSegments(new THREE.EdgesGeometry(extr(rrect(T.L, T.D, R0), 1), 30), new THREE.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: .55 })));
+      T.bands = []; const H = FLOORS * FH;
+      if (D.style === 'wave') {
+        for (let f = 1; f <= FLOORS; f++) { const ph = f * .33 + (id === 'B' ? 1.7 : id === 'C' ? 3.1 : 0);
+          const wave = (x, sgn) => { const u = (x + T.L / 2) / T.L; const k = Math.sin(u * Math.PI * 2.2 + ph * (sgn > 0 ? 1 : -1)); return .5 + 1.6 * Math.max(0, k); };
+          const m = new THREE.Mesh(extr(rrect(T.L, T.D, 5, .8, wave), .38), whiteM); m.position.y = POD + f * FH - .38; m.castShadow = true; g.add(m); T.bands.push(m); }
+        const sx = -T.L / 2 + 12; const gs = new THREE.Mesh(new THREE.BoxGeometry(7, H + 6, 1.2), greenM); gs.position.set(sx, POD + (H + 6) / 2, T.D / 2 + .9); g.add(gs); const gs2 = gs.clone(); gs2.position.z = -T.D / 2 - .9; g.add(gs2); T.full.push(gs, gs2);
+        const crown = new THREE.Mesh(extr(rrect(T.L - 4, T.D - 4, 4), 5), lam('#eceae4')); crown.position.y = POD + H; crown.castShadow = true; g.add(crown);
+        const fr = new THREE.Mesh(extr(rrect(T.L + 1.5, T.D + 1.5, 5.5), 1.2), whiteM); fr.position.y = POD + H + 4.2; g.add(fr); T.full.push(crown, fr);
+      } else {
+        // dark glass ribbons: one wide at the street end, two slim ones in each long face; parapet + roof plant
+        const add = (w, d, x, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, H + 3, d), darkM); m.position.set(x, POD + (H + 3) / 2, z); g.add(m); T.full.push(m); };
+        const endX = id === 'A' ? -T.L / 2 : T.L / 2; add(1.4, T.D * .55, endX + (endX > 0 ? .3 : -.3), 0);
+        [-.18, .22].forEach(k => { add(3.2, .9, T.L * k, T.D / 2 + .1); add(3.2, .9, -T.L * k, -T.D / 2 - .1); });
+        const par = new THREE.Mesh(extr(rrect(T.L + .6, T.D + .6, R0), 1.6), whiteM); par.position.y = POD + H; g.add(par); T.full.push(par);
+        for (let i = 0; i < 5; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(2 + (i % 3), 1.6, 2), lam('#cfcbc2')); b.position.set(-T.L / 2 + 6 + i * (T.L - 12) / 4, POD + H + 1.4, (i % 2 ? 4 : -4)); g.add(b); T.full.push(b); }
+        // podium band glazing line at the top of the shops
+        const band = new THREE.Mesh(extr(rrect(T.L + .4, T.D + .4, R0), .5), whiteM); band.position.y = POD + .2; g.add(band);
+      }
+      T.parts = new THREE.Group(); g.add(T.parts);
+      T.lab = label(id, 'tw', new THREE.Vector3(T.x, POD + H + 14, T.z), { tw: id }); T.lab.d.onclick = () => pickTower(id, 0);
     }
-    // green glass stripe + crown
-    const sx = -T.L / 2 + 12; const gs = new THREE.Mesh(new THREE.BoxGeometry(7, FLOORS * FH + 6, 1.2), greenM); gs.position.set(sx, POD + (FLOORS * FH + 6) / 2, T.D / 2 + .9); g.add(gs); T.stripe = gs;
-    const gs2 = gs.clone(); gs2.position.z = -T.D / 2 - .9; g.add(gs2); T.stripe2 = gs2;
-    const crown = new THREE.Mesh(extr(rrect(T.L - 4, T.D - 4, 4), 5), lam('#eceae4')); crown.position.y = TOPH; crown.castShadow = true; g.add(crown); T.crown = crown;
-    const fr = new THREE.Mesh(extr(rrect(T.L + 1.5, T.D + 1.5, 5.5), 1.2), whiteM); fr.position.y = TOPH + 4.2; g.add(fr); T.frame = fr;
-    T.parts = new THREE.Group(); g.add(T.parts);
-    T.lab = label(id, 'tw', new THREE.Vector3(0, TOPH + 14, 0).applyMatrix4(new THREE.Matrix4().makeTranslation(T.x, 0, T.z)), { tw: id });
-    T.lab.d.onclick = () => pickTower(id, 0);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(26, 4.6), new THREE.MeshBasicMaterial({ map: marketTex }));
+    if (curDes === 'u') m.position.set(0, 6.6, 3 + 49.2); else m.position.set(TW.A.x, 6.6, TW.A.z + TW.A.D / 2 + 5.2); site.add(m);
+    nightApply && nightApply();
   }
-  // MARKET sign on the front podium
-  { const c = document.createElement('canvas'); c.width = 512; c.height = 96; const x = c.getContext('2d'); x.fillStyle = '#1e6b45'; x.fillRect(0, 0, 512, 96); x.fillStyle = '#fff'; x.font = 'bold 60px Montserrat,Arial'; x.textAlign = 'center'; x.fillText('ZAGROS  MARKET', 256, 70);
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(26, 4.6), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c) })); m.position.set(TW.A.x, 6.6, TW.A.z + TW.A.D / 2 + 5.2); scene.add(m); }
+  let nightApply = null;
 
   // ---------- floor plate with unit cells ----------
   let cells = [], cellLabs = [];
@@ -920,7 +991,7 @@ $('#bVR').onclick = () => startVR();
       const wp = new THREE.Vector3(); m.updateWorldMatrix(true, false); m.getWorldPosition(wp); wp.y += h / 2 + 1.2;
       const L = label(c.u.no, 'u ' + s + (on ? ' on' : ''), wp, { n: c.u.n }); L.d.onclick = () => pickUnit(c.u.n); cellLabs.push(L); });
   }
-  function cut(T, f) { const below = f ? f - 1 : FLOORS; T.body.scale.y = Math.max(.01, below * FH); T.bands.forEach((b, i) => b.visible = i + 1 <= below); [T.crown, T.frame].forEach(o => o.visible = !f); T.stripe.visible = T.stripe2.visible = !f;
+  function cut(T, f) { const below = f ? f - 1 : FLOORS; T.body.scale.y = Math.max(.01, below * FH); T.bands.forEach((b, i) => b.visible = i + 1 <= below); T.full.forEach(o => o.visible = !f);
     T.ghost.visible = !!f; if (f) { T.ghost.position.y = POD + (f - 1) * FH; T.ghost.scale.y = (FLOORS - f + 1) * FH; } }
   function paintCells() { if (!st.tw || !st.f || balc || vr) return; buildFloor(st.tw, st.f); }
 
@@ -950,7 +1021,8 @@ $('#bVR').onclick = () => startVR();
 
   // ---------- night ----------
   let night = false;
-  $('#bNight').onclick = () => { night = !night; $('#bNight').setAttribute('aria-pressed', night); stage.classList.toggle('night', night); hemi.intensity = night ? .22 : .62; sun.intensity = night ? .12 : .85; nightMats.forEach(([m, c]) => m.emissive.set(night ? c : (m === greenM ? '#063d1c' : '#000'))); };
+  nightApply = () => { stage.classList.toggle('night', night); hemi.intensity = night ? .22 : .62; sun.intensity = night ? .12 : .85; nightMats.forEach(([m, c]) => m.emissive.set(night ? c : (m === greenM ? '#063d1c' : '#000'))); };
+  $('#bNight').onclick = () => { night = !night; $('#bNight').setAttribute('aria-pressed', night); nightApply(); };
   $('#bSpin').onclick = () => { if (balc) { ctl.autoRotate = !ctl.autoRotate; $('#bSpin').setAttribute('aria-pressed', ctl.autoRotate); return; } spinOn = !spinOn; ctl.autoRotate = spinOn; $('#bSpin').setAttribute('aria-pressed', spinOn); if (spinOn && !st.tw) flyTo(new THREE.Vector3(10, 50, 0), cam.position.clone()); };
 
   // ---------- picking ----------
@@ -963,7 +1035,7 @@ $('#bVR').onclick = () => startVR();
 
   // ---------- VR: WebXR headsets, or phone split-screen with the gyroscope ----------
   const VPS = () => { const v = []; const b = balconyPose(); if (b) v.push({ n: `بالکۆنی شوقەی ${scode(st.tw.id, st.f, st.u.n)}`, p: b.p, yaw: Math.atan2(-b.d.x, -b.d.z) });
-    v.push({ n: 'باخچەی ناوەڕاست', p: new THREE.Vector3(-6, 1.7, -4), yaw: 0 }, { n: 'شەقامی 100 مەتری', p: new THREE.Vector3(-30, 1.7, 84), yaw: Math.PI - .2 }, { n: 'سەربانی بلۆکی A', p: new THREE.Vector3(TW.A.x, TOPH + 7, TW.A.z + 8), yaw: Math.PI * .9 }); return v; };
+    v.push({ n: 'باخچەی ناوەڕاست', p: curDes === 'u' ? new THREE.Vector3(0, POD + 2.4, 18) : new THREE.Vector3(-6, 1.7, -4), yaw: curDes === 'u' ? Math.PI : 0 }, { n: 'شەقامی 100 مەتری', p: new THREE.Vector3(-30, 1.7, 84), yaw: Math.PI - .2 }, { n: 'سەربانی بلۆکی A', p: new THREE.Vector3(TW.A.x, TOPH + 4, TW.A.z), yaw: Math.PI * .9 }); return v; };
   const vcam = new THREE.PerspectiveCamera(80, 1, .1, 5000), rig = new THREE.Group(); rig.add(vcam); scene.add(rig);
   const stereo = new THREE.StereoCamera(); stereo.eyeSep = .064;
   const q1 = new THREE.Quaternion(-Math.sqrt(.5), 0, 0, Math.sqrt(.5)), zee = new THREE.Vector3(0, 0, 1), eu = new THREE.Euler(), q0 = new THREE.Quaternion();
@@ -1009,8 +1081,28 @@ $('#bVR').onclick = () => startVR();
     const w = stage.clientWidth, h = stage.clientHeight;
     for (const L of labels) { if (L.d.style.display === 'none' && balc) continue; v3.copy(L.pos).project(cam); const vis = v3.z < 1 && Math.abs(v3.x) < 1.15 && Math.abs(v3.y) < 1.15; L.d.style.visibility = vis ? 'visible' : 'hidden'; if (vis) L.d.style.transform = `translate(${(v3.x + 1) / 2 * w}px,${(1 - v3.y) / 2 * h}px) translate(-50%,-100%)`; if (L.data.tw) L.d.classList.toggle('on', !!st.tw && st.tw.id === L.data.tw); }
   }
+  // ---------- design switch + photo comparison ----------
+  let saved = 'u'; try { saved = localStorage.getItem('zg-design') || 'u'; } catch (e) { }
+  buildSite(saved);
+  const desBtn = () => { $('#bDes').innerHTML = `<span>🏢</span>${curDes === 'u' ? 'وێنە' : 'کاتالۆگ'}`; $('#bDes').title = 'دیزاین: ' + DES[curDes].name; };
+  function setDesign(dk) { if (dk === curDes) return; const tw = st.tw && st.tw.id, f = st.f, u = st.u && st.u.n; if (balc) endBal(); buildSite(dk); try { localStorage.setItem('zg-design', dk); } catch (e) { } desBtn(); if (tw) { pickTower(tw, f); if (u) pickUnit(u); } }
+  $('#bDes').onclick = () => { setDesign(curDes === 'u' ? 'cat' : 'u'); };
+  desBtn();
+  function orbitTo(az, el, dist) { const c = new THREE.Vector3(0, curDes === 'u' ? 48 : 52, curDes === 'u' ? 2 : 0); const a = THREE.MathUtils.degToRad(az), e = THREE.MathUtils.degToRad(el); const d = dist * (narrow() ? 1.4 : 1);
+    flyTo(c, c.clone().add(new THREE.Vector3(Math.sin(a) * Math.cos(e) * d, Math.sin(e) * d, Math.cos(a) * Math.cos(e) * d)), 1400); }
+  const phb = $('#phbar'), phc = $('#phcard');
+  phb.innerHTML = PH.map((p, i) => `<button type="button" data-i="${i}" aria-label="${esc(p.t)}"><img src="${IMG(p.k)}" data-k="${p.k}" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='img/'+this.dataset.k+'.jpg'}"></button>`).join('');
+  function showPhoto(i) { const p = PH[i]; stopSpin(); if (st.tw) goHome(); setDesign(p.des); orbitTo(p.az, p.el, p.d || 330);
+    phc.innerHTML = `<img src="${IMG(p.k)}" data-k="${p.k}" alt="${esc(p.t)}" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='img/'+this.dataset.k+'.jpg'}"><div class="pc"><span>${esc(p.t)}</span><button type="button" data-a="big">گەورە</button><button type="button" data-a="spin">⟳ 360°</button><button type="button" data-a="x">✕</button></div>`; phc.classList.add('on');
+    $$('#phbar button').forEach((b, j) => b.classList.toggle('on', j === i)); }
+  window.zgShowPhoto = i => { $('#m3d').scrollIntoView({ behavior: 'smooth' }); phb.classList.add('on'); $('#bPh').setAttribute('aria-pressed', 'true'); showPhoto(i); };
+  phb.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showPhoto(+b.dataset.i); });
+  phc.addEventListener('click', e => { const a = e.target.closest('[data-a]')?.dataset.a; if (a === 'x') phc.classList.remove('on'); if (a === 'big') lbOpen(phc.querySelector('img').dataset.k); if (a === 'spin') $('#bSpin').click(); });
+  $('#bPh').onclick = () => { const on = !phb.classList.contains('on'); phb.classList.toggle('on', on); $('#bPh').setAttribute('aria-pressed', on); if (!on) phc.classList.remove('on'); };
   cam.position.set(-330, 260, 430); home(); requestAnimationFrame(loop); $('#ld').remove();
-  window.SC = { ctl, size, paintCells, showTower, showUnit, home, balcony: setBalcony, endBalcony: endBal, startVR: startVRx };
+  // start turning slowly (360°) until the first touch
+  setTimeout(() => { if (!st.tw && !fly) { spinOn = true; ctl.autoRotate = true; $('#bSpin').setAttribute('aria-pressed', 'true'); } }, 1300);
+  window.SC = { setDesign, ctl, size, paintCells, showTower, showUnit, home, balcony: setBalcony, endBalcony: endBal, startVR: startVRx };
   try { if (IN_RASL) parent.postMessage({ type: 'rasl-ready' }, location.origin); } catch (e) { }
   const h = location.hash.slice(1); if (/^[ABC]$/.test(h)) pickTower(h, 0);
 })();
