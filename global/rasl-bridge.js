@@ -91,7 +91,7 @@
     var s = await c.auth.getSession(); if (!s.data || !s.data.session) { m.textContent = 'سەرەتا بچۆ ژوورەوە.'; return; }
     b.disabled = true; m.textContent = 'چاوەڕێ بکە…';
     var r = await c.from('sales').insert({ title: title, amount: amount, buyer_code: buyer });
-    if (r.error) { b.disabled = false; var x = String(r.error.message || ''); m.textContent = /buyer_code_bad/.test(x) ? 'ئەم کۆدە هی هیچ ئەندامێک نییە.' : /frozen/.test(x) ? 'هەژمارەکەت ڕاگیراوە.' : 'تۆمار نەکرا: ' + x.slice(0, 120); return; }
+    if (r.error) { b.disabled = false; var x = String(r.error.message || ''); m.textContent = /buyer_code_bad/.test(x) ? 'ئەم کۆدە هی هیچ ئەندامێک نییە. نموونە: RASL-02 یان IBO-1' : /frozen/.test(x) ? 'هەژمارەکەت ڕاگیراوە.' : 'تۆمار نەکرا: ' + x.slice(0, 120); return; }
     m.className = 'm ok'; m.textContent = '✓ تۆمار کرا. چاوەڕێی پەسەندکردنی خاوەنە.'; setTimeout(function () { sheet.classList.remove('on'); }, 1600);
   });
 })();
