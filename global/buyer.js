@@ -6,6 +6,31 @@
 (function () {
   'use strict';
   if (window.RBuyer) return;
+
+  // ---------- one Back for every layer opened on top of the app (phone/browser Back and the on-screen back buttons) ----------
+  // Each layer adds one history step; Back closes the top layer only. A layer's close(fromBack) may return true to stay open
+  // (it went one step back inside itself) and then keeps its history step.
+  if (!window.RBack) window.RBack = (function () {
+    var stack = [], skip = 0, after = null;
+    function idx(id) { for (var i = 0; i < stack.length; i++) if (stack[i].id === id) return i; return -1; }
+    function push(id, close) { if (idx(id) >= 0) return; stack.push({ id: id, close: close }); try { history.pushState({ rov: id }, '', location.href); } catch (e) { } }
+    function done(id) { var i = idx(id); if (i < 0) return; stack.splice(i, 1); skip++; try { history.back(); } catch (e) { skip--; } }
+    function swap(oldId, id, close) { var i = idx(oldId); if (i < 0) return push(id, close); stack[i] = { id: id, close: close }; if (i === stack.length - 1) { try { history.replaceState({ rov: id }, '', location.href); } catch (e) { } } }
+    function closeAll(then) {
+      var n = stack.length, s = stack.splice(0); s.reverse().forEach(function (x) { try { x.close(true, true); } catch (e) { } });
+      if (!n) { if (then) then(); return; }
+      skip++; after = then || null; try { history.go(-n); } catch (e) { skip--; if (then) then(); }
+    }
+    window.addEventListener('popstate', function () {
+      if (skip > 0) { skip--; if (!skip && after) { var f = after; after = null; setTimeout(f, 0); } return; }
+      var top = stack[stack.length - 1]; if (!top) return;
+      var stay = false; try { stay = top.close(true) === true; } catch (e) { }
+      if (stay) { try { history.pushState({ rov: top.id }, '', location.href); } catch (e) { } } else stack.pop();
+    });
+    return { push: push, done: done, swap: swap, closeAll: closeAll, has: function (id) { return idx(id) >= 0; }, size: function () { return stack.length; } };
+  })();
+  var BACK_SVG = '<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M8 4l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  window.RBackButton = function (attrs) { return '<button type="button" class="rb-back" aria-label="گەڕانەوە" ' + (attrs || '') + '>' + BACK_SVG + '<span>گەڕانەوە</span></button>'; };
   var SB_URL = 'https://wmdegnafpgzhnpplnxqo.supabase.co', SB_KEY = 'sb_publishable_dxpf26f9ouYPLBDryIahKQ_53ZWlSIa';
   var sb = null;
   function client() { if (!sb && window.supabase) { try { sb = window.supabase.createClient(SB_URL, SB_KEY); } catch (e) { } } return sb; }
@@ -25,6 +50,11 @@
   var css = document.createElement('style');
   css.textContent =
     '.bx [hidden],.bx[hidden],#bxs [hidden]{display:none!important}' +
+    '.rb-hd{position:sticky;top:-16px;z-index:3;display:flex;align-items:center;gap:10px;margin:-16px -16px 8px;padding:10px 12px;background:#fff;border-bottom:1px solid #EEF2F6;border-radius:18px 18px 0 0}' +
+    '.rb-hd b{font-size:16px;color:#102B46;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+    '.rb-back{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;min-height:42px;padding:0 14px 0 10px;border-radius:10px;border:1px solid #DFE7EF;background:#fff;color:#102B46;font:700 15px Inter,"Noto Sans Arabic",system-ui,sans-serif;cursor:pointer}' +
+    '.rb-back svg{flex-shrink:0}' +
+    '#bxs .bx{margin-top:4px}#bxs .bx .bx-h{display:none}' +
     '.bx{margin-top:12px;padding:12px;border:1px solid #DFE7EF;border-radius:12px;background:#FAFCFE;direction:rtl}' +
     '.bx .bx-h{font-weight:700;color:#102B46;font-size:15px;display:flex;align-items:center;gap:6px}.bx .bx-s{color:#718096;font-size:12px;line-height:1.6;margin-top:2px}' +
     '.bx label{display:block;margin:10px 0 4px;font-weight:600;font-size:13px;color:#172B3A}' +
@@ -43,7 +73,7 @@
     '.bx-line button{height:32px;padding:0 10px;border-radius:8px;border:1px solid #C9D6E3;background:#fff;color:#173F63;font:600 12px Inter,"Noto Sans Arabic",system-ui,sans-serif;cursor:pointer;white-space:nowrap}' +
     '.bx-line button.go{background:#173F63;color:#fff;border-color:#173F63}.bx-line button.ok{border-color:#1E7A4C;color:#1E7A4C}' +
     '#bxs{position:fixed;inset:0;z-index:9200;display:none;align-items:flex-end;justify-content:center;background:rgba(16,43,70,.45)}#bxs.on{display:flex}' +
-    '#bxs .p{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:#fff;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));font:14px Inter,"Noto Sans Arabic",system-ui,sans-serif;color:#172B3A;direction:rtl;box-sizing:border-box}' +
+    '#bxs .p{width:100%;max-width:560px;max-height:88vh;max-height:calc(100dvh - env(safe-area-inset-top) - 24px);overflow:auto;background:#fff;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));font:14px Inter,"Noto Sans Arabic",system-ui,sans-serif;color:#172B3A;direction:rtl;box-sizing:border-box}' +
     '#bxs h3{margin:0 0 4px;color:#102B46;font-size:17px}#bxs .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;margin-top:10px}#bxs .kv span{color:#718096}#bxs .kv b{font-weight:600;overflow-wrap:anywhere}' +
     '#bxs .ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}#bxs .ph a{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#718096;text-decoration:none;text-align:center}#bxs .ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid #DFE7EF;background:#F5F8FB}' +
     '#bxs .row{display:flex;gap:8px;margin-top:14px}#bxs .row button{flex:1;min-height:46px;border-radius:12px;border:1px solid #DFE7EF;background:#fff;font:600 15px inherit;cursor:pointer;color:#172B3A}#bxs .row .go{background:#173F63;color:#fff;border-color:#173F63}' +
@@ -212,21 +242,23 @@
 
   // ---------- sheets ----------
   var sheet = null;
-  function openSheet(html) {
+  function openSheet(html, title) {
     if (!sheet) { sheet = document.createElement('div'); sheet.id = 'bxs'; sheet.addEventListener('click', function (e) { if (e.target === sheet || e.target.closest('[data-bx-x]')) close(); }); document.body.appendChild(sheet); }
-    sheet.innerHTML = '<div class="p" role="dialog" aria-modal="true">' + html + '</div>'; sheet.classList.add('on'); return sheet.firstChild;
+    sheet.innerHTML = '<div class="p" role="dialog" aria-modal="true" aria-label="' + esc(title || 'زانیاری کڕیار') + '"><div class="rb-hd">' + window.RBackButton('data-bx-x="1"') + '<b>' + esc(title || '🪪 زانیاری کڕیار') + '</b></div>' + html + '</div>';
+    sheet.classList.add('on'); window.RBack.push('bxs', function () { shut(); }); return sheet.firstChild;
   }
-  function close() { if (sheet) { sheet.classList.remove('on'); sheet.innerHTML = ''; } }
+  function shut() { if (sheet) { sheet.classList.remove('on'); sheet.innerHTML = ''; } }
+  function close() { if (sheet && sheet.classList.contains('on')) { shut(); window.RBack.done('bxs'); } }
 
   async function info(id) {
-    var p = openSheet('<h3>🪪 زانیاری کڕیار</h3><div class="note">چاوەڕێ بکە…</div>');
+    var p = openSheet('<div class="note">چاوەڕێ بکە…</div>');
     var c = client(); await fetchRows([id]); var x = cache[id] || {}, b = x.b || {};
     if (owner === null) owner = await isOwner();
     var urls = await signed([b.front, b.back, b.face]);
     var im = function (k, l) { var u = urls[b[k]]; return b[k] ? '<a href="' + esc(u || '#') + '" target="_blank" rel="noopener">' + (u ? '<img src="' + esc(u) + '" alt="' + esc(l) + '">' : '<img alt="">') + esc(l) + '</a>' : ''; };
     var src = b.source === 'kyc' ? 'لە ناسنامەی خودی کڕیارەوە (ئەندام ' + esc(b.code) + ')' + (b.kyc_status === 'approved' ? ' · پەسەندکراوە' : b.kyc_status === 'pending' ? ' · چاوەڕێی پشکنین' : '') : b.source === 'form' ? 'فرۆشیار نووسیویەتی' : '';
     var can = (x.mine || owner) && (owner || x.cs !== 'signed');
-    p.innerHTML = '<h3>🪪 زانیاری کڕیار</h3>' + (src ? '<div class="note">' + src + '</div>' : '') +
+    var hd = p.querySelector('.rb-hd'); p.innerHTML = ''; p.appendChild(hd); p.insertAdjacentHTML('beforeend', (src ? '<div class="note">' + src + '</div>' : '') +
       '<div class="kv"><span>ناو</span><b>' + esc(b.name || '—') + '</b>' +
       '<span>' + esc(docLabel(b.doc_type)) + '</span><b dir="ltr" style="text-align:right">' + esc(b.doc_number || '—') + '</b>' +
       (b.phone ? '<span>مۆبایل</span><b dir="ltr" style="text-align:right">' + esc(b.phone) + '</b>' : '') +
@@ -234,13 +266,13 @@
       (b.code ? '<span>کۆدی ئەندام</span><b dir="ltr" style="text-align:right">' + esc(b.code) + '</b>' : '') + '</div>' +
       ((b.front || b.back || b.face) ? '<div class="ph">' + im('front', 'ڕووی پێشەوە') + im('back', 'ڕووی پشتەوە') + im('face', 'ڕووخسار') + '</div>' : '') +
       (b.masked ? '<div class="note">ژمارە و وێنەکانی ناسنامەی ئەندام تەنها بۆ خاوەنی کۆمپانیا دەردەکەون.</div>' : '') +
-      '<div class="row"><button type="button" data-bx-x="1">داخستن</button>' + (can ? '<button type="button" data-bx-edit="' + esc(id) + '">✏️ دەستکاری</button>' : '') + '<button type="button" class="go" data-bx-ct="' + esc(id) + '">📄 گرێبەست</button></div>';
+      '<div class="row"><button type="button" data-bx-x="1">داخستن</button>' + (can ? '<button type="button" data-bx-edit="' + esc(id) + '">✏️ دەستکاری</button>' : '') + '<button type="button" class="go" data-bx-ct="' + esc(id) + '">📄 گرێبەست</button></div>');
   }
 
   async function edit(id, done) {
     await fetchRows([id]); var x = cache[id] || {}, b = x.b || {};
     var val = b.source === 'form' ? b : { name: b.name };
-    var p = openSheet(section({ value: val, edit: b.source === 'form' }) + '<div class="m" data-bx="m"></div><div class="row"><button type="button" data-bx-x="1">داخستن</button><button type="button" class="go" data-bx-save="1">پاشەکەوتکردن</button></div>');
+    var p = openSheet(section({ value: val, edit: b.source === 'form' }) + '<div class="m" data-bx="m"></div><div class="row"><button type="button" data-bx-x="1">داخستن</button><button type="button" class="go" data-bx-save="1">پاشەکەوتکردن</button></div>', '✏️ زانیاری کڕیار');
     var form = p.querySelector('.bx');
     // when the buyer member has an identity on file, offer it
     var fake = { value: b.code || '', addEventListener: function () { } };
@@ -256,15 +288,17 @@
 
   // the contract opens over the app; contract.html runs on its own too
   var cbox = null;
+  function ctShut(sale) { if (!cbox) return; cbox.classList.remove('on'); cbox.innerHTML = ''; document.body.style.overflow = ''; if (sale) { delete cache[sale]; scan(); } }
   function contract(id) {
-    close();
     var url = new URL('contract.html', location.href.split('#')[0]); url.search = '?sale=' + encodeURIComponent(id) + '&embed=1';
     if (!cbox) { cbox = document.createElement('div'); cbox.id = 'bxc'; cbox.setAttribute('role', 'dialog'); cbox.setAttribute('aria-label', 'Contract'); document.body.appendChild(cbox); }
     cbox.innerHTML = '<iframe title="گرێبەست" src="' + esc(url.href) + '" allow="clipboard-write"></iframe>'; cbox.classList.add('on'); document.body.style.overflow = 'hidden';
+    var onBack = function () { ctShut(id); };
+    if (sheet && sheet.classList.contains('on')) { shut(); window.RBack.swap('bxs', 'bxc', onBack); } else window.RBack.push('bxc', onBack);
   }
   window.addEventListener('message', function (e) {
     if (e.origin !== location.origin) return; var d = e.data || {};
-    if (d.type === 'rbx-contract-close' && cbox) { cbox.classList.remove('on'); cbox.innerHTML = ''; document.body.style.overflow = ''; if (d.sale) { delete cache[d.sale]; scan(); } }
+    if (d.type === 'rbx-contract-close' && cbox && cbox.classList.contains('on')) { ctShut(d.sale); window.RBack.done('bxc'); }
   });
 
   document.addEventListener('click', function (e) {

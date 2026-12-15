@@ -64,6 +64,13 @@ and photos of the document (front, and back for an ID card) and of the face.
   `sale_buyer_use_kyc`, `buyer_lookup`, `sale_buyer_list`, `contract_get`, `contract_save`, `contract_public`,
   `contract_sign`, `contract_company_sign`, `contract_reset`). The tax contract record gets the buyer's name by itself.
 
+## Back, one step at a time
+Every layer has a «گەڕانەوە» (back) button at its top that stays visible while scrolling: the projects screen, every card
+and form inside it (unit card, offers, contract forms, photo viewer), the team sale sheet, the buyer sheet and the contract.
+In the projects screen Back goes one step back (card → page → previous page) and closes the screen only at its first page.
+The phone's Back button does the same (`window.RBack` in `buyer.js` keeps one history step per open layer;
+`window.raslBack()` in `rasl/index.html` does the step inside the projects app).
+
 ## Buy / Reserve on a project
 Members open a project page and, under the 3D tour, fill in the unit and price. Before sending, they see how much commission there is, what goes to the team wallet, what they get, and what each sponsor level gets.
 - **🏠 Buy** creates a sale, which pays out after the owner approves it.

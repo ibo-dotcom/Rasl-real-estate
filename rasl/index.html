@@ -419,6 +419,10 @@ input,select,textarea{display:block;width:100%;margin-top:4px;font:inherit;font-
 .modal{position:fixed;inset:0;background:#000a;z-index:50;display:none;place-items:center;padding:16px}
 .modal.on{display:grid}
 .modal .box{background:var(--card);color:var(--ink);border-radius:14px;padding:18px;width:min(520px,100%);max-height:92vh;overflow:auto}
+.modal .box .mtop{position:sticky;top:-18px;z-index:3;display:flex;align-items:center;margin:-18px -18px 10px;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--line);border-radius:14px 14px 0 0}
+.mback{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px 0 10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+html[dir=ltr] .mback svg{transform:scaleX(-1)}
+.lb .mback{position:fixed;top:calc(env(safe-area-inset-top) + 12px);inset-inline-start:12px;z-index:2;background:#0b1220cc;color:#fff;border-color:#ffffff40}
 .lb img{max-height:88vh;width:auto;border-radius:10px}
 .toast{position:fixed;bottom:16px;inset-inline-start:16px;z-index:60;background:var(--g);color:#fff;padding:10px 14px;border-radius:10px;display:none;max-width:90vw}
 footer{background:#0f1c38;color:#d8d2c3;padding:30px max(4vw,16px)}
@@ -625,7 +629,7 @@ svg text{font-family:Vazirmatn,Tahoma,sans-serif}
   <div id="drawer-list"></div><div class="dsep dsep2"></div><div class="lrow" data-notr><button data-lang="ku">کوردی</button><button data-lang="ar">العربية</button><button data-lang="en">English</button></div></div></div>
 
 <div class="modal" id="modal"><div class="box" id="mbox"></div></div>
-<div class="modal lb" id="lb"><img id="lbimg" alt=""></div>
+<div class="modal lb" id="lb"><button type="button" class="mback" aria-label="گەڕانەوە"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M8 4l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>گەڕانەوە</span></button><img id="lbimg" alt=""></div>
 <div class="toast" id="toast"></div>
 
 <script src="host-shim.js?v=100"></script>
@@ -1410,7 +1414,8 @@ $('#legend').innerHTML=legendHTML();
 
 /* ---------- modal forms ---------- */
 const modal=$('#modal'),mbox=$('#mbox');
-const openM=h=>{mbox.innerHTML=h;modal.classList.add('on');mbox.querySelector('input,select,button')?.focus()};
+const MBACK='<div class="mtop"><button type="button" class="mback" data-close aria-label="گەڕانەوە"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M8 4l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>گەڕانەوە</span></button></div>';
+const openM=h=>{mbox.innerHTML=MBACK+h;modal.classList.add('on');mbox.scrollTop=0;[...mbox.querySelectorAll('input,select,button')].find(x=>!x.classList.contains('mback'))?.focus()};
 const closeM=()=>modal.classList.remove('on');
 modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('[data-close]'))closeM()});
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeM();$('#lb').classList.remove('on')}});
@@ -1734,12 +1739,12 @@ document.addEventListener('click',async e=>{const cl=e.target.closest('[data-cla
   openM(`<h3>شێرکردن</h3><p class="small mut">ئەم لینکە بنێرە. بە هەر وێبگەڕێک دەکرێتەوە و پێویستی بە کلاود نییە.</p><input readonly value="${esc(url)}" style="direction:ltr" onclick="this.select()"><div class="row"><button class="btn gold" type="button" id="sh-cp">کۆپیکردن</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(text+' '+url)}">واتسئەپ</a><a class="btn" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}">تێلێگرام</a><button class="btn" type="button" data-close>داخستن</button></div>`);
   $('#sh-cp').onclick=()=>copy(url,'لینکەکە کۆپی کرا.')},true);
 /* ---------- auto-update: everyone who opens the website link gets the newest version without doing anything ---------- */
-const APPV='100';
+const APPV='101';
 (()=>{if(!HOSTED)return;let busy=false;
   const idle=()=>!document.querySelector('.modal.on,#modal.on,.ra-ov,#pf2')&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   const check=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.v&&String(j.v)!==APPV){
       let tried='';try{tried=sessionStorage.getItem('rasl-upd')||''}catch(e){}
-      if(idle()&&tried!==String(j.v)){try{sessionStorage.setItem('rasl-upd',String(j.v))}catch(e){}location.replace(location.pathname+'?v='+j.v+location.hash)}else if(!document.getElementById('upd-bar')){const b=document.createElement('button');b.id='upd-bar';b.type='button';b.textContent='وەشانی نوێ ئامادەیە · لێرە بدە بۆ نوێکردنەوە';b.style.cssText='position:fixed;left:12px;right:12px;bottom:84px;z-index:9999;padding:12px;border:0;border-radius:12px;background:#c9a23a;color:#fff;font:inherit;font-weight:800;box-shadow:0 8px 24px #0005';b.onclick=()=>location.replace(location.pathname+'?v='+j.v+location.hash);document.body.appendChild(b)}}}}catch(e){}busy=false};
+      if(idle()&&tried!==String(j.v)){try{sessionStorage.setItem('rasl-upd',String(j.v))}catch(e){}(()=>{const q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q+location.hash)})()}else if(!document.getElementById('upd-bar')){const b=document.createElement('button');b.id='upd-bar';b.type='button';b.textContent='وەشانی نوێ ئامادەیە · لێرە بدە بۆ نوێکردنەوە';b.style.cssText='position:fixed;left:12px;right:12px;bottom:84px;z-index:9999;padding:12px;border:0;border-radius:12px;background:#c9a23a;color:#fff;font:inherit;font-weight:800;box-shadow:0 8px 24px #0005';b.onclick=()=>(()=>{const q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q+location.hash)})();document.body.appendChild(b)}}}}catch(e){}busy=false};
   setTimeout(check,4000);setInterval(check,5*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()})})();
 /* ---------- member ad card: every member's own info, shown to people who come through their link ---------- */
 const CARD_REQ=['phone','wa','email','city'];
@@ -1993,6 +1998,13 @@ function showPage(p,sub,keepHash){
 }
 function showSub(s,quiet){curSub=s;$$('.sub').forEach(x=>x.classList.toggle('on',x.dataset.sub===s));$$('#subnav [data-sub]').forEach(b=>b.classList.toggle('on',b.dataset.sub===s));
   const on=$('#subnav .on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});if(!quiet){scrollTo({top:0});setHash(s==='3d'?'#manhattan':'#manhattan-'+s)}}
+/* Back for the shell (Rasl Estate Global hides this app's header): one step back; false when there is nothing left here */
+window.raslBack=function(){
+  if($('#drawer').classList.contains('on')||$('#modal').classList.contains('on')||$('#lb').classList.contains('on')){goBack();return true}
+  const t3=$('#t3d');if(t3&&t3.classList.contains('on')){$('#t3d-x').click();return true}
+  if(curPage==='manhattan'&&curSub==='3d'&&((typeof R!=='undefined'&&R&&R.inside)||sel.mode==='360'||sel.u||sel.f||sel.t)){goBack();return true}
+  if(NAV.length>1){goBack();return true}
+  return false};
 function goBack(){
   if($('#drawer').classList.contains('on'))return closeDrawer();if($('#modal').classList.contains('on'))return closeM();if($('#lb').classList.contains('on'))return $('#lb').classList.remove('on');
   if(curPage==='manhattan'&&curSub==='3d'){
