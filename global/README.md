@@ -43,6 +43,27 @@ project ads, villas and projects. One page, `index.html`, talking to Supabase pr
 
 Published to GitHub Pages at https://ibo-dotcom.github.io/Rasl-real-estate/global/ on every push (`.github/workflows/pages.yml`). Opened as a preview inside Claude, it shows a banner with that address, since accounts cannot work there.
 
+## Buyer identity and the online contract (`buyer.js`, `contract.html`)
+Every sale carries the buyer's identity: full name as on the document, phone, national ID card or passport number,
+and photos of the document (front, and back for an ID card) and of the face.
+- **Team sale sheet** (👥 sale through the team): after the buyer's member code, a 🪪 Buyer section. If that member has
+  already sent their own identity, it is offered ("use their own identity") and nothing needs typing. Otherwise the seller
+  types the details and adds the photos; photos are shrunk on the phone and stored in the private `kyc` bucket.
+- **Sales and Accounts pages**: each sale and contract row shows the buyer's name and document number, a 🪪 button for the
+  details and photos, and a 📄 Contract button. A sale with no buyer details shows ⚠ and an "add buyer details" button, so
+  sales recorded from other screens can be completed too.
+- **Privacy**: only the member who recorded the sale and the company owner see the details. Details that come from a
+  buyer's own identity file are shown in full to the owner only (the seller sees the name and the last 4 digits).
+- **Contract** (`contract.html?sale=ID`, owner or seller): a sale or reservation contract filled from the sale and the
+  buyer (contract number, company name, city, payment terms and extra terms can be edited), printable / save as PDF, with
+  the identity photos as an annex. "Send to buyer" gives a private link (`contract.html?t=TOKEN`) for WhatsApp; the buyer
+  reads it, types their name, signs with a finger and agrees. On signing, the text is frozen and its SHA-256 fingerprint,
+  the time, IP and device are recorded; the owner then adds the company signature. The owner can undo the signatures
+  (kept in the audit log), which also replaces the link. The text is a general template: have a lawyer review it.
+- Database: `supabase/global_buyer_contract.sql` (tables `sale_buyers`, `sale_contracts`; functions `sale_buyer_save`,
+  `sale_buyer_use_kyc`, `buyer_lookup`, `sale_buyer_list`, `contract_get`, `contract_save`, `contract_public`,
+  `contract_sign`, `contract_company_sign`, `contract_reset`). The tax contract record gets the buyer's name by itself.
+
 ## Buy / Reserve on a project
 Members open a project page and, under the 3D tour, fill in the unit and price. Before sending, they see how much commission there is, what goes to the team wallet, what they get, and what each sponsor level gets.
 - **🏠 Buy** creates a sale, which pays out after the owner approves it.
