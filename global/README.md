@@ -64,6 +64,14 @@ and photos of the document (front, and back for an ID card) and of the face.
   `sale_buyer_use_kyc`, `buyer_lookup`, `sale_buyer_list`, `contract_get`, `contract_save`, `contract_public`,
   `contract_sign`, `contract_company_sign`, `contract_reset`). The tax contract record gets the buyer's name by itself.
 
+## Map of the projects (projects screen → «نەخشە»)
+A «نەخشە» tab in the projects screen opens the map with every project pinned at its location (`ll` on each project).
+The search box on top finds a project by name as you type (Kurdish, Arabic-keyboard spelling or English: «تارين»,
+«ڤانا»/«فانا», «vana», «quartier francais», or a city like «سلێمانی»); Enter or a tap goes straight to it at street
+level, highlights its pin and opens the directions card. «هەموو پڕۆژەکان» shows all pins again. The first view fits the
+projects around Erbil and finding the user's location no longer moves the map away from them. Locations were set
+from each project's Google Maps place (the project's `map` link now opens that exact place).
+
 ## Back, one step at a time
 Every layer has a «گەڕانەوە» (back) button at its top that stays visible while scrolling: the projects screen, every card
 and form inside it (unit card, offers, contract forms, photo viewer), the team sale sheet, the buyer sheet and the contract.
