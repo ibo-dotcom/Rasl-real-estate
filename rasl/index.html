@@ -628,7 +628,7 @@ svg text{font-family:Vazirmatn,Tahoma,sans-serif}
 <div class="modal lb" id="lb"><img id="lbimg" alt=""></div>
 <div class="toast" id="toast"></div>
 
-<script src="host-shim.js?v=99"></script>
+<script src="host-shim.js?v=100"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script>
@@ -1734,7 +1734,7 @@ document.addEventListener('click',async e=>{const cl=e.target.closest('[data-cla
   openM(`<h3>شێرکردن</h3><p class="small mut">ئەم لینکە بنێرە. بە هەر وێبگەڕێک دەکرێتەوە و پێویستی بە کلاود نییە.</p><input readonly value="${esc(url)}" style="direction:ltr" onclick="this.select()"><div class="row"><button class="btn gold" type="button" id="sh-cp">کۆپیکردن</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(text+' '+url)}">واتسئەپ</a><a class="btn" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}">تێلێگرام</a><button class="btn" type="button" data-close>داخستن</button></div>`);
   $('#sh-cp').onclick=()=>copy(url,'لینکەکە کۆپی کرا.')},true);
 /* ---------- auto-update: everyone who opens the website link gets the newest version without doing anything ---------- */
-const APPV='99';
+const APPV='100';
 (()=>{if(!HOSTED)return;let busy=false;
   const idle=()=>!document.querySelector('.modal.on,#modal.on,.ra-ov,#pf2')&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   const check=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.v&&String(j.v)!==APPV){
@@ -2402,7 +2402,7 @@ function villaCalcRun(card){if(!card)return;const ppm=+card.dataset.ppm,inst=+ca
   card.querySelector('.vc-out').innerHTML=`<div><span>ڕووبەر</span><b class="num">${base} m²</b></div><div><span>کۆی نرخ</span><b class="num">${pfmt(tot,p)}</b></div>${inst>1?`<div><span>هەر قستێک (${inst} قست)</span><b class="num">${pfmt(Math.round(tot/inst),p)}</b></div>`:''}`}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-vsz],[data-vbase]');if(!a)return;const card=a.closest('.vcalc');if(!card)return;const k=a.dataset.vsz!=null?'[data-vsz]':'[data-vbase]';card.querySelectorAll(k).forEach(b=>b.classList.toggle('on',b===a));villaCalcRun(card)});
 function villaU(p,v){const T=(p.villas.types||{})[v.t]||{},vt=(p.types||[]).find(x=>x.vt===v.t)||null;
-  return{n:v.c,code:v.c,key:`${p.id}_V-${v.c}`,tw:'V',fk:v.c,rooms:T.n||'',area:vt?vt.area:'',price:0,mon:0,ppm:v.ppm||0,note:`${T.n||''}${v.ppm?` · نرخی مەتر ${pfmt(v.ppm,p)}`:''}`}}
+  return{n:v.c,code:v.c,key:`${p.id}_V-${v.c}`,tw:'V',fk:v.c,rooms:T.n||'',area:vt?vt.area:'',price:(v.ppm&&vt&&+vt.area)?Math.round(v.ppm*vt.area):0,mon:0,ppm:v.ppm||0,note:`${T.n||''}${v.ppm?` · نرخی مەتر ${pfmt(v.ppm,p)}`:''}`}}
 function villaHTML(p){const V=p.villas,TY=V.types||{},L=V.list||[],okv=v=>(vF==='all'||v.t===vF)&&(vS==='all'||pst(`${p.id}_V-${v.c}`)===vS),sh=L.filter(okv);
   const cnt=k=>L.filter(v=>pst(`${p.id}_V-${v.c}`)===k).length;
   const mk=v=>{const st=pst(`${p.id}_V-${v.c}`),on=okv(v);return `<g class="vp-m ${on?'':'dim'}" data-vc="${esc(v.c)}"><rect x="${v.x-27}" y="${v.y-11}" width="54" height="22" rx="5" fill="${ST[st][2]}" fill-opacity=".28" stroke="${ST[st][2]}" stroke-width="3.5"/></g>`};
