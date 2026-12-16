@@ -68,8 +68,8 @@
   if (ph) ph.remove();
   box.insertBefore(ren.domElement, tagsEl);
 
-  const hemi = new THREE.HemisphereLight(0xf1e9de, 0x8a7a64, 0.68); scene.add(hemi);
-  const sun = new THREE.DirectionalLight(0xffe0bc, 1.36);
+  const hemi = new THREE.HemisphereLight(0xfbfaf7, 0xb9b1a3, 0.7); scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xfffbf5, .66);
   sun.position.set(-230, 135, 190); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -190, right: 190, top: 190, bottom: -190, far: 900 });
   sun.shadow.camera.updateProjectionMatrix(); scene.add(sun);
@@ -126,7 +126,7 @@
     return out;
   };
   const PAL = {
-    day: { cr: '#eee9e0', tile: 'rgba(140,125,105,.30)', br: '#8a6c50', brD: '#6a4e37', brL: '#a08061', g0: '#2a303b', g1: '#12151b', rec: '#f4f0e8', rail: 'rgba(214,232,240,.5)', lit: 0 },
+    day: { cr: '#dbd7ce', tile: 'rgba(120,114,104,.32)', br: '#7d664f', brD: '#64513d', brL: '#94806a', g0: '#22262e', g1: '#14171d', rec: '#e0ddd5', rail: 'rgba(215,228,235,.42)', lit: 0 },
     night: { cr: '#3d3933', tile: 'rgba(0,0,0,.25)', br: '#3b2a1c', brD: '#2a1d13', brL: '#4b3725', g0: '#151b25', g1: '#0a0d12', rec: '#2d2a25', rail: 'rgba(110,130,150,.3)', lit: .55 }
   };
   const win = (x, X, Y, WW, HH, P) => {
@@ -234,9 +234,9 @@
   });
   const texCache = {}, aniso = Math.min(8, ren.capabilities.getMaxAnisotropy());
   const ftex = (sty, w, f, night) => { const k = sty + w + '|' + f + (night ? 'n' : ''); if (!texCache[k]) { texCache[k] = facadeTex(sty, w, f, night); texCache[k].anisotropy = aniso; } return texCache[k]; };
-  const letterTex = l => cnv(256, 256, (x, W, H) => { x.fillStyle = '#8c6745'; x.fillRect(0, 0, W, H); x.fillStyle = 'rgba(55,35,20,.45)'; for (let i = 8; i < W; i += 20) x.fillRect(i, 0, 7, H); x.fillStyle = '#f7f2ea'; x.font = 'bold 170px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(l, W / 2, H / 2 + 10); });
+  const letterTex = l => cnv(256, 256, (x, W, H) => { x.fillStyle = '#7d654f'; x.fillRect(0, 0, W, H); x.fillStyle = 'rgba(55,40,28,.45)'; for (let i = 8; i < W; i += 20) x.fillRect(i, 0, 7, H); x.fillStyle = '#f7f2ea'; x.font = 'bold 170px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(l, W / 2, H / 2 + 10); });
   const towerMats = [], midMats = [];
-  const roofM = S(0xcfcdc8), frameM = S(0xf3eee5, .55), creamM = S(0xeee7db, .65), bronzeM = S(0x86694e, .6, .1), brownM = S(0x7a5638, .7);
+  const roofM = S(0xd6d3cd), frameM = S(0xe2ded6, .55), creamM = S(0xdbd7ce, .65), bronzeM = S(0x7d664f, .55, .12), brownM = S(0x76604b, .7);
   const railM = new THREE.MeshStandardMaterial({ color: 0xd6e8f0, roughness: .05, metalness: .2, transparent: true, opacity: .35, depthWrite: false });
   const glassM = new THREE.MeshStandardMaterial({ color: 0x1d232c, roughness: .08, metalness: .5, transparent: true, opacity: .9 });
   const lawnM = S(0x5f9a3c, .95), pathM = S(0x5a3a2a, .9), slabGeo = new THREE.BoxGeometry(1, 1, 1);
@@ -295,7 +295,7 @@
   const pergola = (cx, cz, y, len, wid, alongX, n) => { for (let i = 0; i < n; i++) { const u = -len / 2 + len * (i + .5) / n; slats.push(alongX ? { x: cx + u, y, z: cz, sx: .22, sy: .3, sz: wid } : { x: cx, y, z: cz + u, sx: wid, sy: .3, sz: .22 }); } };
   Object.keys(TW).forEach(id => {
     const t = TW[id], g = t.g, H = t.h, w = t.w, d = t.d, ex = t.end === 'x+' ? 1 : t.end === 'x-' ? -1 : 0, ez = t.end === 'z+' ? 1 : t.end === 'z-' ? -1 : 0;
-    add(g, new THREE.BoxGeometry(w - .4, .5, d - .4), S(0xc8c6c1, .9), 0, H + .25, 0);
+    add(g, new THREE.BoxGeometry(w - .4, .5, d - .4), S(0xd6d3cd, .9), 0, H + .25, 0);
     add(g, new THREE.BoxGeometry(w, 1.2, .5), bronzeM, 0, H + .6, d / 2 - .25, true); add(g, new THREE.BoxGeometry(w, 1.2, .5), bronzeM, 0, H + .6, -d / 2 + .25, true);
     add(g, new THREE.BoxGeometry(.5, 1.2, d), bronzeM, w / 2 - .25, H + .6, 0, true); add(g, new THREE.BoxGeometry(.5, 1.2, d), bronzeM, -w / 2 + .25, H + .6, 0, true);
     const fw = w + 1.4, fd = d + 1.4, top = H + 4.4, rb = 2.3;
@@ -321,7 +321,7 @@
   });
   BLD.forEach(b => {
     const m = b.mid, g = m.g, H = m.h, alongX = b.axis === 'x';
-    add(g, new THREE.BoxGeometry(m.w - .4, .5, m.d - .4), S(0xc8c6c1, .9), 0, H + .25, 0);
+    add(g, new THREE.BoxGeometry(m.w - .4, .5, m.d - .4), S(0xd6d3cd, .9), 0, H + .25, 0);
     add(g, alongX ? new THREE.BoxGeometry(m.w, 1.1, .5) : new THREE.BoxGeometry(.5, 1.1, m.d), bronzeM, alongX ? 0 : m.w / 2 - .25, H + .55, alongX ? m.d / 2 - .25 : 0);
     add(g, alongX ? new THREE.BoxGeometry(m.w, 1.1, .5) : new THREE.BoxGeometry(.5, 1.1, m.d), bronzeM, alongX ? 0 : -m.w / 2 + .25, H + .55, alongX ? -m.d / 2 + .25 : 0);
     [-1, 1].forEach(s => { pergola(m.x + (alongX ? s * m.w * .22 : 0), m.z + (alongX ? 0 : s * m.d * .22), H + 3, 9, 5, alongX, 14); add(g, new THREE.BoxGeometry(alongX ? 9 : 5, .2, alongX ? 5 : 9), lawnM, alongX ? s * m.w * .22 : 0, H + .6, alongX ? 0 : s * m.d * .22); });
@@ -329,7 +329,7 @@
   });
 
   /* ================= the Vana Towers gates between the buildings ================= */
-  const signTex = cnv(512, 96, (x, W, H) => { x.fillStyle = '#6e5a4a'; x.fillRect(0, 0, W, H); x.fillStyle = '#f4ede2'; x.font = 'bold 50px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('VANA TOWERS', W / 2, H / 2 + 3); });
+  const signTex = cnv(512, 96, (x, W, H) => { x.fillStyle = '#6b5b4f'; x.fillRect(0, 0, W, H); x.fillStyle = '#ece7df'; x.font = 'bold 50px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('VANA TOWERS', W / 2, H / 2 + 3); });
   const gate = (gx) => {
     const z0 = 13, z1 = 35, gz = (z0 + z1) / 2, gw = 12, gd = z1 - z0, h = 9.5;
     const pave = add(siteG, new THREE.BoxGeometry(15.5, .12, gd + 10), S(0xc9c6c0, .9), gx, .08, gz + 3); pave.receiveShadow = true;
@@ -840,7 +840,7 @@
   dnBtn.addEventListener('click', () => {
     night = !night;
     scene.background = night ? nightC : skyTex; scene.fog.color.set(night ? 0x0f1624 : 0xe7dcc8);
-    hemi.intensity = night ? .22 : .68; sun.intensity = night ? .1 : 1.36;
+    hemi.intensity = night ? .22 : .7; sun.intensity = night ? .1 : .66;
     towerMats.forEach(m => { if (night && !m.userData.night) m.userData.night = m.userData.mkN(); m.map = night ? m.userData.night : m.userData.day; m.emissiveMap = night ? m.userData.night : null; m.emissiveIntensity = night ? 1 : 0; m.needsUpdate = true; });
     podium.forEach(p => { const ms = Array.isArray(p.material) ? p.material : [p.material]; ms.forEach(m => { if (m.userData && m.userData.night) { m.map = night ? m.userData.night : m.userData.day; m.emissive = m.emissive || new THREE.Color(); m.emissive.set(night ? 0xffffff : 0x000000); m.emissiveMap = night ? m.map : null; m.emissiveIntensity = night ? .6 : 0; m.needsUpdate = true; } }); });
     dnBtn.textContent = night ? 'ڕۆژ' : 'شەو';
