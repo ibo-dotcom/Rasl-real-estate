@@ -38,12 +38,12 @@
   };
   const BASE = 6, FH = 3.3;
   const TW = {
-    A: { x: -38, z: 24, rot: 0, az: -1.15, w: 30, d: 22, f: 19, end: 'x-', sty: ['none', 'end', 'bay', 'bay'], plate: 'A', photo: 'hero.jpg', info: 'نەخشەی نهۆمی بلۆکی A: 10 شوقە لە هەر نهۆمێکدا — ' + L('2+1') + ' (169 م²)، ' + L('3+1') + ' (212 م²)، ' + L('4+1') + ' (227 م²).', price: 'نرخ: ' + money(128440) + ' تا ' + money(170250) },
-    B: { x: 38, z: 24, rot: 0, az: 1.15, w: 30, d: 22, f: 19, end: 'x+', sty: ['end', 'none', 'bay', 'bay'], photo: 'hero.jpg', info: 'تاوەری B لە پاڵ تاوەری A دایە، هەردووکیان یەک باڵەخانەن بەرەو شەقامی سەرەکی. نەخشەی نهۆم و نرخی لە کاتالۆگدا نییە.', price: '' },
-    C: { x: -82, z: 20, rot: 0, az: -.45, w: 28, d: 30, f: 19, end: 'z+', sty: ['bay', 'bay', 'end', 'none'], plate: 'C', photo: 'gallery/g1.jpg', info: 'باڵی C: 8 شوقە لە هەر نهۆمێکدا — ' + L('1+1') + ' (104 م²)، ' + L('2+1') + ' (167 و 180 م²).', price: 'نرخ: ' + money(78520) + ' تا ' + money(136800) },
-    D: { x: -82, z: -56, rot: 0, az: -2.5, w: 28, d: 30, f: 19, end: 'z-', sty: ['bay', 'bay', 'none', 'end'], plate: 'D', photo: 'gallery/g2.jpg', info: 'باڵی D: 7 شوقە لە هەر نهۆمێکدا — ' + L('1+1') + ' (104 م²)، ' + L('2+1') + ' (167 و 180 م²)، ' + L('3+1') + ' (207 م²).', price: 'نرخی شوقەکانی D لە لیستی نرخدا نییە.' },
-    E: { x: 82, z: 20, rot: 0, az: .45, w: 28, d: 30, f: 19, end: 'z+', sty: ['bay', 'bay', 'end', 'none'], photo: 'hero.jpg', info: 'نەخشەی نهۆم و نرخی تاوەری E لە کاتالۆگدا نییە.', price: '' },
-    F: { x: 82, z: -56, rot: 0, az: 2.5, w: 28, d: 30, f: 19, end: 'z-', sty: ['bay', 'bay', 'none', 'end'], photo: 'hero.jpg', info: 'تاوەری F لە کۆتایی باڵی E–F دایە، لکاوە بە تاوەری E. نەخشەی نهۆم و نرخی لە کاتالۆگدا نییە.', price: '' }
+    A: { x: -38, z: 24, rot: 0, az: -1.15, w: 30, d: 22, f: 19, end: 'x-', sty: ['none', 'end', 'sideAB', 'sideAB~'], plate: 'A', photo: 'hero.jpg', info: 'نەخشەی نهۆمی بلۆکی A: 10 شوقە لە هەر نهۆمێکدا — ' + L('2+1') + ' (169 م²)، ' + L('3+1') + ' (212 م²)، ' + L('4+1') + ' (227 م²).', price: 'نرخ: ' + money(128440) + ' تا ' + money(170250) },
+    B: { x: 38, z: 24, rot: 0, az: 1.15, w: 30, d: 22, f: 19, end: 'x+', sty: ['end', 'none', 'sideAB~', 'sideAB'], photo: 'hero.jpg', info: 'تاوەری B لە پاڵ تاوەری A دایە، هەردووکیان یەک باڵەخانەن بەرەو شەقامی سەرەکی. نەخشەی نهۆم و نرخی لە کاتالۆگدا نییە.', price: '' },
+    C: { x: -82, z: 20, rot: 0, az: -.45, w: 28, d: 30, f: 19, end: 'z+', sty: ['sideW', 'sideW~', 'end', 'none'], plate: 'C', photo: 'gallery/g1.jpg', info: 'باڵی C: 8 شوقە لە هەر نهۆمێکدا — ' + L('1+1') + ' (104 م²)، ' + L('2+1') + ' (167 و 180 م²).', price: 'نرخ: ' + money(78520) + ' تا ' + money(136800) },
+    D: { x: -82, z: -56, rot: 0, az: -2.5, w: 28, d: 30, f: 19, end: 'z-', sty: ['sideW~', 'sideW', 'none', 'end'], plate: 'D', photo: 'gallery/g2.jpg', info: 'باڵی D: 7 شوقە لە هەر نهۆمێکدا — ' + L('1+1') + ' (104 م²)، ' + L('2+1') + ' (167 و 180 م²)، ' + L('3+1') + ' (207 م²).', price: 'نرخی شوقەکانی D لە لیستی نرخدا نییە.' },
+    E: { x: 82, z: 20, rot: 0, az: .45, w: 28, d: 30, f: 19, end: 'z+', sty: ['sideW', 'sideW~', 'end', 'none'], photo: 'hero.jpg', info: 'نەخشەی نهۆم و نرخی تاوەری E لە کاتالۆگدا نییە.', price: '' },
+    F: { x: 82, z: -56, rot: 0, az: 2.5, w: 28, d: 30, f: 19, end: 'z-', sty: ['sideW~', 'sideW', 'none', 'end'], photo: 'hero.jpg', info: 'تاوەری F لە کۆتایی باڵی E–F دایە، لکاوە بە تاوەری E. نەخشەی نهۆم و نرخی لە کاتالۆگدا نییە.', price: '' }
   };
   const AM = {
     garden: { t: 'باخچەی ناوەڕاست', d: 'باخچەی پلەپلە بە کەناڵی ئاو، ڕێگای پیاسە، کورسی و دار لە نێوان تاوەرەکاندا.', img: 'gallery/g3.jpg', p: [0, 0, -30] },
@@ -113,11 +113,14 @@
   const STY = {
     end: [['T', 9.5], ['p', 1.1], ['R', 7], ['p', 1.1], ['T', 9.5]],
     bay: [['p', .9], ['F', 11], ['D', 5.5], ['F', 11], ['p', .9]],
-    mid: [['D', 6], ['F', 11.5], ['D', 6], ['F', 11.5], ['D', 6]],
+    sideAB: [['F', 16], ['D', 14]],
+    sideW: [['K', 3.5], ['F', 12], ['D', 14.5]],
+    mid: [['D', 10], ['p', 1.2], ['G', 23.6], ['p', 1.2], ['D', 10]],
     none: [['D', 10]]
   };
   const TOPN = 6;
   const layout = (sty, w) => {
+    if (sty.endsWith('~')) return layout(sty.slice(0, -1), w).map(([t, x0, ww]) => [t, w - x0 - ww, ww]).reverse();
     const seq = STY[sty], sum = seq.reduce((a, q) => a + q[1], 0), n = Math.max(1, Math.round(w / sum)), k = w / (n * sum), out = [];
     let x = 0; for (let r = 0; r < n; r++) seq.forEach(q => { out.push([q[0], x, q[1] * k]); x += q[1] * k; });
     return out;
@@ -184,6 +187,23 @@
           x.fillStyle = 'rgba(50,30,15,.35)'; for (let c = 0; c <= 3; c++) x.fillRect(ix + c * col - .6, y, 1.2, hh);
         }
         x.fillStyle = 'rgba(0,0,0,.14)'; x.fillRect(X + WW - bw, top, 1.5, tall); x.fillStyle = 'rgba(255,255,255,.2)'; x.fillRect(X + bw - 1.5, top, 1.5, tall);
+      } else if (t === 'G') {
+        const nc = Math.max(3, Math.round(ww / 4.2)), col = WW / nc, mw = Math.max(3, col * .1);
+        for (let k = 0; k < f; k++) {
+          const y = fy(k);
+          x.fillStyle = P.rec; x.fillRect(X, y, WW, hh);
+          for (let c = 0; c < nc; c++) { const cx = X + c * col; win(x, cx + mw, y + hh * .1, col - 2 * mw, hh * .62, P); x.fillStyle = P.rail; x.fillRect(cx + mw, y + hh * .54, col - 2 * mw, hh * .3); }
+          x.fillStyle = P.br; x.fillRect(X, y + hh * .86, WW, hh * .14); for (let c = 0; c <= nc; c++) x.fillRect(X + c * col - mw / 2, y, mw, hh);
+          x.fillStyle = 'rgba(50,30,15,.35)'; for (let c = 0; c <= nc; c++) x.fillRect(X + c * col - .6, y, 1.2, hh);
+          x.fillStyle = 'rgba(255,240,220,.22)'; x.fillRect(X, y + hh * .86, WW, 1.2);
+        }
+      } else if (t === 'K') {
+        const lowTop = fy(f - TOPN - 1), lowH = (f - TOPN) * hh, g = x.createLinearGradient(X, lowTop, X + WW, lowTop + lowH);
+        g.addColorStop(0, night ? '#18202c' : '#2c3442'); g.addColorStop(1, P.g1); x.fillStyle = g; x.fillRect(X, lowTop, WW, lowH);
+        for (let k = 0; k < f - TOPN; k++) { const y = fy(k); if (night && rnd() < P.lit * .8) { x.fillStyle = 'rgba(250,196,120,.65)'; x.fillRect(X + 2, y + 2, WW - 4, hh - 5); } x.fillStyle = P.cr; x.fillRect(X, y + hh - 2, WW, 2); }
+        x.fillStyle = P.br; x.fillRect(X, fy(f - 1), WW, TOPN * hh);
+        for (let k = f - TOPN; k < f; k++) { const y = fy(k); win(x, X + WW * .15, y + hh * .08, WW * .7, hh * .84, P); x.fillStyle = 'rgba(40,25,12,.35)'; x.fillRect(X, y + hh - 2, WW, 2); }
+        x.fillStyle = P.brD; x.fillRect(X, lowTop - 4, WW, 5);
       } else if (t === 'D') {
         const g = x.createLinearGradient(X, top, X + WW, top + tall);
         g.addColorStop(0, night ? '#18202c' : '#2c3442'); g.addColorStop(.5, P.g0); g.addColorStop(1, P.g1);
@@ -245,6 +265,11 @@
           for (let k = 1; k <= o.f; k++) put(br, u0 + ww / 2, .22, BASE + k * FH - .25, ww - 1.4, .4, .44);
         } else if (ty === 'R') {
           for (let k = 0; k < o.f; k++) { const y = BASE + k * FH + .15; put(br, u0 + ww / 2, .9, y, ww - .3, .3, 1.8); put(rl, u0 + ww / 2, 1.75, y + .7, ww - .5, 1.05, .06); }
+        } else if (ty === 'G') {
+          for (let k = 1; k <= o.f; k++) put(br, u0 + ww / 2, .2, BASE + k * FH - .25, ww, .4, .4);
+        } else if (ty === 'K') {
+          for (let k = o.f - TOPN; k < o.f; k++) { const y = BASE + k * FH + .15; put(br, u0 + ww / 2, .9, y, ww + .6, .3, 1.8); put(br, u0 + ww / 2, 1.75, y + .55, ww + .6, .8, .12); }
+          put(br, u0 + ww / 2, .3, BASE + (o.f - TOPN) * FH, ww, .5, .6);
         } else if (ty === 'T') {
           const outer = u0 < lens[i] / 2 ? u0 + 2.2 : u0 + ww - 2.2;
           for (let k = o.f - TOPN; k < o.f; k++) { const y = BASE + k * FH + .15; put(br, outer, .9, y, 4, .3, 1.8); put(br, outer, 1.75, y + .55, 4, .8, .12); }
