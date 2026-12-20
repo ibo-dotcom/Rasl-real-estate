@@ -6,9 +6,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rasl Estate Global</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta property="og:title" content="Rasl Estate Global"><meta property="og:image" content="thumb.png"><meta name="apple-mobile-web-app-title" content="Rasl Estate Global">
 <meta name="claude:search" content="Real-estate office app for Rasl Estate Global in Erbil: residential projects with towers, floors, unit prices, installment plans and 3D building and apartment views. Visitors browse projects, pick a tower and floor, open a unit for its floor plan in 3D, rooms and payment plan, and ask on WhatsApp. Dark navy interface in Kurdish, Arabic and English, like a property listings and CRM portal.">
-<link rel="icon" href="img/icon-192.png?v=3"><link rel="apple-touch-icon" href="img/icon-180.png?v=3">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon-192.png?v=7"><link rel="apple-touch-icon" href="img/icon-180.png?v=7">
+<link rel="manifest" href="manifest.webmanifest?v=5">
 <meta name="apple-mobile-web-app-title" content="Rasl Estate">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#131c2e">
@@ -121,6 +123,7 @@ html[dir=ltr] #back-btn svg{transform:scaleX(-1)}
 .splash::before{content:'';position:absolute;inset:18px;border:1px solid #d9533b66;pointer-events:none}
 .rs-logo{width:min(320px,78vw);aspect-ratio:413/274;border-radius:24px;border:2px dashed transparent;background:transparent;margin-bottom:14px;padding:0;position:relative;z-index:1;cursor:default;overflow:hidden}
 .rs-logo.has{border:0}.rs-logo img{width:100%;height:100%;object-fit:contain;display:block}.rs-logo.adm{cursor:pointer;border-color:#d9533b55}.rs-logo.adm:not(.has)::after{content:'+ ' attr(data-ph);color:#d9533b99;font-size:15px}
+.rs-logo.ico{width:min(210px,54vw);aspect-ratio:1/1;border-radius:22.4%;border:1px solid #ffffff26;background:#121b2c;box-shadow:0 16px 38px #000b,0 2px 0 #ffffff12 inset}.rs-logo.ico img{object-fit:cover}
 .rs-app{font-size:clamp(18px,4.4vw,24px);color:#d3dbec;font-weight:600}
 .rs-sub{font-size:clamp(17px,4vw,21px);color:#f4f6fa;margin:4px 0 0}
 .sponsor{display:flex;align-items:center;gap:14px;background:radial-gradient(120% 120% at 80% 20%,#2b3447,#131c2e);color:#fff;border:1px solid #d9533b88;border-radius:16px;padding:14px 16px;margin-bottom:18px}
@@ -190,16 +193,7 @@ button.ph-post,button.ph-lv{border:0;font:inherit;cursor:pointer}button.ph-lv{co
 .arow{display:inline-flex;align-items:center;gap:8px}.a-av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:#2b3447;color:#fff;font-weight:700;font-size:13px;flex:none}.a-av img{width:100%;height:100%;object-fit:cover}
 .prt input{padding:6px 8px;font-size:14px}.prt .pr-n{min-width:150px}.prt input[type=number]{width:64px!important}.prt td{padding:4px}
 .top .wrap>h1.h-info{font-size:clamp(20px,5vw,30px);margin:6px 0 4px}.h-info{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.infob{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--gold);color:var(--gold2);background:transparent;border-radius:16px;padding:3px 10px;cursor:pointer}.infob.on{background:var(--gold);color:#ffffff}
-.mapwrap{padding:10px 12px 90px}
-.msearch{position:relative;margin-bottom:10px;z-index:1200}
-.msearch input{width:100%;box-sizing:border-box;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font:inherit;font-size:16px}
-.msearch input:focus{outline:none;border-color:#d9533b}
-.ms-res{position:absolute;inset-inline:0;top:calc(100% + 4px);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px #0006;max-height:min(60vh,420px);overflow:auto;padding:4px}
-.ms-it{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;width:100%;text-align:start;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
-.ms-it .ml-dot{grid-row:1/3}.ms-it b{font-size:15px}.ms-it:hover,.ms-it.on{background:#d9533b22}.ms-off{cursor:default;opacity:.65}
-.ms-none{padding:12px}
-.mpin.mpin-hl span{animation:mpulse .9s ease-in-out 4;box-shadow:0 0 0 4px #fff,0 6px 18px #000a}
-@keyframes mpulse{50%{transform:translate(-50%,-100%) scale(1.18)}}.map-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.map-top .seg{display:flex;gap:6px}.map-top .seg button{border:1px solid var(--line);background:var(--card);color:inherit;border-radius:12px;padding:9px 14px;font:inherit;cursor:pointer}.map-top .seg button.on{background:#1f3a63;color:#fff;border-color:#1f3a63}
+.mapwrap{padding:10px 12px 90px}.map-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.map-top .seg{display:flex;gap:6px}.map-top .seg button{border:1px solid var(--line);background:var(--card);color:inherit;border-radius:12px;padding:9px 14px;font:inherit;cursor:pointer}.map-top .seg button.on{background:#1f3a63;color:#fff;border-color:#1f3a63}
 .map-box{height:calc(100vh - 250px);min-height:340px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#1b2433}.map-box.picking{outline:3px solid #d9533b}
 .map-msg{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:rgba(217,83,59,.14);font-size:14px}
 .map-sheet{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));margin-top:10px;display:grid;gap:8px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px #0007;z-index:5}.map-sheet>div:first-child{display:grid}
@@ -224,7 +218,7 @@ button.ph-post,button.ph-lv{border:0;font:inherit;cursor:pointer}button.ph-lv{co
 .rv-fl .bar.ok{fill:#3fa66a}.rv-fl .bar.res{fill:#d6a637}.rv-fl .bar.sold{fill:#c0392b}.rv-fl text{fill:#fff;font-weight:700;paint-order:stroke;stroke:#0f1522;stroke-width:3px}
 .rv-elev{max-width:520px;margin-inline:auto}
 .t3d-mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.t3d-mgrid .btn{justify-content:center;min-height:44px;text-align:center}.t3d-cta{display:grid;gap:10px;padding:14px;border-radius:14px;margin-bottom:14px;background:linear-gradient(135deg,#1b2a44,#121b2c);color:#fff;border:1px solid #d9533b66}.t3d-cta b{font-size:17px;display:block}.t3d-cta .small{color:#c8d0dc}
-#t3d{position:fixed;inset:0;z-index:45;background:#0f1522;display:none;flex-direction:column}#t3d.on{display:flex}body.t3d-open{overflow:hidden}
+#t3d{position:fixed;inset:0;z-index:45;background:#0f1522;display:none;flex-direction:column}#t3d.on{display:flex}#t3a{position:fixed;inset:0;z-index:45;background:#0f1522;display:none;flex-direction:column}#t3a.on{display:flex}#t3a-e{flex:1;min-height:0;height:calc(100vh - 64px);height:calc(100dvh - 64px)}#t3a .t3d-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.t3a-fb{color:#fff;text-align:center;padding:60px 20px;display:grid;gap:16px;justify-items:center;font-size:17px}body.t3d-open{overflow:hidden}
 .t3d-bar{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:#121b2c;color:#fff;border-bottom:1px solid #ffffff22}.t3d-bar b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .t3d-bar{padding:calc(5px + env(safe-area-inset-top)) 8px 5px;gap:8px}.t3d-bar .btn{min-height:28px;padding:0 11px;font-size:12px;border-radius:14px}.t3d-bar b{font-size:13px}
 #t3d-f{flex:1;width:100%;border:0;background:#0f1522}
@@ -428,10 +422,6 @@ input,select,textarea{display:block;width:100%;margin-top:4px;font:inherit;font-
 .modal{position:fixed;inset:0;background:#000a;z-index:50;display:none;place-items:center;padding:16px}
 .modal.on{display:grid}
 .modal .box{background:var(--card);color:var(--ink);border-radius:14px;padding:18px;width:min(520px,100%);max-height:92vh;overflow:auto}
-.modal .box .mtop{position:sticky;top:-18px;z-index:3;display:flex;align-items:center;margin:-18px -18px 10px;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--line);border-radius:14px 14px 0 0}
-.mback{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px 0 10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
-html[dir=ltr] .mback svg{transform:scaleX(-1)}
-.lb .mback{position:fixed;top:calc(env(safe-area-inset-top) + 12px);inset-inline-start:12px;z-index:2;background:#0b1220cc;color:#fff;border-color:#ffffff40}
 .lb img{max-height:88vh;width:auto;border-radius:10px}
 .toast{position:fixed;bottom:16px;inset-inline-start:16px;z-index:60;background:var(--g);color:#fff;padding:10px 14px;border-radius:10px;display:none;max-width:90vw}
 footer{background:#0f1c38;color:#d8d2c3;padding:30px max(4vw,16px)}
@@ -616,9 +606,8 @@ svg text{font-family:Vazirmatn,Tahoma,sans-serif}
   </div>
 </section></div>
 <div class="page" data-page="map"><section class="mapwrap">
-  <div class="msearch" id="msearch"><input id="ms-q" type="search" placeholder="ناوی پڕۆژە بنووسە… (وەک تارین، Vana)" autocomplete="off" enterkeyhint="go" aria-label="گەڕان بە ناوی پڕۆژە"><div class="ms-res" id="ms-res" role="listbox" hidden></div></div>
   <div id="map-list"></div><div id="map-live" hidden>
-  <div class="map-top"><div class="seg" id="map-base"><button data-mb="road">شەقام</button><button data-mb="sat" class="on">مانگی دەستکرد</button></div><button class="btn sm" id="map-me">📍 شوێنی من</button><button class="btn sm" id="map-all">هەموو پڕۆژەکان</button><select id="map-setp" hidden></select></div>
+  <div class="map-top"><div class="seg" id="map-base"><button data-mb="road">شەقام</button><button data-mb="sat" class="on">مانگی دەستکرد</button></div><button class="btn sm" id="map-me">📍 شوێنی من</button><select id="map-setp" hidden></select></div>
   <div class="map-box" id="map-box"></div><p class="map-msg" id="map-msg" hidden></p>
   <div class="map-sheet" id="map-sheet" hidden><div><b id="ms-name"></b><span id="ms-info" class="small"></span></div><div class="row" style="gap:6px;flex-wrap:wrap"><a class="btn gold" id="ms-gm" target="_blank" rel="noopener">ڕێنمایی لە Google Maps</a><button class="btn" id="ms-x">✕</button></div></div>
   <p class="small mut map-help">پڕۆژەیەک لەسەر نەخشەکە هەڵبژێرە، یان لە هەر شوێنێک بدە، بۆ کێشانی ڕێگا لە شوێنی خۆتەوە.</p>
@@ -639,7 +628,7 @@ svg text{font-family:Vazirmatn,Tahoma,sans-serif}
   <div id="drawer-list"></div><div class="dsep dsep2"></div><div class="lrow" data-notr><button data-lang="ku">کوردی</button><button data-lang="ar">العربية</button><button data-lang="en">English</button></div></div></div>
 
 <div class="modal" id="modal"><div class="box" id="mbox"></div></div>
-<div class="modal lb" id="lb"><button type="button" class="mback" aria-label="گەڕانەوە"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M8 4l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>گەڕانەوە</span></button><img id="lbimg" alt=""></div>
+<div class="modal lb" id="lb"><img id="lbimg" alt=""></div>
 <div class="toast" id="toast"></div>
 
 <script src="host-shim.js?v=100"></script>
@@ -1424,8 +1413,7 @@ $('#legend').innerHTML=legendHTML();
 
 /* ---------- modal forms ---------- */
 const modal=$('#modal'),mbox=$('#mbox');
-const MBACK='<div class="mtop"><button type="button" class="mback" data-close aria-label="گەڕانەوە"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M8 4l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>گەڕانەوە</span></button></div>';
-const openM=h=>{mbox.innerHTML=MBACK+h;modal.classList.add('on');mbox.scrollTop=0;[...mbox.querySelectorAll('input,select,button')].find(x=>!x.classList.contains('mback'))?.focus()};
+const openM=h=>{mbox.innerHTML=h;modal.classList.add('on');mbox.querySelector('input,select,button')?.focus()};
 const closeM=()=>modal.classList.remove('on');
 modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('[data-close]'))closeM()});
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeM();$('#lb').classList.remove('on')}});
@@ -1494,7 +1482,7 @@ function contractForm(code,prefill={}){
   const sellers=allRefs().sort((a,b)=>(a.ts||0)-(b.ts||0)),sl0=prefill.seller&&refByCode(prefill.seller)?prefill.seller:ROOT;
   openM(`<h3>گرێبەستی فرۆشتن</h3><form id="cf"><div class="f2">
   <label>پڕۆژە<select id="c-pj">${[MANH,...S.projects].map(p=>`<option value="${esc(p.id)}" ${pj0===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>
-  <label>شوقە / خانوو<input id="c-u" value="${esc(code||'')}" required placeholder="M6-12-4"></label><label>ڕووبەر (m²)<input id="c-ar" type="number" step="0.01" value="${x.T?x.T.area:(prefill.area||'')}"></label>
+  <label>شوقە / خانوو<input id="c-u" value="${esc(code||'')}" required placeholder="M6-12-4"></label><label>ڕووبەر (m²)<input id="c-ar" type="number" step="0.01" value="${x.T?x.T.area:(prefill.area||'')}"></label><label>کۆمیشنی ئەم فرۆشتنە ($)<input id="c-cm" type="number" min="0" step="1" inputmode="decimal" value="${prefill.cm??''}" placeholder="بەتاڵ = بەپێی ڕێژەی پڕۆژە"></label>
   <label>کڕیار (ئەندام)<select id="c-bm"><option value="">کڕیار ئەندام نییە</option>${sellers.map(r=>`<option value="${esc(r.code)}" ${prefill.buyerCode===r.code?'selected':''}>${esc(r.name)} · ${esc(r.code)}</option>`).join('')}</select></label>
   <label>ناسێنەر (ئەگەر کڕیار ئەندام نییە)<select id="c-sl">${sellers.length?sellers.map(r=>`<option value="${esc(r.code)}" ${sl0===r.code?'selected':''}>${esc(r.name)} · ${esc(r.code)}</option>`).join(''):`<option value="${ROOT}">Nashville House · ${ROOT}</option>`}</select></label>
   <label>ناوی کڕیار<input id="c-n" value="${esc(prefill.name||'')}" required></label><label>مۆبایل<input id="c-p" value="${esc(prefill.phone||'')}" inputmode="tel"></label>
@@ -1502,18 +1490,18 @@ function contractForm(code,prefill={}){
   <label>پێشەکی / نەقد<input id="c-down" type="number" value="${x.down||prefill.down||''}"></label><label>قیستی مانگانە<input id="c-mon" type="number" value="${x.mon||prefill.mon||''}"></label><label>ژمارەی مانگەکان<input id="c-mn" type="number" value="${pj0==='manhattan'?120:(prefill.months||0)}"></label>
   <label>لە کاتی وەرگرتن<input id="c-del" type="number" value="${x.del||prefill.del||''}"></label><label>مانگانە دوای وەرگرتن<input id="c-mon2" type="number" value="${prefill.mon2||''}"></label><label>ژمارەی مانگەکانی دوای وەرگرتن<input id="c-mn2" type="number" value="${prefill.months2||0}"></label><label>پارەی ساڵانە<input id="c-ann" type="number" value="${x.ann||prefill.ann||''}"></label><label>ژمارەی ساڵەکان<input id="c-an" type="number" value="${pj0==='manhattan'?8:(prefill.annN||0)}"></label></div>
   <p class="small mut" id="c-sum"></p><div class="row"><button class="btn gold" type="submit">پاشەکەوتکردن و فرۆشتن</button><button class="btn" type="button" data-close>داخستن</button></div></form>`);
-  const v=k=>+$('#c-'+k).value||0,sum=()=>{const val=v('down')+v('mon')*v('mn')+v('del')+v('mon2')*v('mn2')+v('ann')*v('an'),r=splitSale({project:$('#c-pj').value,area:+$('#c-ar').value||0,value:val,seller:$('#c-sl').value,buyerCode:$('#c-bm').value||''});const pjo=S.projects.find(q=>q.id===$('#c-pj').value);$('#c-sum').textContent='کۆی گرێبەست: '+pfmt(val,pjo)+' · کۆمیشن: '+fmt(r.total)+' · کاشباکی کڕیار: '+fmt(r.buyer)+' · خاڵ: '+r.pts};
+  const v=k=>+$('#c-'+k).value||0,sum=()=>{const val=v('down')+v('mon')*v('mn')+v('del')+v('mon2')*v('mn2')+v('ann')*v('an'),r=splitSale({project:$('#c-pj').value,area:+$('#c-ar').value||0,value:val,seller:$('#c-sl').value,buyerCode:$('#c-bm').value||'',cm:$('#c-cm').value});const pjo=S.projects.find(q=>q.id===$('#c-pj').value);$('#c-sum').textContent='کۆی گرێبەست: '+pfmt(val,pjo)+' · کۆمیشن: '+fmt(r.total)+' · کاشباکی کڕیار: '+fmt(r.buyer)+' · خاڵ: '+r.pts};
   $('#c-u').oninput=()=>{const y=parse($('#c-u').value.trim());if(y&&$('#c-pj').value==='manhattan'){['down','mon','del','ann'].forEach(k=>$('#c-'+k).value=y[k]);$('#c-ar').value=y.T.area;$('#c-mn').value=120;$('#c-an').value=8}sum()};
   $('#c-pj').onchange=()=>{const m=$('#c-pj').value==='manhattan';$('#c-mn').value=m?120:0;$('#c-an').value=m?8:0;$('#c-mn2').value=0;if(!m){const p=S.projects.find(q=>q.id===$('#c-pj').value);if(p&&!$('#c-u').value)$('#c-u').value=p.name;if(p&&p.priceFrom&&!v('down'))$('#c-down').value=p.priceFrom}sum()};
-  ['down','mon','mn','del','mon2','mn2','ann','an','ar'].forEach(k=>$('#c-'+k).oninput=sum);$('#c-sl').onchange=sum;$('#c-bm').onchange=()=>{const r=refByCode($('#c-bm').value);if(r&&!$('#c-n').value)$('#c-n').value=r.name;sum()};sum();
+  ['down','mon','mn','del','mon2','mn2','ann','an','ar','cm'].forEach(k=>$('#c-'+k).oninput=sum);const cmPh=()=>{const q=projCfg($('#c-pj').value);$('#c-cm').placeholder=q.manual?'بەتاڵ = کۆمیشن نییە · خۆت دایبنێ':'بەتاڵ = بەپێی ڕێژەی پڕۆژە'};cmPh();$('#c-pj').addEventListener('change',cmPh);$('#c-sl').onchange=sum;$('#c-bm').onchange=()=>{const r=refByCode($('#c-bm').value);if(r&&!$('#c-n').value)$('#c-n').value=r.name;sum()};sum();
   $('#cf').onsubmit=async e=>{e.preventDefault();const c=$('#c-u').value.trim(),pj=$('#c-pj').value,isM=pj==='manhattan';
     if(!c)return toast('شوقە یان خانووەکە بنووسە.');if(isM&&!parse(c))return toast('کۆدی شوقە دروست نییە، وەک M6-12-4.');
     if(isM&&S.contracts.some(k=>k.unit===c))return toast('ئەم شوقەیە گرێبەستی هەیە.');
     const pname=isM?MANH.name:(S.projects.find(q=>q.id===pj)?.name||''),seller=$('#c-sl').value||ROOT,buyerCode=$('#c-bm').value||'';
-    const o={unit:c,project:pj,projectName:pname,seller,buyerCode,area:+$('#c-ar').value||0,name:$('#c-n').value.trim(),phone:$('#c-p').value.trim(),date:$('#c-d').value,delM:v('dm'),down:v('down'),mon:v('mon'),months:v('mn'),del:v('del'),mon2:v('mon2'),months2:v('mn2'),ann:v('ann'),annN:v('an'),cur:(S.projects.find(q=>q.id===pj)?.cur==='IQD'?'IQD':'USD'),ts:Date.now()};
+    const o={unit:c,project:pj,projectName:pname,seller,buyerCode,area:+$('#c-ar').value||0,name:$('#c-n').value.trim(),phone:$('#c-p').value.trim(),date:$('#c-d').value,delM:v('dm'),down:v('down'),mon:v('mon'),months:v('mn'),del:v('del'),mon2:v('mon2'),months2:v('mn2'),ann:v('ann'),annN:v('an'),cm:$('#c-cm').value===''?null:+$('#c-cm').value,cur:(S.projects.find(q=>q.id===pj)?.cur==='IQD'?'IQD':'USD'),ts:Date.now()};
     const total=o.down+o.mon*o.months+o.del+o.mon2*o.months2+o.ann*o.annN,cid=nid();
     if(!isM&&prefill.pu){const pp=S.projects.find(q=>q.id===pj);if(pp&&pst(`${pp.id}_${prefill.pu.tw}-${prefill.pu.k}`)==='sold')return toast('ئەم شوقەیە پێشتر فرۆشراوە.')}
-    if(await put('contracts',cid,o)){await putDoc('sales/'+cid,{cid,seller,buyerCode,buyerName:o.name,project:pj,projectName:pname,item:c,area:o.area,value:total,date:o.date,ts:o.ts});if(isM)await setStatus([c],'sold');else if(prefill.pu){const pp=S.projects.find(q=>q.id===pj);if(pp)await setPStatus(pp,prefill.pu.tw,[prefill.pu.k],'sold')}if(prefill.oid){const of=S.offers.find(x=>x.id===prefill.oid);if(of)await setOffer(of,'accepted')}closeM();toast('گرێبەست پاشەکەوت کرا.')}};
+    if(await put('contracts',cid,o)){await putDoc('sales/'+cid,{cid,seller,buyerCode,buyerName:o.name,project:pj,projectName:pname,item:c,area:o.area,cm:o.cm,value:total,date:o.date,ts:o.ts});if(isM)await setStatus([c],'sold');else if(prefill.pu){const pp=S.projects.find(q=>q.id===pj);if(pp)await setPStatus(pp,prefill.pu.tw,[prefill.pu.k],'sold')}if(prefill.oid){const of=S.offers.find(x=>x.id===prefill.oid);if(of)await setOffer(of,'accepted')}closeM();toast('گرێبەست پاشەکەوت کرا.')}};
 }
 const strip=o=>{const {id,...r}=o;return r};
 function payForm(cid){
@@ -1754,7 +1742,7 @@ const APPV='102';
   const idle=()=>!document.querySelector('.modal.on,#modal.on,.ra-ov,#pf2')&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   const check=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.v&&String(j.v)!==APPV){
       let tried='';try{tried=sessionStorage.getItem('rasl-upd')||''}catch(e){}
-      if(idle()&&tried!==String(j.v)){try{sessionStorage.setItem('rasl-upd',String(j.v))}catch(e){}(()=>{const q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q+location.hash)})()}else if(!document.getElementById('upd-bar')){const b=document.createElement('button');b.id='upd-bar';b.type='button';b.textContent='وەشانی نوێ ئامادەیە · لێرە بدە بۆ نوێکردنەوە';b.style.cssText='position:fixed;left:12px;right:12px;bottom:84px;z-index:9999;padding:12px;border:0;border-radius:12px;background:#c9a23a;color:#fff;font:inherit;font-weight:800;box-shadow:0 8px 24px #0005';b.onclick=()=>(()=>{const q=new URLSearchParams(location.search);q.set('v',j.v);location.replace(location.pathname+'?'+q+location.hash)})();document.body.appendChild(b)}}}}catch(e){}busy=false};
+      if(idle()&&tried!==String(j.v)){try{sessionStorage.setItem('rasl-upd',String(j.v))}catch(e){}location.replace(location.pathname+'?v='+j.v+location.hash)}else if(!document.getElementById('upd-bar')){const b=document.createElement('button');b.id='upd-bar';b.type='button';b.textContent='وەشانی نوێ ئامادەیە · لێرە بدە بۆ نوێکردنەوە';b.style.cssText='position:fixed;left:12px;right:12px;bottom:84px;z-index:9999;padding:12px;border:0;border-radius:12px;background:#c9a23a;color:#fff;font:inherit;font-weight:800;box-shadow:0 8px 24px #0005';b.onclick=()=>location.replace(location.pathname+'?v='+j.v+location.hash);document.body.appendChild(b)}}}}catch(e){}busy=false};
   setTimeout(check,4000);setInterval(check,5*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()})})();
 /* ---------- member ad card: every member's own info, shown to people who come through their link ---------- */
 const CARD_REQ=['phone','wa','email','city'];
@@ -1950,62 +1938,33 @@ function mapBase(k){const L=window.L,m=MZ.map;if(!m)return;MZ.base=k;for(const x
   else MZ.layers.a=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'© OpenStreetMap · CARTO'}).addTo(m);
   for(const x of Object.values(MZ.layers)){x.on('tileload',()=>{MZ.ok++;if(MZ.ok===1)mapMsg('')});x.on('tileerror',()=>{MZ.fail++;if(!MZ.ok&&MZ.fail>6)mapMsg('وێنەی نەخشە بار نەبوو. ئینتەرنێتەکەت بپشکنە، یان لەم پەنجەرەیەدا ڕێگە نادرێت.')})}
   $$('#map-base [data-mb]').forEach(b=>b.classList.toggle('on',b.dataset.mb===k))}
-function mapPins(){const L=window.L;if(!MZ.map)return;if(MZ.pins)MZ.pins.remove();MZ.pins=L.layerGroup().addTo(MZ.map);MZ.mk={};
+function mapPins(){const L=window.L;if(!MZ.map)return;if(MZ.pins)MZ.pins.remove();MZ.pins=L.layerGroup().addTo(MZ.map);
   for(const d of mapDests()){const ic=L.divIcon({className:'mpin',html:`<span style="--pc:${esc(d.color)}"><b>${esc(d.name)}</b></span>`,iconSize:[0,0],iconAnchor:[0,0]});
-    MZ.mk[d.id]=L.marker(d.ll,{icon:ic}).addTo(MZ.pins).on('click',()=>mapRoute(d))}}
-/* search by project name: type and go straight to the project on the map */
-function mNorm(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640\u200c\u200d]/g,'').toLowerCase()
-  .replace(/[يىیێ]/g,'ی').replace(/[كکگ]/g,'ک').replace(/[ەهةۀ]/g,'ه').replace(/[ۆوۇ]/g,'و').replace(/ڵ/g,'ل').replace(/ڕ/g,'ر').replace(/ڤ/g,'ف').replace(/پ/g,'ب').replace(/چ/g,'ج').replace(/ژ/g,'ز').replace(/[^a-z0-9\u0600-\u06ff]+/g,'')}
-function mapProjInfo(id){const p=S.projects.find(x=>x.id===id);return p?(p.city||p.address||''):(id==='manhattan'?'هەولێر':'')}
-function mapFind(q){const n=mNorm(q);if(!n)return{hits:[],miss:[]};
-  const hits=mapDests().map(d=>({d,nm:mNorm(d.name),h:mNorm(d.name+' '+mapProjInfo(d.id))})).filter(x=>x.h.includes(n))
-    .sort((a,b)=>(b.nm.startsWith(n)-a.nm.startsWith(n))||(b.nm.includes(n)-a.nm.includes(n))).map(x=>x.d);
-  const miss=S.projects.filter(p=>!llParse(p.ll)&&mNorm(p.name+' '+(p.city||'')).includes(n));return{hits,miss}}
-function mapSearchRender(){const q=$('#ms-q').value,box=$('#ms-res');if(!mNorm(q)){box.hidden=true;box.innerHTML='';return}
-  const r=mapFind(q);box.innerHTML=(r.hits.length||r.miss.length)?r.hits.map((d,i)=>`<button type="button" class="ms-it${i?'':' on'}" role="option" data-msgo="${esc(d.id)}"><span class="ml-dot" style="background:${esc(d.color)}"></span><b>${esc(d.name)}</b><span class="small mut">${esc(mapProjInfo(d.id))}</span></button>`).join('')
-    +r.miss.map(p=>`<div class="ms-it ms-off"><span class="ml-dot"></span><b>${esc(p.name)}</b><span class="small mut">شوێنی لەسەر نەخشە دانەنراوە</span></div>`).join('')
-    :'<div class="ms-none small mut">هیچ پڕۆژەیەک بەم ناوە نییە.</div>';box.hidden=false}
-function mapGo(id){const d=mapDests().find(x=>x.id===id);if(!d)return;const q=$('#ms-q');q.value=d.name;q.blur();$('#ms-res').hidden=true;
-  if(MZ.map&&!$('#map-live').hidden){MZ.focus=true;mapRoute(d);mapHl(d.id);$('#map-box').scrollIntoView({behavior:'smooth',block:'nearest'});return}
-  $('#map-list').innerHTML=mapListHTML();const el=$('#map-list [data-mlid="'+CSS.escape(d.id)+'"]');if(el){el.classList.add('hl');el.scrollIntoView({behavior:'smooth',block:'center'})}}
-function mapHl(id){const m=MZ.mk&&MZ.mk[id];if(!m)return;Object.values(MZ.mk).forEach(x=>{x.setZIndexOffset(0);const e=x.getElement();e&&e.classList.remove('mpin-hl')});
-  m.setZIndexOffset(1000);const e=m.getElement();if(e){e.classList.remove('mpin-hl');void e.offsetWidth;e.classList.add('mpin-hl')}}
-function mapFitAll(near){const L=window.L;if(!MZ.map)return;let D=mapDests().map(d=>d.ll);if(near){const c=[36.19,44.01],N=D.filter(ll=>mapKm(c,ll)<60);if(N.length)D=N}
-  if(D.length>1)MZ.map.fitBounds(L.latLngBounds(D).pad(.15),{maxZoom:15});else if(D.length)MZ.map.setView(D[0],14)}
-document.addEventListener('input',e=>{if(e.target.id==='ms-q')mapSearchRender()});
-document.addEventListener('keydown',e=>{if(e.target.id!=='ms-q')return;const box=$('#ms-res');const it=[...box.querySelectorAll('[data-msgo]')];if(!it.length)return;let i=it.findIndex(x=>x.classList.contains('on'));
-  if(e.key==='Enter'){e.preventDefault();mapGo(it[Math.max(0,i)].dataset.msgo);return}
-  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();i=(i+(e.key==='ArrowDown'?1:-1)+it.length)%it.length;it.forEach((x,k)=>x.classList.toggle('on',k===i));it[i].scrollIntoView({block:'nearest'})}
-  if(e.key==='Escape'){box.hidden=true}});
-document.addEventListener('click',e=>{const g=e.target.closest('[data-msgo]');if(g){e.preventDefault();mapGo(g.dataset.msgo);return}
-  if(!e.target.closest('#msearch')){const b=$('#ms-res');if(b)b.hidden=true}
-  if(e.target.closest('#map-all')){$('#map-sheet').hidden=true;MZ.dest=null;if(MZ.line){MZ.line.remove();MZ.line=null}mapFitAll(false)}});
-document.addEventListener('focusin',e=>{if(e.target.id==='ms-q'&&e.target.value)mapSearchRender()});
+    L.marker(d.ll,{icon:ic}).addTo(MZ.pins).on('click',()=>mapRoute(d))}}
 function mapLocate(center){if(!navigator.geolocation){mapMsg('ئەم ئامێرە شوێن نادۆزێتەوە. لەسەر نەخشەکە لە شوێنی خۆت بدە.');MZ.setMe=true;return}
   mapMsg('شوێنەکەت دەدۆزرێتەوە…');if(MZ.watch!=null)navigator.geolocation.clearWatch(MZ.watch);
-  MZ.watch=navigator.geolocation.watchPosition(pos=>{const ll=[pos.coords.latitude,pos.coords.longitude];const first=!MZ.me;mapSetMe(ll,pos.coords.accuracy);if(center){MZ.map.setView(ll,15);center=false}mapMsg('');if(MZ.dest&&first)mapRoute(MZ.dest)},
+  MZ.watch=navigator.geolocation.watchPosition(pos=>{const ll=[pos.coords.latitude,pos.coords.longitude];const first=!MZ.me;mapSetMe(ll,pos.coords.accuracy);if(first||center){MZ.map.setView(ll,15);center=false}mapMsg('');if(MZ.dest&&first)mapRoute(MZ.dest)},
     err=>{mapMsg(err.code===1?'ڕێگەت بە دۆزینەوەی شوێن نەدا. لە ڕێکخستنی مۆبایل ڕێگە بدە، یان لەسەر نەخشەکە لە شوێنی خۆت بدە.':'شوێنەکەت نەدۆزرایەوە. لەسەر نەخشەکە لە شوێنی خۆت بدە.');MZ.setMe=true},{enableHighAccuracy:true,timeout:15000,maximumAge:30000})}
 function mapSetMe(ll,acc){const L=window.L;if(!MZ.me){MZ.meAcc=L.circle(ll,{radius:acc||30,color:'#3b7cff',weight:1,fillColor:'#3b7cff',fillOpacity:.15}).addTo(MZ.map);MZ.me=L.marker(ll,{icon:L.divIcon({className:'mme',iconSize:[22,22],iconAnchor:[11,11]})}).addTo(MZ.map)}
   else{MZ.me.setLatLng(ll);MZ.meAcc.setLatLng(ll);if(acc)MZ.meAcc.setRadius(acc)}MZ.meLL=ll}
-async function mapRoute(d){const L=window.L,focus=!!MZ.focus;MZ.focus=false;MZ.dest=d;if(MZ.line){MZ.line.remove();MZ.line=null}if(MZ.dpin){MZ.dpin.remove();MZ.dpin=null}
+async function mapRoute(d){const L=window.L;MZ.dest=d;if(MZ.line){MZ.line.remove();MZ.line=null}if(MZ.dpin){MZ.dpin.remove();MZ.dpin=null}
   if(d.id==='pick')MZ.dpin=L.marker(d.ll,{icon:L.divIcon({className:'mpin',html:'<span style="--pc:#d9533b"><b>مەبەست</b></span>',iconSize:[0,0]})}).addTo(MZ.map);
   const sh=$('#map-sheet');sh.hidden=false;$('#ms-name').textContent=d.name;
-  if(!MZ.meLL){$('#ms-info').textContent='بۆ کێشانی ڕێگا، سەرەتا شوێنی خۆت دیاری بکە (📍).';$('#ms-gm').href=`https://www.google.com/maps/dir/?api=1&destination=${d.ll[0]},${d.ll[1]}&travelmode=driving`;MZ.map.setView(d.ll,focus?16:15);return}
-  if(focus)MZ.map.setView(d.ll,16);
+  if(!MZ.meLL){$('#ms-info').textContent='بۆ کێشانی ڕێگا، سەرەتا شوێنی خۆت دیاری بکە (📍).';$('#ms-gm').href=`https://www.google.com/maps/dir/?api=1&destination=${d.ll[0]},${d.ll[1]}&travelmode=driving`;MZ.map.setView(d.ll,15);return}
   const a=MZ.meLL,b=d.ll;$('#ms-gm').href=`https://www.google.com/maps/dir/?api=1&origin=${a[0]},${a[1]}&destination=${b[0]},${b[1]}&travelmode=driving`;$('#ms-info').textContent='ڕێگا دەکێشرێت…';
   let done=false;try{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),9000);
     const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=geojson`,{signal:ac.signal});clearTimeout(t);
     const j=await r.json(),rt=j&&j.routes&&j.routes[0];if(rt&&MZ.dest===d){MZ.line=L.polyline(rt.geometry.coordinates.map(c=>[c[1],c[0]]),{color:'#d9533b',weight:6,opacity:.95}).addTo(MZ.map);
       $('#ms-info').textContent=`${(rt.distance/1000).toFixed(1)} کم · نزیکەی ${Math.max(1,Math.round(rt.duration/60))} خولەک بە ئۆتۆمبێل`;done=true}}catch(e){}
   if(!done&&MZ.dest===d){const km=mapKm(a,b);MZ.line=L.polyline([a,b],{color:'#d9533b',weight:4,dashArray:'8 8'}).addTo(MZ.map);$('#ms-info').textContent=`${km.toFixed(1)} کم بە هێڵی ڕاست · بۆ ڕێگای ورد «ڕێنمایی لە Google Maps» دابگرە`}
-  if(!focus&&MZ.dest===d)MZ.map.fitBounds(L.latLngBounds([a,b]).pad(.25))}
+  MZ.map.fitBounds(L.latLngBounds([a,b]).pad(.25))}
 
 function llParse(t){t=String(t||'');let m=t.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||t.match(/@(-?\d+\.\d+),\s*(-?\d+\.\d+)/)||t.match(/[?&](?:q|query|ll|destination)=(-?\d+\.\d+)(?:,|%2C)\s*(-?\d+\.\d+)/i)||t.match(/(-?\d{1,2}\.\d{3,})\s*[,،]\s*(-?\d{1,3}\.\d{3,})/);
   if(!m){const d=t.match(/(\d+)°\s*(\d+)['′]\s*([\d.]+)["″]?\s*N[\s,]+(\d+)°\s*(\d+)['′]\s*([\d.]+)["″]?\s*E/i);if(d)return[+d[1]+d[2]/60+d[3]/3600,+d[4]+d[5]/60+d[6]/3600];return null}
   const a=+m[1],b=+m[2];return Math.abs(a)<=90&&Math.abs(b)<=180?[a,b]:null}
 function mapListHTML(){const D=mapDests(),adm=isAdmin&&!PUBLIC,miss=S.projects.filter(p=>!llParse(p.ll));
   return `<div class="ml-head"><b>ڕێگای گەیشتن بە پڕۆژەکان</b><span class="small mut">«ڕێگا» Google Maps دەکاتەوە و لە شوێنی ئێستای تۆوە ڕێگا و ڕێنمایی دەنگیت پێ دەدات.</span></div>
-  <div class="ml-list">${D.map(d=>`<div class="ml-it" data-mlid="${esc(d.id)}"><span class="ml-dot" style="background:${esc(d.color)}"></span><div class="ml-tx"><b>${esc(d.name)}</b><span class="num small mut" dir="ltr">${d.ll[0].toFixed(5)}, ${d.ll[1].toFixed(5)}</span></div><a class="btn gold sm" href="https://www.google.com/maps/dir/?api=1&destination=${d.ll[0]},${d.ll[1]}&travelmode=driving" target="_blank" rel="noopener">🧭 ڕێگا</a><a class="btn sm" href="https://www.google.com/maps/search/?api=1&query=${d.ll[0]},${d.ll[1]}" target="_blank" rel="noopener">نەخشە</a></div>`).join('')}
+  <div class="ml-list">${D.map(d=>`<div class="ml-it"><span class="ml-dot" style="background:${esc(d.color)}"></span><div class="ml-tx"><b>${esc(d.name)}</b><span class="num small mut" dir="ltr">${d.ll[0].toFixed(5)}, ${d.ll[1].toFixed(5)}</span></div><a class="btn gold sm" href="https://www.google.com/maps/dir/?api=1&destination=${d.ll[0]},${d.ll[1]}&travelmode=driving" target="_blank" rel="noopener">🧭 ڕێگا</a><a class="btn sm" href="https://www.google.com/maps/search/?api=1&query=${d.ll[0]},${d.ll[1]}" target="_blank" rel="noopener">نەخشە</a></div>`).join('')}
   ${miss.map(p=>`<div class="ml-it ml-miss"><span class="ml-dot"></span><div class="ml-tx"><b>${esc(p.name)}</b><span class="small mut">شوێنی لەسەر نەخشە دانەنراوە</span></div>${adm?`<div class="ml-set"><input placeholder="لینکی Google Maps یان 36.19, 44.01" data-llfor="${esc(p.id)}" dir="ltr"><button class="btn sm" data-llsave="${esc(p.id)}">پاشەکەوت</button></div>`:''}</div>`).join('')}</div>
   ${adm&&miss.length?`<p class="small mut">بۆ دۆزینەوەی شوێن: لە Google Maps پەنجە لەسەر شوێنی پڕۆژەکە ڕابگرە، ژمارەکانی سەرەوە (وەک 36.2345, 44.0123) کۆپی بکە و لێرە دایبنێ. لینکی تەواوی Google Mapsیش کار دەکات، بەڵام لینکی کورتی maps.app.goo.gl کار ناکات.</p>`:''}`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-llsave]');if(!b)return;const id=b.dataset.llsave,p=S.projects.find(x=>x.id===id),inp=document.querySelector(`[data-llfor="${CSS.escape(id)}"]`),ll=llParse(inp&&inp.value);
@@ -2020,9 +1979,8 @@ mapMsg('نەخشە بار دەبێت…');let L;try{L=await loadLeaflet()}catch(
       if(MZ.setFor){const p=S.projects.find(x=>x.id===MZ.setFor);MZ.setFor=null;$('#map-box').classList.remove('picking');if(p){const s=`${ll[0].toFixed(6)}, ${ll[1].toFixed(6)}`;putDoc('projects/'+p.id,{...p,ll:s}).then(()=>{p.ll=s;mapPins();toast('شوێنی «'+p.name+'» پاشەکەوت کرا.')})}return}
       if(MZ.setMe){MZ.setMe=false;mapSetMe(ll,20);mapMsg('');if(MZ.dest)mapRoute(MZ.dest);return}
       mapRoute({id:'pick',name:'شوێنی هەڵبژێردراو',ll})})}
-  const first=!MZ.pinned;MZ.pinned=true;mapPins();
-  setTimeout(()=>{MZ.map.invalidateSize();if(dest){MZ.focus=true;mapRoute(dest);mapHl(dest.id)}else if(first)mapFitAll(true);else if(MZ.dest&&MZ.me)mapRoute(MZ.dest)},60);
-  if(!MZ.me)mapLocate(false);
+  setTimeout(()=>MZ.map.invalidateSize(),60);mapPins();
+  if(dest)MZ.dest=dest;if(!MZ.me)mapLocate(true);else if(MZ.dest)mapRoute(MZ.dest);
   const sel=$('#map-setp');if(sel){sel.hidden=!(isAdmin&&!PUBLIC);sel.innerHTML='<option value="">📌 دانانی شوێنی پڕۆژە…</option>'+S.projects.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}${p.ll?' ✓':''}</option>`).join('')}}
 
 window.RaslMap={route:d=>mapRoute(d),dests:()=>mapDests()};
@@ -2038,13 +1996,6 @@ function showPage(p,sub,keepHash){
 }
 function showSub(s,quiet){curSub=s;$$('.sub').forEach(x=>x.classList.toggle('on',x.dataset.sub===s));$$('#subnav [data-sub]').forEach(b=>b.classList.toggle('on',b.dataset.sub===s));
   const on=$('#subnav .on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});if(!quiet){scrollTo({top:0});setHash(s==='3d'?'#manhattan':'#manhattan-'+s)}}
-/* Back for the shell (Rasl Estate Global hides this app's header): one step back; false when there is nothing left here */
-window.raslBack=function(){
-  if($('#drawer').classList.contains('on')||$('#modal').classList.contains('on')||$('#lb').classList.contains('on')){goBack();return true}
-  const t3=$('#t3d');if(t3&&t3.classList.contains('on')){$('#t3d-x').click();return true}
-  if(curPage==='manhattan'&&curSub==='3d'&&((typeof R!=='undefined'&&R&&R.inside)||sel.mode==='360'||sel.u||sel.f||sel.t)){goBack();return true}
-  if(NAV.length>1){goBack();return true}
-  return false};
 function goBack(){
   if($('#drawer').classList.contains('on'))return closeDrawer();if($('#modal').classList.contains('on'))return closeM();if($('#lb').classList.contains('on'))return $('#lb').classList.remove('on');
   if(curPage==='manhattan'&&curSub==='3d'){
@@ -2071,7 +2022,7 @@ $('#menu-btn').onclick=openDrawer;$('#back-btn').onclick=goBack;$('#b-back').onc
 
 /* projects */
 const MANH={id:'manhattan',name:'مانهاتن تاوەرز',kind:'پڕۆژە',city:'هەولێر · ڕێگای 120 مەتری',cover:'img/hero.jpg',priceFrom:91134,desc:'9 تاوەر، 1,782 شوقە، 1+1 تا 3+1، پلانی قیستی 10 ساڵە.'};
-function renderRsLogo(){const el=$('#rs-logo');if(!el)return;const a=S.settings&&S.settings.rsLogo,src=a?(a.startsWith('blob:')?a:'/_blob/'+a):'';el.classList.toggle('has',!!src);el.classList.toggle('adm',!!isAdmin);el.dataset.ph=tr('لۆگۆ');el.classList.add('has');el.innerHTML=`<img src="${src||'img/rasl-logo.jpg'}" alt="Rasl Estate Global">`}
+function renderRsLogo(){const el=$('#rs-logo');if(!el)return;const a=S.settings&&S.settings.rsLogo,src=a?(a.startsWith('blob:')?a:'/_blob/'+a):'';el.classList.toggle('has',!!src);el.classList.toggle('adm',!!isAdmin);el.dataset.ph=tr('لۆگۆ');el.classList.add('has');el.classList.toggle('ico',!src);el.innerHTML=`<img src="${src||'img/rasl-icon.png?v=1'}" alt="Rasl Estate Global">`}
 $('#rs-logo').addEventListener('click',()=>{if(isAdmin)$('#rs-file').click()});
 $('#rs-file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{let v;if(assets){const r=await assets.upload(f);v=r.id}else v=URL.createObjectURL(f);const st={...(S.settings||{}),rsLogo:v,ts:Date.now()};delete st.id;
@@ -2159,7 +2110,7 @@ function projectForm(p={}){const pay=p.pay||{};
   <fieldset><legend>کۆمپانیا، پەیوەندی و کۆمیشن</legend><div class="f2">
   <label>کۆمپانیای پڕۆژە / سپۆنسەر<input id="pp-dv" value="${esc(p.dev||'')}"></label><label>کەسی پەیوەندی<input id="pp-cn" value="${esc(p.cname||'')}"></label>
   <label>ژمارەی پەیوەندی<input id="pp-ph" value="${esc(p.phone||'07501500505')}" inputmode="tel" style="direction:ltr"></label><label>واتسئەپ<input id="pp-wa" value="${esc(p.wa||'')}" inputmode="tel" style="direction:ltr"></label>
-  <label>کۆمیشن بۆ هەر m² ($)<input id="pp-cpm" type="number" step="0.5" value="${p.cpm||''}" placeholder="${cfg().cpm}"></label><label>کۆمیشنی هەر یەکە ($)<input id="pp-cf" type="number" value="${p.cfix||''}"></label>
+  <label>کۆمیشن بۆ هەر m² ($)<input id="pp-cpm" type="number" step="0.5" value="${p.cpm||''}" placeholder="${cfg().cpm}"></label><label>کۆمیشنی هەر یەکە ($)<input id="pp-cf" type="number" value="${p.cfix||''}"></label><label class="chk"><input id="pp-cmm" type="checkbox" ${p.cmManual?'checked':''}> کۆمیشن دیاری نەکراوە: بۆ هەر فرۆشتنێک خۆم دایدەنێم</label>
   <label class="chk"><input id="pp-adon" type="checkbox" ${p.ad===false?'':'checked'}> لە شوێنی ڕیکلامی پڕۆژەکاندا پیشان بدرێت</label></div></fieldset>
   <fieldset><legend>وێنە، ڤیدیۆ، PDF، فایل و لینک</legend>
   <label>وێنە و ڤیدیۆ (چەند دانەیەک)<input id="pp-f" type="file" accept="image/*,video/*" multiple></label>
@@ -2178,7 +2129,7 @@ function projectForm(p={}){const pay=p.pay||{};
     const types=[...$('#pt-body').querySelectorAll('tr')].map(tr=>{const q=c=>tr.querySelector(c).value.trim();const nt={n:q('.pt-n'),rooms:q('.pt-r'),area:+q('.pt-a')||0,cash:+q('.pt-c')||0,inst:+q('.pt-i')||0,mon:+q('.pt-m')||0,count:+q('.pt-q')||0},old=(p.types||[]).find(o=>+o.area===nt.area&&(o.n===nt.n||(o.inst||0)===nt.inst))||(p.types||[]).find(o=>+o.area===nt.area);return old?{...old,...nt}:nt}).filter(t=>t.n||t.area||t.cash||t.inst);
     const links=[...$('#pl-body').querySelectorAll('tr')].map(tr=>({t:tr.querySelector('.pl-t').value.trim(),u:tr.querySelector('.pl-u').value.trim()})).filter(l=>/^https:\/\//.test(l.u));
     const id=p.id||nid(),o={...strip(p),name:v('pp-n'),kind:$('#pp-k').value,adText:v('pp-ad'),status:$('#pp-s').value,color:$('#pp-col').value,city:v('pp-c'),address:v('pp-a'),map:v('pp-m'),ll:v('pp-ll'),land:v('pp-land'),blocks:v('pp-bl'),floors:v('pp-fl'),units:v('pp-un'),area:v('pp-ar'),rooms:v('pp-r'),delivery:v('pp-dl'),cur:$('#pp-cur').value,bld:v('pb-t')&&+$('#pb-f').value&&v('pb-p')?{towers:v('pb-t'),floors:+$('#pb-f').value,plan:$('#pb-p').value.trim()}:null,priceFrom:n('pp-pr')||Math.min(...types.map(t=>t.cash||t.inst).filter(Boolean),Infinity)||0,desc:v('pp-d'),amen:v('pp-am').split('\n').map(x=>x.trim()).filter(Boolean),
-      cashDisc:n('pp-cd'),pay:{down:n('pp-pd'),months:n('pp-pm'),del:n('pp-pv'),note:v('pp-pn')},types,dev:v('pp-dv'),cname:v('pp-cn'),phone:v('pp-ph'),wa:v('pp-wa'),cpm:n('pp-cpm'),cfix:n('pp-cf'),ad:$('#pp-adon').checked,links,ts:p.ts||Date.now(),upd:Date.now()};
+      cashDisc:n('pp-cd'),pay:{down:n('pp-pd'),months:n('pp-pm'),del:n('pp-pv'),note:v('pp-pn')},types,dev:v('pp-dv'),cname:v('pp-cn'),phone:v('pp-ph'),wa:v('pp-wa'),cpm:n('pp-cpm'),cfix:n('pp-cf'),cmManual:$('#pp-cmm').checked,ad:$('#pp-adon').checked,links,ts:p.ts||Date.now(),upd:Date.now()};
     if(!isFinite(o.priceFrom))o.priceFrom=0;
     try{const lf=$('#pp-logo').files[0]||aiS.logo;if(lf){st.textContent='لۆگۆ دادەنرێت…';const r=await upAsset(lf);o.logo=r}
       const G=gal.filter(Boolean);for(const f of [...$('#pp-f').files,...aiS.media.filter(x=>x!==aiS.logo)]){st.textContent='دادەنرێت: '+f.name;const r=await upAsset(f);G.push({...r,kind:f.type.startsWith('video')?'video':'image'})}o.gallery=G;
@@ -2518,8 +2469,25 @@ function bldUnitSheet(p,u){setTimeout(()=>villaCalcRun(document.querySelector('#
 
 /* ---------- full 3D / 360 page of a project (embedded) ---------- */
 function t3dUnits(p){const o={},pre=p.id+'_';for(const k in S.units)if(k.startsWith(pre)){const m=k.slice(pre.length).match(/^(.+)-(\d+)-(\d+)$/);if(m){const s=S.units[k].s;if(s==='res'||s==='sold'||s==='na')o[`${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}`]=s==='res'?'held':s}}return o}
-function t3dSync(){const f=$('#t3d-f');const p=f&&S.projects.find(x=>x.id===f.dataset.pid);if(p&&f.contentWindow)try{f.contentWindow.postMessage({type:'rasl-st',units:t3dUnits(p),villas:p.villas?Object.fromEntries((p.villas.list||[]).map(v=>[v.c,pst(`${p.id}_V-${v.c}`)]).filter(([,s])=>s==='res'||s==='sold').map(([c,s])=>[c,s==='res'?'held':'sold'])):{}},location.origin)}catch(e){}}
-function open3D(p,hash){let o=$('#t3d');if(!o){o=document.createElement('div');o.id='t3d';o.innerHTML='<div class="t3d-bar"><button type="button" class="btn" id="t3d-x">‹ گەڕانەوە بۆ پڕۆژە</button><b id="t3d-t"></b></div><iframe id="t3d-f" title="3D" allow="fullscreen; xr-spatial-tracking; accelerometer; gyroscope"></iframe>';document.body.appendChild(o);
+function t3dSync(){if(t3E&&t3P&&t3E.update)try{t3E.update(t3aCall(t3P))}catch(e){}const f=$('#t3d-f');const p=f&&S.projects.find(x=>x.id===f.dataset.pid);if(p&&f.contentWindow)try{f.contentWindow.postMessage({type:'rasl-st',units:t3dUnits(p),villas:p.villas?Object.fromEntries((p.villas.list||[]).map(v=>[v.c,pst(`${p.id}_V-${v.c}`)]).filter(([,s])=>s==='res'||s==='sold').map(([c,s])=>[c,s==='res'?'held':'sold'])):{}},location.origin)}catch(e){}}
+let t3E=null,t3P=null;
+const t3dVillaSt=p=>p.villas?Object.fromEntries((p.villas.list||[]).map(v=>[v.c,pst(`${p.id}_V-${v.c}`)]).filter(([,s])=>s==='res'||s==='sold').map(([c,s])=>[c,s==='res'?'held':'sold'])):{};
+const t3aCall=p=>({server:'Artifacts',tool:'render_artifact',input:{slug:p.tour3d,input:{rasl:1,villas:t3dVillaSt(p)}}});
+function t3aClose(){const o=$('#t3a');if(o)o.classList.remove('on');document.body.classList.remove('t3d-open');try{t3E&&t3E.remove()}catch(e){}t3E=null;t3P=null}
+function open3DArt(p){let o=$('#t3a');if(!o){o=document.createElement('div');o.id='t3a';o.innerHTML='<div class="t3d-bar"><button type="button" class="btn" id="t3a-x">‹ گەڕانەوە بۆ پڕۆژە</button><b id="t3a-t"></b><a class="btn" id="t3a-o" target="_blank" rel="noopener" style="margin-inline-start:auto">کردنەوە لە پەنجەرەی نوێ ↗</a></div><div id="t3a-e"></div>';document.body.appendChild(o);
+  $('#t3a-x').onclick=()=>{t3aClose();renderProject()}}
+  try{t3E&&t3E.remove()}catch(e){}t3E=null;
+  $('#t3a-t').textContent=p.name;$('#t3a-o').href=p.tour3d;t3P=p;o.classList.add('on');document.body.classList.add('t3d-open');
+  const el=$('#t3a-e'),fb=()=>{el.innerHTML=`<div class="t3a-fb"><p>3Dی ${esc(p.name)} لێرە ناکرێتەوە. لە پەنجەرەیەکی نوێدا بیکەرەوە:</p><a class="btn" href="${esc(p.tour3d)}" target="_blank" rel="noopener">کردنەوەی 3D ↗</a></div>`};
+  fb();el.querySelector('p').textContent='3D ئامادە دەکرێت…';
+  let done=false;const tm=setTimeout(()=>{if(!done){try{t3E&&t3E.remove()}catch(e){}t3E=null;fb()}},9000);
+  (async()=>{let emb=null;try{emb=await window.claude?.use?.('embed')}catch(e){}
+    if(!emb||!emb.render||t3P!==p){clearTimeout(tm);if(t3P===p)fb();return}
+    try{t3E=await emb.render(el,t3aCall(p))}catch(e){clearTimeout(tm);t3E=null;fb();return}
+    const ok=st=>{if(st==='live'){done=true;clearTimeout(tm)}else if(st==='blocked'||st==='fallback'){done=true;clearTimeout(tm);try{t3E.remove()}catch(e){}t3E=null;fb()}};
+    ok(t3E.status);t3E.onStatus&&t3E.onStatus(x=>ok(x&&x.status));
+    t3E.onMessage&&t3E.onMessage(m=>{const d=m&&m.type?m:(m&&m.data)||{};if(d.type!=='rasl-villa'||!t3P)return;const v=(t3P.villas&&t3P.villas.list||[]).find(x=>x.c===String(d.code));if(v)bldUnitSheet(t3P,villaU(t3P,v))})})()}
+function open3D(p,hash){if(/^https:\/\/claude\.ai\/artifact\//.test(p.tour3d||'')){open3DArt(p);return}if(/^https?:/.test(p.tour3d||'')){window.open(p.tour3d,'_blank','noopener');return}let o=$('#t3d');if(!o){o=document.createElement('div');o.id='t3d';o.innerHTML='<div class="t3d-bar"><button type="button" class="btn" id="t3d-x">‹ گەڕانەوە بۆ پڕۆژە</button><b id="t3d-t"></b></div><iframe id="t3d-f" title="3D" allow="fullscreen; xr-spatial-tracking; accelerometer; gyroscope"></iframe>';document.body.appendChild(o);
   $('#t3d-x').onclick=()=>{o.classList.remove('on');document.body.classList.remove('t3d-open');$('#t3d-f').src='about:blank';renderProject()}}
   const f=$('#t3d-f');f.dataset.pid=p.id;$('#t3d-t').textContent=p.name;f.src=t3dExt(p)?p.tour3d:/\.html$/.test(hash||'')?`${p.tour3d.replace(/[^/]*$/,'')}${hash}?embed=1&v=${APPV}&lang=${encodeURIComponent(LANG||'ku')}#towers`:`${p.tour3d}?embed=1&v=${APPV}&lang=${encodeURIComponent(LANG||'ku')}#${hash||'towers'}`;o.classList.add('on');document.body.classList.add('t3d-open')}
 addEventListener('message',e=>{if(e.origin!==location.origin)return;const d=e.data||{};const f=$('#t3d-f');if(!f||e.source!==f.contentWindow)return;
@@ -2564,7 +2532,7 @@ function renderProject(){const p=S.projects.find(x=>x.id===curProj),el=$('#gproj
      ${T.length?`<div class="tcards">${T.map(t=>{const cash=t.cash||(t.inst&&cd?Math.round(t.inst*(1-cd/100)):0),pm2=t.area&&(t.inst||t.cash)?Math.round((t.inst||t.cash)/t.area):0;return `<div class="tcard">${t.plan?`<button type="button" class="tc-plan" data-zoom="${esc(t.plan)}"><img src="${esc(t.plan)}" alt="پلان" loading="lazy" onerror="this.parentNode.hidden=true"></button>`:''}<div class="tc-h"><b>${esc(t.n||'—')}</b>${t.rooms?`<bdi dir="ltr">${esc(t.rooms)}</bdi>`:''}${t.area?`<span class="num">${t.area} m²</span>`:''}</div>
        <div class="tc-p">${cash?`<div><span>نەقد</span><b class="num">${pfmt(cash,p)}</b></div>`:''}${t.inst?`<div><span>قیست</span><b class="num">${pfmt(t.inst,p)}</b></div>`:''}${t.mon?`<div><span>مانگانە</span><b class="num">${pfmt(t.mon,p)}</b></div>`:''}${pm2?`<div><span>نرخی m²</span><b class="num">${pfmt(pm2,p)}</b></div>`:''}</div>
        <div class="row">${t.count?`<span class="small mut">${t.count} یەکە</span>`:''}<a class="btn gold sm" href="${waL}">داواکاری</a>${me&&isAdmin?`<button class="btn sm" data-psell="${esc(t.n||'')}" data-par="${t.area||''}" data-pval="${cash||t.inst||''}">فرۆشتن</button>`:''}</div></div>`}).join('')}</div>`:'<p class="mut">هێشتا نرخ دانەنراوە. بۆ زانیاری پەیوەندی بکە.</p>'}
-     ${me?`<div class="note" style="margin-top:12px">کۆمیشنی ئەم پڕۆژەیە: <b class="num">${pc.fix&&!T.some(t=>t.area)?fmt(pc.fix)+' بۆ هەر یەکە':'$'+pc.cpm+' بۆ هەر m²'}</b> · هەر <span class="num">${p.cur==='IQD'?ptIQD().toLocaleString('en-US')+' دینار':'$'+PT_USD.toLocaleString('en-US')}</span> = 1 خاڵ.</div>`:''}`,
+     ${me?`<div class="note" style="margin-top:12px">کۆمیشنی ئەم پڕۆژەیە: <b class="num">${pc.manual?'بۆ هەر فرۆشتنێک جیا دیاری دەکرێت':pc.fix&&!T.some(t=>t.area)?fmt(pc.fix)+' بۆ هەر یەکە':'$'+pc.cpm+' بۆ هەر m²'}</b> · هەر <span class="num">${p.cur==='IQD'?ptIQD().toLocaleString('en-US')+' دینار':'$'+PT_USD.toLocaleString('en-US')}</span> = 1 خاڵ.</div>`:''}`,
    media:g.length?galHTML(g):'<p class="mut">هێشتا وێنە یان ڤیدیۆ دانەنراوە.</p>',
    files:`${(p.files||[]).length?`<div class="flist">${p.files.map(f=>`<a class="fitem" href="${esc(assetUrl(f))}" target="_blank" rel="noopener"><span>${/pdf/.test(f.type||f.name)?'📕':'📄'}</span><b>${esc(f.name||'فایل')}</b><i>کردنەوە ›</i></a>`).join('')}</div>`:''}
      ${(p.links||[]).length?`<div class="flist">${p.links.map(l=>`<a class="fitem" href="${esc(l.u)}" target="_blank" rel="noopener"><span>🔗</span><b>${esc(l.t||l.u)}</b><i>کردنەوە ›</i></a>`).join('')}</div>`:''}
@@ -2603,10 +2571,10 @@ function renderProject(){const p=S.projects.find(x=>x.id===curProj),el=$('#gproj
 function cfg(){const st=S.settings||{};return{cpm:st.cpm??30,buyer:st.buyerPct??50,lv:[st.lv1??4,st.lv2??3,st.lv3??2,st.lv4??1],rs:st.rsPct??0,rsCode:st.rsCode||'',rsName:st.rsName||''}}
 const PT_USD=1000;const ptIQD=()=>+(S.settings&&S.settings.ptIQD)||1500000;const projCur=id=>id&&id!=='manhattan'?(S.projects.find(x=>x.id===id)?.cur||'USD'):'USD';const ptUnit=id=>projCur(id)==='IQD'?ptIQD():PT_USD;const ptsOf=s=>Math.round((+s.value||0)/ptUnit(s.project)*10)/10;
 const ptLabel=()=>`<span class="num">$${PT_USD.toLocaleString('en-US')}</span> یان <span class="num">${ptIQD().toLocaleString('en-US')}</span> دینار`;
-function projCfg(id){const c=cfg(),p=id&&id!=='manhattan'?S.projects.find(x=>x.id===id):null;const cpm=p&&+p.cpm>0?+p.cpm:c.cpm,f=cpm/c.cpm;return{cpm,fix:p&&+p.cfix>0?+p.cfix:0,buyer:c.buyer,lv:c.lv.map(v=>v*f),rs:c.rs,rsCode:c.rsCode}}
+function projCfg(id){const c=cfg(),p=id&&id!=='manhattan'?S.projects.find(x=>x.id===id):null;const cpm=p&&+p.cpm>0?+p.cpm:c.cpm,f=cpm/c.cpm;return{cpm,manual:!!(p&&p.cmManual),fix:p&&+p.cfix>0?+p.cfix:0,buyer:c.buyer,lv:c.lv.map(v=>v*f),rs:c.rs,rsCode:c.rsCode}}
 function saleBase(s){return s.buyerCode||s.seller||ROOT}
-function splitSale(s){const c=projCfg(s.project),area=+s.area||0,total=area>0?area*c.cpm:c.fix,k=area>0?area:(c.cpm?c.fix/c.cpm:0),buyer=total*c.buyer/100,rs=c.rsCode?total*c.rs/100:0,parts=[];let code=s.buyerCode?refByCode(s.buyerCode)?.sponsor:(s.seller||ROOT),used=rs;
-  for(let i=0;i<4;i++){if(!code||code===ROOT)break;const amt=k*c.lv[i];parts.push({code,level:i+1,amt});used+=amt;code=refByCode(code)?.sponsor}
+function splitSale(s){const c=projCfg(s.project),area=+s.area||0,man=s.cm!=null&&s.cm!==''&&isFinite(+s.cm),total=man?+s.cm:c.manual?0:(area>0?area*c.cpm:c.fix),k=area>0?area:(c.cpm?c.fix/c.cpm:0),buyer=total*c.buyer/100,rs=c.rsCode?total*c.rs/100:0,parts=[];let code=s.buyerCode?refByCode(s.buyerCode)?.sponsor:(s.seller||ROOT),used=rs;
+  for(let i=0;i<4;i++){if(!code||code===ROOT)break;const amt=man?total*c.lv[i]/(c.cpm||1):c.manual?0:k*c.lv[i];parts.push({code,level:i+1,amt});used+=amt;code=refByCode(code)?.sponsor}
   return{area,total,buyer,parts,rs,rsCode:c.rsCode,company:Math.max(0,total-buyer-used),pts:ptsOf(s)}}
 function uplines(code){const out=[],seen=new Set();let c=refByCode(code)?.sponsor;while(c&&!seen.has(c)){seen.add(c);out.push(c);c=refByCode(c)?.sponsor}return out}
 function commissionTable(){const by={},proj={},get=c=>by[c]=by[c]||{own:0,ownN:0,lv:[0,0,0,0],paid:0,list:[],pts:0,tpts:0,teamList:[],cash:0,rs:0};let company=0,buyers=0,total=0;
@@ -2670,7 +2638,7 @@ function renderPad(){const bar=$('#padbar');if(!bar)return;const L=padList(),hid
   a.innerHTML=`<span class="pad-l">ڕیکلامی پڕۆژە</span><img src="${esc(m?p.cover:projSrc(p))}" alt=""><div style="min-width:0;flex:1"><b>${esc(p.name)}</b><small>${esc(p.adText||(m?'9 تاوەر · قیستی 10 ساڵە · 120 مەتری':(p.city||p.kind||'')))}${p.priceFrom?' · لە '+pfmt(p.priceFrom,p):''}</small></div><i>بینین ›</i>`;a.style.animation='none';void a.offsetWidth;a.style.animation=''}
 function padStart(){clearInterval(padT);padT=setInterval(()=>{padI++;renderPad()},6000);renderPad()}
 $('#pad-x').addEventListener('click',e=>{e.stopPropagation();padOff=true;renderPad()});
-function refresh(){if(curPage==='map'){try{$('#map-list').innerHTML=mapListHTML();mapPins()}catch(_){}}renderRsLogo();renderAgent();renderPad();renderMenu();renderTiles();if(curPage==='projects')renderProjects();if(curPage==='proj')renderProject();renderSales();renderMedia();renderTeam();if($('#sheet').classList.contains('on'))openSheet();$('#legend').innerHTML=legendHTML();renderSide();renderSearch();renderMarket();renderAcc();towerView()}
+function refresh(){renderRsLogo();renderAgent();renderPad();renderMenu();renderTiles();if(curPage==='projects')renderProjects();if(curPage==='proj')renderProject();renderSales();renderMedia();renderTeam();if($('#sheet').classList.contains('on'))openSheet();$('#legend').innerHTML=legendHTML();renderSide();renderSearch();renderMarket();renderAcc();towerView()}
 try{init3D()}catch(e){console.error(e);R=null;$('#fallback').style.display='grid';showErr('3D: '+(e&&e.message||e))}
 try{refresh()}catch(e){showErr(e&&e.message||e)}
 const ALIAS={top:['manhattan','3d'],search:['manhattan','search'],prices:['manhattan','prices'],media:['manhattan','media'],sales:['manhattan','sales'],project:['manhattan','about'],location:['manhattan','location']};
