@@ -28,7 +28,7 @@ def clean(d):
     if d.get('s') in ('r', 'c'): o['s'] = d['s']
     if isinstance(d.get('price'), (int, float)) and d['price'] > 0: o['price'] = d['price']
     la, lo = d.get('la'), d.get('lo')
-    if isinstance(la, (int, float)) and isinstance(lo, (int, float)) and 28.9 < la < 37.6 and 38.6 < lo < 48.9: o['la'], o['lo'] = la, lo
+    if isinstance(la, (int, float)) and isinstance(lo, (int, float)) and -85 <= la <= 85 and -180 <= lo <= 180: o['la'], o['lo'] = la, lo
     if isinstance(d.get('u'), str) and re.match(r'https://\S+$', d['u']): o['u'] = d['u'][:400]
     if d.get('hide') is True: o['hide'] = True
     return o
