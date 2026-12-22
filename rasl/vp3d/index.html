@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ڤارپارک 360</title>
+<meta name="claude:search" content="Interactive 3D property presentation of the Var Park residential towers in Erbil, in Kurdish. A visitor turns the eight-tower model, picks a tower, floor and apartment, walks inside furnished 3D flats in 360 degrees or a two-eye VR view, and reads prices, instalments, photos and the catalogue from one menu. The sales team also gets a customer list (CRM). Full-screen 3D scene with a gold and navy menu sheet; a real-estate showroom or virtual tour.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141b29);--soft:light-dark(#f3f0e4,#1e2738);--ink:light-dark(#14233f,#f2efe4);--mute:light-dark(#596073,#a9b0c0);--line:light-dark(#dcd6bf,#323d52);--gold:#b0a05c;--goldt:light-dark(#74662b,#d3c27a);--navy:#14233f;--ok:light-dark(#1d7a45,#6fd39b);--bad:light-dark(#a92f23,#ff9a8c);--hold:light-dark(#8a5b00,#f2c063)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0;overflow:hidden}
+body{background:#8fa3bd;color:var(--ink);font:16px/1.6 Vazirmatn,Tahoma,"DejaVu Sans",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
+h2,h3,p{margin:0}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}[hidden]{display:none!important}.n{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#top{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);inset-inline:16px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;gap:10px}
+#top>*{pointer-events:auto}#logo{width:92px;filter:drop-shadow(0 1px 6px #0b1730aa)}
+.pill{background:#14233fee;color:#fff;border-radius:12px;min-height:46px;padding:0 18px;font-weight:700;display:inline-flex;align-items:center;gap:9px;justify-content:center}
+#bar{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);inset-inline:0;display:flex;justify-content:center;gap:8px;pointer-events:none}
+#bar .pill{pointer-events:auto;min-height:54px;padding:0 30px;font-size:18px;box-shadow:0 6px 24px #0b173066}#bar i{display:block;width:20px;height:14px;border-block:2.5px solid var(--gold);position:relative}#bar i::after{content:"";position:absolute;inset-inline:0;top:3.2px;border-top:2.5px solid var(--gold)}
+.tag{position:fixed;left:0;top:0;width:38px;height:38px;margin:-19px;border-radius:50%;background:#fff;color:#14233f;font-weight:800;font-size:17px;box-shadow:0 2px 10px #0b173055;display:grid;place-items:center}
+.tag.on{background:var(--gold)}
+#load{position:fixed;inset:0;background:#14233f url(t/hero.jpg) center/cover;color:#fff;display:grid;align-content:end;justify-items:center;text-align:center;padding:0 24px max(12vh,60px);transition:opacity .6s}#load::before{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(#14233f00,#14233fee 60%)}#load>*{position:relative}
+#load img{width:190px}#load b{font-size:19px;margin-top:14px}#load div{width:200px;height:4px;background:#fff4;margin-top:16px;border-radius:2px;overflow:hidden}#load div i{display:block;height:100%;width:8%;background:var(--gold);transition:width .3s}
+/* sheet */
+#sheet{position:fixed;inset-inline:0;bottom:0;background:var(--bg);border-radius:18px 18px 0 0;display:flex;flex-direction:column;max-height:74%;transform:translateY(105%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s .32s;box-shadow:0 -8px 40px #0b173055}
+#sheet.open{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1)}#sheet.half{max-height:56%}#sheet.full{max-height:92%}
+#sheet>header{display:flex;align-items:center;gap:8px;padding:10px 16px 8px;border-bottom:1px solid var(--line)}#sheet h2{font-size:19px;font-weight:800;flex:1;line-height:1.35}
+.ic{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;background:var(--soft);flex:none}.ic svg{width:21px;height:21px}
+svg.k{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#body{overflow-y:auto;overscroll-behavior:contain;padding:14px 16px calc(env(safe-area-inset-bottom,0px) + 22px);display:grid;gap:14px;align-content:start;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;flex:1}
+@media(min-width:800px){#sheet,#sheet.half,#sheet.full{inset:0 0 0 auto;width:410px;max-height:none;border-radius:0;transform:translateX(105%)}#sheet.open{transform:none}#sheet.wide{width:560px}}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tiles button{background:var(--soft);border-radius:12px;padding:14px 6px 10px;display:grid;justify-items:center;gap:7px;font-weight:700;font-size:14px;line-height:1.35;align-content:start}.tiles svg{width:27px;height:27px;color:var(--goldt)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.btn{min-height:48px;border-radius:11px;padding:6px 14px;font-weight:700;background:var(--soft);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;color:var(--ink);line-height:1.35}.btn.p{background:var(--navy);color:#fff}:root[data-theme=dark] .btn.p{background:var(--gold);color:#14233f}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.p{background:var(--gold);color:#14233f}}.btn.bad{color:var(--bad)}
+.seg{min-height:52px;display:flex;background:var(--soft);border-radius:11px;padding:4px;gap:4px;overflow-x:auto;scrollbar-width:none}.seg button{flex:1 0 auto;min-height:44px;border-radius:8px;padding:0 12px;font-weight:700;font-size:15px}.seg button[aria-pressed=true]{background:var(--gold);color:#14233f}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}.kv div{font-size:14px;color:var(--mute);line-height:1.4}.kv b{display:block;font-size:20px;color:var(--ink);font-weight:800}
+.mute{color:var(--mute);font-size:14px}.big{font-size:38px;font-weight:800;line-height:1.1}
+.li{display:flex;gap:12px;align-items:center;width:100%;text-align:start;padding:10px 0;border-bottom:1px solid var(--line)}.li>span{flex:1;line-height:1.4}.li b{display:block;font-size:17px}.li img{width:84px;height:66px;object-fit:contain;background:#fff;border-radius:8px}.li em{font-style:normal;font-weight:800;font-size:17px}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="مۆدێلی سێ ڕەهەندی ڤارپارک"></canvas>
+<div id="tags"></div><div id="rtags" hidden></div><b id="fb" hidden></b>
+<div id="top"><img id="logo" src="t/logo.png" alt="VAR Park Residential"></div>
+<style>
+#hud{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);inset-inline:0;padding-inline:12px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr);justify-items:center}
+#hud .seg{background:#14233fe6;color:#fff;max-width:100%}#hud .hb{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}#hud .pill{font-size:15px;padding:0 15px}#hud p{color:#fff;font-weight:700;text-shadow:0 1px 6px #000a;text-align:center;font-size:15px}
+#vrx{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%)}#vrl{position:fixed;inset:0 auto 0 50%;border-left:2px solid #000}
+#view{position:fixed;inset:0;background:#0d1523f5;display:grid;grid-template-rows:auto minmax(0,1fr);color:#fff}#view header{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 8px) 14px 8px}#view header span{flex:1;text-align:center}#view .ic{background:#fff2}
+#strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:100%}#strip div{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:4px;overflow:auto}#strip img{max-width:100%;max-height:100%}
+</style>
+<div id="bar"><button class="pill" id="menuBtn"><i></i>مینیو</button></div>
+<div id="hud" hidden></div>
+<div id="vrl" hidden></div><button class="pill" id="vrx" hidden>دەرچوون لە VR</button>
+<section id="sheet" aria-label="مینیو"><header><button class="ic" id="back" aria-label="گەڕانەوە"><svg class="k" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><h2 id="ttl"></h2><button class="ic" id="close" aria-label="داخستن"><svg class="k" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div id="body"></div></section>
+<div id="view" hidden><header><button class="ic" id="vp" aria-label="پێشوو"><svg class="k" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span id="vn" class="n"></span><button class="ic" id="vnx" aria-label="دواتر"><svg class="k" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ic" id="vc" aria-label="داخستن"><svg class="k" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div id="strip" tabindex="0"></div></div>
+<style>
+.fn{direction:ltr;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.fn button{min-height:46px;border-radius:9px;background:var(--soft);font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}.fn button[aria-pressed=true]{background:var(--gold);color:#14233f}
+.plan{direction:ltr;width:100%;max-width:460px;margin:auto;display:block}.plan g{cursor:pointer}.plan text{font:800 13px Vazirmatn,sans-serif;fill:#14233f;text-anchor:middle}.plan .s{font-size:9px;font-weight:700}.plan g:hover rect{stroke:var(--gold);stroke-width:3}
+.np{position:relative;direction:ltr;width:100%;margin:auto}.np img{width:100%;height:100%;display:block;border-radius:12px}.np button,#rtags button{position:absolute;transform:translate(-50%,-50%);background:#14233fe8;color:#fff;border-radius:8px;font-size:13px;font-weight:700;padding:4px 9px;white-space:nowrap;line-height:1.5}.np button::after,#rtags button::after{content:"";position:absolute;inset:-9px -4px}
+#rtags button{position:fixed;left:0;top:0;box-shadow:0 2px 10px #0b173055}#fb{position:fixed;left:0;top:0;background:var(--gold);color:#14233f;font-size:20px;min-width:44px;text-align:center;border-radius:8px;padding:3px 9px;line-height:1.4;pointer-events:none}
+.pay{display:grid;gap:9px}.pay div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;font-size:15px}.pay b{font-size:17px}.pay i{grid-column:1/-1;height:9px;background:var(--soft);border-radius:3px;overflow:hidden}.pay i::before{content:"";display:block;height:100%;width:var(--w);background:var(--gold);border-radius:3px}.pay small{color:var(--mute);font-size:13px;grid-column:1/-1}
+.ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.ph button{aspect-ratio:1;border-radius:9px;overflow:hidden}.ph i{display:block;width:100%;height:100%;background:url(t/thumbs.jpg) 0 0/700%}.im{width:100%;height:100%;object-fit:cover;display:block}.im{height:auto;border-radius:12px;background:#fff}video{width:100%;border-radius:12px;background:#000;display:block}
+label{display:grid;gap:3px;font-size:14px;font-weight:700}input:not([type=range]),select,textarea{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 12px;font-size:16px;font-weight:400}textarea{min-height:76px;resize:vertical}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.st{font-size:13px;font-weight:700;border-radius:6px;padding:2px 9px;background:var(--soft);white-space:nowrap}.st.due{color:var(--bad)}.sold{color:var(--bad)}.held{color:var(--hold)}.free{color:var(--ok)}
+#toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 62px);left:50%;transform:translateX(-50%);max-width:88%}
+</style>
+<div id="toast" class="pill" role="status" hidden></div>
+<div id="load"><img src="t/logo.png" alt=""><b>هەولێر، ڕێگای پیرمام</b><div><i id="lp"></i></div></div>
+<script src="gl.js"></script>
+<script src="world.js"></script>
+<script src="app.js"></script>
+</body></html>
