@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var SB_URL = 'https://wmdegnafpgzhnpplnxqo.supabase.co', SB_KEY = 'sb_publishable_dxpf26f9ouYPLBDryIahKQ_53ZWlSIa';
-  var RASL = '../rasl/index.html?shell=1&v=102';
+  var RASL = '../rasl/index.html?shell=1&v=110';
   try { if (!localStorage.getItem('nh-lang')) localStorage.setItem('nh-lang', 'ku'); } catch (e) { }
   var sb = null; function client() { if (!sb && window.supabase) { try { sb = window.supabase.createClient(SB_URL, SB_KEY); } catch (e) { } } return sb; }
   function lang() { try { var l = (document.documentElement.lang || '').slice(0, 2); var s = JSON.parse(localStorage.getItem('rasl_st') || 'null'); return l || (s && s.lang) || 'ku'; } catch (e) { return 'ku'; } }
@@ -24,11 +24,11 @@
 
   // ---------- the projects screen ----------
   var box = document.createElement('div'); box.id = 'rbx'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Projects');
-  var TABS = [['projects', 'پڕۆژەکان'], ['map', 'نەخشە'], ['market', 'بازاڕ · کڕین و فرۆشتن'], ['accounts', 'گرێبەست و حیسابات'], ['contact', 'پەیوەندی']];
+  var TABS = [['projects', 'پڕۆژەکان'], ['world', 'نەخشەی جیهان'], ['map', 'ڕێگا'], ['market', 'بازاڕ · کڕین و فرۆشتن'], ['accounts', 'گرێبەست و حیسابات'], ['contact', 'پەیوەندی']];
   box.innerHTML = '<div class="rb-top"><button type="button" data-rb="x" aria-label="گەڕانەوە" class="rb-x"><svg width="18" height="18" viewBox="0 0 22 22" aria-hidden="true"><path d="M8 4l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>گەڕانەوە</button><div class="rb-tabs">' + TABS.map(function (x) { return '<button type="button" data-rb="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div></div>';
   var frame = null, pushed = false;
   function go(hash) {
-    if (!frame) { frame = document.createElement('iframe'); frame.title = 'Rasl projects'; frame.allow = 'fullscreen; xr-spatial-tracking; gyroscope; accelerometer; clipboard-write'; frame.src = RASL + '#' + hash; box.appendChild(frame); }
+    if (!frame) { frame = document.createElement('iframe'); frame.title = 'Rasl projects'; frame.allow = 'geolocation; web-share; fullscreen; xr-spatial-tracking; gyroscope; accelerometer; clipboard-write'; frame.src = RASL + '#' + hash; box.appendChild(frame); }
     else { try { var fl = frame.contentWindow.location; fl.replace(fl.href.split('#')[0] + '#' + hash); } catch (e) { frame.src = RASL + '#' + hash; } }
     [].forEach.call(box.querySelectorAll('[data-rb]'), function (b) { b.classList.toggle('on', b.getAttribute('data-rb') === hash); });
   }
@@ -51,6 +51,8 @@
   window.addEventListener('popstate', function () { if (!window.RBack && box.classList.contains('on')) close(true); });
   box.addEventListener('click', function (e) { var b = e.target.closest('[data-rb]'); if (!b) return; var k = b.getAttribute('data-rb'); if (k === 'x') { if (!stepBack()) close(); } else go(k); });
   window.openRasl = open;
+  // a plot or home tapped on the world map opens on its own page of this site
+  window.raslOpenLot = function (id) { var f = function () { if (window.raslLotPage) window.raslLotPage(id); }; shut(); if (window.RBack) window.RBack.closeAll(f); else { close(); f(); } };
 
   // ---------- bottom bar: a Projects tab next to Home ----------
   var ICON = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 21V8l6-4v17M10 21V10l10 4v7M2 21h20M7 10h.01M7 14h.01M7 18h.01M14 16h2M14 19h2"/></svg>';
