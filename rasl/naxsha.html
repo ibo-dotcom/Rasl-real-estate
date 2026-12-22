@@ -84,7 +84,7 @@ const font=b=>['Noto Sans '+(b?'Bold':'Regular')];
 const real=new Map();
 function shapes(p){const B=[],k=111320*Math.cos(p.la/57.2958),r=(x,y,w,d,h)=>B.push([[[-w,-d],[w,-d],[w,d],[-w,d],[-w,-d]].map(([u,v])=>[+(p.lo+(x+u/2)/k).toFixed(6),+(p.la+(y+v/2)/110900).toFixed(6)]),h]);
  if(p.id==='man'){for(let i=0;i<9;i++){const a=i/9*6.2832;r(Math.cos(a)*84,Math.sin(a)*62,27,27,86)}}else if(p.t==='t'){r(-34,16,30,26,84);r(30,24,30,26,70);r(2,-32,30,26,100)}else if(p.t==='v'){for(let i=0;i<12;i++)r(-54+(i%4)*36,-40+Math.floor(i/4)*40,16,14,8)}else for(const q of[[-48,28,46,16,22],[34,38,50,16,19],[-42,-32,48,16,19],[34,-6,16,50,28],[12,-54,48,14,19]])r(...q);
- return B.flatMap(([g,h])=>[[0,h,'#f7e2a6'],[h,h+1.6,'#0d2149']].map(([b,h,col])=>({type:'Feature',properties:{h,b,col},geometry:{type:'Polygon',coordinates:[g]}})))}
+ return B.flatMap(([g,h])=>[[0,h,'#ffd45a'],[h,h+1.6,'#0d2149']].map(([b,h,col])=>({type:'Feature',properties:{h,b,col},geometry:{type:'Polygon',coordinates:[g]}})))}
 const symFC=()=>fc(PJ.filter(p=>real.get(p.id)===0).flatMap(shapes));
 /* is there a mapped building at the project (70 m; for towers a tall one within 90 m)? looked up once, when the tiles around the project are in */
 function checkReal(){if(map.getZoom()<13.5||!map.isSourceLoaded('omt'))return;const b=map.getBounds(),V=PJ.filter(p=>!real.has(p.id)&&p.lo>b.getWest()&&p.lo<b.getEast()&&p.la>b.getSouth()&&p.la<b.getNorth());if(!V.length)return;const F=map.querySourceFeatures('omt',{sourceLayer:'building'});
