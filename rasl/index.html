@@ -949,7 +949,7 @@ function init3D(){
   const ro=new ResizeObserver(()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;setFov()});ro.observe(el);
   camera.position.set(10,240,330);controls.target.set(-40,15,10);
   let lastT=performance.now();
-  renderer.setAnimationLoop(()=>{try{const now=performance.now(),dt=Math.min(.1,(now-lastT)/1000);lastT=now;if(R_tick)R_tick(dt);
+  renderer.setAnimationLoop(()=>{if(curPage!=='manhattan'&&!renderer.xr.isPresenting){lastT=performance.now();return}try{const now=performance.now(),dt=Math.min(.1,(now-lastT)/1000);lastT=now;if(R_tick)R_tick(dt);
     if(R.anim){const a=R.anim,k=Math.min(1,(performance.now()-a.t0)/a.ms),e=k<.5?2*k*k:1-(-2*k+2)**2/2;camera.position.lerpVectors(a.p0,a.p1,e);controls.target.lerpVectors(a.q0,a.q1,e);if(k>=1)R.anim=null}
     if(R.walk)walkTick(dt);const _o=R.pvr&&R.pvr.ori&&pvrOrient();if(!_o)controls.update();if(R.pvr)pvrRender();else renderer.render(scene,camera)}catch(e){R.anim=null;if(!R.err){R.err=1;showErr('3D: '+e.message)}}
   });
@@ -1738,7 +1738,7 @@ document.addEventListener('click',async e=>{const cl=e.target.closest('[data-cla
   openM(`<h3>شێرکردن</h3><p class="small mut">ئەم لینکە بنێرە. بە هەر وێبگەڕێک دەکرێتەوە و پێویستی بە کلاود نییە.</p><input readonly value="${esc(url)}" style="direction:ltr" onclick="this.select()"><div class="row"><button class="btn gold" type="button" id="sh-cp">کۆپیکردن</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(text+' '+url)}">واتسئەپ</a><a class="btn" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}">تێلێگرام</a><button class="btn" type="button" data-close>داخستن</button></div>`);
   $('#sh-cp').onclick=()=>copy(url,'لینکەکە کۆپی کرا.')},true);
 /* ---------- auto-update: everyone who opens the website link gets the newest version without doing anything ---------- */
-const APPV='111';
+const APPV='112';
 (()=>{if(!HOSTED)return;let busy=false;
   const idle=()=>!document.querySelector('.modal.on,#modal.on,.ra-ov,#pf2')&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   const check=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.v&&String(j.v)!==APPV){
@@ -1934,6 +1934,7 @@ function mapDests(){const o=[{id:'manhattan',name:MANH.name||'مانهاتن ت�
   for(const p of S.projects){const ll=llParse(p.ll);if(ll)o.push({id:p.id,name:p.name,ll,color:p.color||'#d9533b'})}return o}
 /* world map (naxsha.html) as a page of the app: it gets the app's projects, and a project opens on its own page here */
 const wFrame=()=>$('#world-pg iframe');
+function worldSleep(v){const f=wFrame();if(f&&f.contentWindow)f.contentWindow.postMessage({rasl:'sleep',v},location.origin)}
 function worldFit(){const el=$('#world-pg'),h=document.querySelector('header'),t=document.querySelector('nav.tabbar');el.style.top=(h?h.offsetHeight:0)+'px';el.style.bottom=(t&&getComputedStyle(t).display!=='none'?t.offsetHeight:0)+'px'}
 function worldSend(){const f=wFrame();if(f&&f.contentWindow)f.contentWindow.postMessage({rasl:'projects',list:[MANH,...S.projects].filter(p=>p&&p.name).map(p=>{const ll=p.id==='manhattan'?null:llParse(p.ll);return{id:p.id,name:p.name,la:ll?ll[0]:0,lo:ll?ll[1]:0,price:p.cur!=='IQD'?+p.priceFrom||0:0}}).concat(worldLots())},location.origin)}
 /* inside the Rasl Estate Global site: its own plots and homes (the public list already on that page) */
@@ -1998,7 +1999,7 @@ function showPage(p,sub,keepHash){
   if(p==='accounts'&&!isAdmin)p='home';if(PUBLIC&&(p==='team'||p==='market'||p==='accounts'))p='home';
   curPage=p;if(!navBack){const L=NAV[NAV.length-1];if(!L||L.p!==p||L.s!==(sub||curSub)||L.j!==curProj)NAV.push({p,s:sub||curSub,j:curProj});if(NAV.length>40)NAV.shift()}$('#back-btn').hidden=p==='home'&&NAV.length<2;
   $$('.page').forEach(x=>x.classList.toggle('on',x.dataset.page===p));
-  if(p==='manhattan')showSub(sub||curSub,true);if(p==='proj')renderProject();if(p==='projects')renderProjects();if(p==='map')openMapPage(window._mapDest||null),window._mapDest=null;document.body.classList.toggle('on-map',p==='map'||p==='world');if(p==='world')openWorld();
+  if(p==='manhattan'){showSub(sub||curSub,true);ensure3D()}if(p!=='world')worldSleep(true);if(p==='proj')renderProject();if(p==='projects')renderProjects();if(p==='map')openMapPage(window._mapDest||null),window._mapDest=null;document.body.classList.toggle('on-map',p==='map'||p==='world');if(p==='world'){openWorld();worldSleep(false)}
   $('#pg-title').textContent=p==='proj'?(S.projects.find(x=>x.id===curProj)?.name||'پڕۆژە'):PAGES[p];
   $$('.tabbar [data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===p||(p==='proj'&&b.dataset.page==='projects')||(p==='manhattan'&&b.dataset.page==='projects')));
   closeDrawer();scrollTo({top:0});if(typeof renderPad==='function')renderPad();
@@ -2658,7 +2659,8 @@ function renderPad(){const bar=$('#padbar');if(!bar)return;const L=padList(),hid
 function padStart(){clearInterval(padT);padT=setInterval(()=>{padI++;renderPad()},6000);renderPad()}
 $('#pad-x').addEventListener('click',e=>{e.stopPropagation();padOff=true;renderPad()});
 function refresh(){worldSend();renderRsLogo();renderAgent();renderPad();renderMenu();renderTiles();if(curPage==='projects')renderProjects();if(curPage==='proj')renderProject();renderSales();renderMedia();renderTeam();if($('#sheet').classList.contains('on'))openSheet();$('#legend').innerHTML=legendHTML();renderSide();renderSearch();renderMarket();renderAcc();towerView()}
-try{init3D()}catch(e){console.error(e);R=null;$('#fallback').style.display='grid';showErr('3D: '+(e&&e.message||e))}
+/* Manhattan's own model is built the first time its page is opened, so the other pages (the world map above all) keep the phone's memory */
+let r3on=false;function ensure3D(){if(r3on)return;r3on=true;try{init3D()}catch(e){console.error(e);R=null;$('#fallback').style.display='grid';showErr('3D: '+(e&&e.message||e))}try{towerView()}catch(e){}}
 try{refresh()}catch(e){showErr(e&&e.message||e)}
 const ALIAS={top:['manhattan','3d'],search:['manhattan','search'],prices:['manhattan','prices'],media:['manhattan','media'],sales:['manhattan','sales'],project:['manhattan','about'],location:['manhattan','location']};
 const fromHash=()=>{const h=location.hash.slice(1);
