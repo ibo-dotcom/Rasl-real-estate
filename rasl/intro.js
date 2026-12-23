@@ -3,26 +3,27 @@
 (() => {
   const Q = new URLSearchParams(location.search);
   if (!window.NX0 || Q.has('p') || !window.NXA) return;
-  const { map, WD, st, locate, ui, lit } = window.NXA;
+  const { map, WD, st, locate, ui, lit, goCity, cn_ } = window.NXA;
   const W = {
-    ckb: { h: 'نەخشەی جیهان', p: 'لێرەوە ڕاستەوخۆ بچۆ شوێنی خۆت.', go: 'بچۆ شوێنی من', all: 'هەموو جیهان', wait: 'شوێنەکەت دەدۆزرێتەوە…', no: 'ڕێگە بە شوێن نەدراوە. لە ڕێکخستنەکانی وێبگەڕەکەت ڕێگە بدە، یان «هەموو جیهان» هەڵبژێرە.', off: 'شوێنەکەت نەدۆزرایەوە. GPS بکەرەوە و دووبارە هەوڵ بدە.', you: 'تۆ لێرەیت', priv: 'شوێنەکەت لای ئێمە پاشەکەوت ناکرێت.' },
-    ar: { h: 'خريطة العالم', p: 'من هنا اذهب مباشرة إلى مكانك.', go: 'اذهب إلى موقعي', all: 'العالم كله', wait: 'جارٍ تحديد موقعك…', no: 'لم يُسمح بالموقع. اسمح به من إعدادات المتصفح، أو اختر «العالم كله».', off: 'تعذّر تحديد موقعك. شغّل GPS وحاول مرة أخرى.', you: 'أنت هنا', priv: 'لا نحفظ موقعك لدينا.' },
-    en: { h: 'World map', p: 'Go straight to where you are.', go: 'Go to my location', all: 'Whole world', wait: 'Finding your location…', no: 'Location is not allowed. Allow it in your browser settings, or choose “Whole world”.', off: 'Your location was not found. Turn on GPS and try again.', you: 'You are here', priv: 'We do not store your location.' }
+    ckb: { h: 'نەخشەی جیهان', p: 'لێرەوە ڕاستەوخۆ بچۆ شوێنی خۆت.', go: 'بچۆ شوێنی من', all: 'هەموو جیهان', wait: 'شوێنەکەت دەدۆزرێتەوە…', no: 'مۆبایلەکەت ڕێگەی بە شوێن نەداوە. ئەمە بکە:', steps: ['Settings بکەرەوە', 'Privacy & Security ‹ Location Services بکەرەوە', 'لە لیستەکە Safari Websites هەڵبژێرە', '«While Using the App» و Precise Location دابگیرسێنە', 'بگەڕێوە ئێرە و «دووبارە هەوڵ بدە» دابگرە'], stepsA: ['لە Chrome نیشانەی تەنیشت ناونیشانی ماڵپەڕەکە دابگرە', 'Permissions ‹ Location بکە بە Allow', '«دووبارە هەوڵ بدە» دابگرە'], again: 'دووبارە هەوڵ بدە', city: 'یان شارەکەت هەڵبژێرە:', off: 'شوێنەکەت نەدۆزرایەوە. GPS بکەرەوە و دووبارە هەوڵ بدە.', you: 'تۆ لێرەیت', priv: 'شوێنەکەت لای ئێمە پاشەکەوت ناکرێت.' },
+    ar: { h: 'خريطة العالم', p: 'من هنا اذهب مباشرة إلى مكانك.', go: 'اذهب إلى موقعي', all: 'العالم كله', wait: 'جارٍ تحديد موقعك…', no: 'هاتفك لم يسمح بالموقع. افعل هذا:', steps: ['افتح Settings', 'Privacy & Security ‹ Location Services وشغّله', 'اختر Safari Websites من القائمة', 'اختر «While Using the App» وشغّل Precise Location', 'ارجع إلى هنا واضغط «حاول مرة أخرى»'], stepsA: ['في Chrome اضغط الرمز بجانب عنوان الموقع', 'Permissions ‹ Location ثم Allow', 'اضغط «حاول مرة أخرى»'], again: 'حاول مرة أخرى', city: 'أو اختر مدينتك:', off: 'تعذّر تحديد موقعك. شغّل GPS وحاول مرة أخرى.', you: 'أنت هنا', priv: 'لا نحفظ موقعك لدينا.' },
+    en: { h: 'World map', p: 'Go straight to where you are.', go: 'Go to my location', all: 'Whole world', wait: 'Finding your location…', no: 'Your phone has not allowed location. Do this:', steps: ['Open Settings', 'Privacy & Security › Location Services, turn it on', 'Choose Safari Websites in the list', 'Choose “While Using the App” and turn on Precise Location', 'Come back here and press “Try again”'], stepsA: ['In Chrome, tap the icon beside the site address', 'Permissions › Location, then Allow', 'Press “Try again”'], again: 'Try again', city: 'Or choose your city:', off: 'Your location was not found. Turn on GPS and try again.', you: 'You are here', priv: 'We do not store your location.' }
   }, t = () => W[document.documentElement.lang] || W.ckb, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
   const css = document.createElement('style');
-  css.textContent = `#intro{position:fixed;inset:0;z-index:50;background:#03060f;color:#fff;overflow:hidden;transition:background-color .9s ease-out}
-#intro canvas{position:absolute;left:50%;top:42%;width:min(88vw,56vh);height:min(88vw,56vh);transform:translate(-50%,-50%);transition:transform 1s cubic-bezier(.5,0,.75,0),opacity .45s ease-in .55s}
-#intro .ib{position:absolute;inset-inline:0;bottom:0;padding:0 20px calc(24px + env(safe-area-inset-bottom));display:grid;gap:10px;justify-items:center;text-align:center;transition:opacity .25s}
+  css.textContent = `#intro{position:fixed;inset:0;z-index:50;background:#03060f;color:#fff;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto;transition:background-color .9s ease-out}
+#intro .gw{min-height:0;container-type:size;display:grid;place-items:center}#intro canvas{width:min(92cqw,96cqh);height:min(92cqw,96cqh);transition:transform 1s cubic-bezier(.5,0,.75,0),opacity .45s ease-in .55s}
+#intro .ib{max-height:72vh;overflow-y:auto;padding:8px 20px calc(24px + env(safe-area-inset-bottom));display:grid;gap:10px;justify-items:center;text-align:center;transition:opacity .25s}
 #intro h1{margin:0;font-size:28px;line-height:1.3;font-weight:800}#intro p{margin:0;max-width:34ch;color:#d3dbec}#intro .pr{font-size:14px;color:#aab5cc}
 #intro .bs{display:flex;gap:10px;margin-top:4px}#intro button{min-height:52px;font-size:17px;padding:6px 20px;border-radius:14px}#intro .all{background:#ffffff1f;color:#fff}#intro button:disabled{opacity:.65}
 #intro .cr{position:absolute;top:calc(8px + env(safe-area-inset-top));inset-inline-end:12px;font-size:12px;color:#8492ad}
-#intro.fly{background:transparent;pointer-events:none}#intro.fly .ib,#intro.fly .cr{opacity:0}#intro.fly canvas{transform:translate(-50%,-50%) scale(4.5);opacity:0}
-@media(max-height:560px){#intro canvas{top:30%}#intro .pr{display:none}}
+#intro.fly{background:transparent;pointer-events:none}#intro.fly .ib,#intro.fly .cr{opacity:0}#intro.fly canvas{transform:scale(4.5);opacity:0}
+#intro ol{margin:0;padding:0;list-style-position:inside;text-align:start;display:grid;gap:4px;font-size:15px;line-height:1.5;color:#fff}#intro .ct{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#intro .ct button{min-height:44px;font-size:15px;padding:4px 14px;background:#ffffff1f;color:#fff}#intro [hidden]{display:none}#intro.help h1,#intro.help .pr{display:none}
+@media(max-height:560px){#intro .pr{display:none}}
 .youm{display:grid;justify-items:center;gap:4px;pointer-events:none}.youm b{background:#0d2149;color:#fff;border-radius:8px;padding:2px 10px;font-size:14px;white-space:nowrap}.youm i{width:20px;height:20px;border-radius:50%;background:#2f7cf6;border:3px solid #fff;box-shadow:0 0 0 7px #2f7cf64d}`;
   document.head.append(css);
   const el = document.createElement('div'); el.id = 'intro';
-  el.innerHTML = `<canvas aria-hidden="true"></canvas><span class="cr" dir="ltr">Imagery © Esri</span><div class="ib"><h1></h1><p class="tx" role="status"></p><div class="bs"><button type="button" class="gold go"></button><button type="button" class="all"></button></div><p class="pr"></p></div>`;
+  el.innerHTML = `<div class="gw"><canvas aria-hidden="true"></canvas></div><span class="cr" dir="ltr">Imagery © Esri</span><div class="ib"><h1></h1><p class="tx" role="status"></p><ol hidden></ol><div class="bs"><button type="button" class="gold go"></button><button type="button" class="all"></button></div><p class="cq" hidden></p><div class="ct" hidden></div><p class="pr"></p></div>`;
   document.body.append(el);
   const $$ = s => el.querySelector(s), go = $$('.go'), all = $$('.all'), tx = $$('.tx');
   $$('h1').textContent = t().h; tx.textContent = t().p; go.textContent = t().go; all.textContent = t().all; $$('.pr').textContent = t().priv;
@@ -63,10 +64,17 @@ float d=.42+.68*max(0.,dot(p,normalize(vec3(-.45,.4,.8))));float e=pow(1.-z,3.);
   const leave = () => { el.classList.add('fly'); setTimeout(close, calm ? 0 : 1050); };
 
   let me = null, busy = false, gone = false;
+  /* the phone said no: show how to allow it, and let the visitor pick a city instead */
+  function help() {
+    el.classList.add('help'); tx.textContent = t().no; const a = /Android/i.test(navigator.userAgent), o = $$('ol'); o.replaceChildren(...(a ? t().stepsA : t().steps).map(x => { const l = document.createElement('li'); l.textContent = x; return l; })); o.hidden = false;
+    go.textContent = t().again; $$('.cq').textContent = t().city; $$('.cq').hidden = false; const c = $$('.ct'); c.hidden = false;
+    c.replaceChildren(...['erbil', 'suli', 'duhok', 'kirkuk', 'halabja', 'baghdad'].map(k => { const b = document.createElement('button'); b.type = 'button'; b.textContent = cn_(k); b.onclick = () => { gone = true; leave(); st.cc = 'IQ'; goCity(k); }; return b; }));
+  }
+  let denied = false;
   async function find() {
-    if (busy || gone) return; busy = true; go.disabled = true; tx.textContent = t().wait;
+    if (busy || gone) return; if (denied) { /* the browser asks again only on a fresh page */ location.replace(location.pathname + '?go=1&lang=' + encodeURIComponent(document.documentElement.lang)); return; } busy = true; go.disabled = true; tx.textContent = t().wait;
     let p; try { p = await new Promise((ok, no) => navigator.geolocation ? navigator.geolocation.getCurrentPosition(ok, no, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }) : no({ code: 2 })); }
-    catch (e) { busy = false; go.disabled = false; if (!gone) tx.textContent = e && e.code === 1 ? t().no : t().off; return; }
+    catch (e) { busy = false; go.disabled = false; if (gone) return; if (e && e.code === 1) { denied = true; help(); } else tx.textContent = t().off; return; }
     if (gone) return; gone = true; const la = p.coords.latitude, lo = p.coords.longitude, far = p.coords.accuracy > 3000;
     await turn(lo, la);
     map.jumpTo({ center: [lo, la], zoom: 3.4, pitch: 0, bearing: 0 }); leave();
