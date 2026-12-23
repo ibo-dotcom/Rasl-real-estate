@@ -2083,5 +2083,6 @@ boot().then(()=>{panel();modeUI();store();const h0=location.hash.slice(1),b=unit
  const h=window.claude?.hot;if(h){h.snapshot?.(()=>({id:S.sel?.id,lf:ed?Object.fromEntries(new FormData($('#lf'))):null,ed}));const st=d=>{if(d?.id&&byId.has(d.id))select(byId.get(d.id));if(d?.lf){openCRM();const f=$('#lf');leadForm({});ed=d.ed;for(const k in d.lf)if(f.elements[k])f.elements[k].value=d.lf[k]}};h.ready?h.ready(st):st(h.data)}}).catch(e=>{console.error(e);$('#lt').textContent='کێشەیەک ڕوویدا: '+e.message});
 }
 </script>
+<script src="../back.js"></script>
 </body>
 </html>
