@@ -36,6 +36,7 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:#e2cfae}
 #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .lb{position:absolute;left:0;top:0;pointer-events:auto;border:0;border-radius:999px;background:rgba(27,24,25,.82);color:#fff;padding:4px 12px;font-weight:700;font-size:13px;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.25);backdrop-filter:blur(6px)}
 .lb.on{background:var(--gold2);color:#1b1819}
+.lb.un{min-width:30px;height:30px;padding:0 8px;border-radius:9px;display:grid;place-items:center;font-size:14px}
 .lb.pt{width:30px;height:30px;padding:0;display:grid;place-items:center;font-size:13px}
 #nogl{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:30px;color:#fff}
 </style>
@@ -251,7 +252,7 @@ pre.ad{white-space:pre-wrap;font:14px/1.8 Vazirmatn,system-ui;background:rgba(25
 </template>
 
 <script src="plans.js"></script>
-<script src="engine.js"></script>
+<script src="engine.js?v=2"></script>
 <script>
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -309,15 +310,17 @@ function renderChips() {
   if (mode === 'orbit' && S.tower) { c.innerHTML = `<button class="ch" id="pickFloor">نهۆمێک هەڵبژێرە ← لە لای چەپ</button><button class="ch" data-menu="units">جۆرەکانی شوقەی تاوەری ${S.tower}</button>`; return; }
   c.innerHTML = `<button class="ch" data-menu="info">زانیاری پڕۆژە</button><button class="ch" data-menu="map">شوێن و نەخشە</button><button class="ch" data-menu="units">جۆرەکانی شوقە</button><button class="ch" data-menu="contact">پەیوەندی</button>`;
 }
+const usd = v => '$' + Math.round(v).toLocaleString('en-US');
+const priceHtml = (k, u, t) => { const p = grossOf(k, u, t) * 680; return `<p style="color:var(--ink)"><b style="font-size:19px;color:var(--gold2)" class="n" dir="ltr">${usd(p)}</b> · پێشەکی <b class="n" dir="ltr">${usd(p * .15)}</b> · مانگانە <b class="n" dir="ltr">${usd(Math.floor(p * .45 / 60))}</b> بۆ 5 ساڵ</p>`; };
 function renderCard() {
   const c = $('#ucard');
   if (mode !== 'orbit' || !S.tower || !S.floor || !S.unit) { c.classList.remove('on'); return; }
   const t = typeOf(S.tower, S.unit), s = t ? status(S.tower, S.floor, S.unit) : null;
   const msg = `سڵاو، زانیاری دەربارەی Lavender Skyline Towers — تاوەری ${S.tower}، نهۆمی ${S.floor}، یەکەی ${S.unit}` + (t ? ` (${t.beds}، ${grossOf(S.tower, S.unit, t)} م²)` : '');
   c.innerHTML = `<button class="x" id="ucX" aria-label="داخستن">×</button><h2>تاوەری ${S.tower} · نهۆمی ${S.floor} · یەکەی ${S.unit}</h2>` +
-    (t ? `<p>جۆری ${t.type} · ${t.beds} · گشتی ${grossOf(S.tower, S.unit, t)} م² · سافی ${t.net} م² · ${t.rooms.length} بەش · <b style="color:${s === 'a' ? '#9fd39f' : s === 'r' ? '#e0c48a' : s === 'n' ? '#a7adb6' : '#e3a3bd'}">${ST[s]}</b> · کۆد <span dir="ltr">${ucode(S.tower, S.floor, S.unit)}</span></p>
+    (t ? `<p>جۆری ${t.type} · ${t.beds} · گشتی ${grossOf(S.tower, S.unit, t)} م² · سافی ${t.net} م² · ${t.rooms.length} بەش · <b style="color:${s === 'a' ? '#9fd39f' : s === 'r' ? '#e0c48a' : s === 'n' ? '#a7adb6' : '#e3a3bd'}">${ST[s]}</b> · کۆد <span dir="ltr">${ucode(S.tower, S.floor, S.unit)}</span></p>${priceHtml(S.tower, S.unit, t)}
     <div class="acts"><button class="btn fill" id="enterBtn">چوونە ژوورەوە · 3D</button><button class="btn" data-page="${t.page}">نەخشە</button><a class="btn" href="${esc(waLink(msg))}">واتسئاپ</a>${IN_RASL ? `<button class="btn" id="raslBtn"${s === 's' || s === 'n' ? ' disabled' : ''}>${s === 's' ? 'فرۆشراوە' : s === 'n' ? 'هێشتا بۆ فرۆشتن نییە' : 'کڕین · گرتن · CRM'}</button>` : isAdmin ? `<button class="btn" id="leadBtn">+ CRM</button>` : ''}</div>`
-      : `<p>نەخشەی ئەم یەکەیە لە کەتەلۆگەکەدا نییە.</p><div class="acts"><a class="btn fill" href="${esc(waLink(msg))}">پرسیار لە واتسئاپ</a></div>`);
+      : `<p>2+1 · گشتی ${grossOf(S.tower, S.unit)} م² · نەخشەی ناوەوەی ئەم شوقەیە لە کەتەلۆگەکەدا نییە.</p>${priceHtml(S.tower, S.unit)}<div class="acts"><a class="btn fill" href="${esc(waLink(msg))}">پرسیار لە واتسئاپ</a></div>`);
   c.classList.add('on');
 }
 function renderAll() { renderTowers(); renderFloors(); renderModes(); renderChips(); renderCard(); updTitle(); }
@@ -333,7 +336,7 @@ function choose(s) {
   if ('tower' in s && s.tower !== S.tower) { S = { tower: s.tower || null, floor: null, unit: null }; }
   if ('floor' in s) { S.floor = s.floor; S.unit = s.unit || null; }
   if ('unit' in s && !('floor' in s)) S.unit = s.unit;
-  if (ok3d) E.select({ tower: S.tower, floor: S.floor, unit: S.unit });
+  if (ok3d) E.select('unit' in s && !('floor' in s) && !('tower' in s) ? { unit: S.unit } : { tower: S.tower, floor: S.floor, unit: S.unit });
   renderAll();
   if (S.tower && !S.floor) hint('نهۆمێک هەڵبژێرە، یان لەسەر تاوەرەکە بدە');
   else if (S.floor && !S.unit) hint('شوقەیەک هەڵبژێرە لە خوارەوە');
@@ -397,10 +400,12 @@ const lab = $('#labels'), miniImg = new Image(); let miniId = null, labels = [];
 function frameUI() {
   const st = E.state();
   const want = [];
-  if (st.mode === 'orbit') for (const k of ['A', 'B', 'C']) want.push({ key: 't' + k, txt: k, cls: 'lb' + (S.tower === k ? ' on' : ''), pos: E.towerTop(k), act: () => choose({ tower: k }) });
+  const us = st.mode === 'orbit' ? E.unitPos() : [];
+  for (const q of us) want.push({ key: 'u' + S.tower + S.floor + q.u, txt: q.u, cls: 'lb un' + (S.unit === q.u ? ' on' : ''), pos: q.p, act: () => S.unit === q.u ? enter() : choose({ unit: q.u }) });
+  if (st.mode === 'orbit' && !us.length) for (const k of ['A', 'B', 'C']) want.push({ key: 't' + k, txt: k, cls: 'lb' + (S.tower === k ? ' on' : ''), pos: E.towerTop(k), act: () => choose({ tower: k }) });
   if (st.apt && (st.mode === 'a3d' || st.mode === 'plan' || st.mode === 'pano' || st.mode === 'walk')) for (let i = 0; i < st.apt.pts; i++) { if ((st.mode === 'pano' || st.mode === 'walk') && i === curPt) continue; want.push({ key: 'p' + i, txt: String(i + 1), cls: 'lb pt', pos: E.pointPos(i), act: () => { curPt = i; E.mode(st.mode === 'walk' ? 'walk' : 'pano', { point: i }); } }); }
   if (labels.map(l => l.key).join() !== want.map(w => w.key + w.cls).join()) {
-    lab.innerHTML = ''; labels = want.map(w => { const b = document.createElement('button'); b.className = w.cls; b.textContent = w.txt; b.onclick = w.act; b.setAttribute('aria-label', w.key[0] === 't' ? 'تاوەری ' + w.txt : 'خاڵی ' + w.txt); lab.appendChild(b); return { key: w.key + w.cls, el: b, pos: w.pos }; });
+    lab.innerHTML = ''; labels = want.map(w => { const b = document.createElement('button'); b.className = w.cls; b.textContent = w.txt; b.onclick = w.act; b.setAttribute('aria-label', w.key[0] === 't' ? 'تاوەری ' + w.txt : w.key[0] === 'u' ? 'شوقەی ' + w.txt : 'خاڵی ' + w.txt); lab.appendChild(b); return { key: w.key + w.cls, el: b, pos: w.pos }; });
   } else labels.forEach((l, i) => l.pos = want[i].pos);
   for (const l of labels) { const p = l.pos && E.project(l.pos); if (!p) { l.el.style.display = 'none'; continue; } l.el.style.display = ''; l.el.style.transform = `translate(${p[0]}px,${p[1]}px) translate(-50%,-50%)`; }
   if (st.apt && (st.mode === 'pano' || st.mode === 'walk')) { if (miniId !== st.apt.id) { miniId = st.apt.id; miniImg.src = 't/' + st.apt.id + '.jpg'; } E.mini($('#mini'), miniImg); }
@@ -411,11 +416,14 @@ try {
   E.init($('#cv'), { plans: window.PLANS || [],
     onPick: s => { if (!s) return; if (s.floor) choose({ tower: s.tower, floor: s.floor, unit: s.unit || null }); else choose({ tower: s.tower }); },
     onMode: m => { mode = m; renderAll(); if (m === 'street') hint('جۆیستیک بۆ ڕۆیشتن · ڕایبکێشە بۆ سەیرکردن'); if (m === 'walk') hint('جۆیستیک بۆ ڕۆیشتن · یان لەسەر زەوی بدە'); if (m === 'pano') hint('ڕایبکێشە بۆ 360° · ژمارەیەک بۆ ژوورێکی تر'); },
-    onFrame: frameUI,
+    onFrame: frameUI, onFloor: () => renderAll(),
     onVR: on => { document.body.classList.toggle('stereo', on); if (on) toast(innerHeight > innerWidth ? 'مۆبایلەکە بە پانی بگرە و بیخەرە ناو VR Box' : 'مۆبایلەکە بخەرە ناو VR Box'); } });
   ok3d = true;
 } catch (err) { $('#nogl').style.display = 'grid'; }
 renderAll(); hint('تاوەرێک هەڵبژێرە ← نهۆم ← شوقە');
+/* opened from the world map on one apartment: #A-12-C */
+{ const m = /^#([ABC])-(\d+)-([A-K])$/.exec(location.hash);
+  if (m && ok3d && TU[m[1]].includes(m[3]) && +m[2] >= 1 && +m[2] <= NF) { choose({ tower: m[1] }); choose({ floor: +m[2], unit: m[3] }); if (typeOf(m[1], m[3])) setTimeout(enter, 350); } }
 addEventListener('message', e => { if (e.origin !== location.origin) return; const d = e.data || {}; if (d.type !== 'rasl-st') return;
   const n = { A: {}, B: {}, C: {} };
   for (const k in d.units || {}) { const m = k.match(/^([ABC])-(\d+)-(\d+)$/); if (!m) continue; const u = TU[m[1]][+m[3] - 1]; if (!u) continue; const v = d.units[k]; n[m[1]][(+m[2]) + '-' + u] = v === 'held' ? 'r' : v === 'sold' ? 's' : v === 'na' ? 'n' : 'a'; }

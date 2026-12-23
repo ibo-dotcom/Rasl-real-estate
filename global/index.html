@@ -2248,7 +2248,7 @@ function kindSheet(){var k=st.kindView,K={sale:'k11',rent:'k12',offplan:'k13',in
  return h+'</div></div>';}
 
 // ---- Auto-update: every phone moves to the newest version by itself ----
-var APP_VER='20261223150000';
+var APP_VER='20261223160000';
 (function(){if(APP_VER.indexOf('__')===0)return;var busy=false,shown=false;
  function busyNow(){var a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||!!document.querySelector('.tm-sheet');}
  function go(v){try{var k='rasl_upd_'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
@@ -3088,6 +3088,6 @@ loadMe().then(function(){if(isRec&&me){location.hash='#Profile';setTimeout(funct
 })();
 </script>
 <script src="buyer.js?v=1"></script>
-<script src="rasl-bridge.js?v=12"></script>
+<script src="rasl-bridge.js?v=13"></script>
 </body>
 </html>

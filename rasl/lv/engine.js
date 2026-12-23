@@ -94,8 +94,8 @@ function rrect(w, d, r, seg) {
 
 /* ---------- GL ---------- */
 let gl, cv, PM, PT, ext = {};
-const VSM = `attribute vec3 aP;attribute vec3 aN;attribute vec4 aC;attribute float aM;uniform mat4 uVP;varying vec3 vP;varying vec3 vN;varying vec4 vC;varying float vM;
-void main(){vP=aP;vN=aN;vC=aC;vM=aM;gl_Position=uVP*vec4(aP,1.0);}`;
+const VSM = `attribute vec3 aP;attribute vec3 aN;attribute vec4 aC;attribute float aM;uniform mat4 uVP;uniform vec3 uO;varying vec3 vP;varying vec3 vN;varying vec4 vC;varying float vM;
+void main(){vP=aP+uO;vN=aN;vC=aC;vM=aM;gl_Position=uVP*vec4(vP,1.0);}`;
 const FSM = `precision highp float;varying vec3 vP;varying vec3 vN;varying vec4 vC;varying float vM;
 uniform vec3 uL;uniform vec3 uE;uniform float uN;uniform float uFog;uniform vec3 uFogC;uniform float uCut;uniform float uIn;uniform float uGh;
 float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
@@ -118,7 +118,7 @@ void main(){
  if((vM>.5&&vM<1.5)||(vM>4.5&&vM<5.5)){vec3 hv=normalize(uL+vd);col+=sun*pow(max(dot(n,hv),0.0),48.0)*.45;}
  col+=em;float d=length(uE-vP);col=mix(col,uFogC,clamp(1.0-exp(-uFog*d),0.0,1.0));
  gl_FragColor=vec4(col,a*uGh);}`;
-const VST = `attribute vec3 aP;attribute vec2 aU;uniform mat4 uVP;varying vec2 vU;varying vec3 vP;void main(){vU=aU;vP=aP;gl_Position=uVP*vec4(aP,1.0);}`;
+const VST = `attribute vec3 aP;attribute vec2 aU;uniform mat4 uVP;uniform vec3 uO;varying vec2 vU;varying vec3 vP;void main(){vU=aU;vP=aP+uO;gl_Position=uVP*vec4(vP,1.0);}`;
 const FST = `precision mediump float;varying vec2 vU;varying vec3 vP;uniform sampler2D uT;uniform sampler2D uK;uniform float uUT;uniform float uUK;uniform vec3 uTint;uniform vec3 uE;uniform float uFog;uniform vec3 uFogC;uniform float uCut;
 void main(){if(vP.y>uCut)discard;if(uUK>.5&&texture2D(uK,vU).g<.5)discard;vec3 c=(uUT>.5?texture2D(uT,vU).rgb:vec3(1.0))*uTint;float d=length(uE-vP);c=mix(c,uFogC,clamp(1.0-exp(-uFog*d),0.0,1.0));gl_FragColor=vec4(c,1.0);}`;
 function prog(vs, fs, attrs) {
@@ -137,7 +137,7 @@ function upload(geo) {
 }
 function drawM(buf) { if (!buf) return; gl.bindBuffer(gl.ARRAY_BUFFER, buf.b); const s = 44; gl.vertexAttribPointer(0, 3, gl.FLOAT, false, s, 0); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, s, 12); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, s, 24); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, s, 40); gl.drawArrays(gl.TRIANGLES, 0, buf.n); }
 function texQuad(corners, uvs) { const a = []; [0, 1, 2, 0, 2, 3].forEach(i => a.push(...corners[i], ...uvs[i])); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(a), gl.STATIC_DRAW); return b; }
-function drawT(q) { gl.bindBuffer(gl.ARRAY_BUFFER, q.b); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 20, 0); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 20, 12); gl.drawArrays(gl.TRIANGLES, 0, 6); }
+function drawT(q, n) { gl.bindBuffer(gl.ARRAY_BUFFER, q.b); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 20, 0); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 20, 12); gl.drawArrays(gl.TRIANGLES, 0, n || 6); }
 function loadTex(src, cb, nearest) {
   const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([230, 226, 218, 255]));
   const im = new Image(); im.onload = () => { gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); texParams(nearest); dirty = true; cb && cb(); };
@@ -253,7 +253,11 @@ function buildHighlight() {
   if (HL) { HL.free(); HL = null; }
   if (!sel.tower || inApt()) return;
   const g = new Geo(), b = towerBox(sel.tower);
-  if (sel.floor) {
+  if (sel.floor && FP[sel.tower] && FP[sel.tower].op) {
+    const s = FP[sel.tower].S.find(x => x.n === sel.unit);
+    if (s) { const y = floorY(), [x0, z0] = s.b[0], [x1, z1] = s.b[2], e = .3;
+      for (const q of [[x0 - e, z0 - e, x1 + e, z0 + e], [x0 - e, z1 - e, x1 + e, z1 + e], [x0 - e, z0, x0 + e, z1], [x1 - e, z0, x1 + e, z1]]) g.box(b.cx + q[0], y + 2.3, b.cz + q[1], b.cx + q[2], y + 3.3, b.cz + q[3], [1, .77, .2], 2); }
+  } else if (sel.floor) {
     const y0 = POD + (sel.floor - 1) * FH + .18;
     g.prism(rrect(b.w + 1.7, b.d + 1.7, 3, 5), y0, y0 + FH - .36, [.98, .74, .32, .62], 2, b.cx, b.cz);
     g.prism(rrect(b.w + 2.3, b.d + 2.3, 3.3, 5), y0 - .25, y0 + .05, [1, .9, .6, .95], 2, b.cx, b.cz); g.prism(rrect(b.w + 2.3, b.d + 2.3, 3.3, 5), y0 + FH - .41, y0 + FH - .11, [1, .9, .6, .95], 2, b.cx, b.cz);
@@ -262,6 +266,34 @@ function buildHighlight() {
     g.prism(rrect(b.w + 1.8, b.d + 1.8, 3, 5), .3, POD + NF * FH + CROWN + .8, [.79, .66, .43, .12], 0, b.cx, b.cz);
   }
   HL = upload(g);
+}
+
+/* ---------- one storey, furnished: the same model as on the world map (../m3d/p-lav-*.gz, made by tools/lavender-floors.py) ---------- */
+const FP = {};
+const floorY = () => POD + (sel.floor - 1) * FH;
+const cutaway = () => mode === 'orbit' && sel.tower && sel.floor && FP[sel.tower] && FP[sel.tower].op ? FP[sel.tower] : null;
+async function loadFloor(k) {
+  if (FP[k] || !window.DecompressionStream) return;
+  FP[k] = {};
+  try {
+    const [r, j] = await Promise.all([fetch('../m3d/p-lav-' + k.toLowerCase() + '.gz?v=2'), fetch('../m3d/floors.json?v=2').then(r => r.json())]);
+    if (!r.ok) throw Error(r.status);
+    let b = await r.arrayBuffer();
+    if (new Uint8Array(b, 0, 2)[0] === 31) b = await new Response(new Response(b).body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    const d = new DataView(b), n = d.getUint32(4, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 8, n))), v0 = 8 + n, i0 = v0 + h.nv * 20, t0 = i0 + h.ni * 4, q = h.R / 32767;
+    const half = o => { const x = d.getUint16(o, true), e = x >> 10 & 31, m = x & 1023; return (x >> 15 ? -1 : 1) * (e ? 2 ** (e - 15) * (1 + m / 1024) : m / 16777216); };
+    const op = [], tx = [];
+    for (const g of h.g) for (let i = 0; i < g.n; i++) {
+      const o = v0 + d.getUint32(i0 + (g.i + i) * 4, true) * 20, p = [d.getInt16(o, true) * q, d.getInt16(o + 2, true) * q, d.getInt16(o + 4, true) * q];
+      if (g.k >= 0) tx.push(...p, half(o + 16), 1 - half(o + 18));
+      else op.push(...p, d.getInt8(o + 8) / 127, d.getInt8(o + 9) / 127, d.getInt8(o + 10) / 127, d.getUint8(o + 12) / 255, d.getUint8(o + 13) / 255, d.getUint8(o + 14) / 255, 1, 0);
+    }
+    const mk = (a, s) => { const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(a), gl.STATIC_DRAW); return { b: buf, n: a.length / s }; };
+    const url = URL.createObjectURL(new Blob([new Uint8Array(b, t0 + h.t[0][0], h.t[0][1])], { type: 'image/jpeg' }));
+    Object.assign(FP[k], { S: j.lavender.S[k], tex: loadTex(url, () => URL.revokeObjectURL(url)), tx: mk(tx, 5), op: mk(op, 11) });
+    buildHighlight(); if (sel.tower === k && mode === 'orbit') focusTower(k);
+    dirty = true; cb.onFloor && cb.onFloor();
+  } catch (e) { console.error(e); FP[k] = null; }
 }
 
 /* ---------- apartment ---------- */
@@ -348,6 +380,7 @@ function go(m, opt) {
 function focusTower(k) {
   if (!k) { cam.o.tgt = [0, 40, -6]; cam.o.dist = 260; cam.o.pitch = .42; }
   else { const b = towerBox(k), y = sel.floor ? POD + (sel.floor - .5) * FH : 55; cam.o.tgt = [b.cx, y, b.cz]; cam.o.dist = sel.floor ? 125 : 185; cam.o.pitch = sel.floor ? .22 : .3;
+    if (cutaway()) { const tall = cv.clientHeight > cv.clientWidth, lx = TW[k].long === 'x'; cam.auto = false; cam.o.tgt[1] = floorY() - (tall ? 6 : 0); cam.o.dist = tall ? 118 : 84; cam.o.pitch = tall ? 1.12 : .95; cam.o.yaw = (lx ? 0 : Math.PI / 2) + (tall ? Math.PI / 2 - .12 : .2); const from = cur ? { ...cur } : null; anim = from ? { from, t0: performance.now(), dur: 700 } : null; dirty = true; return; }
     const facing = sel.unit ? unitSpans(k)[sel.unit].face : (TW[k].long === 'x' ? 'n' : 'w'); cam.o.yaw = { n: Math.PI, s: 0, w: -Math.PI / 2, e: Math.PI / 2 }[facing] + .35; }
   const from = cur ? { ...cur } : null; if (mode !== 'orbit') go('orbit'); else anim = from ? { from, t0: performance.now(), dur: 900 } : null; dirty = true;
 }
@@ -372,12 +405,16 @@ function renderView(v, vx, vy, vw, vh) {
   const showWorld = true;
   if (showWorld) drawM(W.world.op);
   gl.uniform1f(PM.U.uGh, 1);
+  const cf = cutaway(), at = cf && [W.towers[sel.tower].cx, floorY(), W.towers[sel.tower].cz];
+  if (cf) gl.uniform1f(PM.U.uCut, at[1] - .2);
   for (const k in W.towers) if (!W.towers[k].hidden && !ghost(k)) drawM(W.towers[k].buf.op);
+  if (cf) { gl.uniform1f(PM.U.uCut, v.cut); gl.uniform3fv(PM.U.uO, at); drawM(cf.op); gl.uniform3f(PM.U.uO, 0, 0, 0); }
   if (APT && inApt()) drawM(APT.buf.op);
   gl.disableVertexAttribArray(2); gl.disableVertexAttribArray(3);
   setU(PT, v); gl.uniform1i(PT.U.uT, 0); gl.uniform1i(PT.U.uK, 1);
   for (const q of W.tq) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, q.t); gl.uniform1f(PT.U.uUT, 1); gl.uniform1f(PT.U.uUK, 0); gl.uniform3fv(PT.U.uTint, night ? [.42, .45, .55] : [1, 1, 1]); drawT(q); }
-  for (const k in W.towers) { const t = W.towers[k]; if (t.hidden || ghost(k)) continue; gl.bindTexture(gl.TEXTURE_2D, W.logoTex); gl.uniform1f(PT.U.uUK, 0); gl.uniform3fv(PT.U.uTint, night ? [1.1, 1.08, 1.0] : [1, 1, 1]); drawT(t.logo); }
+  for (const k in W.towers) { const t = W.towers[k]; if (t.hidden || ghost(k) || cf) continue; gl.bindTexture(gl.TEXTURE_2D, W.logoTex); gl.uniform1f(PT.U.uUK, 0); gl.uniform3fv(PT.U.uTint, night ? [1.1, 1.08, 1.0] : [1, 1, 1]); drawT(t.logo); }
+  if (cf) { gl.bindTexture(gl.TEXTURE_2D, cf.tex); gl.uniform3fv(PT.U.uTint, night ? [.85, .8, .72] : [1, 1, 1]); gl.uniform3fv(PT.U.uO, at); drawT(cf.tx, cf.tx.n); gl.uniform3f(PT.U.uO, 0, 0, 0); }
   if (APT && inApt()) {
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, APT.tex); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, APT.mask);
     gl.uniform1f(PT.U.uUT, 1); gl.uniform1f(PT.U.uUK, 1); gl.uniform3fv(PT.U.uTint, night ? [.85, .8, .72] : [1, 1, 1]); drawT({ b: APT.floorQ });
@@ -388,10 +425,12 @@ function renderView(v, vx, vy, vw, vh) {
   setU(PM, v); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
   drawM(W.world.tr);
   gl.uniform1f(PM.U.uGh, 1);
+  if (cf) gl.uniform1f(PM.U.uCut, at[1] - .2);
   for (const k in W.towers) if (!W.towers[k].hidden && !ghost(k)) drawM(W.towers[k].buf.tr);
+  gl.uniform1f(PM.U.uCut, v.cut);
   if (APT && inApt()) drawM(APT.buf.tr);
   if (HL) { drawM(HL.op); drawM(HL.tr); }
-  const gs = Object.keys(W.towers).filter(k => !W.towers[k].hidden && ghost(k));
+  const gs = Object.keys(W.towers).filter(k => !W.towers[k].hidden && !cf && ghost(k));
   if (gs.length) { gl.uniform1f(PM.U.uGh, .1); gl.depthMask(true); gs.forEach(k => drawM(W.towers[k].buf.op)); gl.depthMask(false); gl.uniform1f(PM.U.uGh, .05); gs.forEach(k => drawM(W.towers[k].buf.tr)); gl.uniform1f(PM.U.uGh, 1); }
   gl.depthMask(true); gl.disable(gl.BLEND);
 }
@@ -443,6 +482,8 @@ function tap(cx, cy) {
     let best = null;
     for (const k in TW) { const b = towerBox(k), bb = [b.cx - b.w / 2 - .6, 0, b.cz - b.d / 2 - .6, b.cx + b.w / 2 + .6, POD + NF * FH + CROWN, b.cz + b.d / 2 + .6], t = hitBox(R, bb); if (t != null && (!best || (k === sel.tower) || (best.k !== sel.tower && t < best.t))) best = { k, t, b, bb }; }
     if (!best) { cb.onPick && cb.onPick(null); return; }
+    const c = cutaway();
+    if (c) { const b = towerBox(sel.tower), t = (floorY() + 1.4 - R.o[1]) / R.d[1], x = R.o[0] + R.d[0] * t - b.cx, z = R.o[2] + R.d[2] * t - b.cz, u = t > 0 && c.S.find(s => x >= s.b[0][0] && x <= s.b[2][0] && z >= s.b[0][1] && z <= s.b[2][1]); if (u) { cb.onPick && cb.onPick({ tower: sel.tower, floor: sel.floor, unit: u.n }); return; } }
     const p = V.add(R.o, V.sc(R.d, best.t)), k = best.k, b = best.b;
     if (sel.tower !== k) { cb.onPick && cb.onPick({ tower: k }); return; }
     const f = Math.max(1, Math.min(NF, Math.floor((p[1] - POD) / FH) + 1));
@@ -549,7 +590,8 @@ E.init = function (canvas, opts) {
 };
 E.select = function (s) {
   Object.assign(sel, s); if (s.tower === null) { sel.floor = null; sel.unit = null; }
-  buildHighlight(); focusTower(sel.tower); dirty = true;
+  const only = 'unit' in s && Object.keys(s).length === 1 && cutaway();
+  buildHighlight(); if (!only) focusTower(sel.tower); if (sel.tower) loadFloor(sel.tower); dirty = true;
 };
 E.enter = function (k, f, u) {
   const a = buildApt(k, f, u); if (!a) return false;
@@ -566,6 +608,7 @@ E.vr = vr;
 E.state = () => ({ mode, sel: { ...sel }, apt: APT ? { k: APT.k, f: APT.f, u: APT.u, id: APT.id, pts: APT.pts.length } : null, night, lowWalls, stereo, xr: !!xr });
 E.project = function (p) { if (!VP) return null; const q = xf(VP, p); if (q[3] <= 0) return null; return [(q[0] * .5 + .5) * cv.clientWidth, (1 - (q[1] * .5 + .5)) * cv.clientHeight]; };
 E.towerTop = k => { const b = towerBox(k); return [b.cx, POD + NF * FH + CROWN + 4, b.cz]; };
+E.unitPos = () => { const c = cutaway(); if (!c) return []; const b = towerBox(sel.tower); return c.S.map(s => ({ u: s.n, p: [b.cx + (s.b[0][0] + s.b[2][0]) / 2, floorY() + 3, b.cz + (s.b[0][1] + s.b[2][1]) / 2] })); };
 E.pointPos = i => APT && APT.pts[i] ? [APT.pts[i].pos[0], APT.y0 + 1.1, APT.pts[i].pos[2]] : null;
 E.mini = function (c, img) {
   if (!APT || !c) return; const g = c.getContext('2d'), p = APT.p, s = Math.min(c.width / p.w, c.height / p.h), ox = (c.width - p.w * s) / 2, oy = (c.height - p.h * s) / 2;
