@@ -490,7 +490,7 @@ function openMenu(){drawer.classList.add('on');$('menuBtn').setAttribute('aria-e
 function closeMenu(){drawer.classList.remove('on');$('menuBtn').setAttribute('aria-expanded','false')}
 $('menuBtn').onclick=openMenu;$('drawerX').onclick=closeMenu;drawer.addEventListener('click',e=>{if(e.target===drawer||e.target.closest('a'))closeMenu()});
 let curPage=null;
-function route(){let h=decodeURIComponent((location.hash||'').slice(1));h=ALIAS[h]||h;if(!PAGES.includes(h))h='home';closeMenu();
+function route(){let h=decodeURIComponent((location.hash||'').slice(1));h=ALIAS[h]||h;{const m=/^villa-(TH-\d+)$/i.exec(h),v=m&&VIL.find(v=>v[6]===m[1].toUpperCase());if(v){h='plan';setTimeout(()=>openVilla(v[0]),60)}}if(!PAGES.includes(h))h='home';closeMenu();
  if(h===curPage)return;const first=curPage===null;curPage=h;document.documentElement.dataset.pg=h;
  document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const i=PAGES.indexOf(h),pv=PAGES[i-1],nx=PAGES[i+1],pg=$('pager');pg.innerHTML='';
