@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>سولی کۆڕنیش 3D</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:'Noto Kufi Arabic';font-weight:600 800;font-display:swap;src:url(fonts/NotoKufiArabic-var-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'Noto Kufi Arabic';font-weight:600 800;font-display:swap;src:url(fonts/NotoKufiArabic-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+:root{color-scheme:light;--ink:#14283d;--soft:#56687a;--river:#175e8c;--red:#b3301f;--line:#dbe2e8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#e9b48c;color:var(--ink);font:600 16px/1.7 'Noto Kufi Arabic',Tahoma,sans-serif;overflow:hidden}
+[hidden]{display:none!important}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
+button{font:inherit;color:inherit;background:none;border:0;min-height:44px;padding:0 14px;cursor:pointer;border-radius:10px}
+button:focus-visible,summary:focus-visible{outline:3px solid #f2a33c;outline-offset:2px}
+h1,h2,p,dl,dd{margin:0}
+header{position:fixed;top:0;inset-inline:0;padding:14px 18px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none;color:#fff;background:linear-gradient(#0d1d2f99,#0d1d2f00);padding-bottom:40px}
+header>*{pointer-events:auto}
+h1{font-size:clamp(22px,3.4vw,34px);line-height:1.3;font-weight:800}
+header p{font-size:14px;line-height:1.6}
+.seg{display:flex;background:#fff;border-radius:12px;padding:3px;color:var(--ink);box-shadow:0 3px 14px #0d1d2f33}
+.seg button{border-radius:9px;font-size:14px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--river);color:#fff}
+#views{position:fixed;bottom:16px;left:50%;transform:translateX(-50%)}
+#views button{font-size:16px;font-weight:800;min-width:104px;min-height:48px}
+#labels{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#labels button{position:absolute;top:0;left:0;min-height:32px;padding:3px 11px;font-size:13px;line-height:1.5;white-space:nowrap;background:#fff;color:var(--ink);border-radius:8px;pointer-events:auto;box-shadow:0 2px 8px #0d1d2f40;will-change:transform}
+#labels button::after{content:'';position:absolute;left:50%;top:100%;width:2px;height:14px;background:#fff;margin-left:-1px}
+#labels .mark{background:var(--red);color:#fff}#labels .mark::after{background:var(--red)}
+#labels .letter{min-height:30px;width:30px;padding:0;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;text-align:center}
+#labels .letter::after,#labels .room::after{display:none}
+#labels .room{background:#14283dd9;color:#fff;box-shadow:none;pointer-events:none}
+#labels .A{background:#0f7f49;color:#fff}#labels .B{background:#bd3b2b;color:#fff}#labels .C{background:#a01457;color:#fff}
+aside{position:fixed;inset-inline-start:18px;top:112px;width:min(330px,calc(100vw - 32px));background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 10px 34px #0d1d2f40;max-height:calc(100% - 200px);overflow:auto}
+aside h2{font-size:20px;font-weight:800;line-height:1.5}
+aside p{font-size:15px;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.row button{border:1.5px solid var(--line);font-size:14px}
+.row .go{background:var(--red);border-color:var(--red);color:#fff;font-weight:800}
+.row button[aria-pressed=true]{border-color:var(--river);background:#e4f0f7}
+#types{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+#types button{border:1.5px solid var(--line);padding:5px 2px;line-height:1.5;font-size:13px}
+#types b{display:block;font-size:17px;font-weight:800}
+#types button[aria-pressed=true]{background:var(--river);border-color:var(--river);color:#fff}
+.price{font-size:32px;font-weight:800;line-height:1.35;direction:ltr;text-align:right}
+dl{border-top:1px solid var(--line);margin-top:6px}
+dl div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+dt{color:var(--soft)}dd{font-weight:800;text-align:left}
+aside small{display:block;font-size:13px;color:var(--soft);margin-top:10px;line-height:1.7}
+label,.lab{display:block;font-size:14px;margin-top:10px}
+select{width:100%;height:46px;font:inherit;font-size:16px;color:inherit;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:0 10px}
+select:focus-visible,a:focus-visible{outline:3px solid #f2a33c;outline-offset:2px}
+#floors{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:6px}
+#floors button{border:1.5px solid var(--line);padding:0;font-size:17px;font-weight:800}
+#floors button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+#where{color:var(--red);font-weight:800}
+#tofloor{padding:0;color:var(--river);font-size:14px}
+#call{position:sticky;bottom:-16px;background:#fff;margin:12px -18px -16px;padding:10px 18px 14px;display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line)}
+#call>*{flex:1 1 auto;min-height:44px;display:grid;place-content:center;grid-auto-flow:column;gap:6px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;font-size:14px;color:var(--ink);text-decoration:none;white-space:nowrap}
+#call .wa{background:#0b7a4b;border-color:#0b7a4b;color:#fff;font-weight:800}
+#labels .home{background:#175e8c;color:#fff;min-height:28px;padding:2px 8px;font-weight:800}#labels .home::after{background:#175e8c}
+details{margin-top:12px;border-top:1px solid var(--line)}
+summary{cursor:pointer;min-height:44px;padding:8px 0;font-size:14px;color:var(--river)}
+input{width:100%;height:46px;font:inherit;color:inherit;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:0 12px}
+input:focus-visible{outline:3px solid #f2a33c;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+#state{display:inline-block;border-radius:8px;padding:2px 12px;margin:4px 0;font-size:14px;background:#edf1f4}
+#state.free{background:#0b7a4b;color:#fff}#state.held{background:#ffd166;color:var(--ink)}#state.sold{background:#4a5560;color:#fff}
+#labels .held{background:#ffd166;color:var(--ink)}#labels .held::after{background:#ffd166}#labels .sold{background:#4a5560;color:#fff}#labels .sold::after{background:#4a5560}
+#fold{display:none}
+#hint{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);color:#fff;font-size:14px;text-shadow:0 1px 6px #000a;white-space:nowrap;pointer-events:none}
+#load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:linear-gradient(#36608a,#e9a87c 70%,#d98c63);color:#fff;z-index:9}
+#load b{font-size:clamp(30px,6vw,50px);font-weight:800;line-height:1.4}
+@media(max-width:720px){
+ header{padding:10px 12px 34px}header p{display:none}
+ .seg button{padding:0 10px}
+ #views{bottom:10px}#views button{min-width:96px}
+ aside{top:auto;bottom:70px;inset-inline:10px;width:auto;max-height:46%;padding:12px 14px}
+ #call{bottom:-12px;margin:10px -14px -12px;padding:8px 14px 10px;gap:6px}#call{flex-wrap:nowrap}#call>*{padding:0 8px;font-size:13px}#call span{display:none}
+ aside.shut{max-height:62px;overflow:hidden}
+ #fold{display:block;position:absolute;top:4px;left:6px;font-size:13px;color:var(--river);min-height:44px}
+ aside h2{font-size:18px;padding-left:76px;margin-bottom:8px}.price{font-size:26px}
+ #hint{bottom:auto;top:66px}
+}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<div id="load"><b>سولی کۆڕنیش</b><span id="say">مۆدێلی 3D ئامادە دەکرێت…</span></div>
+<div id="labels"></div>
+<header>
+  <div><h1>سولی کۆڕنیش</h1><p>سلێمانی، کوردستان</p></div>
+  <div class="seg" id="time" role="group" aria-label="کاتی ڕۆژ"><button data-t="day">ڕۆژ</button><button data-t="dusk">ئێوارە</button><button data-t="night">شەو</button></div>
+</header>
+<aside id="card" aria-live="polite">
+  <button id="fold">بچووککردنەوە</button>
+  <section id="p-plan"><h2 id="name"></h2><p id="text"></p><label for="find">شوێنێک هەڵبژێرە</label><select id="find"></select><div class="row"><button id="tour" aria-pressed="false">گەشتی خۆکار</button><button id="home">هەموو پڕۆژە</button><button id="enter" class="go" hidden>چوونە ناو باڵەخانە</button></div>
+    <small>ئەم مۆدێلە لەسەر وێنە و نەخشەکان دروست کراوە؛ پێوانە و شوێنەکان نزیکەیین.</small></section>
+  <section id="p-tower" hidden><h2 id="tname"></h2><p id="ttext"></p><b class="lab">نهۆم هەڵبژێرە</b><div id="floors"></div><div class="row"><button id="cut" hidden>داخستنی نهۆم</button><button id="toplan">گەڕانەوە بۆ نەخشە</button></div>
+    <details id="mark" hidden><summary>بەڕێوەبردن (تەنها خۆت دەیبینیت)</summary><p>دۆخێک هەڵبژێرە، پاشان دەست لە شوقەکان بدە بۆ نیشانکردنیان.</p><div class="row" id="brush"></div><div class="row"><button id="allfloor" disabled>هەموو نهۆمەکە نیشان بکە</button></div><p class="said" role="status"></p></details>
+    <small>ژمارەی باڵەخانەکان (B1 تا B16) کاتییە. شێوەی دەرەوە لە وێنەکەوە وەرگیراوە.</small></section>
+  <section id="p-flat" hidden><h2 id="fname"></h2><p id="where"></p><p id="state"></p><button id="tofloor" hidden>گەڕانەوە بۆ نهۆمەکە</button><div id="types"></div><div class="price" id="price"></div><p id="other" hidden>ئەم نرخە لە نرخی برۆشور جیاوازە. بۆ پلانی قیستەکەی پەیوەندی بکە.</p><dl id="plan"></dl><div class="row" id="eyes"></div>
+    <details id="edit" hidden><summary>بەڕێوەبردن (تەنها خۆت دەیبینیت)</summary><div class="row" id="states"></div>
+      <label for="cost">نرخ بە دۆلار</label><input id="cost" inputmode="numeric" autocomplete="off" dir="ltr">
+      <label for="scope">بۆ کام شوقە؟</label><select id="scope"><option value="one">تەنها ئەم شوقەیە</option><option value="floor">هەموو شوقەی ئەم جۆرە لەم نهۆمەدا، لە هەموو باڵەخانەکان</option></select>
+      <div class="row"><button id="save" class="go">پاشەکەوتکردنی نرخ</button><button id="reset">گەڕانەوە بۆ نرخی برۆشور</button></div><p class="said" role="status"></p></details>
+    <small>کاتی تەواوبوون: ماوەی 3 ساڵ. قیستی مانگانە پێش وەرگرتنی کلیلە و دەشێت دوای کلیل بگۆڕێت. 1 دەفتەر = <bdi>$10,000</bdi>.</small></section>
+  <div id="call"><a id="wa" class="wa" target="_blank" rel="noopener">واتسئاپ</a><a href="tel:+9647501500505"><span>پەیوەندی</span> <bdi>0750 150 0505</bdi></a><button id="copy">کۆپی</button></div>
+</aside>
+<div id="hint">بە پەنجە بیسوڕێنە، بە دوو پەنجە نزیکی بکەرەوە</div>
+<nav class="seg" id="views" aria-label="بەشەکان"><button data-v="plan">ماستەرپلان</button><button data-v="tower">باڵەخانە</button><button data-v="flat">شوقە</button></nav>
+<script type="module" src="main.js"></script>
+</body>
+</html>
