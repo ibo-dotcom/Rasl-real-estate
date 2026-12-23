@@ -14,8 +14,8 @@ export const pick = a => a[Math.floor(rnd(a.length))];
 // `matte` holds nearly everything (colour lives in the vertices). `lit` and `glow` change with the time of day.
 export const M = {
   matte: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .88, metalness: 0 }),
-  glass: new THREE.MeshStandardMaterial({ color: 0x5f7f92, roughness: .12, metalness: .75 }),
-  lit: new THREE.MeshStandardMaterial({ color: 0x6d7f88, roughness: .2, metalness: .5, emissive: 0xffb866, emissiveIntensity: 0 }),
+  glass: new THREE.MeshStandardMaterial({ color: 0x7d9298, roughness: .1, metalness: .7 }),
+  lit: new THREE.MeshStandardMaterial({ color: 0x88979a, roughness: .16, metalness: .55, emissive: 0xffb866, emissiveIntensity: 0 }),
   clear: new THREE.MeshStandardMaterial({ color: 0xbfe0ee, roughness: .06, metalness: .2, transparent: true, opacity: .28, depthWrite: false }),
   neon: new THREE.MeshStandardMaterial({ color: 0xdfe9f2, emissive: 0x3aa2ff, emissiveIntensity: 0, roughness: .5 }),
   warm: new THREE.MeshStandardMaterial({ color: 0xefe6d4, emissive: 0xffc27a, emissiveIntensity: 0, roughness: .5 }),
@@ -23,6 +23,47 @@ export const M = {
   castle: new THREE.MeshStandardMaterial({ color: 0xe7c9d8, emissive: 0xff3fa8, emissiveIntensity: 0 }),
   pool: new THREE.MeshStandardMaterial({ color: 0x35b4d8, roughness: .12, metalness: .15, emissive: 0x1290c8, emissiveIntensity: 0 }),
 };
+
+// Natural surfaces, drawn in the shader from the place in the world, so no pictures have to load.
+// matte: grass and leaves get patches and blades, everything else a faint grain. stone: cladding in courses. wood: planks. grain: wood without joints. tile: roof tiles.
+const SURFACE = {
+  matte: `float gr = smoothstep(.0, .05, diffuseColor.g - max(diffuseColor.r, diffuseColor.b));
+    float big = nz(P.xz * .035) * .6 + nz(P.xz * .16) * .4, mid = nz(P.xz * 1.1 + P.y), fine = mix(.5, nz(vec2(P.x * 9. + P.y * 4., P.z * 9. - P.y * 5.)), fade(9.));
+    vec3 lawn = diffuseColor.rgb * (.62 + .34 * big + .22 * mid + .3 * fine); lawn = mix(lawn, lawn * vec3(1.22, 1.04, .82), smoothstep(.45, .8, big) * .55);
+    lawn = mix(lawn, vec3(dot(lawn, vec3(.3, .6, .1))), .2);
+    diffuseColor.rgb = mix(diffuseColor.rgb * (.93 + .08 * mid + .06 * fine), lawn, gr);`,
+  stone: `float hor = abs(N.y) > .6 ? P.z : P.y; float along = abs(N.y) > .6 ? P.x : (abs(N.x) > abs(N.z) ? P.z : P.x);
+    float row = floor(hor / .42), u = along / .95 + .5 * mod(row, 2.); vec2 cell = vec2(floor(u), row); float k = fade(2.6);
+    vec2 e = vec2(fract(u) * .95, fract(hor / .42) * .42); float j = min(min(e.x, .95 - e.x), min(e.y, .42 - e.y));
+    float vein = nz(vec2(along * 1.6, hor * 17.)) * .6 + nz(vec2(along * 5., hor * 40.)) * .4;
+    diffuseColor.rgb *= mix(1., (.87 + .2 * hs(cell)) * (.9 + .2 * vein) * mix(.62, 1., smoothstep(.004, .016, j)), k) * (.95 + .1 * nz(P.xz * .4 + P.y * .3));`,
+  wood: `float across = abs(N.y) > .6 ? P.z : (abs(N.x) > abs(N.z) ? P.z : P.x), len = abs(N.y) > .6 ? P.x : P.y; float pw = abs(N.y) > .6 ? .2 : .14;
+    float pl = floor(across / pw), f = fract(across / pw) * pw, k = fade(5.); float g = nz(vec2(len * 1.3 + pl * 7.3, across * 38.)) * .6 + nz(vec2(len * 5. + pl * 3.1, across * 90.)) * .4;
+    float ends = abs(fract(len / 1.9 + hs(vec2(pl, 3.))) - .5) * 1.9, cut = abs(N.y) > .6 ? mix(.5, 1., smoothstep(.0, .006, ends)) : 1.;
+    diffuseColor.rgb *= mix(1., (.84 + .28 * hs(vec2(pl, 1.))) * (.8 + .36 * g) * mix(.45, 1., smoothstep(.0, .007, min(f, pw - f))) * cut, k);`,
+  grain: `vec2 q = abs(N.y) > .6 ? P.xz : vec2(P.y, P.x + P.z); float g = nz(vec2(q.x * 2.2, q.y * 34.)) * .6 + nz(vec2(q.x * 7., q.y * 80.)) * .4; diffuseColor.rgb *= mix(1., .78 + .42 * g, fade(8.));`,
+  tile: `float along = abs(N.x) > abs(N.z) ? P.z : P.x, r = P.y / .135, k = fade(5.), c = fract(along / .3 + .5 * mod(floor(r), 2.));
+    diffuseColor.rgb *= mix(.92, (.8 + .3 * hs(vec2(floor(along / .3 + .5 * mod(floor(r), 2.)), floor(r)))) * (.72 + .4 * sin(c * 3.1416)) * mix(.6, 1.05, smoothstep(0., .35, fract(r))), k) * (.9 + .2 * nz(P.xz * .5));`,
+};
+export function natural(mat, kind) {
+  mat.onBeforeCompile = s => {
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp, vWn;').replace('#include <project_vertex>', `#include <project_vertex>
+      vec4 wq = vec4(transformed, 1.); vec3 wn = normal;
+      #ifdef USE_INSTANCING
+        wq = instanceMatrix * wq; wn = mat3(instanceMatrix) * wn;
+      #endif
+      vWp = (modelMatrix * wq).xyz; vWn = mat3(modelMatrix) * wn;`);
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
+      varying vec3 vWp, vWn;
+      float hs(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+      float nz(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hs(i), hs(i + vec2(1, 0)), f.x), mix(hs(i + vec2(0, 1)), hs(i + 1.), f.x), f.y); }
+      float fade(float freq) { return 1. - smoothstep(.35, 1.1, length(fwidth(vWp)) * freq); } // no shimmer when the detail is smaller than a pixel`)
+      .replace('#include <color_fragment>', `#include <color_fragment>\n{ vec3 P = vWp, N = normalize(vWn); ${SURFACE[kind]} }`);
+  };
+  mat.customProgramCacheKey = () => 'natural-' + kind;
+  return mat;
+}
+for (const k in SURFACE) natural(M[k] ??= new THREE.MeshStandardMaterial({ vertexColors: true, roughness: k === 'stone' ? .8 : k === 'tile' ? .85 : .62, metalness: 0 }), k);
 
 // A tileable ripple normal map, drawn from sines so the edges match.
 {
@@ -47,6 +88,7 @@ export const mat4 = (x, y, z, ry = 0, sx = 1, sy = sx, sz = sx, rx = 0, rz = 0) 
   new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(e.set(rx, ry, rz, 'YXZ')), new THREE.Vector3(sx, sy, sz));
 
 const unitBox = new THREE.BoxGeometry(1, 1, 1);
+const ROOFS = [0xf2cdb9, 0xe2d3c6, 0xbfc3c6, 0xeec4aa, 0xa5abb0, 0xd8c2b2];
 export class Builder {
   parts = {};
   add(geo, matrix, color = 0xffffff, mat = 'matte') {
@@ -137,7 +179,7 @@ export class Builder {
     if (!mats.length) return g;
     for (const k in this.parts) {
       const i = flags(new THREE.InstancedMesh(this.geometry(k), M[k], mats.length), k);
-      mats.forEach((m, j) => { i.setMatrixAt(j, m); if (colors && k === 'matte') i.setColorAt(j, c.set(colors[j])); });
+      mats.forEach((m, j) => { i.setMatrixAt(j, m); if (colors && k === 'matte') i.setColorAt(j, c.set(colors[j])); else if (k === 'tile') i.setColorAt(j, c.set(ROOFS[(j * 7 + (j >> 2)) % ROOFS.length])); });
       i.frustumCulled = false; g.add(i);
     }
     return g;

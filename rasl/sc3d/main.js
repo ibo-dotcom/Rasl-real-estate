@@ -1,11 +1,11 @@
 // Scene, light, camera moves and the page around the 3D model.
-import { THREE, M, rnd } from './lib.js';
+import { THREE, M, rnd } from './lib.js?v=4';
 import { OrbitControls } from './vendor/OrbitControls.js';
-import { Garden, car, PAINT, detail } from './plants.js';
-import { buildSite, PLACES, LETTERS, HOMES } from './site.js?v=2';
-import { towerScene, OFFSET, POD, FH, TINT } from './tower.js';
-import { TYPES, flat } from './flat.js?v=2';
-import { FLOORS, villaFloor, garden, RISE } from './villa.js?v=2';
+import { Garden, car, PAINT, detail } from './plants.js?v=4';
+import { buildSite, PLACES, LETTERS, HOMES } from './site.js?v=4';
+import { towerScene, OFFSET, POD, FH, TINT } from './tower.js?v=4';
+import { TYPES, flat } from './flat.js?v=4';
+import { FLOORS, villaFloor, garden, RISE } from './villa.js?v=4';
 import { stock, STATES, cell, priceOf, tally, saveFlats, saveFloor, openStock } from './stock.js';
 
 const $ = id => document.getElementById(id), phone = matchMedia('(max-width:720px)').matches, low = phone || (navigator.deviceMemory || 8) < 4;
@@ -49,7 +49,7 @@ const pmrem = new THREE.PMREMGenerator(renderer), envScene = new THREE.Scene(); 
 let env;
 
 const TIMES = {
-  day: { sun: [.5, .8, .42], c: 0xfff3df, i: 2.7, h: [0xdcecff, 0xb5a888, 1.3], top: 0x2f78bf, mid: 0x86bde4, low: 0xdcebf2, glow: 0xfff0d0, fog: 0xcfe0e9, exp: .95, lamp: 0, star: 0, env: .55 },
+  day: { sun: [.5, .8, .42], c: 0xffefd8, i: 2.8, h: [0xdcecff, 0xb5a888, 1.3], top: 0x3f7fb5, mid: 0x93bfda, low: 0xe3eaea, glow: 0xfff0d0, fog: 0xcfe0e9, exp: .95, lamp: 0, star: 0, env: .55 },
   dusk: { sun: [-.7, .42, .5], c: 0xffc58a, i: 2.9, h: [0xcfd8ee, 0xc09a7c, 1.5], top: 0x35608f, mid: 0xb4b9c6, low: 0xf6b98a, glow: 0xff9a4a, fog: 0xeec0a0, exp: 1, lamp: .3, star: 0, env: .6 },
   night: { sun: [-.4, .7, .35], c: 0x9db8ea, i: .8, h: [0x6f8cc4, 0x3a3644, 1.1], top: 0x060d1e, mid: 0x10203a, low: 0x2c3f5e, glow: 0x000000, fog: 0x1b2a42, exp: 1.05, lamp: 1, star: 1, env: .5 },
 };
@@ -60,7 +60,7 @@ function setTime(t) {
   u.top.value.set(T.top); u.mid.value.set(T.mid); u.low.value.set(T.low); u.glow.value.set(T.glow); u.sun.value.copy(dir); u.star.value = T.star;
   scene.fog.color.set(T.fog); renderer.toneMappingExposure = T.exp;
   M.lit.emissiveIntensity = T.lamp ** 2 * .95; M.warm.emissiveIntensity = T.lamp * 2.2; M.neon.emissiveIntensity = T.lamp > .9 ? 2.4 : T.lamp * .5; M.pool.emissiveIntensity = T.lamp > .9 ? .5 : 0; M.castle.emissiveIntensity = T.lamp > .9 ? 2 : T.lamp * .4;
-  M.water.color.set(t === 'night' ? 0x14344f : t === 'dusk' ? 0x2a6484 : 0x1f6f9c);
+  M.water.color.set(t === 'night' ? 0x16343f : t === 'dusk' ? 0x3d6a74 : 0x40808a);
   env?.dispose(); env = pmrem.fromScene(envScene, 0, .1, 100); scene.environment = env.texture; scene.environmentIntensity = T.env;
   for (const b of $('time').children) b.setAttribute('aria-pressed', b.dataset.t === t);
   lastShadow = null;
@@ -292,6 +292,7 @@ $('eyes').onclick = e => {
 // ---------- labels over the model ----------
 let L = [];
 function labels() {
+  for (const k of ['flat', 'villa']) made[k]?.root.traverse(o => { if (o.name === 'ceiling') o.visible = indoors; });
   const box = $('labels'); box.textContent = ''; L = [];
   const add = (text, at, cls, act, rank = 1) => { const b = document.createElement('button'); b.textContent = text; b.className = cls; if (act) b.onclick = act; else b.tabIndex = -1; box.append(b); L.push({ b, at, rank, w: 0 }); };
   if (view === 'plan') {
@@ -365,7 +366,7 @@ function frame(now) {
   shadows(); renderer.render(scene, camera); placeLabels(innerWidth, innerHeight);
 }
 function start() {
-  setTime('dusk'); const h = location.hash.slice(1), f = Object.keys(TYPES).find(k => h === 'flat-' + TYPES[k].m2);
+  setTime('day'); const h = location.hash.slice(1), f = Object.keys(TYPES).find(k => h === 'flat-' + TYPES[k].m2);
   show(f ? 'flat' : h === 'tower' || h === 'villa' ? h : 'plan', { type: f }); renderer.setAnimationLoop(frame); $('load').remove();
   openStock(stockChanged);
   setTimeout(() => { $('hint').hidden = true; }, 7000);

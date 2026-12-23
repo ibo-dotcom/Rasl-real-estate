@@ -1,9 +1,9 @@
 // Inside of a villa: a sample two-storey layout (the company's own plans are not published). Units are metres, front at +z.
-import { Builder } from './lib.js';
-import { flat } from './flat.js?v=2';
+import { Builder, mat4, THREE } from './lib.js?v=4';
+import { flat } from './flat.js?v=4';
 
-const WOOD = 0x9a4f28, TERRA = 0xb5683f, TILE = 0xd5e6ec, SLATE = 0x4a5257, MARBLE = 0xe6dfd2, GREEN = 0x3f6b5c,
-  TEAL = 0x2f6f7c, RUST = 0xc0602f, MUSTARD = 0xc99a2e, LEATHER = 0xa65a2c, GREY = 0xb9b2a6, LAWN = 0x86a253, WHITE = 0xf3ece0;
+const WOOD = 0xb08d68, TERRA = 0xc4aa8b, TILE = 0xe2e0d9, MARBLE = 0xe9e3d8, GREEN = 0x93a08c,
+  TEAL = 0x74877f, RUST = 0xb48f74, MUSTARD = 0xcdbb98, LEATHER = 0x9b775a, GREY = 0xbcb6ab, LAWN = 0x7f9558, WHITE = 0xf1eadd;
 export const RISE = 3.1; // floor to floor
 const base = { s: 1, o: [0, 0], size: [16, 13] };
 export const FLOORS = [
@@ -51,7 +51,7 @@ export const FLOORS = [
 export function villaFloor(i) {
   const g = flat(null, 2.7, FLOORS[i]), b = new Builder(), n = 17;
   for (let k = 0; k < n; k++) { // the staircase climbs from the hall to the back
-    const z = 6 - k * 5 / n, y = (k + 1) * RISE / n - i * RISE; if (i || y < 2.72) b.bx(9.15, z - 5 / n, 10.5, z, i ? -RISE : 0, y - .02, k % 2 ? 0x8a4a28 : WOOD);
+    const z = 6 - k * 5 / n, y = (k + 1) * RISE / n - i * RISE; if (i || y < 2.72) b.bx(9.15, z - 5 / n, 10.5, z, i ? -RISE : 0, y - .02, k % 2 ? 0xa5825e : WOOD, 'grain');
   }
   if (i) FLOORS[1].base.forEach(r => b.bx(r[0], r[1], r[2], r[3], -RISE, -.26, WHITE)); // the storey below
   g.add(b.build()); return g;
@@ -59,10 +59,10 @@ export function villaFloor(i) {
 // plot around the house: lawn, wall, path, car port, and a pool on the big plots
 export function garden(large) {
   const b = new Builder(), a = [-4, -4, large ? 26 : 20, large ? 24 : 21];
-  b.bx(a[0], a[1], a[2], a[3], -.4, -.27, LAWN).bx(9.2, 13, 12, a[3], -.4, -.22, 0xcfc4ae).bx(12.6, 13.4, 18.6, a[3], -.4, -.23, 0xa79c8a);
-  for (const r of [[a[0], a[1], a[2], a[1] + .25], [a[0], a[1], a[0] + .25, a[3]], [a[2] - .25, a[1], a[2], a[3]], [a[0], a[3] - .25, 9.2, a[3]], [18.6, a[3] - .25, a[2], a[3]]]) if (r[2] > r[0]) b.bx(...r, -.4, 1.1, WHITE);
-  if (large) b.bx(-2.6, 15, 7, 21, -.4, -.2, 0xd9cbb2).bx(-1.8, 15.7, 6.2, 20.2, -.3, -.17, 0, 'pool');
-  for (const [x, z, r] of [[-2, 1, 1.1], [-2.2, 7, .9], [-2, 12, 1], [a[2] - 2, 3, 1], [a[2] - 2, 9, 1.1], [7.9, 15, .6], [7.9, 17.5, .6], ...(large ? [[22, 16, 1.4], [22, -1, 1.3]] : [[2, 17.5, 1.3], [5, 18.5, .9]])]) b.cyl(x, -.3, z, .12, 1.3, 0x6b4a30).ball(x, 1.4, z, r, 0x4f7f35, 1.1);
+  b.bx(a[0], a[1], a[2], a[3], -.4, -.27, LAWN).bx(9.2, 13, 12, a[3], -.4, -.22, 0xd8ccb6, 'stone').bx(12.6, 13.4, 18.6, a[3], -.4, -.23, 0xb8ab97, 'stone');
+  for (const r of [[a[0], a[1], a[2], a[1] + .25], [a[0], a[1], a[0] + .25, a[3]], [a[2] - .25, a[1], a[2], a[3]], [a[0], a[3] - .25, 9.2, a[3]], [18.6, a[3] - .25, a[2], a[3]]]) if (r[2] > r[0]) b.bx(...r, -.4, 1.1, 0xd3bd9b, 'stone');
+  if (large) b.bx(-2.6, 15, 7, 21, -.4, -.2, 0xb08d68, 'wood').bx(-1.8, 15.7, 6.2, 20.2, -.3, -.17, 0, 'pool');
+  for (const [x, z, r] of [[-2, 1, 1.1], [-2.2, 7, .9], [-2, 12, 1], [a[2] - 2, 3, 1], [a[2] - 2, 9, 1.1], [7.9, 15, .6], [7.9, 17.5, .6], ...(large ? [[22, 16, 1.4], [22, -1, 1.3]] : [[2, 17.5, 1.3], [5, 18.5, .9]])]) { b.cyl(x, -.3, z, .12, 1.3, 0x6b4a30); for (const [dx, dy, dz, k, col] of [[0, 1.5, 0, 1, 0x587a3c], [.6, 1.1, .3, .7, 0x4a6b33], [-.5, 1.2, -.4, .75, 0x66874a], [.1, 2.2, -.1, .65, 0x728f52]]) { const g = new THREE.IcosahedronGeometry(1, 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const X = p.getX(i), Y = p.getY(i), Z = p.getZ(i), f = 1 + .14 * Math.sin(X * 6 + x) * Math.sin(Y * 5 + z) + .1 * Math.sin(Z * 9 + Y * 6); p.setXYZ(i, X * f, Y * f, Z * f); } b.add(g, mat4(x + dx * r, dy * Math.max(.7, r), z + dz * r, 0, r * k), col); } }
   const c = 0xe9ebec; b.box(15.6, .3, 17, 1.9, .55, 4.4, c).box(15.6, .8, 17.2, 1.65, .5, 2.3, 0x2a3138); for (const x of [14.75, 16.45]) for (const z of [15.6, 18.4]) b.box(x, .08, z, .22, .6, .6, 0x1c1f22);
   return b.build();
 }

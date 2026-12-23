@@ -24,7 +24,7 @@ export const car =`;
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] }), p = await b.newPage(); p.on('pageerror', e => { throw e; });
   await p.goto('http://localhost:8797/blank.html');
   const m = await p.evaluate(async () => {
-    const { THREE, M } = await import('./lib.js'), { buildSite } = await import('./site.js');
+    const { THREE, M, natural } = await import('./lib.js?v=4'), { buildSite } = await import('./site.js?v=4');
     const { root } = buildSite(true), { top, low } = root.userData, C = [820, 560];
     // the site's edge: upper half, across the river, lower half
     const k = top.findIndex(q => q[0] === 1660 && q[1] === 455), j = low.findIndex(q => q[0] === 1660 && q[1] === 680), edge = [...top.slice(k), ...low.slice(j).reverse()];
@@ -32,7 +32,7 @@ export const car =`;
     const X = edge.map(q => q[0]), Z = edge.map(q => q[1]), x0 = Math.min(...X), x1 = Math.max(...X), z0 = Math.min(...Z), z1 = Math.max(...Z), W = 2048, H = Math.round(W * (z1 - z0) / (x1 - x0) / 2) * 2;
     // --- picture of the ground
     const flat = { matte: new THREE.MeshBasicMaterial({ vertexColors: true }), water: 0x3b86a6, pool: 0x45bcd8, warm: 0xe9dcc0, lit: 0x74858e, glass: 0x5f7f92, neon: 0xdfe9f2, castle: 0xe7c9d8, clear: 0xbfe0ee }, back = new Map();
-    for (const n in M) back.set(M[n], n);
+    natural(flat.matte, 'matte'); for (const n of ['stone', 'wood', 'grain', 'tile']) flat[n] = flat.matte; for (const n in M) back.set(M[n], n);
     root.updateMatrixWorld(true); const sc = new THREE.Scene(); sc.background = new THREE.Color(0x86a253); sc.add(root); const keep = [];
     root.traverse(o => { if (!o.isMesh) return; const n = back.get(o.material); o.userData.n = n || 'warm'; o.userData.m = o.material; if (n === undefined && o.material.transparent) { o.visible = false; return; } keep.push(o); o.frustumCulled = false; const f = flat[o.userData.n]; o.material = f.isMaterial ? f : (flat[o.userData.n] = new THREE.MeshBasicMaterial({ color: f })); });
     const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H); r.outputColorSpace = THREE.SRGBColorSpace;
@@ -53,7 +53,7 @@ export const car =`;
         for (let i = 0; i < N; i += 3) {
           let hi = -9; for (let j = 0; j < 3; j++) { A[j].fromBufferAttribute(pa, ix ? ix.getX(i + j) : i + j).applyMatrix4(mt); hi = Math.max(hi, A[j].y); }
           if (hi < 1.02) continue; const cx = (A[0].x + A[1].x + A[2].x) / 3, cz = (A[0].z + A[1].z + A[2].z) / 3; if (!inside(cx, cz)) continue;
-          nn.crossVectors(e1.subVectors(A[1], A[0]), e2.subVectors(A[2], A[0])); if (nn.lengthSq() < .16) continue; /* too small to see from the map */ nn.normalize(); if (nn.y < -.9 && hi < 9) continue;
+          nn.crossVectors(e1.subVectors(A[1], A[0]), e2.subVectors(A[2], A[0])); if (nn.lengthSq() < 1.3) continue; /* too small to see from the map */ nn.normalize(); if (nn.y < -.9 && hi < 9) continue;
           const q0 = ix ? ix.getX(i) : i, col = tint[n] || (ca ? [ca.getX(q0) * ic.r, ca.getY(q0) * ic.g, ca.getZ(q0) * ic.b].map(srgb) : [.8, .8, .8]);
           for (const v of A) out.push(v.x - C[0], Math.max(0, v.y), v.z - C[1], nn.x, nn.y, nn.z, ...col); top3 = Math.max(top3, hi); by[n] = (by[n] || 0) + 1;
         }

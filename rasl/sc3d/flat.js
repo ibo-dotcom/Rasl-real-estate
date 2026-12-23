@@ -1,9 +1,9 @@
 // The three apartment types, traced from the floor plan and the furnished 205 m² picture.
 // Plan numbers are picture pixels; `s` turns them into metres.
-import { Builder, mat4, THREE } from './lib.js';
+import { Builder, mat4, THREE } from './lib.js?v=4';
 
-const W = 0xf3ece0, CAP = 0xfffaf0, WOOD = 0x9a4f28, WALNUT = 0x6b3d24, TERRAZZO = 0xe3dccd, SLATE = 0x4a5257, TERRA = 0xb5683f,
-  TILE = 0xd5e6ec, WHITE = 0xf7f7f4, GREEN = 0x3f6b5c, TEAL = 0x2f6f7c, RUST = 0xc0602f, MUSTARD = 0xc99a2e, LEATHER = 0xa65a2c, LINEN = 0xe9e1d2, GREY = 0xb9b2a6, LEAF = 0x3f7a3a;
+const W = 0xf3ece0, CAP = 0xfffaf0, WOOD = 0xb08d68, WALNUT = 0x96785a, TERRAZZO = 0xe3dccd, SLATE = 0x6f7272, TERRA = 0xc4aa8b,
+  TILE = 0xe2e0d9, WHITE = 0xf7f7f4, GREEN = 0x93a08c, TEAL = 0x74877f, RUST = 0xb48f74, MUSTARD = 0xcdbb98, LEATHER = 0x9b775a, LINEN = 0xece5d8, GREY = 0xbcb6ab, LEAF = 0x557a45;
 const H = 2.7;
 
 export const TYPES = {
@@ -107,11 +107,8 @@ export function flat(type, wallH = H, t = TYPES[type]) {
   const box = (r, y0, y1, col, mat) => b.bx(X(r[0]), Z(r[1]), X(r[2]), Z(r[3]), y0, y1, col, mat);
   t.base.forEach(r => box(r, -.25, 0, TERRAZZO));
   t.floors.forEach((r, i) => {
-    box(r, -.1, .015 + i * .001, r[4]);
-    if (r[4] === WOOD) { // planks
-      const w = (r[3] - r[1]) * s, n = Math.floor(w / .22);
-      for (let k = 1; k < n; k++) b.bx(X(r[0]), Z(r[1]) + k * w / n - .008, X(r[2]), Z(r[1]) + k * w / n + .008, 0, .03, 0x7d3e1e);
-    } else if (r[4] !== TERRAZZO) { // tile joints
+    box(r, -.1, .015 + i * .001, r[4], r[4] === WOOD ? 'wood' : undefined);
+    if (r[4] !== WOOD && r[4] !== TERRAZZO) { // tile joints
       const w = (r[2] - r[0]) * s, d = (r[3] - r[1]) * s, c = new THREE.Color(r[4]).multiplyScalar(.78).getHex();
       for (let k = .5; k < w; k += .5) b.bx(X(r[0]) + k - .008, Z(r[1]), X(r[0]) + k + .008, Z(r[3]), 0, .03, c);
       for (let k = .5; k < d; k += .5) b.bx(X(r[0]), Z(r[1]) + k - .008, X(r[2]), Z(r[1]) + k + .008, 0, .03, c);
@@ -126,13 +123,22 @@ export function flat(type, wallH = H, t = TYPES[type]) {
       b.box(x, wallH / 2, z, .07, wallH, .07, 0x3b3f42);
     }
   });
+  const mx = t.size[0] / 2, mz = t.size[1] / 2; // linen curtains drawn to the sides of the wide windows
+  t.glass.forEach(r => {
+    const x0 = X(r[0]), z0 = Z(r[1]), x1 = X(r[2]), z1 = Z(r[3]), long = x1 - x0 > z1 - z0, len = long ? x1 - x0 : z1 - z0; if (len < 1.5) return;
+    const off = long ? Math.sign(mz - z0) * .2 : Math.sign(mx - x0) * .2;
+    for (const e of [0, 1]) for (let i = 0; i < 6; i++) { const q = .1 + i * .085, p = e ? len - q : q; b.cyl(long ? x0 + p : (x0 + x1) / 2 + off, .04, long ? (z0 + z1) / 2 + off : z0 + p, .055, wallH - .24, i % 2 ? 0xe9e1d2 : 0xf3ede1, .045, 6); }
+  });
   t.rail.forEach(r => { box(r, -.25, .12, W); box(r, .12, 1.05, 0, 'clear'); box(r, 1.05, 1.1, 0x3b3f42); });
   t.doors.forEach(([x0, z0, x1, z1, open]) => { // an open leaf hangs on the wall line and swings to the first point
     const ax = X(x0), az = Z(z0), bx = open ? ax : X(x1), bz = Z(z1);
-    b.box((ax + bx) / 2, Math.min(1.05, wallH / 2), (az + bz) / 2, Math.max(.05, Math.abs(ax - bx)), Math.min(2.1, wallH), Math.max(.05, Math.abs(az - bz)), WALNUT);
+    b.box((ax + bx) / 2, Math.min(1.05, wallH / 2), (az + bz) / 2, Math.max(.05, Math.abs(ax - bx)), Math.min(2.1, wallH), Math.max(.05, Math.abs(az - bz)), WALNUT, 0, 'grain');
   });
   for (const [kind, ...a] of t.items) put(b, kind, a, X, Z, s);
-  return b.build();
+  const g = b.build(), c = new Builder(); // the ceiling is only there while someone looks from inside
+  t.base.forEach(r => c.bx(X(r[0]), Z(r[1]), X(r[2]), Z(r[3]), wallH + .03, wallH + .13, 0xf6f3ec));
+  const top = c.build(); top.name = 'ceiling'; top.visible = false; top.traverse(o => { o.castShadow = false; }); g.add(top);
+  return g;
 }
 
 // One piece of furniture. Rect pieces are drawn in their own frame with the back (or head) at -z, then turned.
@@ -155,13 +161,13 @@ function put(b, kind, a, X, Z, s) {
   // local corner box: u across, v from the back
   const k = (u0, v0, u1, v1, y0, y1, col, mat) => {
     const u = L + (u0 + u1) / 2, v = B + (v0 + v1) / 2;
-    b.box(cx + u * co + v * si, (y0 + y1) / 2, cz - u * si + v * co, u1 - u0, y1 - y0, v1 - v0, col, R, mat);
+    b.box(cx + u * co + v * si, (y0 + y1) / 2, cz - u * si + v * co, u1 - u0, y1 - y0, v1 - v0, col, R, mat ?? (col === WALNUT ? 'grain' : undefined));
   };
   const col = a[5];
   switch (kind) {
     case 'rug': {
-      k(0, 0, w2, d2, 0, .035, a[4]); const n = 5;
-      for (let i = 0; i < n; i++) for (let j = 0; j < 3; j++) if ((i + j) % 2) k(w2 * (.05 + i * .18), d2 * (.06 + j * .3), w2 * (.23 + i * .18), d2 * (.36 + j * .3), 0, .04, i % 3 ? a[5] : LINEN);
+      k(0, 0, w2, d2, 0, .03, a[4]); k(.07, .07, w2 - .07, d2 - .07, 0, .034, LINEN); k(.16, .16, w2 - .16, d2 - .16, 0, .037, 0xd9cdb8);
+      for (let v = .34, i = 0; v < d2 - .3; v += .3, i++) k(.24, v, w2 - .24, v + (i % 2 ? .02 : .05), 0, .04, i % 3 ? 0xc3b397 : a[5]);
       break;
     }
     case 'bed': {
@@ -188,7 +194,7 @@ function put(b, kind, a, X, Z, s) {
       break;
     }
     case 'seat': k(0, .03, w2, d2, .4, .48, col); k(0, 0, w2, .06, .45, .88, col); for (const u of [.03, w2 - .07]) for (const v of [.03, d2 - .07]) k(u, v, u + .04, v + .04, 0, .4, WALNUT); break;
-    case 'table': k(0, 0, w2, d2, .71, .77, 0x7a4527); k(w2 * .2, d2 * .2, w2 * .8, d2 * .8, .77, .78, 0x8c5432); k(w2 * .3, d2 * .3, w2 * .7, d2 * .7, 0, .71, WALNUT); break;
+    case 'table': k(0, 0, w2, d2, .71, .77, WALNUT); k(w2 * .42, .1, w2 * .58, d2 - .1, .77, .778, LINEN); k(w2 * .3, d2 * .3, w2 * .7, d2 * .7, 0, .71, WALNUT); break;
     case 'chairs': { // both long sides of a table
       const n = a[4], along = a[5] === 'x', q = .46;
       for (let i = 0; i < n; i++) for (const sd of [-1, 1]) {
@@ -202,7 +208,7 @@ function put(b, kind, a, X, Z, s) {
     case 'fridge': k(0, 0, w2, d2, 0, 1.85, 0xb7bcbf); k(w2 * .1, d2 - .01, w2 * .14, d2 + .02, .8, 1.5, 0x5a6064); break;
     case 'counter': case 'counterx': {
       const x = kind === 'counterx', y0 = x ? X(a[5]) - cx + w / 2 : Z(a[5]) - cz + d / 2, y1 = x ? X(a[6]) - cx + w / 2 : Z(a[6]) - cz + d / 2;
-      b.box(cx, .43, cz, w - .02, .86, d - .02, WALNUT).box(cx, .89, cz, w, .06, d, 0x3d4448);
+      b.box(cx, .43, cz, w - .02, .86, d - .02, 0xb79a78, 0, 'grain').box(cx, .89, cz, w, .06, d, 0xe9e5dc);
       const p = (y0 + y1) / 2, l = Math.abs(y1 - y0), px = x ? cx - w / 2 + p : cx, pz = x ? cz : cz - d / 2 + p, sw = x ? l : w * .7, sd = x ? d * .7 : l;
       b.box(px, .925, pz, sw, .012, sd, a[4] === 'sink' ? 0xc6cccf : 0x101315);
       if (a[4] === 'sink') b.box(px, .93, pz, sw * .8, .01, sd * .8, 0x8d9699).box(px, 1.06, pz, .03, .26, .03, 0xc6cccf);

@@ -1,9 +1,9 @@
 // The whole project, laid out on the master-plan photo: 1 plan pixel is about 1 metre, x to the right, z down the picture.
-import { Builder, M, mat4, THREE, rnd, pick, path, dress, line, circle, blob, inside } from './lib.js';
-import { Garden, car, PAINT } from './plants.js';
-import { liteTower } from './tower.js';
+import { Builder, M, mat4, THREE, rnd, pick, path, dress, line, circle, blob, inside } from './lib.js?v=4';
+import { Garden, car, PAINT } from './plants.js?v=4';
+import { liteTower } from './tower.js?v=4';
 
-const LAWN = 0x86a253, PARK = 0x6f9445, ROAD = 0x737478, PAVE = 0xd3c8b5, STONE = 0xc3b299, EARTH = 0xaaa47c, WHITE = 0xf1eee7, MARK = 0xf0efe8;
+const LAWN = 0x7f9558, PARK = 0x6b8549, ROAD = 0x7c7a76, PAVE = 0xd3c8b5, STONE = 0xc3b299, EARTH = 0xaaa47c, WHITE = 0xf1eee7, MARK = 0xf0efe8;
 export const RING = [820, 493];
 
 // river centre line
@@ -208,14 +208,14 @@ function fountain(b, x, z, r, flame) {
 function shopRow(b, g, p, s) {
   const F = s * 9, K = -s * 10, n = p.length - 1; // front faces the river
   b.ribbon(p, F, F + s * 9, .14, PAVE);
-  b.bar(p, F - s * 1.4, K, 0, 5.6, 0x9c8263); b.bar(p, F + s * 2.4, K - s * 1, 5.6, 6.5, WHITE); b.bar(p, F + s * 2.42, F + s * 2.6, 5.85, 6.1, 0, 'neon');
+  b.bar(p, F - s * 1.4, K, 0, 5.6, 0xbfa684, 'stone'); b.bar(p, F + s * 2.4, K - s * 1, 5.6, 6.5, WHITE); b.bar(p, F + s * 2.42, F + s * 2.6, 5.85, 6.1, 0, 'neon');
   b.bar(p, F + s * 1.9, F + s * 2, 6.5, 7.5, 0, 'clear');
-  b.bar(p, F - s * 9, K + s * .6, 6.5, 10.2, 0xb59a78); b.bar(p, F - s * 8.9, F - s * 9.05, 6.9, 9.6, 0, 'lit'); b.bar(p, F - s * 5.5, K - s * .4, 10.2, 10.8, WHITE); b.bar(p, F - s * 5.45, F - s * 5.3, 10.35, 10.6, 0, 'neon');
+  b.bar(p, F - s * 9, K + s * .6, 6.5, 10.2, 0xcbb491, 'stone'); b.bar(p, F - s * 8.9, F - s * 9.05, 6.9, 9.6, 0, 'lit'); b.bar(p, F - s * 5.5, K - s * .4, 10.2, 10.8, WHITE); b.bar(p, F - s * 5.45, F - s * 5.3, 10.35, 10.6, 0, 'neon');
   for (let i = 0; i <= n; i++) {
-    const r = p.dir(i), [x, z] = p.off(i, F - s * .5); b.box(x, 2.8, z, 1.1, 5.6, 1.7, 0xcdb594, r);
+    const r = p.dir(i), [x, z] = p.off(i, F - s * .5); b.box(x, 2.8, z, 1.1, 5.6, 1.7, 0xd6c3a2, r, 'stone');
     if (i === n) break;
     const m = [(p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2], q = dress([p[i], p[i + 1]]), rr = q.dir(0), at = o => [m[0] + q.n[0][0] * o, m[1] + q.n[0][1] * o], w = Math.hypot(p[i + 1][0] - p[i][0], p[i + 1][1] - p[i][1]) - 1;
-    let c = at(F - s * 1.3); b.box(c[0], 2.2, c[1], w, 3.9, .3, 0, rr, 'lit').box(c[0], 4.8, c[1], w, 1.4, .5, 0x4b3a2e, rr); c = at(F - s); b.box(c[0], 4.8, c[1], w * .45, .5, .1, 0, rr, 'warm');
+    let c = at(F - s * 1.3); b.box(c[0], 2.2, c[1], w, 3.9, .3, 0, rr, 'lit').box(c[0], 4.8, c[1], w, 1.4, .5, 0x8a6546, rr, 'wood'); c = at(F - s); b.box(c[0], 4.8, c[1], w * .45, .5, .1, 0, rr, 'warm');
     c = at(K - s * .1); b.box(c[0], 2.4, c[1], w * .8, 3.8, .3, 0, rr, 'glass');
     if (i % 2) { c = at(F + s * 5.6); b.cyl(c[0], 0, c[1], .06, 2.7, 0x55504a, .06, 5).cyl(c[0], 2.4, c[1], 1.9, .8, i % 4 === 1 ? 0x8f2236 : 0x1f7068, .05, 8); g.add('person', c[0] + 1.6, c[1] + 1); } else { c = at(F + s * 8.3); g.add('bush', ...c, .7); }
     if (i % 3 === 1) { c = at(F - s * 3); b.cyl(c[0], 6.5, c[1], .06, 2.4, 0x55504a, .06, 5).cyl(c[0], 8.6, c[1], 1.8, .6, 0xf4efe4, .05, 8); }
@@ -223,20 +223,34 @@ function shopRow(b, g, p, s) {
   }
 }
 function villa(large) { // front at +z, plot 20 x 20
-  const b = new Builder(), W = 0xe9ddca, T = 0xcdb291, R = 0x3a3533;
-  b.box(0, .05, 0, 19.6, .12, 19.6, 0xcfc4ae).box(-4, .1, 7.4, 9, .14, 4, 0x86a253).box(5.6, .1, 7.2, 6, .12, 5, 0xa79c8a);
-  b.box(0, 1.7, -1, 16, 3.4, 13, W).box(-1, 4.9, -1.4, 14, 3, 12, W).box(-3.6, 3.5, 5.4, 8.4, .4, 3, WHITE).box(-3.6, 4.2, 6.8, 8.4, 1, .14, T).box(5.8, 1.7, 5.7, 4.2, 3.4, .5, T);
-  b.box(-3.6, 1.7, 5.5, 7, 2.5, .12, 0, 0, 'lit').box(-3.6, 5, 4.65, 7, 2.3, .12, 0, 0, 'lit').box(3.7, 5, 4.65, 2.8, 2.1, .12, 0, 0, 'lit').box(5.8, 1.5, 6, 3, 2.7, .1, 0x7a4a2c);
-  b.box(8.02, 2, -2, .1, 2, 5, 0, 0, 'glass').box(-8.02, 2, -2, .1, 2, 5, 0, 0, 'glass').box(0, 2, -7.52, 9, 2.2, .1, 0, 0, 'lit').box(0, 5, -7.42, 8, 1.8, .1, 0, 0, 'glass');
-  if (large) b.box(-1, 6.7, -1.4, 15, .5, 13, WHITE).box(1.5, 8, -2.4, 8, 2.4, 8, W).box(1.5, 9.4, -2.4, 9, .4, 9, WHITE).box(1.5, 8, 1.65, 6, 1.6, .1, 0, 0, 'lit').box(-6, .22, 7.4, 6, .16, 3, 0, 0, 'pool');
-  else { // hipped roof
-    const x = 8, z = 7.2, y = 6.4, h = 2.6, r = 2.4, o = [-1, -1.4], v = (a, c, d) => [a + o[0], c, d + o[1]];
-    b.quads([[v(-x, y, z), v(x, y, z), v(r, y + h, 0), v(-r, y + h, 0)], [v(x, y, -z), v(-x, y, -z), v(-r, y + h, 0), v(r, y + h, 0)], [v(x, y, z), v(x, y, -z), v(r, y + h, 0), v(r, y + h, 0)], [v(-x, y, -z), v(-x, y, z), v(-r, y + h, 0), v(-r, y + h, 0)]], R).box(-1, 6.35, -1.4, 16.2, .2, 14.6, WHITE);
+  const b = new Builder(), W = 0xefe7d9, S = 0xd3bd9b, O = 0xa87d55, D = 0x3b3632;
+  // garden: lawn, stone path and drive, low stone wall with a hedge behind it
+  b.box(0, .05, 0, 19.6, .12, 19.6, 0x7f9558).box(.9, .1, 7.6, 2.2, .14, 4.2, 0xd8ccb6, 0, 'stone').box(5.9, .1, 7.4, 5.6, .13, 4.6, 0xb8ab97, 0, 'stone').box(0, .09, -8.4, 17, .1, 2.2, 0xd8ccb6, 0, 'stone');
+  b.box(-9.7, .8, 0, .25, 1.6, 19.6, S, 0, 'stone').box(9.7, .8, 0, .25, 1.6, 19.6, S, 0, 'stone').box(-5.1, .5, 9.7, 9, 1, .25, S, 0, 'stone').box(-5.1, .85, 9.25, 8.8, 1.3, .55, 0x4e6e38).box(-9.2, 1.1, 1.4, .5, 1.8, 15, 0x587a3c).box(9.35, .7, 9.6, .8, 1.4, .5, S, 0, 'stone');
+  // body: warm render, a stone bay on the left, oak around the entrance
+  b.box(0, 1.7, -1, 16, 3.4, 13, W).box(-1, 4.9, -1.4, 14, 3.1, 12, W).box(-3.9, 3.3, 4.9, 8.2, 6.4, 1.1, S, 0, 'stone').box(5.6, 1.75, 5.56, 4.6, 3.3, .14, O, 0, 'wood').box(3.8, 4.95, 4.66, 2.6, 3, .12, O, 0, 'wood');
+  b.box(3.4, 3.5, 6.2, 9.2, .26, 3.4, 0xf4efe5).box(3.4, 3.34, 6.2, 8.9, .08, 3.2, O, 0, 'wood').box(7.7, 1.7, 7.6, .32, 3.4, .32, S, 0, 'stone'); // canopy over door and drive
+  // windows in dark frames
+  const win = (x, y, z, w, h, side, m = 'lit') => { side ? b.box(x, y, z, .16, h + .24, w + .24, D).box(x + Math.sign(x) * .04, y, z, .16, h, w, 0, 0, m): b.box(x, y, z, w + .24, h + .24, .16, D).box(x, y, z + Math.sign(z) * .04, w, h, .16, 0, 0, m); if (!side && z > 0 && w > 3) for (const k of [-1, 1]) b.box(x + k * w / 6, y, z + .08, .08, h, .12, D); };
+  win(-3.9, 1.75, 5.44, 5.8, 2.6); win(-3.9, 4.9, 5.44, 5.8, 2.1); win(3.8, 4.95, 4.7, 1.7, 2.2); win(6.9, 1.8, 5.62, 1.5, 2.2);
+  b.box(4.3, 1.4, 5.64, 1.5, 2.7, .12, 0x6b4a32, 0, 'grain').box(4.85, 1.35, 5.74, .06, 1, .08, 0xc8b48a);
+  win(8, 2, -2, 5, 1.9, 1, 'glass'); win(-8, 2, -2, 5, 1.9, 1, 'glass'); win(6, 5, -2, 4, 1.7, 1, 'glass'); win(-8, 5, -2, 4, 1.7, 1, 'glass'); win(0, 2, -7.5, 8.6, 2.2); win(-1, 5, -7.4, 7.6, 1.7, 0, 'glass');
+  b.box(-3.9, 3.82, 5.95, 6.4, .14, 1, 0xf4efe5).box(-3.9, 4.35, 6.42, 6.3, .95, .05, 0, 0, 'clear').box(-3.9, 4.86, 6.42, 6.4, .07, .09, D); // small balcony
+  if (large) {
+    b.box(-1, 6.7, -1, 15.4, .45, 13.6, 0xf4efe5).box(-1, 6.45, -1, 15, .08, 13.2, O, 0, 'wood').box(1.5, 8, -2.4, 8, 2.4, 8, S, 0, 'stone').box(1.5, 9.35, -2.4, 9.2, .35, 9.2, 0xf4efe5); win(1.5, 8, 1.62, 6, 1.6);
+    for (let x = -7.4; x < -3; x += .55) b.box(x, 9, -1.6, .14, .18, 6.4, O, 0, 'grain'); for (const x of [-7.4, -3.4]) for (const z of [-4.4, 1.2]) b.box(x, 7.9, z, .18, 2.2, .18, O, 0, 'grain'); // roof pergola
+    b.box(-5.2, .15, 7.6, 7.4, .14, 3.9, 0xb08d68, 0, 'wood').box(-5.2, .24, 7.5, 6, .1, 2.6, 0, 0, 'pool');
+  } else { // hipped roof in clay tiles, oak soffit
+    const x = 8.1, z = 7.3, y = 6.55, h = 2.7, r = 2.4, o = [-1, -1.2], v = (a, c, d) => [a + o[0], c, d + o[1]];
+    b.quads([[v(-x, y, z), v(x, y, z), v(r, y + h, 0), v(-r, y + h, 0)], [v(x, y, -z), v(-x, y, -z), v(-r, y + h, 0), v(r, y + h, 0)], [v(x, y, z), v(x, y, -z), v(r, y + h, 0), v(r, y + h, 0)], [v(-x, y, -z), v(-x, y, z), v(-r, y + h, 0), v(-r, y + h, 0)]], 0xa08c80, 'tile').box(-1, 6.46, -1.2, 16.3, .2, 14.7, O, 0, 'grain');
+    b.box(-4.6, 7.9, -3, 1.1, 1.9, 1.1, S, 0, 'stone').box(-4.6, 8.9, -3, 1.4, .16, 1.4, 0x6d625a);
   }
-  b.box(-9.7, .8, 0, .25, 1.6, 19.6, WHITE).box(9.7, .8, 0, .25, 1.6, 19.6, WHITE).box(-4.6, .6, 9.7, 10, 1.2, .25, WHITE);
-  b.ball(-7.6, 1.2, 7.8, 1.1, 0x4f7f35, 1.3, 0).ball(-1, .8, 8, .8, 0x8a6aa8, .9, 0).ball(8.4, 1.1, 8, .8, 0x5f8f40, 1.6, 0);
+  // planting
+  b.cyl(-7.2, 0, 7.2, .14, 2.4, 0x6b4f38, .1, 5); for (const [a, y, c, r, k] of [[-7.2, 3, 7.2, 1.35, 0x587a3c], [-6.4, 2.6, 7.6, .9, 0x4a6b33], [-7.7, 2.7, 6.5, .9, 0x66874a]]) b.ball(a, y, c, r, k, 1.05, r > 1 ? 1 : 0);
+  b.ball(-1.2, .55, 7.9, .65, 0x5d7c42, .9, 0).ball(-2.4, .5, 7.3, .5, 0x9a89ac, .9, 0).ball(-3.4, .5, 7.6, .55, 0x5d7c42, .9, 0).ball(8.6, .8, 3.8, .6, 0x5d7c42, 1.5, 0).ball(8.6, 1.2, -7.6, 1.1, 0x587a3c, 1.3, 0);
   return b;
 }
+
 function waterPark(b, g) {
   b.poly(blob([[424, 116], [480, 110], [562, 126], [590, 200], [600, 300], [560, 346], [476, 350], [464, 290], [446, 200]]), 0, .15, 0xd8c79f);
   b.poly([[455, 112], [440, 124], [468, 178], [498, 154]], .1, .4, 0, 'pool');

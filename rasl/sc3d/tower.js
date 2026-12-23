@@ -1,8 +1,8 @@
 // The apartment block: exterior, a light version for the master plan, and the opened floor with its 10 flats.
-import { Builder, THREE, rnd } from './lib.js';
-import { TYPES, flat } from './flat.js?v=2';
+import { Builder, THREE, rnd } from './lib.js?v=4';
+import { TYPES, flat } from './flat.js?v=4';
 
-const STONE = [0xc8a67c, 0xbf9b70, 0xcdad85], WHITE = 0xf1efea, DARK = 0x4a4038;
+const STONE = [0xd6c09d, 0xcfb892, 0xdbc8a8], WHITE = 0xf3eee4, DARK = 0x3f3833, OAK = 0xa87d55;
 export const FH = 3.4;
 // bays of one quarter: z from, z to, face x, kind
 const BAYS = [[30, 25, 13, 'win'], [25, 17.5, 14.2, 'bal'], [17.5, 13, 14.2, 'bal'], [13, 8.6, 14.2, 'win'], [8.6, 4.4, 14.2, 'bal'], [4.4, 0, 12.7, 'bal']];
@@ -23,14 +23,14 @@ export function storeys(b, from, to, lite) {
       const a = z1 * sz, c = z0 * sz, w = Math.abs(c - a), m = (a + c) / 2, mat = rnd() < .45 ? 'lit' : 'glass', y0 = y + .2, y1 = y + FH - .2;
       const bx = (x0, x1, za, zb, ya, yb, col, mt) => b.bx(sx * x0, za, sx * x1, zb, ya, yb, col, mt);
       if (kind === 'win') {
-        if (lite) { bx(X - 2.4, X, a, c, y0, y1, st); bx(X - .1, X + .06, m - w * .3, m + w * .3, y0 + .3, y1 - .3, 0, mat); continue; }
-        const p = w * .17; bx(X - 1.9, X, a, a + sz * p, y0, y1, st); bx(X - 1.9, X, c - sz * p, c, y0, y1, st);
-        bx(X - 1.9, X, a, c, y0, y0 + .35, st); bx(X - 1.9, X, a, c, y1 - .3, y1, st);
+        if (lite) { bx(X - 2.4, X, a, c, y0, y1, st, 'stone'); bx(X - .1, X + .06, m - w * .3, m + w * .3, y0 + .3, y1 - .3, 0, mat); continue; }
+        const p = w * .17; bx(X - 1.9, X, a, a + sz * p, y0, y1, st, 'stone'); bx(X - 1.9, X, c - sz * p, c, y0, y1, st, 'stone');
+        bx(X - 1.9, X, a, c, y0, y0 + .35, st, 'stone'); bx(X - 1.9, X, a, c, y1 - .3, y1, st, 'stone');
         bx(X - .5, X - .4, a, c, y0, y1, 0, mat);
         for (const k of [.4, .62]) bx(X - .4, X - .3, a + sz * w * k - .04, a + sz * w * k + .04, y0, y1, DARK);
       } else {
         bx(X - 1.75, X - 1.6, a, c, y0, y1, 0, mat);
-        bx(X - 2, X, a, a + sz * .55, y0, y1, st); bx(X - 2, X, c - sz * .55, c, y0, y1, st);
+        bx(X - 2, X, a, a + sz * .55, y0, y1, st, 'stone'); bx(X - 2, X, c - sz * .55, c, y0, y1, st, 'stone'); bx(X - 1.62, X - 1.5, a + sz * .55, a + sz * 1.5, y0, y1, OAK, 'wood'); if (!lite) bx(X - 1.6, X + .2, a, c, y1 - .02, y1 + .02, OAK, 'wood');
         const s = f % 2 ? .52 : .6, k = a + (c - a) * s; // the white parapet swaps sides from floor to floor
         const [p0, p1, g0, g1] = f % 2 ? [a, k, k, c] : [a + (c - a) * (1 - s), c, a, a + (c - a) * (1 - s)];
         bx(X - .15, X + .45, p0, p1, y - .2, y + 1.2, WHITE);
@@ -38,7 +38,7 @@ export function storeys(b, from, to, lite) {
       }
     }
     for (const sz of [1, -1]) { // short ends
-      b.bx(-10.7, sz * 30, 10.7, sz * 32.8, y + .2, y + FH - .2, st);
+      b.bx(-10.7, sz * 30, 10.7, sz * 32.8, y + .2, y + FH - .2, st, 'stone');
       for (const sx of [1, -1]) { // small balcony at the corner bedroom
         b.bx(sx * 10.7, sz * 29.9, sx * 13, sz * 30.1, y + .2, y + FH - .2, 0, 'glass'); b.bx(sx * 10.7, sz * 32.2, sx * 13, sz * 32.4, y - .2, y + 1.1, WHITE); b.bx(sx * 10.7, sz * 30, sx * 13.1, sz * 32.4, y - .2, y + .1, WHITE);
       }
@@ -48,10 +48,10 @@ export function storeys(b, from, to, lite) {
 }
 export function crown(b, y, lite) {
   b.poly(OUT, y - .2, .5, WHITE);
-  b.bx(-10.5, -28, 10.5, 28, y, y + 3.6, STONE[0]);
+  b.bx(-10.5, -28, 10.5, 28, y, y + 3.6, STONE[0], 'stone');
   for (const s of [1, -1]) {
     for (let z = -26; z < 26; z += 5.4) b.bx(s * 10.4, z, s * 10.75, z + 4.9, y + .3, y + 3.3, 0, rnd() < .6 ? 'lit' : 'glass');
-    b.bx(s * 13.4, -29, s * 13.6, 29, y + .3, y + 1.2, STONE[1]);
+    b.bx(s * 13.4, -29, s * 13.6, 29, y + .3, y + 1.2, STONE[1], 'stone');
   }
   const wave = (hx, hz, amp, n) => { // the flowing white roof
     const p = [], N = lite ? 22 : 60;
@@ -59,12 +59,12 @@ export function crown(b, y, lite) {
     return p;
   };
   b.poly(wave(13.6, 31.5, 1.5, 7), y + 3.6, .9, WHITE);
-  b.bx(-6.5, -15, 6.5, 15, y + 4.5, y + 7.4, STONE[2]);
+  b.bx(-6.5, -15, 6.5, 15, y + 4.5, y + 7.4, STONE[2], 'stone');
   b.poly(wave(8.4, 17.5, .7, 5), y + 7.4, .7, WHITE);
 }
 
 export function liteTower() { // stands on a one-storey base
-  const b = new Builder(); b.bx(-15, -33.5, 15, 33.5, 0, 4.6, 0xa98d6a); b.bx(-15.15, -32, 15.15, 32, .4, 3.6, 0, 'lit'); b.bx(-16, -34.5, 16, 34.5, 4.4, 5, WHITE);
+  const b = new Builder(); b.bx(-15, -33.5, 15, 33.5, 0, 4.6, 0xcbb491, 'stone'); b.bx(-15.15, -32, 15.15, 32, .4, 3.6, 0, 'lit'); b.bx(-16, -34.5, 16, 34.5, 4.4, 5, WHITE);
   const up = new Builder(); storeys(up, 0, 6, true); crown(up, 6 * FH, true);
   for (const k in up.parts) for (const [p] of up.parts[k]) for (let i = 1; i < p.length; i += 3) p[i] += 5;
   for (const k in up.parts) (b.parts[k] ??= []).push(...up.parts[k]);
@@ -100,19 +100,19 @@ export const TINT = { A: 0x159a5c, B: 0xe0523f, C: 0xc2186a };
 export function towerScene(plants) {
   const root = new THREE.Group(), b = new Builder();
   // street, pavement, lawn
-  b.bx(-260, -300, 260, 300, -1, -.05, 0x7f8f57); b.bx(26, -300, 38, 300, -.1, .12, 0xcfc4b2); b.bx(38, -300, 60, 300, -.1, .02, 0x55565a); b.bx(60, -300, 68, 300, -.1, .12, 0xcfc4b2);
+  b.bx(-2600, -2600, 2600, 2600, -1, -.05, 0x8b9563); b.bx(26, -300, 38, 300, -.1, .12, 0xd6cab5); b.bx(38, -300, 60, 300, -.1, .02, 0x55565a); b.bx(60, -300, 68, 300, -.1, .12, 0xd6cab5);
   b.bx(-40, -300, -22, 300, -.1, .02, 0x55565a);
   for (let z = -296; z < 296; z += 9) { b.bx(48.8, z, 49.1, z + 4, 0, .05, 0xf2f2ee); b.bx(-31.1, z, -30.9, z + 4, 0, .05, 0xf2f2ee); }
   for (let z = -118; z < 118; z += 3.4) b.bx(38.2, z, 43, z + .12, 0, .05, 0xe9b63c);
   // podium with shops
-  const L = 92; b.bx(-20, -L, 21, L, 0, POD - .6, 0x8c7458); b.bx(-21.5, -L - 1.5, 24.5, L + 1.5, POD - .9, POD, WHITE); b.bx(-19, -L + 1, 22.6, L - 1, POD, POD + .12, 0x8ea562);
+  const L = 92; b.bx(-20, -L, 21, L, 0, POD - .6, 0xbfa684, 'stone'); b.bx(-21.5, -L - 1.5, 24.5, L + 1.5, POD - .9, POD, WHITE); b.bx(-19, -L + 1, 22.6, L - 1, POD, POD + .12, 0x7f9558);
   for (let z = -L + 1, i = 0; z < L - 6; z += 7.55, i++) {
-    b.bx(20.9, z + .7, 21.25, z + 6.9, .2, 4.5, 0, 'lit'); b.bx(20.9, z + .7, 21.4, z + 6.9, 4.5, 5.9, 0x4b3a2e); b.bx(20.9, z - .3, 22, z + .7, 0, POD - .9, 0xc4ab88);
+    b.bx(20.9, z + .7, 21.25, z + 6.9, .2, 4.5, 0, 'lit'); b.bx(20.9, z + .7, 21.4, z + 6.9, 4.5, 5.9, 0x8a6546, 'wood'); b.bx(20.9, z - .3, 22, z + .7, 0, POD - .9, 0xd6c3a2, 'stone');
     b.bx(21.4, z + 2.2, 21.5, z + 5.4, 4.9, 5.5, 0, 'warm'); for (const k of [2.2, 3.8, 5.4]) b.bx(21.2, z + k - .05, 21.35, z + k + .05, .2, 4.5, 0x2e2925);
     b.bx(-20.3, z + .7, -20, z + 6.9, .2, 4.5, 0, 'glass');
     if (i % 2) { b.cyl(29, 0, z + 3.6, .05, 2.6, 0x55504a).cyl(29, 2.4, z + 3.6, 1.7, .7, i % 4 === 1 ? 0x8f2236 : 0x1f7068, .05, 8).cyl(29, .7, z + 3.6, .55, .06, 0x8a5a34).box(27.9, .45, z + 3.6, .5, .5, .5, 0xd8c7a8).box(30.1, .45, z + 3.6, .5, .5, .5, 0xd8c7a8); }
   }
-  for (let z = -L; z < L; z += 2.6) b.ball(23.4, POD + .3, z, 1.15, z % 2 ? 0x4f7f35 : 0x5f8f40, .8);
+  for (let z = -L; z < L; z += 2.6) b.ball(23.4, POD + .3, z, 1.15, z % 2 ? 0x4e6e38 : 0x5d7c42, .8);
   for (let z = -110; z <= 110; z += 26) { b.cyl(37.2, 0, z, .09, 8, 0x3b3f44).box(38.6, 8, z, 3, .1, .22, 0x3b3f44).box(39.4, 7.93, z, 1.2, .06, .24, 0, 0, 'warm'); }
   root.add(b.build());
 

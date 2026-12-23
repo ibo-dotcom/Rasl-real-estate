@@ -1,22 +1,28 @@
 // Trees, people, cars: small models used many times.
-import { Builder, mat4, THREE, rnd, pick } from './lib.js';
+import { Builder, mat4, THREE, rnd, pick } from './lib.js?v=4';
 
 export const detail = { tree: 1 };
+// a leafy crown: a ball whose surface is pushed in and out
+const leafy = (b, x, y, z, r, col, sy = 1, d = detail.tree) => {
+  const g = new THREE.IcosahedronGeometry(1, d), p = g.attributes.position, n = g.attributes.normal, v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const k = 1 + .13 * Math.sin(v.x * 5.1 + x * 3) * Math.sin(v.y * 4.3 + r * 9) + .1 * Math.sin(v.z * 7.7 + v.y * 5 + x); n.setXYZ(i, v.x, v.y, v.z); p.setXYZ(i, v.x * k, v.y * k, v.z * k); }
+  return b.add(g, mat4(x, y, z, 0, r, r * sy, r), col);
+};
 const model = {
-  round() { const b = new Builder(); b.cyl(0, 0, 0, .22, 2.6, 0x6b4f38, .16, 5); b.ball(0, 4.2, 0, 2.1, 0x5c8a3a, .95, detail.tree).ball(1.1, 3.5, .5, 1.4, 0x4d7a31, 1, detail.tree).ball(-.9, 3.6, -.7, 1.5, 0x6b9a45, 1, detail.tree).ball(.2, 5.4, -.3, 1.3, 0x76a64e, 1, detail.tree); return b; },
-  pine() { const b = new Builder(); b.cyl(0, 0, 0, .2, 1.2, 0x6b4f38, .2, 5); for (let i = 0; i < 4; i++) b.cyl(0, .9 + i * 1.7, 0, 2 - i * .42, 2.6, i % 2 ? 0x3f6b3a : 0x355f34, .05, 8); return b; },
+  round() { const b = new Builder(); b.cyl(0, 0, 0, .22, 2.6, 0x6b4f38, .16, 5); for (const q of [[0, 4.2, 0, 2, 0x587a3c, .95], [1.2, 3.5, .5, 1.4, 0x4a6b33], [-1, 3.6, -.7, 1.5, 0x66874a], [.2, 5.4, -.3, 1.35, 0x728f52]]) leafy(b, ...q); return b; },
+  pine() { const b = new Builder(); b.cyl(0, 0, 0, .2, 1.2, 0x6b4f38, .2, 5); for (let i = 0; i < 4; i++) b.cyl(0, .9 + i * 1.7, 0, 2 - i * .42, 2.6, i % 2 ? 0x42633f : 0x385839, .05, 8); return b; },
   palm() {
     const b = new Builder(); b.cyl(0, 0, 0, .3, 7, 0x8a6f52, .2, 6);
     for (let i = 0; i < 11; i++) {
       const r = i * .571, d = i % 2 ? .25 : -.15, c = Math.cos(r), s = Math.sin(r), q = [], P = [[0, 7, .12], [1.4, 7.9 + d, .42], [2.8, 7.5 + d, .38], [3.8, 6.2 + d, .05]];
       const v = ([u, y, w], k) => [u * c - k * w * s, y - Math.abs(k) * .12, u * s + k * w * c];
       for (let j = 0; j < 3; j++) for (const k of [-1, 1]) { const A = v(P[j], 0), B = v(P[j + 1], 0), C = v(P[j + 1], k), D = v(P[j], k); q.push(k > 0 ? [A, D, C, B] : [A, B, C, D]); }
-      b.quads(q, i % 3 ? 0x6d9440 : 0x55802f);
+      b.quads(q, i % 3 ? 0x6a8748 : 0x55743a);
     }
     return b;
   },
-  bloom() { const b = new Builder(); b.cyl(0, 0, 0, .16, 2, 0x6b4f38, .12, 5); b.ball(0, 3.2, 0, 1.6, 0xb76aa8).ball(.8, 2.8, .4, 1, 0xc983bb).ball(-.7, 2.9, -.4, 1.1, 0xa65a9a); return b; },
-  bush() { const b = new Builder(); b.ball(0, .5, 0, 1, 0x5f8f40, .75, 0).ball(.9, .4, .3, .7, 0x8a6aa8, .75, 0).ball(-.7, .4, .4, .7, 0x4f7f35, .75, 0); return b; },
+  bloom() { const b = new Builder(); b.cyl(0, 0, 0, .16, 2, 0x6b4f38, .12, 5); leafy(b, 0, 3.2, 0, 1.5, 0xc79db4); leafy(b, .9, 2.8, .4, 1, 0xd6b3c4); leafy(b, -.8, 2.9, -.4, 1.1, 0xb98aa4); return b; },
+  bush() { const b = new Builder(); leafy(b, 0, .5, 0, 1, 0x5d7c42, .75, 0); leafy(b, .9, .4, .3, .65, 0x9a89ac, .75, 0); leafy(b, -.7, .4, .4, .7, 0x4e6e38, .75, 0); return b; },
   person() { const b = new Builder(); b.cyl(0, 0, 0, .17, .85, 0x3a3f4a, .15, 6).ball(0, 1.62, 0, .14, 0xc99a7a); b.cyl(0, .8, 0, .19, .66, 0xffffff, .23, 6); return b; },
 };
 export const car = () => {
