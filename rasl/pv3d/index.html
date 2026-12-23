@@ -1943,8 +1943,9 @@ const uTitle=u=>u.g?`${flatKind(u.b,u.f,u.g)} ${u.f}-${u.g}`:title(u.b),uSub=u=>
 const uArea=u=>u.b.t!=null?TI[u.b.t].b:Math.round(uRooms(u)[0].r.filter(r=>r.k!='terrace').reduce((s,r)=>s+areaC(r),0));
 const uBeds=u=>u.b.t!=null?TI[u.b.t].bed:flatKind(u.b,u.f,u.g)=='ستودیۆ'?0:count(u,['bed','master']);
 const nearWater=b=>b._w??(b._w=[[0,b.d/2+7],[0,b.d/2+13],[b.w/2+7,0],[-b.w/2-7,0]].some(([x,z])=>smp(M1,0,...l2w(b,x,z))>-3));
-/* prices per built m²: villas on the water cost more. A price saved for one villa wins over this. */
-const PPM=[2200,2700],priceOf=u=>+units.get(u.key)?.price||(u.b.k=='villa'?uArea(u)*PPM[nearWater(u.b)?1:0]:0);
+/* prices per built m²: villas on the lake shore cost more (canals and inner rows do not). A price saved for one villa wins over this. */
+const LAKE={LG:[[2,16]],RI:[[126,142],[162,170]],RS:[[190,210]],RD:[[13,30]],GP:[[133,154]]},onLake=b=>{const[z,n]=b.id.split('-');return(LAKE[z]||[]).some(([a,c])=>+n>=a&&+n<=c)};
+const PPM=[2200,2700],priceOf=u=>+units.get(u.key)?.price||(u.b.k=='villa'?uArea(u)*PPM[onLake(u.b)?1:0]:0);
 const money=v=>'\u200e$'+Math.round(v).toLocaleString('en');
 const openUnit=u=>{$('#crm').hidden=true;$('#offer').hidden=true;$('#finder').hidden=true;S.sel=u.b;if(u.g)cutTo(u.f,u.g);else select(u.b)};
 
