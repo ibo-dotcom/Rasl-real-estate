@@ -1744,7 +1744,7 @@ document.addEventListener('click',async e=>{const cl=e.target.closest('[data-cla
   openM(`<h3>شێرکردن</h3><p class="small mut">ئەم لینکە بنێرە. بە هەر وێبگەڕێک دەکرێتەوە و پێویستی بە کلاود نییە.</p><input readonly value="${esc(url)}" style="direction:ltr" onclick="this.select()"><div class="row"><button class="btn gold" type="button" id="sh-cp">کۆپیکردن</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(text+' '+url)}">واتسئەپ</a><a class="btn" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}">تێلێگرام</a><button class="btn" type="button" data-close>داخستن</button></div>`);
   $('#sh-cp').onclick=()=>copy(url,'لینکەکە کۆپی کرا.')},true);
 /* ---------- auto-update: everyone who opens the website link gets the newest version without doing anything ---------- */
-const APPV='120';
+const APPV='121';
 (()=>{if(!HOSTED)return;let busy=false;
   const idle=()=>!document.querySelector('.modal.on,#modal.on,.ra-ov,#pf2')&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   const check=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.v&&String(j.v)!==APPV){
@@ -2445,7 +2445,7 @@ function villaCalcRun(card){if(!card)return;const ppm=+card.dataset.ppm,inst=+ca
   card.querySelector('.vc-out').innerHTML=`<div><span>ڕووبەر</span><b class="num">${base} m²</b></div><div><span>کۆی نرخ</span><b class="num">${pfmt(tot,p)}</b></div>${inst>1?`<div><span>هەر قستێک (${inst} قست)</span><b class="num">${pfmt(Math.round(tot/inst),p)}</b></div>`:''}`}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-vsz],[data-vbase]');if(!a)return;const card=a.closest('.vcalc');if(!card)return;const k=a.dataset.vsz!=null?'[data-vsz]':'[data-vbase]';card.querySelectorAll(k).forEach(b=>b.classList.toggle('on',b===a));villaCalcRun(card)});
 function villaU(p,v){const T=(p.villas.types||{})[v.t]||{},vt=(p.types||[]).find(x=>x.vt===v.t)||null;
-  return{n:v.c,code:v.c,key:`${p.id}_V-${v.c}`,tw:'V',fk:v.c,rooms:T.n||'',area:vt?vt.area:'',price:(v.ppm&&vt&&+vt.area)?Math.round(v.ppm*vt.area):0,mon:0,ppm:v.ppm||0,note:`${T.d||T.n||''}${v.ppm?` · نرخی مەتر ${pfmt(v.ppm,p)}`:''}`}}
+  return{n:v.c,code:v.c,key:`${p.id}_V-${v.c}`,tw:'V',fk:v.c,rooms:T.n||'',area:+v.m||(vt?vt.area:''),from:!!p.villas.byLand&&!+v.m,price:(v.ppm&&vt&&(+v.m||+vt.area))?Math.round(v.ppm*(+v.m||+vt.area)):0,mon:0,ppm:v.ppm||0,note:`${T.d||T.n||''}${v.ppm?` · نرخی مەتر ${pfmt(v.ppm,p)}`:''}`}}
 /* number box over a long villa list: 87, LG-087, ٨٧ */
 function vFind(p){const q=$('#vp-q');if(!q)return;const s=DIG(q.value).trim().toUpperCase().replace(/\s+/g,'-');if(!s)return;const L=(p.villas.list||[]).filter(v=>v.c===s||(/^\d+$/.test(s)?+v.c.replace(/^.*-/,'')===+s:v.c.replace(/-0+/,'-')===s.replace(/-0+/,'-')));
   if(!L.length)return toast('ئەم ژمارەیە نەدۆزرایەوە.');if(L.length===1)return bldUnitSheet(p,villaU(p,L[0]));
@@ -2502,7 +2502,8 @@ function bldUnitSheet(p,u){setTimeout(()=>villaCalcRun(document.querySelector('#
   const tel=(p.phone||'07501500505').replace(/[^0-9+]/g,''),wa=waDigits(p.wa||p.phone||'07501500505'),msg=tr(`سڵاو، دەمەوێت زانیاری لەسەر ${u.tw==='V'?'ڤێلای':'شوقەی'} ${u.code} لە «${p.name}»${u.rooms?` (${u.rooms}${u.area?' · '+u.area+' m²':''})`:''}.`);
   const down=u.price&&pay.down?Math.round(u.price*pay.down/100):0,del=u.price&&pay.del?Math.round(u.price*pay.del/100):0;
   openM(`<h3><bdi dir="ltr">${esc(u.code)}</bdi> · ${esc(p.name)}</h3><p>${u.tw==='V'&&p.villas&&p.villas.ask&&st==='av'?`<span class="badge b-na">${vAsk(p,st,1)}</span>`:badge2(st)} <span dir="ltr">${esc(u.rooms)}</span>${u.area>5?` · <span class="num">${u.area} m²</span>`:' · نەخشەی ئەم یەکەیە لە کەتەلۆگدا نییە'}</p>${u.note?`<p class="small">${esc(u.note)}</p>`:''}
-   <div class="facts">${u.price?`<div><span>نرخ</span><b class="num">${pfmt(u.price,p)}</b></div>`:''}${u.mon?`<div><span>قیستی مانگانە</span><b class="num">${pfmt(u.mon,p)}</b></div>`:''}${down?`<div><span>پێشەکی ${pay.down}%</span><b class="num">${pfmt(down,p)}</b></div>`:''}${del?`<div><span>لە وەرگرتن ${pay.del}%</span><b class="num">${pfmt(del,p)}</b></div>`:''}</div>
+   <div class="facts">${u.price?`<div><span>${u.from?'نرخ لە':'نرخ'}</span><b class="num" id="bu-pr">${pfmt(u.price,p)}</b></div>`:''}${u.mon?`<div><span>قیستی مانگانە</span><b class="num">${pfmt(u.mon,p)}</b></div>`:''}${down?`<div><span>پێشەکی ${pay.down}%</span><b class="num" id="bu-dn">${pfmt(down,p)}</b></div>`:''}${del?`<div><span>لە وەرگرتن ${pay.del}%</span><b class="num">${pfmt(del,p)}</b></div>`:''}</div>
+   ${u.from&&u.price?`<label style="display:block;margin-top:10px">ڕووبەری زەوی ئەم ڤێلایە (m²)<input id="bu-land" type="number" inputmode="decimal" min="1" value="${u.area}"></label><p class="small mut" style="margin:6px 0 0">نرخ = ڕووبەری زەوی × نرخی مەتر. <span class="num">${u.area}</span> بچووکترین زەوی ئەم جۆرەیە. ڕووبەری ڕاستی بنووسە تا نرخەکە نوێ ببێتەوە.</p>`:''}
    ${u.tw==='V'?villaCalc(p,u):''}
    ${u.t&&u.t.pp?ppHTML(p,u.t.pp):''}
    ${pay.note?lstHTML(pay.note,'small'):''}
@@ -2511,6 +2512,7 @@ function bldUnitSheet(p,u){setTimeout(()=>villaCalcRun(document.querySelector('#
    <div class="row" style="margin-top:12px">${u.tw==='V'&&p.villas&&p.villas.own3d&&!$('#t3d.on')?'<button class="btn gold" type="button" id="bu-3d">🏠 3D، نەخشە و ژوورەکان</button>':''}<button class="btn" type="button" data-close>داخستن</button></div>`);
   const b3=$('#bu-3d');if(b3)b3.onclick=()=>{closeM();open3D(p,String(u.code).toLowerCase())};
   const tw=u.tw||u.code.split('-')[0],fk=u.fk||u.key.slice(p.id.length+1+tw.length+1);
+  const la=$('#bu-land');if(la)la.oninput=()=>{const m=+la.value||0;if(m<=0)return;u.area=m;u.price=Math.round(m*u.ppm);$('#bu-pr').textContent=pfmt(u.price,p);const dn=$('#bu-dn');if(dn)dn.textContent=pfmt(Math.round(u.price*pay.down/100),p)};
   const o=$('#bu-offer');if(o)o.onclick=()=>offerForm('offer',full);const tm=$('#bu-team');if(tm)tm.onclick=()=>teamSale({project:p.id,title:full,amount:u.price||0,cur:p.cur,unit:u.code});const b=$('#bu-buy');if(b)b.onclick=()=>offerForm('buy',full);
   const sl=$('#bu-sell');if(sl&&u.t&&u.t.pp&&ppTotal(u.t.pp)){const pp=u.t.pp,dl=pp.sum?pp.sum-ppTotal({...pp,sum:0,fr:0,del:0}):pp.del;sl.onclick=()=>contractForm(full,{project:p.id,area:u.area,down:pp.down,mon:pp.mon,months:pp.months,del:dl,delM:pp.delM,mon2:pp.mon2,months2:pp.months2,ann:pp.ann,annN:pp.annN,pu:{tw,k:fk}})}else if(sl)sl.onclick=()=>{const rest=Math.max(0,u.price-down-del),mn=u.mon?Math.floor(rest/u.mon):0,d2=del+(mn?rest-mn*u.mon:0);contractForm(full,{project:p.id,area:u.area,down:mn?down:(u.price?u.price-del:0),mon:mn?u.mon:0,months:mn,del:mn?d2:del,pu:{tw,k:fk}})};
   $$('[data-bst]').forEach(x=>x.onclick=async()=>{if(await setPStatus(p,tw,[fk],x.dataset.bst)){closeM();renderProject();toast('دۆخ گۆڕا.')}})}
