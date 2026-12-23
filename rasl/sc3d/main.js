@@ -159,10 +159,11 @@ const STOPS = [0, 1, 2, 7, 8, 12, 4, 14, 6];
 $('tour').onclick = () => { if (tour >= 0) return stopTour(); stopTour(); tour = 0; tourAt = 0; $('tour').setAttribute('aria-pressed', 'true'); $('tour').textContent = 'وەستاندنی گەشت'; };
 $('home').onclick = () => { stopTour(); overview(); go(SPOT.plan()); };
 $('enter').onclick = () => atHome ? show('tower', { block: atHome }) : show('villa');
+const VPRICE = [[300, 370000], [450, 570000], [600, 680000]]; // plot m² -> price from; the 1000 m² plots have no price yet
 const kind = v => v.large ? 'ڤێلای گەورە، زەوی 1000 م²' : 'ڤێلای ئاسایی';
 function pickVilla(v) { // a villa on the plan
   stopTour(); atHome = null; atVilla = v; $('find').value = '';
-  $('name').textContent = 'ڤێلای V' + v.n; $('text').textContent = kind(v) + '، 2 نهۆم و باخچە' + (v.large ? ' و مەلەوانگە' : '') + '. نرخ و ڕووبەر: پەیوەندی بکە.'; $('enter').textContent = 'چوونە ناو ڤێلا'; $('enter').hidden = false; message(); labels();
+  $('name').textContent = 'ڤێلای V' + v.n; $('text').textContent = kind(v) + '، 2 نهۆم و باخچە' + (v.large ? ' و مەلەوانگە' : '') + (v.large ? '. نرخ: پەیوەندی بکە.' : `. نرخ لە ${usd(VPRICE[0][1])}، بەپێی ڕووبەری زەوی.`); $('enter').textContent = 'چوونە ناو ڤێلا'; $('enter').hidden = false; message(); labels();
   const a = Math.atan2(camera.position.x - controls.target.x, camera.position.z - controls.target.z); go(aim(P(v.x, 3, v.z), phone ? 95 : 66, a + .2, .95), 1500);
 }
 function pickHome(n) { // a residential block on the plan
@@ -180,7 +181,7 @@ function summary() {
     const p = cost(), s = flatNo ? cell(block, opened + 1, flatNo).s : '';
     return `سولی کۆڕنیش\n${flatNo ? place() + '\n' : ''}${s ? 'دۆخ: ' + STATES[s] + '\n' : ''}شوقەی ${t.m2} م²، ${t.beds} ژووری نوستن\nکۆی نرخ: ${usd(p)}` + (p === t.price ? `\nپێشەکی: ${usd(t.down[1])}\nلە کاتی هەیکەل: ${usd(t.frame[1])}\nوەرگرتنی کلیل: ${usd(t.key[1])}\nقیستی مانگانە: ${usd(t.month)} (پێش وەرگرتنی کلیل)` : '');
   }
-  if (view === 'villa' || atVilla) return 'سولی کۆڕنیش\n' + (atVilla ? `ڤێلای V${atVilla.n} · ${kind(atVilla)}` : 'ڤێلا') + '\nنرخ، ڕووبەر و پلانی پارەدان';
+  if (view === 'villa' || atVilla) return 'سولی کۆڕنیش\n' + (atVilla ? `ڤێلای V${atVilla.n} · ${kind(atVilla)}` : 'ڤێلا') + (atVilla?.large ? '' : '\n' + VPRICE.map(([m, p]) => `زەوی ${m} م²: لە ${usd(p)}`).join('\n')) + '\nنرخی کۆتایی و پلانی پارەدان';
   if (view === 'tower') return `سولی کۆڕنیش\nباڵەخانەی B${block}${cut >= 0 ? '، نهۆمی ' + (cut + 1) : ''}`;
   return 'سولی کۆڕنیش' + ($('find').value ? '\n' + $('name').textContent : '');
 }
@@ -266,7 +267,8 @@ function setVilla(i) {
   if (!f.disc) { f.disc = new THREE.Mesh(new THREE.CircleGeometry(80, 48), new THREE.MeshStandardMaterial({ color: 0xd8cdbb, roughness: 1 })); f.disc.rotation.x = -Math.PI / 2; f.disc.receiveShadow = true; f.root.add(f.disc); }
   f.floors.forEach((g, k) => { g.visible = k === i; }); for (const k in f.land) { f.land[k].visible = k === String(big); f.land[k].position.y = -i * RISE; } f.disc.position.y = -.41 - i * RISE;
   $('vname').textContent = atVilla ? 'ڤێلای V' + atVilla.n : 'ناوەوەی ڤێلا'; $('vkind').textContent = (atVilla ? kind(atVilla) : 'لە ماستەرپلانەوە ڤێلایەک هەڵبژێرە') + '. ناوەوەکەی نموونەییە.';
-  $('vlist').innerHTML = [['نهۆم', '2'], ['ژووری نوستن', '4 + ژووری میوان'], ['دانیشتن', 'هۆڵ، دیوانخانە، هۆڵی خێزان'], ['حەمام', '3'], ['دەرەوە', big ? 'باخچە، مەلەوانگە، پارکینگ' : 'باخچە و پارکینگ'], ['نرخ و ڕووبەر', 'پەیوەندی بکە']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('vlist').innerHTML = [['نهۆم', '2'], ['ژووری نوستن', '4 + ژووری میوان'], ['دانیشتن', 'هۆڵ، دیوانخانە، هۆڵی خێزان'], ['حەمام', '3'], ['دەرەوە', big ? 'باخچە، مەلەوانگە، پارکینگ' : 'باخچە و پارکینگ']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('vprice').innerHTML = (big ? [['زەوی 1000 م²', 'پەیوەندی بکە']] : VPRICE.map(([m, p]) => [`زەوی ${m} م²`, `لە <bdi>${usd(p)}</bdi>`]).concat(atVilla ? [] : [['زەوی 1000 م²', 'پەیوەندی بکە']])).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
   [...$('vfloors').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
   $('veyes').innerHTML = '<button data-i="-1" aria-pressed="true">لە سەرەوە</button>' + floorOf().inside.map((r, k) => `<button data-i="${k}" aria-pressed="false">${r[0]}</button>`).join('');
   lastShadow = null; message();
