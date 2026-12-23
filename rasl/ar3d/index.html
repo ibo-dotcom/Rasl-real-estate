@@ -143,6 +143,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;borde
 <div class="lb" id="lb" hidden><img id="lbimg" alt=""><button type="button" id="lbx" aria-label="داخستن">✕</button></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../nature.js?v=1"></script>
 <script>
 (function(){
 'use strict';
@@ -208,7 +209,7 @@ if(!T){$('#ld span').textContent='ناتوانرێت مۆدێلەکە بار ب�
 const stage=$('#stage'),cv=$('#cv');
 let R;try{R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'})}catch(e){$('#ld span').textContent='ئەم ئامێرە 3D پیشان نادات.';return}
 R.setPixelRatio(Math.min(devicePixelRatio||1,2));
-if('outputEncoding' in R)R.outputEncoding=T.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.86;
+if('outputEncoding' in R)R.outputEncoding=T.sRGBEncoding;R.shadowMap.enabled=true;NAT.shadows(R);R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.86;
 const scene=new T.Scene();
 const cam=new T.PerspectiveCamera(45,1,0.1,6000);
 const hemi=new T.HemisphereLight('#d6e4ec','#7d6e4e',0.5);scene.add(hemi);
@@ -238,10 +239,10 @@ addEventListener('resize',resize);
 /* ---------- materials ---------- */
 const M=k=>new T.MeshLambertMaterial(k);
 const mat={
- ground:M({color:'#ffffff',map:groundT}),grass:M({color:'#ffffff',map:stripeT('#66a242','#5c983b',8)}),grass2:M({color:'#ffffff',map:stripeT('#5a933a','#528a35',8)}),golf:M({color:'#ffffff',map:stripeT('#68b043','#5ea53d',10)}),fair:M({color:'#ffffff',map:stripeT('#8ccc5e','#80c255',12)}),sand:M({color:'#e8dcb8'}),
- road:M({color:'#5a5f66'}),walk:M({color:'#e6dccb'}),podium:M({color:'#ece6da'}),water:new T.MeshPhongMaterial({color:'#4f9fc0',shininess:80,specular:'#ffffff'}),
+ ground:M({color:'#ffffff',map:groundT}),grass:NAT.surface(M({color:'#ffffff',map:stripeT('#7f9a55','#7a9551',8)}),'grass'),grass2:NAT.surface(M({color:'#ffffff',map:stripeT('#76904c','#728c49',8)}),'grass'),golf:NAT.surface(M({color:'#ffffff',map:stripeT('#7f9b54','#7a9650',10)}),'grass'),fair:NAT.surface(M({color:'#ffffff',map:stripeT('#98ae68','#91a862',12)}),'grass'),sand:M({color:'#e8dcb8'}),
+ road:M({color:'#5a5f66'}),walk:M({color:'#e6dccb'}),podium:M({color:'#ece6da'}),water:NAT.surface(new T.MeshPhongMaterial({color:'#2f6f80',shininess:90,specular:'#8fa9b4'}),'water'),
  slab:new T.MeshStandardMaterial({color:'#f7f5f0',roughness:.5}),crown:new T.MeshStandardMaterial({color:'#f7f5f0',roughness:.5}),core:M({color:'#d8d2c6'}),
- city:new T.MeshStandardMaterial({color:'#ffffff',roughness:.95,envMapIntensity:.25}),city2:new T.MeshStandardMaterial({color:'#ffffff',roughness:.95,envMapIntensity:.25}),tree:M({color:'#4f7d3b'}),trunk:M({color:'#6b5537'}),
+ city:NAT.surface(new T.MeshStandardMaterial({color:'#ffffff',roughness:.95,envMapIntensity:.25}),'city'),city2:NAT.surface(new T.MeshStandardMaterial({color:'#ffffff',roughness:.95,envMapIntensity:.25}),'city'),tree:M({color:'#4f7d3b'}),trunk:M({color:'#6b5537'}),
  line:new T.LineBasicMaterial({color:'#1d2b36',transparent:true,opacity:.8})};
 function paneTex(night,cw,base,line,lit){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
   for(let i=0;i<8;i++)for(let j=0;j<8;j++){let col;if(night)col=Math.random()<lit?(Math.random()<.5?'#e9b86f':'#f5dfb0'):(Math.random()<.5?'#1b2738':'#223049');else{const v=Math.random()*14-7;col=`hsl(${base[0]},${base[1]}%,${base[2]+v}%)`}
@@ -273,7 +274,7 @@ let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/214748364
 const world=new T.Group();scene.add(world);
 // ground and surroundings (approximate, built around the brochure's site plan: Erbil Avenue, Erbil Hills, Cue, Ainkawa,
 // Erbil Hills Golf Course to the north-east and Peshmerga Park to the east)
-const gnd=new T.Mesh(new T.PlaneGeometry(5200,5200),mat.ground);gnd.rotation.x=-Math.PI/2;gnd.position.y=-0.05;gnd.receiveShadow=true;world.add(gnd);
+const gnd=new T.Mesh(new T.PlaneGeometry(5200,5200),mat.ground);gnd.rotation.x=-Math.PI/2;gnd.position.y=-0.05;gnd.receiveShadow=true;world.add(gnd);world.add(NAT.hills(NAT.surface(M({color:'#5d5a40'}),'hill'),2300,3900,330));
 const P=(x,y)=>[sx(x),sz(y)];
 // golf course and park
 const golf=flatMesh([P(1250,-900),P(2900,-900),P(2900,700),P(1900,700),P(1500,250),P(1260,60)].map(p=>[p[0],p[1]]),mat.golf,0.03);world.add(golf);
@@ -299,9 +300,9 @@ const nearRoad=(x,y)=>roads.some(([a,b,w])=>{const ax=a[0]/SP+SC[0],ay=a[1]/SP+S
   for(let i=0;i<n1;i++){cc.set(PAL[Math.floor(rnd()*PAL.length)]);im.setColorAt(i,cc)}for(let i=0;i<n2;i++){cc.set(PAL[Math.floor(rnd()*PAL.length)]);im2.setColorAt(i,cc)}
   im.count=n1;im2.count=n2;im.receiveShadow=im2.receiveShadow=true;im.castShadow=im2.castShadow=true;world.add(im,im2)}
 // trees
-const treeG=new T.IcosahedronGeometry(2.6,1);treeG.scale(1,.9,1);treeG.translate(0,4.6,0);const trunkG=new T.CylinderGeometry(.22,.32,2.4,5);trunkG.translate(0,1.2,0);
-const TN=2200;const treesIM=new T.InstancedMesh(treeG,new T.MeshLambertMaterial({color:'#ffffff'}),TN),trunkIM=new T.InstancedMesh(trunkG,mat.trunk,TN);let nt=0;const tc=new T.Color();
-function addTree(x,z,s,y){if(nt>=TN)return;const m4=new T.Matrix4().compose(new T.Vector3(x,y||0,z),new T.Quaternion().setFromEuler(new T.Euler(0,rnd()*6,0)),new T.Vector3(s,s*(.85+rnd()*.4),s));treesIM.setMatrixAt(nt,m4);trunkIM.setMatrixAt(nt,m4);tc.setHSL(.23+rnd()*.08,.5+rnd()*.22,.27+rnd()*.12);treesIM.setColorAt(nt,tc);nt++}
+const treeG=NAT.crown(2.9,4.5);const trunkG=new T.CylinderGeometry(.22,.32,2.4,5);trunkG.translate(0,1.2,0);
+const TN=2200;const treesIM=new T.InstancedMesh(treeG,NAT.surface(new T.MeshLambertMaterial({color:'#ffffff',vertexColors:true}),'leaf'),TN),trunkIM=new T.InstancedMesh(trunkG,mat.trunk,TN);let nt=0;const tc=new T.Color();
+function addTree(x,z,s,y){if(nt>=TN)return;const m4=new T.Matrix4().compose(new T.Vector3(x,y||0,z),new T.Quaternion().setFromEuler(new T.Euler(0,rnd()*6,0)),new T.Vector3(s,s*(.85+rnd()*.4),s));treesIM.setMatrixAt(nt,m4);trunkIM.setMatrixAt(nt,m4);tc.setHSL(.2+rnd()*.09,.34+rnd()*.16,.15+rnd()*.1);treesIM.setColorAt(nt,tc);nt++}
 // the compound: podium ring, central park with lake, gardens
 // the brochure's site plan as the compound ground: its real gardens, paths, lake and streets in their own colours
 {const X0=433,Y0=37,X1=1448,Y1=1015,w=(X1-X0)*SP,h=(Y1-Y0)*SP;const c=document.createElement('canvas'),tx=new T.CanvasTexture(c);if('encoding' in tx)tx.encoding=T.sRGBEncoding;tx.anisotropy=8;
@@ -565,7 +566,7 @@ function renderStereo(){const w=stage.clientWidth,h=stage.clientHeight;R.setScis
   R.setViewport(i*w/2,0,w/2,h);R.setScissor(i*w/2,0,w/2,h);R.render(scene,c)});R.setScissorTest(false);R.setViewport(0,0,w,h)}
 
 /* ================= day / night, auto-rotate ================= */
-function setNight(v){night=v;$('#b-night').setAttribute('aria-pressed',v);stage.classList.toggle('night',v);scene.background=v?SKY_N.clone():SKY_D.clone();sky.material.map=v?skyN:skyD;sky.material.needsUpdate=true;scene.fog.color.set(v?'#0a1422':'#e6d9cc');roadMats.forEach(m=>m.color.set(v?'#5a5a5a':'#ffffff'));mat.ground.color.set(v?'#3a3a3a':'#ffffff');
+function setNight(v){night=v;NAT.night(v);$('#b-night').setAttribute('aria-pressed',v);stage.classList.toggle('night',v);scene.background=v?SKY_N.clone():SKY_D.clone();sky.material.map=v?skyN:skyD;sky.material.needsUpdate=true;scene.fog.color.set(v?'#0a1422':'#e6d9cc');roadMats.forEach(m=>m.color.set(v?'#5a5a5a':'#ffffff'));mat.ground.color.set(v?'#3a3a3a':'#ffffff');
   scene.environment=v?envN:envD;hemi.intensity=v?.18:.55;sun.intensity=v?.06:1.05;amb.intensity=v?.25:.12;Object.values(towers).forEach(t=>t.core.material=v?glassN:glassD);Object.values(offices).forEach(o=>o.body.material=v?oglassN:oglassD);
   mat.walk.color.set(v?'#8a8070':'#e6dccb')}
 function setAuto(v){O.auto=v;$('#b-rot').setAttribute('aria-pressed',v)}
