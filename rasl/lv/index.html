@@ -185,9 +185,9 @@ pre.ad{white-space:pre-wrap;font:14px/1.8 Vazirmatn,system-ui;background:rgba(25
     <div><dt>خاوەندارێتی</dt><dd>تاپۆی فەرمی</dd></div>
     <div><dt>سەربان</dt><dd>سەربانی هاوبەش، بێ پێنتهاوس</dd></div>
     <div><dt>دیزاین</dt><dd class="lat" dir="ltr" style="text-align:right">TopCrest Architects</dd></div>
-    <div><dt>نرخ</dt><dd>دەستپێک لە 89$</dd><small>وەک لە ڕیکلامەکەدا هاتووە</small></div>
+    <div><dt>نرخ</dt><dd>680$ بۆ مەتر</dd><small>تاوەری A و B: 59,840$ تا 129,200$</small></div>
   </dl>
-  <img src="p/24.jpg" alt="تاوەرەکان بە شەو" style="margin-top:12px">
+  <img src="g/night.jpg" alt="تاوەرەکان بە شەو" style="margin-top:12px">
 </template>
 <template id="tp-map">
   <img src="p/09.jpg" alt="نەخشەی شوێنی پڕۆژە لە هەولێر">
@@ -202,7 +202,7 @@ pre.ad{white-space:pre-wrap;font:14px/1.8 Vazirmatn,system-ui;background:rgba(25
   <h3>نهۆمی بازرگانی</h3><p>بوتیکی لوکس و دوکان · سوپەرمارکێت · بنکەی تەندروستی و دەرمانخانە · دایەنگەی منداڵان · هۆڵی وەرزش · ژووری نوێژ · کافێ و چێشتخانە</p>
   <h3>باخچە و دەرەوە</h3><p>باخچەی گەورە لەگەڵ فوارە · یاریگای منداڵان · ڕێڕەوی ڕاکردن و پاسکیل · ڕێڕەوی پیاسە · سەربانی هاوبەش بە دیمەنی کراوە</p>
   <h3>ئاسایش و ئاسوودەیی</h3><p>4 نهۆم پارکینگی ژێرزەمینی (نزیکەی 900 شوێن) · پارکینگی زیرەک · کامێرای 24/7 و پاسەوانی · لۆبی و پێشوازی · فێنککەرەوە و گەرمکەرەوە · هەواگۆڕکێ و دەنگنەگەیاندن</p>
-  <img src="p/53.jpg" alt="باخچەی پڕۆژە" style="margin:8px 0"><img src="p/19.jpg" alt="دوکانەکانی نهۆمی بازرگانی" style="margin:8px 0"><img src="p/63.jpg" alt="هۆڵی پێشوازی">
+  <img src="p/53.jpg" alt="باخچەی پڕۆژە" style="margin:8px 0"><img src="g/shops2.jpg" alt="دوکانەکانی نهۆمی بازرگانی" style="margin:8px 0"><img src="p/63.jpg" alt="هۆڵی پێشوازی">
 </template>
 <template id="tp-inside">
   <p>ژوورەکان بە هێڵی پاک، نەخشەی کراوە و ڕووناکی سروشتی دیزاین کراون.</p>
@@ -265,6 +265,9 @@ const inv = { A: {}, B: {}, C: {} };
 let S = { tower: null, floor: null, unit: null }, mode = 'orbit', night = false, ok3d = false, db = null, isAdmin = false;
 const toast = m => { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => t.style.display = 'none', 2400); };
 let hT; const hint = t => { const h = $('#hint'); h.textContent = t; h.style.opacity = 1; clearTimeout(hT); hT = setTimeout(() => h.style.opacity = 0, 4200); };
+/* areas from the price list where it differs from the catalogue */
+const GR = { A: { D: 88, E: 129, I: 132 }, B: { D: 99, G: 139, I: 143 } }, grossOf = (k, u, t) => (GR[k] || {})[u] || (t ? t.gross : 0);
+document.addEventListener('error', e => { if (e.target.tagName === 'IMG' && /\/p\/\d+\.jpg/.test(e.target.src) && e.target.id !== 'lbi') (e.target.closest('button') || e.target).hidden = true; }, true);
 const typeOf = (k, u) => { const id = E.UMAP[k][u]; return id ? PL[id] : null; };
 const status = (k, f, u) => { const v = inv[k][f + '-' + u]; return v === 'r' || v === 's' || v === 'n' ? v : 'a'; };
 const waLink = txt => 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(txt);
@@ -300,7 +303,7 @@ function renderChips() {
   }
   if (mode === 'orbit' && S.tower && S.floor) {
     c.innerHTML = [...TU[S.tower]].map(u => { const t = typeOf(S.tower, u), s = t ? status(S.tower, S.floor, u) : 'x';
-      return `<button class="ch" data-un="${u}" aria-pressed="${S.unit === u}">${u}<i class="${s === 'a' ? '' : s}"></i><small>${t ? t.beds + ' · ' + t.gross + ' م²' : 'نەخشە نییە'}</small></button>`; }).join('');
+      return `<button class="ch" data-un="${u}" aria-pressed="${S.unit === u}">${u}<i class="${s === 'a' ? '' : s}"></i><small>${t ? t.beds + ' · ' + grossOf(S.tower, u, t) + ' م²' : grossOf(S.tower, u) ? '2+1 · ' + grossOf(S.tower, u) + ' م²' : 'نەخشە نییە'}</small></button>`; }).join('');
     return;
   }
   if (mode === 'orbit' && S.tower) { c.innerHTML = `<button class="ch" id="pickFloor">نهۆمێک هەڵبژێرە ← لە لای چەپ</button><button class="ch" data-menu="units">جۆرەکانی شوقەی تاوەری ${S.tower}</button>`; return; }
@@ -310,9 +313,9 @@ function renderCard() {
   const c = $('#ucard');
   if (mode !== 'orbit' || !S.tower || !S.floor || !S.unit) { c.classList.remove('on'); return; }
   const t = typeOf(S.tower, S.unit), s = t ? status(S.tower, S.floor, S.unit) : null;
-  const msg = `سڵاو، زانیاری دەربارەی Lavender Skyline Towers — تاوەری ${S.tower}، نهۆمی ${S.floor}، یەکەی ${S.unit}` + (t ? ` (${t.beds}، ${t.gross} م²)` : '');
+  const msg = `سڵاو، زانیاری دەربارەی Lavender Skyline Towers — تاوەری ${S.tower}، نهۆمی ${S.floor}، یەکەی ${S.unit}` + (t ? ` (${t.beds}، ${grossOf(S.tower, S.unit, t)} م²)` : '');
   c.innerHTML = `<button class="x" id="ucX" aria-label="داخستن">×</button><h2>تاوەری ${S.tower} · نهۆمی ${S.floor} · یەکەی ${S.unit}</h2>` +
-    (t ? `<p>جۆری ${t.type} · ${t.beds} · گشتی ${t.gross} م² · سافی ${t.net} م² · ${t.rooms.length} بەش · <b style="color:${s === 'a' ? '#9fd39f' : s === 'r' ? '#e0c48a' : s === 'n' ? '#a7adb6' : '#e3a3bd'}">${ST[s]}</b> · کۆد <span dir="ltr">${ucode(S.tower, S.floor, S.unit)}</span></p>
+    (t ? `<p>جۆری ${t.type} · ${t.beds} · گشتی ${grossOf(S.tower, S.unit, t)} م² · سافی ${t.net} م² · ${t.rooms.length} بەش · <b style="color:${s === 'a' ? '#9fd39f' : s === 'r' ? '#e0c48a' : s === 'n' ? '#a7adb6' : '#e3a3bd'}">${ST[s]}</b> · کۆد <span dir="ltr">${ucode(S.tower, S.floor, S.unit)}</span></p>
     <div class="acts"><button class="btn fill" id="enterBtn">چوونە ژوورەوە · 3D</button><button class="btn" data-page="${t.page}">نەخشە</button><a class="btn" href="${esc(waLink(msg))}">واتسئاپ</a>${IN_RASL ? `<button class="btn" id="raslBtn"${s === 's' || s === 'n' ? ' disabled' : ''}>${s === 's' ? 'فرۆشراوە' : s === 'n' ? 'هێشتا بۆ فرۆشتن نییە' : 'کڕین · گرتن · CRM'}</button>` : isAdmin ? `<button class="btn" id="leadBtn">+ CRM</button>` : ''}</div>`
       : `<p>نەخشەی ئەم یەکەیە لە کەتەلۆگەکەدا نییە.</p><div class="acts"><a class="btn fill" href="${esc(waLink(msg))}">پرسیار لە واتسئاپ</a></div>`);
   c.classList.add('on');
@@ -456,7 +459,7 @@ function renderInv() {
   $('#invleg').innerHTML = `<span><i></i>بەردەست ${c.a}</span><span><i style="background:var(--gold2)"></i>ڕێزەرڤ ${c.r}</span><span><i style="background:#7a4f70"></i>فرۆشراو ${c.s}</span>${c.n ? `<span><i style="background:#4b5058"></i>بەردەست نییە ${c.n}</span>` : ''}<span>کۆی تاوەری ${invT}: ${units.length * NF}</span>`;
   $('#invtabs').onclick = e => { const b = e.target.closest('[data-it]'); if (b) { invT = b.dataset.it; $$('#invtabs button').forEach(x => x.classList.toggle('on', x === b)); renderInv(); } };
   tb.onclick = e => { const b = e.target.closest('[data-iu]'); if (!b) return; const [f, u] = b.dataset.iu.split('-'), t = typeOf(invT, u), s = status(invT, f, u);
-    $('#invcell').innerHTML = `<b>تاوەری ${invT} · نهۆمی ${f} · یەکەی ${u}</b><p>${t ? `جۆری ${t.type} · ${t.beds} · ${t.gross} م²` : 'نەخشە نییە'} · ${ST[s]}</p><div class="acts"><button class="btn fill" id="invGo">نیشاندان لە 3D</button>${IN_RASL ? `<button class="btn" id="invRasl">بەڕێوەبردن لە ڕاسڵ</button>` : ''}${isAdmin ? Object.keys(ST).map(k => `<button class="btn" data-set="${k}">${ST[k]}</button>`).join('') : ''}</div>`;
+    $('#invcell').innerHTML = `<b>تاوەری ${invT} · نهۆمی ${f} · یەکەی ${u}</b><p>${t ? `جۆری ${t.type} · ${t.beds} · ${grossOf(invT, u, t)} م²` : grossOf(invT, u) ? `2+1 · ${grossOf(invT, u)} م²` : 'نەخشە نییە'} · ${ST[s]}</p><div class="acts"><button class="btn fill" id="invGo">نیشاندان لە 3D</button>${IN_RASL ? `<button class="btn" id="invRasl">بەڕێوەبردن لە ڕاسڵ</button>` : ''}${isAdmin ? Object.keys(ST).map(k => `<button class="btn" data-set="${k}">${ST[k]}</button>`).join('') : ''}</div>`;
     if ($('#invRasl')) $('#invRasl').onclick = () => { try { parent.postMessage({ type: 'rasl-unit', code: `${invT}-${f}-${TU[invT].indexOf(u) + 1}` }, location.origin); } catch (_) {} };
     $('#invGo').onclick = () => { closeSheet(); choose({ tower: invT }); choose({ floor: +f, unit: u }); };
     $$('#invcell [data-set]').forEach(x => x.onclick = () => setUnit(invT, `${f}-${u}`, x.dataset.set)); };
