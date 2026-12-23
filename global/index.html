@@ -262,7 +262,9 @@ html,body{overflow-x:hidden}
 .adctl span{font:600 11px Inter,'Noto Sans Arabic',system-ui,sans-serif;padding:4px 8px;border-radius:99px;background:rgba(16,43,70,.75);color:#FFFFFF;white-space:nowrap}
 .adph{border-radius:14px;border:1px dashed #173F63;color:#173F63;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;font-size:13px;font-weight:600;text-align:center;padding:6px;flex-shrink:0}
 .adph svg{width:26px;height:26px}.adph small{font-size:11px;padding:2px 8px;border-radius:8px;background:rgba(23,63,99,.12)}
-</style><style>.bigcards{display:flex;flex-direction:column;gap:12px}</style><style>.mgrp{display:flex;flex-direction:column;gap:2px;padding-top:4px}.mgrp-t{font-size:11px;font-weight:700;letter-spacing:.08em;color:#718096;padding:0 4px 6px}
+</style><style>.bs{display:flex;flex-direction:column;gap:12px;flex-shrink:0}.bs-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.bs-h b{font-size:18px;color:#102B46}.bs-h b span{font-size:13px;color:#718096;font-weight:600}.bs-h div{display:flex;gap:6px}.bs-h button,.bs-h a{min-height:40px;padding:0 12px;border:1px solid #DFE7EF;border-radius:10px;background:#fff;color:#173F63;font:600 13px Inter,'Noto Sans Arabic',system-ui,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+.bs-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bs-c{display:flex;flex-direction:column;background:#fff;border:1px solid #DFE7EF;border-radius:14px;overflow:hidden}.bs-m{flex:1;display:flex;flex-direction:column;gap:3px;padding:0 10px 10px;border:0;background:none;color:#172B3A;font:14px Inter,'Noto Sans Arabic',system-ui,sans-serif;text-align:start;cursor:pointer}.bs-i{display:block;position:relative;margin:0 -10px 6px;aspect-ratio:4/3;background:#EAF1F7}.bs-i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.bs-m b{font-size:14px;line-height:1.35}.bs-m small{font-size:12px;color:#5A6B7E}.bs-p{margin-top:auto;padding-top:6px}.bs-p strong{font-size:16px;color:#173F63}.bs-a{align-self:flex-start}
+.bs-b{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 10px 10px}.bs-b button{min-height:44px;border-radius:10px;border:1px solid #173F63;background:#fff;color:#173F63;font:600 14px Inter,'Noto Sans Arabic',system-ui,sans-serif;cursor:pointer}.bs-b .on{background:#173F63;color:#fff}@media(min-width:900px){body.home-wide .bs-g{grid-template-columns:repeat(4,minmax(0,1fr))}}</style><style>.bigcards{display:flex;flex-direction:column;gap:12px}</style><style>.mgrp{display:flex;flex-direction:column;gap:2px;padding-top:4px}.mgrp-t{font-size:11px;font-weight:700;letter-spacing:.08em;color:#718096;padding:0 4px 6px}
 .mtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
 .mtile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:12px;border:1px solid #DFE7EF;background:#FFFFFF;color:#173F63;text-decoration:none;font:600 11px Inter,'Noto Sans Arabic',system-ui,sans-serif;cursor:pointer;min-height:64px;text-align:center}
 .mtile span{color:#172B3A;line-height:1.2}
@@ -423,7 +425,12 @@ async function loadAds(){if(!SB)return;try{var r=await SB.from('ads').select('*'
 // Projects of the Rasl app (3D, units, payment plans) run in the same top ad strip; a tap opens the project inside this app.
 var RASL_SB='https://wmdegnafpgzhnpplnxqo.supabase.co/storage/v1/object/public/rasl/';
 function raslImg(d){var c=String(d.cover||d.coverAid||d.local||'');if(!c&&d.gallery&&d.gallery[0])c=String(d.gallery[0].local||d.gallery[0].url||d.gallery[0].aid||'');var m=c.match(/^\/_blob\/(u\/.+)$/)||c.match(/^(u\/.+)$/);if(m)return RASL_SB+m[1];m=c.match(/([0-9a-f]{32})/);if(m)return '../rasl/blob/'+m[1]+'.jpg';if(/^https?:/.test(c))return c;return c?'../rasl/'+c.replace(/^\.?\//,''):'';}
-async function raslAds(){var r=await SB.from('rasl_docs').select('id,data').eq('col','projects');return (r.data||[]).filter(function(x){var d=x.data||{};return d.ad&&d.name&&d.kind!=='شوقە'&&(d.types||[]).length&&raslImg(d);}).map(function(x){var d=x.data,pf=Number(d.priceFrom||0);return {id:'rasl-'+x.id,title:d.name,place:d.city||'',price:pf?(d.cur==='IQD'?pf.toLocaleString('en-US')+' IQD':'$'+pf.toLocaleString('en-US')):'',image_url:raslImg(d),video_url:'',slot:'top',active:true,paid:true,position:900,link_url:'rasl:'+x.id,created_at:new Date(d.ts||Date.now()).toISOString()};});}
+var RP=[];window.raslSignedIn=function(){return !!me;};
+async function raslAds(){var r=await SB.from('rasl_docs').select('id,data').eq('col','projects');RP=raslList(r.data||[]);return (r.data||[]).filter(function(x){var d=x.data||{};return d.ad&&d.name&&d.kind!=='شوقە'&&(d.types||[]).length&&raslImg(d);}).map(function(x){var d=x.data,pf=Number(d.priceFrom||0);return {id:'rasl-'+x.id,title:d.name,place:d.city||'',price:pf?(d.cur==='IQD'?pf.toLocaleString('en-US')+' IQD':'$'+pf.toLocaleString('en-US')):'',image_url:raslImg(d),video_url:'',slot:'top',active:true,paid:true,position:900,link_url:'rasl:'+x.id,created_at:new Date(d.ts||Date.now()).toISOString()};});}
+// Buy and sell on the home screen: every project of the Rasl app, with its lowest price and what is in it.
+function raslFrom(d){var iq=d.cur==='IQD',tx=function(n){return iq?Math.round(n).toLocaleString('en-US')+' IQD':'$'+Math.round(n).toLocaleString('en-US');},low=function(a){a=a.map(Number).filter(function(x){return x>0;});return a.length?Math.min.apply(null,a):0;};
+var v=Number(d.priceFrom||0)||low((d.types||[]).map(function(t){return t.cash||t.inst||0;}));if(v>0)return tx(v);v=low(((d.villas||{}).list||[]).map(function(x){return x.ppm||0;}));return v?tx(v)+' / m²':'';}
+function raslList(rows){return [{id:'manhattan',name:'مانهاتن تاوەرز · Manhattan Towers',city:'هەولێر · ڕێگای 120 مەتری',price:'$85,500',cur:'USD',area:'95 - 213.13',img:'../rasl/img/hero.jpg',ts:Infinity}].concat(rows.filter(function(x){return x.data&&x.data.name;}).map(function(x){var d=x.data;return {id:x.id,name:d.name,city:d.city||'',price:raslFrom(d),cur:d.cur||'USD',area:String(d.area||'').replace(/\s*m²/,''),img:raslImg(d),ts:Number(d.ts||0)};}).sort(function(a,b){return b.ts-a.ts;}));}
 // Photos are made small on the phone before they are sent, so they load fast for everyone.
 async function loadListings(){if(!SB)return;try{var r=await SB.from('listings').select('*').eq('active',true).order('featured',{ascending:false}).order('created_at',{ascending:false});listings=r.data||[];}catch(e){}window.raslLots=listings;if(MAP.gl)placePins();}
 // The 3D world map (Rasl app) shows this public list too and opens a plot or home on its page here.
@@ -1633,6 +1640,9 @@ agentOpen:function(){st.agent=true;st.pub=false;loadPM(true);feedAt=0;loadFeed()
 agentClose:function(){st.agent=false;render();},
 slistOpen:function(a){var id=a.getAttribute('data-id');st.slist=id;loadUnits(id);render();},
 slistClose:function(){st.slist=null;render();},
+raslGo:function(a){var id=a.getAttribute('data-id');if(window.openRasl)window.openRasl(id==='manhattan'?id:'p-'+id);},
+raslTab:function(a){if(window.openRasl)window.openRasl(a.getAttribute('data-k'));},
+raslSell:function(a){var id=a.getAttribute('data-id'),p=RP.filter(function(x){return x.id===id;})[0];if(!me){location.hash='#Login';return;}if(p&&window.raslSale)window.raslSale({project:p.id,title:p.name,amount:0,cur:p.cur,needUnit:true});},
 world3d:function(){if(window.openRasl)window.openRasl('world');},
 mapProj:function(a){st.pidNext=a.getAttribute('data-id');location.hash='#Main';},
 mapList:function(a){var id=a.getAttribute('data-id');st.slistNext=id;loadUnits(id);location.hash='#Main';},
@@ -1959,7 +1969,7 @@ function lSize(l){var d=uData[l.id];if(d&&d.list&&d.list.length){var a=d.list.ma
 function hf(){if(!st.hf)st.hf={min:'',max:'',smin:'',smax:'',city:''};return st.hf;}
 function hfCount(){var f=hf();return ['min','max','smin','smax','city'].filter(function(k){return String(f[k]).trim()!=='';}).length+(st.homeType?1:0)+(st.homeKind?1:0)+(st.homeCond?1:0);}
 function needSizes(){var f=hf();if(st.hsort==='size'||f.smin!==''||f.smax!==''){var todo=listings.filter(function(l){return l.units_total&&!uData[l.id]&&!uBusy[l.id];});if(todo.length)Promise.all(todo.map(function(l){return loadUnits(l.id);})).then(function(){if(route()==='Main')render();});}}
-function buyStrip(){return '';if(st.homeQ)return '';var L=liveProjects().filter(function(l){return (l.ptype==='apartment'||l.ptype==='villa')&&(!l.units_total||unitsLeft(l)>0);});var owner=me&&me.role==='owner';var ku=st.lang==='ku';
+function buyStripOld(){return '';if(st.homeQ)return '';var L=liveProjects().filter(function(l){return (l.ptype==='apartment'||l.ptype==='villa')&&(!l.units_total||unitsLeft(l)>0);});var owner=me&&me.role==='owner';var ku=st.lang==='ku';
 var head='<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap"><b style="font-size: 15px">'+(ku?'🏢 شوێنی کڕین':'🏢 Buy')+'</b><div style="display: flex; gap: 6px; flex-wrap: wrap"><button data-act="statGo" data-k="proj" class="crm-b gold" style="min-height: 40px">'+(ku?'هەموو پرۆژەکان':'All projects')+'</button>'+(owner?'<a href="#Listings" class="crm-b" style="min-height: 40px; display: inline-flex; align-items: center; text-decoration: none; padding: 0 12px">'+(ku?'شوێنی فرۆشتن':'Sales place')+'</a>':'')+'</div></div>';
 if(!L.length)return '<div style="display: flex; flex-direction: column; gap: 8px; flex-shrink: 0">'+head+'</div>';
 return '<div style="display: flex; flex-direction: column; gap: 8px; flex-shrink: 0">'+head+'<div class="hscroll">'+L.slice(0,12).map(function(l){return '<button data-act="projOpen" data-id="'+esc(l.id)+'" style="flex: 0 0 200px; text-align: start; padding: 10px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DFE7EF; cursor: pointer; display: flex; flex-direction: column; gap: 4px"><b style="font-size: 14px">'+esc(l.title)+'</b><span style="font-size: 12px; color: #718096">'+esc(l.place||'')+'</span><span dir="ltr" style="font-size: 13px; color: #173F63; font-weight: 600">'+esc(l.price||'')+'</span>'+(l.units_total?'<span dir="ltr" style="font-size: 12px; color: #718096">'+esc(String(unitsLeft(l)))+' / '+esc(String(l.units_total))+'</span>':'')+'</button>';}).join('')+'</div></div>';}
@@ -2238,7 +2248,7 @@ function kindSheet(){var k=st.kindView,K={sale:'k11',rent:'k12',offplan:'k13',in
  return h+'</div></div>';}
 
 // ---- Auto-update: every phone moves to the newest version by itself ----
-var APP_VER='20261223000500';
+var APP_VER='20261223120000';
 (function(){if(APP_VER.indexOf('__')===0)return;var busy=false,shown=false;
  function busyNow(){var a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||!!document.querySelector('.tm-sheet');}
  function go(v){try{var k='rasl_upd_'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
@@ -2728,7 +2738,13 @@ function propCard(l){return '<a href="#Main" data-act="projOpen" data-id="'+esc(
  +'<div style="position: absolute; inset: auto 0 0 0; padding: 48px 16px 16px; background: linear-gradient(to top, rgba(16,43,70,0.92), rgba(16,43,70,0)); display: flex; align-items: flex-end; justify-content: space-between; gap: 12px"><div style="min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-family: \'Cormorant Garamond\', \'Noto Sans Arabic\', Georgia, serif; font-size: 28px; font-weight: 600; line-height: 1.05; color: #FFFFFF; overflow-wrap: anywhere">'+esc(l.title)+'</span>'+(l.place?'<span style="font-size: 13px; color: rgba(255,255,255,.85)">'+esc(l.place)+'</span>':'')+'</div>'+(l.price?'<span dir="ltr" style="flex-shrink: 0; font-size: 18px; font-weight: 700; color: #FFFFFF">'+esc(l.price)+'</span>':'')+'</div></a>';}
 // Home shows only the three ad rows; project cards appear only while searching or filtering.
 function bestHtml(){var f=typeof hf==='function'?hf():{};var on=!!(st.showAll||st.homeQ||st.homeKind||st.homeType||st.homeCond||f.city||f.min||f.max||f.smin||f.smax);return on?bestFull2():buyStrip();}
+function bsT(k){var D={t:['Buy and sell','کڕین و فرۆشتن','البيع والشراء','Alım satım'],all:['Projects with 3D','پڕۆژەکان بە 3D','المشاريع 3D','3D projeler'],from:['From','نرخ لە','من','Başlangıç'],ask:['Ask for price','نرخ بە پەیوەندی','السعر عند الاتصال','Fiyat sorunuz'],buy:['Buy','کڕین','شراء','Satın al'],sell:['Sell','فرۆشتن','بيع','Sat'],mk:['Market: resale','بازاڕ: فرۆشتنەوە','السوق: إعادة البيع','Pazar'],my:['My sales','فرۆشتنەکانم','مبيعاتي','Satışlarım']};var i={en:0,ku:1,ar:2,tr:3}[st.lang];return D[k][i==null?0:i];}
+function buyStrip(){var f=typeof hf==='function'?hf():{};if(!RP.length||f.min||f.max||f.smin||f.smax||st.homeType||st.homeCond==='used'||(st.homeKind&&st.homeKind!=='sale'))return '';
+ var q=foldKey(st.homeQ||''),c=foldKey(f.city||''),L=RP.filter(function(p){var k=foldKey(p.name+' '+p.city);return (!q||k.indexOf(q)>=0)&&(!c||k.indexOf(c)>=0);});if(!L.length)return '';
+ return '<section class="bs"><div class="bs-h"><b>'+esc(bsT('t'))+' <span dir="ltr">'+L.length+'</span></b><div><button data-act="raslTab" data-k="market">'+esc(bsT('mk'))+'</button><a href="#Sales">'+esc(bsT('my'))+'</a></div></div><div class="bs-g">'+L.map(function(p){
+  return '<article class="bs-c"><button data-act="raslGo" data-id="'+esc(p.id)+'" class="bs-m"><span class="bs-i">'+(p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy">':'')+'</span><b>'+esc(p.name)+'</b><small>'+esc(p.city)+'</small><span class="bs-p">'+(p.price?'<small>'+esc(bsT('from'))+'</small> <strong dir="ltr">'+esc(p.price)+'</strong>':'<strong>'+esc(bsT('ask'))+'</strong>')+'</span>'+(p.area?'<small dir="ltr" class="bs-a">'+esc(p.area)+' m²</small>':'')+'</button><div class="bs-b"><button data-act="raslGo" data-id="'+esc(p.id)+'" class="on">'+esc(bsT('buy'))+'</button><button data-act="raslSell" data-id="'+esc(p.id)+'">'+esc(bsT('sell'))+'</button></div></article>';}).join('')+'</div></section>';}
 function bestFull2(){var owner=me&&me.role==='owner';needSizes();var shown=homeResults();
+ if(!shown.length&&buyStrip())return buyStrip();
  if(!shown.length)return '<div style="padding: 20px; background: #FFFFFF; border: 1px solid #DFE7EF; border-radius: 12px; text-align: center; font-size: 14px; color: #3D5166; display: flex; flex-direction: column; gap: 12px; align-items: center">'+esc(T('h_none'))+'<button data-act="homeReset" class="crm-b gold" style="min-height: 44px">'+esc(T('f_reset'))+'</button></div>';
  return buyStrip()+'<div class="bigcards">'+shown.map(propCard).join('')+'</div>';}
 
@@ -3072,6 +3088,6 @@ loadMe().then(function(){if(isRec&&me){location.hash='#Profile';setTimeout(funct
 })();
 </script>
 <script src="buyer.js?v=1"></script>
-<script src="rasl-bridge.js?v=8"></script>
+<script src="rasl-bridge.js?v=9"></script>
 </body>
 </html>

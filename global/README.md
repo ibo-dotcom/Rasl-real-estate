@@ -539,3 +539,9 @@ The whole app was restyled without changing any feature, route, database call or
 - Buy page: reserving asks for the payment method and receipt number; the deposit shown is the unit's deposit; a unit with no price is reserved for its deposit.
 - Project page: the owner sets each unit's price (empty for a villa not yet priced) and deposit (default 1000) in the unit editor (set_unit_price).
 - Fixed the unit generator ("＋ زیادکردنی یەکە"): it created only one wrong unit; it now creates every floor and unit, and the price rises by the set step per floor.
+
+### Buying and selling connected to every project (2026-12-23)
+- Home → «کڕین و فرۆشتن»: every project of the Rasl app with its lowest price. **Buy** opens the project on its units; **Sell** opens the team sale sheet (unit number required). Search and "All projects" include them too.
+- Rasl projects page: new cards (price, area, rooms, buildings, floors, units free), search and price sorting, Buy / Sell on each card, on each project page and on each apartment type. Manhattan's apartments now have the team sale button as well.
+- On the public page (`rasl/`) Sell goes to `global/?rasl=p-ID` (or a Manhattan unit code), which opens the same place once the member is signed in.
+- The lowest price comes from `priceFrom`, else the cheapest listed type, else the lowest villa price per m².
