@@ -1,6 +1,6 @@
 // The apartment block: exterior, a light version for the master plan, and the opened floor with its 10 flats.
 import { Builder, THREE, rnd } from './lib.js';
-import { TYPES, flat } from './flat.js';
+import { TYPES, flat } from './flat.js?v=2';
 
 const STONE = [0xc8a67c, 0xbf9b70, 0xcdad85], WHITE = 0xf1efea, DARK = 0x4a4038;
 export const FH = 3.4;

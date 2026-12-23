@@ -102,8 +102,8 @@ for (const k in TYPES) TYPES[k].size = size(TYPES[k]);
 
 const TURN = { n: 0, w: Math.PI / 2, s: Math.PI, e: -Math.PI / 2 };
 
-export function flat(type, wallH = H) {
-  const t = TYPES[type], b = new Builder(), s = t.s, X = x => (x - t.o[0]) * s, Z = z => (z - t.o[1]) * s;
+export function flat(type, wallH = H, t = TYPES[type]) {
+  const b = new Builder(), s = t.s, X = x => (x - t.o[0]) * s, Z = z => (z - t.o[1]) * s;
   const box = (r, y0, y1, col, mat) => b.bx(X(r[0]), Z(r[1]), X(r[2]), Z(r[3]), y0, y1, col, mat);
   t.base.forEach(r => box(r, -.25, 0, TERRAZZO));
   t.floors.forEach((r, i) => {

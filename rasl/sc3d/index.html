@@ -40,6 +40,7 @@ aside p{font-size:15px;color:var(--soft)}
 .row button{border:1.5px solid var(--line);font-size:14px}
 .row .go{background:var(--red);border-color:var(--red);color:#fff;font-weight:800}
 .row button[aria-pressed=true]{border-color:var(--river);background:#e4f0f7}
+#vfloors button{flex:1}
 #types{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
 #types button{border:1.5px solid var(--line);padding:5px 2px;line-height:1.5;font-size:13px}
 #types b{display:block;font-size:17px;font-weight:800}
@@ -76,7 +77,7 @@ button:disabled{opacity:.45;cursor:default}
 @media(max-width:720px){
  header{padding:10px 12px 34px}header p{display:none}
  .seg button{padding:0 10px}
- #views{bottom:10px}#views button{min-width:96px}
+ #views{bottom:10px}#views button{min-width:0;padding:0 12px;font-size:15px}
  aside{top:auto;bottom:70px;inset-inline:10px;width:auto;max-height:46%;padding:12px 14px}
  #call{bottom:-12px;margin:10px -14px -12px;padding:8px 14px 10px;gap:6px}#call{flex-wrap:nowrap}#call>*{padding:0 8px;font-size:13px}#call span{display:none}
  aside.shut{max-height:62px;overflow:hidden}
@@ -107,10 +108,12 @@ button:disabled{opacity:.45;cursor:default}
       <label for="scope">بۆ کام شوقە؟</label><select id="scope"><option value="one">تەنها ئەم شوقەیە</option><option value="floor">هەموو شوقەی ئەم جۆرە لەم نهۆمەدا، لە هەموو باڵەخانەکان</option></select>
       <div class="row"><button id="save" class="go">پاشەکەوتکردنی نرخ</button><button id="reset">گەڕانەوە بۆ نرخی برۆشور</button></div><p class="said" role="status"></p></details>
     <small>کاتی تەواوبوون: ماوەی 3 ساڵ. قیستی مانگانە پێش وەرگرتنی کلیلە و دەشێت دوای کلیل بگۆڕێت. 1 دەفتەر = <bdi>$10,000</bdi>.</small></section>
+  <section id="p-villa" hidden><h2 id="vname"></h2><p id="vkind"></p><b class="lab">نهۆم هەڵبژێرە</b><div class="row" id="vfloors"><button aria-pressed="true">نهۆمی یەکەم</button><button aria-pressed="false">نهۆمی دووەم</button></div><div class="row" id="veyes"></div><dl id="vlist"></dl><div class="row"><button id="vback">گەڕانەوە بۆ نەخشە</button></div>
+    <small>ئەم ناوەوەیە نموونەییە. نەخشەی فەرمی ڤێلاکان هێشتا بڵاو نەکراوەتەوە. ژمارەی ڤێلاکان (V) کاتییە.</small></section>
   <div id="call"><a id="wa" class="wa" target="_blank" rel="noopener">واتسئاپ</a><a href="tel:+9647501500505"><span>پەیوەندی</span> <bdi>0750 150 0505</bdi></a><button id="copy">کۆپی</button></div>
 </aside>
 <div id="hint">بە پەنجە بیسوڕێنە، بە دوو پەنجە نزیکی بکەرەوە</div>
-<nav class="seg" id="views" aria-label="بەشەکان"><button data-v="plan">ماستەرپلان</button><button data-v="tower">باڵەخانە</button><button data-v="flat">شوقە</button></nav>
-<script type="module" src="main.js"></script>
+<nav class="seg" id="views" aria-label="بەشەکان"><button data-v="plan">ماستەرپلان</button><button data-v="tower">باڵەخانە</button><button data-v="flat">شوقە</button><button data-v="villa">ڤێلا</button></nav>
+<script type="module" src="main.js?v=2"></script>
 </body>
 </html>

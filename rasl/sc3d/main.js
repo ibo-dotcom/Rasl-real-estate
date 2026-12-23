@@ -2,9 +2,10 @@
 import { THREE, M, rnd } from './lib.js';
 import { OrbitControls } from './vendor/OrbitControls.js';
 import { Garden, car, PAINT, detail } from './plants.js';
-import { buildSite, PLACES, LETTERS, HOMES } from './site.js';
+import { buildSite, PLACES, LETTERS, HOMES } from './site.js?v=2';
 import { towerScene, OFFSET, POD, FH, TINT } from './tower.js';
-import { TYPES, flat } from './flat.js';
+import { TYPES, flat } from './flat.js?v=2';
+import { FLOORS, villaFloor, garden, RISE } from './villa.js?v=2';
 import { stock, STATES, cell, priceOf, tally, saveFlats, saveFloor, openStock } from './stock.js';
 
 const $ = id => document.getElementById(id), phone = matchMedia('(max-width:720px)').matches, low = phone || (navigator.deviceMemory || 8) < 4;
@@ -66,12 +67,13 @@ function setTime(t) {
 }
 // the shadow map follows what the camera looks at
 let lastShadow = null;
+const inner = () => view === 'flat' || view === 'villa';
 function shadows() {
-  const d = camera.position.distanceTo(controls.target), r = view === 'flat' ? 14 : view === 'tower' ? 105 : THREE.MathUtils.clamp(d * .85, 130, 900), c = view === 'tower' ? V(0, 8, 0) : view === 'flat' ? V(0, 0, 0) : controls.target;
+  const d = camera.position.distanceTo(controls.target), r = view === 'flat' ? 14 : view === 'villa' ? 24 : view === 'tower' ? 105 : THREE.MathUtils.clamp(d * .85, 130, 900), c = view === 'tower' ? V(0, 8, 0) : inner() ? V(0, 0, 0) : controls.target;
   if (lastShadow && lastShadow.v === view && Math.abs(lastShadow.r / r - 1) < .16 && lastShadow.c.distanceTo(c) < r * .16) return;
   lastShadow = { r, c: c.clone(), v: view }; const s = sun.shadow.camera;
   s.left = s.bottom = -r; s.right = s.top = r; s.near = 1; s.far = r * 5 + 200; s.updateProjectionMatrix();
-  const T = TIMES[time], inFlat = view === 'flat', ray = inFlat ? V(dir.x * .7, 1.1, dir.z * .8).normalize() : dir;
+  const T = TIMES[time], inFlat = inner(), ray = inFlat ? V(dir.x * .7, 1.1, dir.z * .8).normalize() : dir;
   sun.intensity = T.i * (inFlat && time !== 'night' ? .62 : 1); hemi.intensity = T.h[2] * (inFlat ? 1.35 : 1);
   const plain = inFlat && time !== 'night'; sun.color.set(plain ? 0xfff0df : T.c); hemi.color.set(plain ? 0xf4f6fa : T.h[0]); hemi.groundColor.set(plain ? 0xc9c0b4 : T.h[1]);
   sun.shadow.normalBias = r / 1100; sun.target.position.copy(c); sun.position.copy(c).addScaledVector(ray, r * 2.4 + 80); renderer.shadowMap.needsUpdate = true;
@@ -94,7 +96,7 @@ for (const [R, H, col, seed] of [[3000, 420, 0x7b7a86, 1], [2350, 210, 0x8d8468,
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.dampingFactor = .07; controls.zoomToCursor = false; controls.maxPolarAngle = 1.5;
 const C = [820, 560], P = (x, y, z) => V(x - C[0], y, z - C[1]);
-const made = {}; let view = '', type = 'A', cut = -1, block = 1, flatNo = 0, lifts = Array(7).fill(0), opened = 0, atHome = null, tour = -1, tourAt = 0;
+const made = {}; let view = '', type = 'A', cut = -1, block = 1, flatNo = 0, lifts = Array(7).fill(0), opened = 0, atHome = null, atVilla = null, vfloor = 0, tour = -1, tourAt = 0;
 
 const make = {
   plan() { const s = buildSite(low); s.root.position.set(-C[0], 0, -C[1]); return s; },
@@ -111,11 +113,13 @@ const make = {
     t.root.add(car().instances(at, at.map(() => PAINT[Math.floor(rnd(PAINT.length))]))); return t;
   },
   flat() { return { root: new THREE.Group(), kinds: {} }; },
+  villa() { return { root: new THREE.Group(), floors: [], land: {} }; },
 };
 const SPOT = {
   plan: () => aim(P(phone ? 860 : 930, 0, 550), phone ? 1450 : 960, .32, .92),
   tower: () => cut >= 0 ? aim(V(0, POD + cut * FH, -OFFSET), phone ? 100 : 66, 1.25, .62) : aim(V(0, 15, 0), phone ? 235 : 142, 1.18, 1.36),
   flat: () => { const [w, d] = TYPES[type].size; return aim(V(0, 0, .3), Math.max(w, d) * (phone ? 3.3 : 1.55), .25, phone ? .4 : .56); },
+  villa: () => aim(V(0, 0, 1), phone ? 48 : 29, .3, phone ? .42 : .6),
 };
 // a camera position from target, distance, turn and tilt
 const aim = (t, d, turn, tilt) => ({ t, p: V(Math.sin(turn) * Math.sin(tilt), Math.cos(tilt), Math.cos(turn) * Math.sin(tilt)).multiplyScalar(d).add(t) });
@@ -130,32 +134,39 @@ function show(v, opt = {}) {
   const first = view === '', change = view !== v; view = v; stopTour();
   made[v] ??= make[v](); if (!made[v].root.parent) scene.add(made[v].root);
   for (const k in made) made[k].root.visible = k === v;
-  far.visible = v !== 'flat';
-  camera.fov = v === 'flat' ? 45 : 42;
+  far.visible = !inner();
+  camera.fov = inner() ? 45 : 42;
   Object.assign(controls, v === 'plan' ? { minDistance: 45, maxDistance: 1700, maxPolarAngle: 1.47 } : v === 'tower' ? { minDistance: 14, maxDistance: 330, maxPolarAngle: 1.52 } : { minDistance: .5, maxDistance: 70, maxPolarAngle: 1.62 });
   if (v === 'flat') { flatNo = opt.no || 0; setFlat(opt.type || type); }
+  if (v === 'villa') setVilla(opt.floor ?? 0);
   if (v === 'tower') { setBlock(opt.block ?? block); setCut(opt.cut ?? -1); }
   if (change) go(SPOT[v](), 0);
   if (v === 'plan') { overview(); if (first && !still) { const s = SPOT.plan(); camera.position.copy(s.p).multiplyScalar(1.5); go(s, 2600); } }
-  for (const k of ['plan', 'tower', 'flat']) $('p-' + k).hidden = k !== v;
+  for (const k of ['plan', 'tower', 'flat', 'villa']) $('p-' + k).hidden = k !== v;
   for (const b of $('views').children) b.setAttribute('aria-pressed', b.dataset.v === v);
   labels(); message(); lastShadow = null; resize();
   try { history.replaceState(null, '', '#' + (v === 'flat' ? 'flat-' + TYPES[type].m2 : v)); } catch { /* sandboxed */ }
 }
 
 // plan
-const overview = () => { $('name').textContent = 'ماستەرپلانی پڕۆژە'; $('text').textContent = 'دەست لە هەر ناوێک بدە بۆ ئەوەی لێی نزیک ببیتەوە.'; $('enter').hidden = true; $('find').value = ''; atHome = null; message(); };
+const overview = () => { $('name').textContent = 'ماستەرپلانی پڕۆژە'; $('text').textContent = 'دەست لە هەر ناوێک یان هەر ڤێلایەک بدە بۆ ئەوەی لێی نزیک ببیتەوە.'; $('enter').hidden = true; $('find').value = ''; atHome = atVilla = null; if (made.plan) labels(); message(); };
 function visit(i) {
-  const [n, x, z, y, d, text] = PLACES[i]; $('name').textContent = n; $('text').textContent = text; $('enter').hidden = true; $('find').value = 'p' + i; atHome = null; message();
+  const [n, x, z, y, d, text] = PLACES[i]; $('name').textContent = n; $('text').textContent = text; $('enter').hidden = true; $('find').value = 'p' + i; atHome = atVilla = null; if (n === 'ڤێلاکان') { $('text').textContent = text + ' دەست لە هەر ڤێلایەک بدە بۆ بینینی زانیاری و چوونە ناوی.'; $('enter').textContent = 'چوونە ناو ڤێلا'; $('enter').hidden = false; } labels(); message();
   const a = Math.atan2(camera.position.x - controls.target.x, camera.position.z - controls.target.z); go(aim(P(x, y * .3, z), d * (phone ? 1.35 : 1), a + .35, 1.02), 1900);
 }
 function stopTour() { tour = -1; $('tour').setAttribute('aria-pressed', 'false'); $('tour').textContent = 'گەشتی خۆکار'; }
 const STOPS = [0, 1, 2, 7, 8, 12, 4, 14, 6];
 $('tour').onclick = () => { if (tour >= 0) return stopTour(); stopTour(); tour = 0; tourAt = 0; $('tour').setAttribute('aria-pressed', 'true'); $('tour').textContent = 'وەستاندنی گەشت'; };
 $('home').onclick = () => { stopTour(); overview(); go(SPOT.plan()); };
-$('enter').onclick = () => show('tower', { block: atHome });
+$('enter').onclick = () => atHome ? show('tower', { block: atHome }) : show('villa');
+const kind = v => v.large ? 'ڤێلای گەورە، زەوی 1000 م²' : 'ڤێلای ئاسایی';
+function pickVilla(v) { // a villa on the plan
+  stopTour(); atHome = null; atVilla = v; $('find').value = '';
+  $('name').textContent = 'ڤێلای V' + v.n; $('text').textContent = kind(v) + '، 2 نهۆم و باخچە' + (v.large ? ' و مەلەوانگە' : '') + '. نرخ و ڕووبەر: پەیوەندی بکە.'; $('enter').textContent = 'چوونە ناو ڤێلا'; $('enter').hidden = false; message(); labels();
+  const a = Math.atan2(camera.position.x - controls.target.x, camera.position.z - controls.target.z); go(aim(P(v.x, 3, v.z), phone ? 95 : 66, a + .2, .95), 1500);
+}
 function pickHome(n) { // a residential block on the plan
-  const h = HOMES.find(o => o.n === n); stopTour(); atHome = n; block = n;
+  const h = HOMES.find(o => o.n === n); stopTour(); atHome = n; block = n; atVilla = null; labels(); $('enter').textContent = 'چوونە ناو باڵەخانە';
   $('name').textContent = 'باڵەخانەی B' + n; $('text').textContent = '6 نهۆم، لە هەر نهۆمێکدا 10 شوقە.'; $('enter').hidden = false; $('find').value = 'b' + n; message();
   const a = Math.atan2(camera.position.x - controls.target.x, camera.position.z - controls.target.z); go(aim(P(h.x, 10, h.z), phone ? 190 : 135, a + .25, 1.05), 1700);
 }
@@ -169,6 +180,7 @@ function summary() {
     const p = cost(), s = flatNo ? cell(block, opened + 1, flatNo).s : '';
     return `سولی کۆڕنیش\n${flatNo ? place() + '\n' : ''}${s ? 'دۆخ: ' + STATES[s] + '\n' : ''}شوقەی ${t.m2} م²، ${t.beds} ژووری نوستن\nکۆی نرخ: ${usd(p)}` + (p === t.price ? `\nپێشەکی: ${usd(t.down[1])}\nلە کاتی هەیکەل: ${usd(t.frame[1])}\nوەرگرتنی کلیل: ${usd(t.key[1])}\nقیستی مانگانە: ${usd(t.month)} (پێش وەرگرتنی کلیل)` : '');
   }
+  if (view === 'villa' || atVilla) return 'سولی کۆڕنیش\n' + (atVilla ? `ڤێلای V${atVilla.n} · ${kind(atVilla)}` : 'ڤێلا') + '\nنرخ، ڕووبەر و پلانی پارەدان';
   if (view === 'tower') return `سولی کۆڕنیش\nباڵەخانەی B${block}${cut >= 0 ? '، نهۆمی ' + (cut + 1) : ''}`;
   return 'سولی کۆڕنیش' + ($('find').value ? '\n' + $('name').textContent : '');
 }
@@ -245,6 +257,28 @@ function setFlat(k) {
 }
 $('types').onclick = e => { const b = e.target.closest('button'); if (b) { if (b.dataset.k !== type) flatNo = 0; indoors = false; setFlat(b.dataset.k); go(SPOT.flat(), 900); labels(); try { history.replaceState(null, '', '#flat-' + TYPES[type].m2); } catch { /* sandboxed */ } } };
 let indoors = false;
+// villas
+const floorOf = () => FLOORS[vfloor], inV = (x, z, y) => V(x - 8, y, z - 6.5);
+function setVilla(i) {
+  const f = made.villa, big = !!atVilla?.large; vfloor = i; indoors = false;
+  if (!f.floors[i]) { const g = villaFloor(i); g.position.set(-8, 0, -6.5); f.floors[i] = g; f.root.add(g); }
+  if (!f.land[big]) { const g = garden(big); g.position.set(-8, 0, -6.5); f.land[big] = g; f.root.add(g); }
+  if (!f.disc) { f.disc = new THREE.Mesh(new THREE.CircleGeometry(80, 48), new THREE.MeshStandardMaterial({ color: 0xd8cdbb, roughness: 1 })); f.disc.rotation.x = -Math.PI / 2; f.disc.receiveShadow = true; f.root.add(f.disc); }
+  f.floors.forEach((g, k) => { g.visible = k === i; }); for (const k in f.land) { f.land[k].visible = k === String(big); f.land[k].position.y = -i * RISE; } f.disc.position.y = -.41 - i * RISE;
+  $('vname').textContent = atVilla ? 'ڤێلای V' + atVilla.n : 'ناوەوەی ڤێلا'; $('vkind').textContent = (atVilla ? kind(atVilla) : 'لە ماستەرپلانەوە ڤێلایەک هەڵبژێرە') + '. ناوەوەکەی نموونەییە.';
+  $('vlist').innerHTML = [['نهۆم', '2'], ['ژووری نوستن', '4 + ژووری میوان'], ['دانیشتن', 'هۆڵ، دیوانخانە، هۆڵی خێزان'], ['حەمام', '3'], ['دەرەوە', big ? 'باخچە، مەلەوانگە، پارکینگ' : 'باخچە و پارکینگ'], ['نرخ و ڕووبەر', 'پەیوەندی بکە']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  [...$('vfloors').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  $('veyes').innerHTML = '<button data-i="-1" aria-pressed="true">لە سەرەوە</button>' + floorOf().inside.map((r, k) => `<button data-i="${k}" aria-pressed="false">${r[0]}</button>`).join('');
+  lastShadow = null; message();
+}
+$('vfloors').onclick = e => { const b = e.target.closest('button'); if (!b) return; setVilla([...$('vfloors').children].indexOf(b)); labels(); go(SPOT.villa(), 900); };
+$('veyes').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return; for (const c of $('veyes').children) c.setAttribute('aria-pressed', c === b);
+  const i = +b.dataset.i; indoors = i >= 0; labels(); if (i < 0) return go(SPOT.villa());
+  const [, ex, ez, lx, lz] = floorOf().inside[i], eye = inV(ex, ez, 1.62), look = inV(lx, lz, 1.05);
+  go({ p: eye, t: eye.clone().lerp(look, Math.min(1, 1.1 / eye.distanceTo(look))) }, 1800); if (phone) $('card').classList.add('shut'), foldText();
+};
+$('vback').onclick = () => { const v = atVilla; indoors = false; show('plan'); v ? pickVilla(v) : visit(PLACES.findIndex(p => p[0] === 'ڤێلاکان')); };
 $('tofloor').onclick = () => { indoors = false; show('tower', { cut: opened }); };
 $('eyes').onclick = e => {
   const b = e.target.closest('button'); if (!b) return; for (const c of $('eyes').children) c.setAttribute('aria-pressed', c === b);
@@ -262,7 +296,9 @@ function labels() {
     PLACES.forEach((p, i) => add(p[0], P(p[1], p[3], p[2]), p.includes('mark') ? 'mark' : '', () => { stopTour(); visit(i); }, p.includes('mark') ? 1.5 : p[6]));
     LETTERS.forEach(([l, x, z]) => add(l, P(x, 16, z), 'letter', () => { stopTour(); $('name').textContent = 'بلۆکی دوکان ' + l; $('text').textContent = 'بلۆکی بازرگانی لە بەری سەرەوەی ڕووبار، بەپێی پیتەکانی سەر نەخشە.'; $('enter').hidden = true; go(aim(P(x, 5, z + 14), phone ? 130 : 95, .3, 1.1), 1700); }, 2.5));
     HOMES.forEach(h => add('B' + h.n, P(h.x, 31, h.z), 'home', () => pickHome(h.n), 1.8));
-  } else if (view === 'tower' && cut >= 0) made.tower.hit.forEach(({ userData: u }) => { const s = cell(block, opened + 1, u.n).s, off = s === 'sold' || s === 'held'; add(`${u.n} · ${off ? STATES[s] : TYPES[u.type].m2 + ' م²'}`, u.at.clone().add(made.tower.open.position), off ? s : u.type, () => enterFlat(u), 1); });
+    if (atVilla) add('V' + atVilla.n, P(atVilla.x, 9, atVilla.z), 'mark', () => show('villa'), 0);
+  } else if (view === 'villa') { if (!indoors) floorOf().rooms.forEach(([n, x, z]) => add(n, inV(x, z, 1.2), 'room', null, 1)); }
+  else if (view === 'tower' && cut >= 0) made.tower.hit.forEach(({ userData: u }) => { const s = cell(block, opened + 1, u.n).s, off = s === 'sold' || s === 'held'; add(`${u.n} · ${off ? STATES[s] : TYPES[u.type].m2 + ' م²'}`, u.at.clone().add(made.tower.open.position), off ? s : u.type, () => enterFlat(u), 1); });
   else if (view === 'flat' && !indoors) { const t = TYPES[type]; t.rooms.forEach(([n, x, z]) => add(n, V((x - t.o[0]) * t.s - t.size[0] / 2, 1.2, (z - t.o[1]) * t.s - t.size[1] / 2), 'room', null, 1)); }
 }
 const enterFlat = u => { if (brush) return markFlats([u.n]); indoors = false; show('flat', { type: u.type, no: u.n }); };
@@ -283,9 +319,12 @@ function placeLabels(W, H) {
 const ray = new THREE.Raycaster(); let down = null;
 renderer.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
 renderer.domElement.addEventListener('pointerup', e => {
-  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 7 || view === 'flat') return;
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 7 || inner()) return;
   ray.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2), camera);
-  if (view === 'plan') { const h = ray.intersectObject(made.plan.blocks)[0]; if (h) pickHome(HOMES[h.instanceId].n); return; }
+  if (view === 'plan') {
+    const s = made.plan, h = ray.intersectObject(s.blocks)[0], v = s.homes.map((g, k) => { const q = ray.intersectObject(g.children[0])[0]; return q && { d: q.distance, v: s.villas.find(o => o.large === !!k && o.at === q.instanceId) }; }).filter(Boolean).sort((a, b) => a.d - b.d)[0];
+    if (h && !(v && v.d < h.distance)) pickHome(HOMES[h.instanceId].n); else if (v) pickVilla(v.v); return;
+  }
   const flats = cut >= 0 && ray.intersectObjects(made.tower.hit)[0], wall = ray.intersectObjects(made.tower.pieces.filter(p => p.visible))[0];
   if (flats && !(wall && wall.distance < flats.distance)) enterFlat(flats.object.userData);
   else if (wall && wall.object.userData.floor < 6) openFloor(wall.object.userData.floor);
@@ -308,8 +347,8 @@ function frame(now) {
   }
   if (tour >= 0 && view === 'plan') { tourAt -= dt; if (tourAt <= 0) { visit(STOPS[tour % STOPS.length]); tour++; tourAt = 6.5; } }
   controls.autoRotate = tour >= 0 && !fly; controls.autoRotateSpeed = .7; controls.update(dt);
-  if (view !== 'flat') camera.position.y = Math.max(camera.position.y, 2);
-  const d = camera.position.distanceTo(controls.target), near = view === 'flat' ? .05 : THREE.MathUtils.clamp(d * .03, .4, 18); if (Math.abs(near / camera.near - 1) > .05) { camera.near = near; camera.updateProjectionMatrix(); }
+  if (!inner()) camera.position.y = Math.max(camera.position.y, 2);
+  const d = camera.position.distanceTo(controls.target), near = inner() ? .05 : THREE.MathUtils.clamp(d * .03, .4, 18); if (Math.abs(near / camera.near - 1) > .05) { camera.near = near; camera.updateProjectionMatrix(); }
   sky.position.copy(camera.position);
   if (view === 'plan') made.plan.move.forEach(f => f(clock));
   M.water.normalMap.offset.set(clock * .012, clock * .02);
@@ -325,10 +364,10 @@ function frame(now) {
 }
 function start() {
   setTime('dusk'); const h = location.hash.slice(1), f = Object.keys(TYPES).find(k => h === 'flat-' + TYPES[k].m2);
-  show(f ? 'flat' : h === 'tower' ? 'tower' : 'plan', { type: f }); renderer.setAnimationLoop(frame); $('load').remove();
+  show(f ? 'flat' : h === 'tower' || h === 'villa' ? h : 'plan', { type: f }); renderer.setAnimationLoop(frame); $('load').remove();
   openStock(stockChanged);
   setTimeout(() => { $('hint').hidden = true; }, 7000);
-  window.viewer = { show, setTime, setCut, openFloor, pickHome, visit, go, aim, P, V, camera, controls, renderer, SPOT };
+  window.viewer = { show, setTime, setCut, openFloor, pickHome, pickVilla, made, visit, go, aim, P, V, camera, controls, renderer, SPOT };
 }
 // let the title paint before the heavy work
 requestAnimationFrame(() => setTimeout(() => { try { start(); } catch (e) { $('say').textContent = 'مۆدێلەکە نەکرایەوە. تکایە پەڕەکە نوێ بکەرەوە.'; throw e; } }, 60));

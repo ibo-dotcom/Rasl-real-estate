@@ -135,7 +135,7 @@ export function buildSite(low) {
   // ---- villa quarters: streets as a paved field, plots on top ----
   b.poly(blob([[520, 632], [600, 634], [700, 668], [722, 710], [714, 800], [716, 880], [700, 950], [600, 930], [470, 880], [390, 826], [440, 770], [486, 690]], 90), -.05, 0, ROAD);
   b.poly([[985, 606], [1112, 606], [1124, 668], [1250, 690], [1396, 734], [1412, 760], [1370, 850], [1300, 985], [1226, 1096], [1190, 1142], [940, 1130], [905, 1080], [850, 1048], [800, 990], [764, 910], [752, 800], [774, 712], [830, 674], [968, 672]], -.05, 0, ROAD);
-  const small = [], big = [], tones = [], tonesB = [];
+  const small = [], big = [], tones = [], tonesB = [], villas = [];
   for (const [pts, n, dbl, large] of VILLAS) {
     const p = path(pts, 4), L = pts.length < 3 ? pts : p, len = p.length - 1, hw = large ? 17 : dbl ? 21 : 12;
     b.ribbon(p, -hw - 3, hw + 3, .0, 0xb9ac90); b.ribbon(p, -hw, hw, .06, LAWN);
@@ -144,12 +144,12 @@ export function buildSite(low) {
       for (const s of dbl ? [-1, 1] : [1]) {
         const k = large ? 1.55 : Math.min(1, step / 20.5), d = large ? 0 : 10.4;
         const m = mat4(x + Math.sin(r) * d * s, .06, z + Math.cos(r) * d * s, r + (s < 0 ? Math.PI : 0), large ? step / 21 : k, large ? 1.18 : 1, large ? 1.5 : 1);
-        (large ? big : small).push(m); (large ? tonesB : tones).push(pick([0xffffff, 0xf4ece2, 0xfff6ea]));
+        villas.push({ n: villas.length + 1, large: !!large, at: (large ? big : small).length, x: m.elements[12], z: m.elements[14] }); (large ? big : small).push(m); (large ? tonesB : tones).push(pick([0xffffff, 0xf4ece2, 0xfff6ea]));
       }
       if (i % 2) g.add('round', ...p.off(Math.min(len, a + 2), hw + 1.5), .55), g.add('pine', ...p.off(Math.min(len, a + 2), -hw - 1.5), .5);
     }
   }
-  root.add(villa().instances(small, tones), villa(true).instances(big, tonesB));
+  const homes = [villa().instances(small, tones), villa(true).instances(big, tonesB)]; root.add(...homes);
   b.box(1046, .3, 700, 4, .7, 160, PARK); for (let z = 630; z < 780; z += 14) g.add('palm', 1046, z, .8);
   b.cyl(1040, -.02, 812, 14, .1, ROAD, 14, 28).cyl(1040, .05, 812, 8, .5, PARK, 8, 24); fountain(b, 1040, 812, 4);
   b.box(1010, 3, 613, 40, 6, 9, WHITE).box(1086, 3, 613, 40, 6, 9, WHITE).box(1048, 6.5, 613, 30, 1.2, 6, 0xb23a2e);
@@ -183,7 +183,7 @@ export function buildSite(low) {
 
   root.add(b.build(), g.build());
   life(root, move, low);
-  return { root, move, blocks };
+  return { root, move, blocks, villas, homes };
 }
 
 // ---------- pieces ----------
