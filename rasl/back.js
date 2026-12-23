@@ -4,7 +4,7 @@
 (() => {
   const me = document.currentScript, MAP = /naxsha\.html$/.test(location.pathname), framed = window.top !== window.self;
   if (framed && !MAP) return;
-  const home = new URL(MAP ? './' : 'naxsha.html', me.src).href;
+  const home = new URL(MAP ? './' : 'naxsha.html#1.1/26/38', me.src).href;
   const STEPS = MAP ? ['#sx', '[data-up]', '#card [data-x]'] : ['#lbx', '#lbc', '#lbClose', '#lbX', '#ox', '#cx', '#vsX', '#vClose', '#iClose', '#bOut', '#shBack', '#shX', '.shx', '#ucX', 'button[data-close]', '#drawerX', '[data-go="exit"]', '#iback', '#fback', '#backBtn', '#back', '#tofloor', '#vback', '#toplan', '#bBack'];
   const onTop = e => { const r = e.getBoundingClientRect(); if (!r.width || !r.height || e.disabled) return false; const x = r.left + r.width / 2, y = r.top + r.height / 2; if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) return false; const h = document.elementFromPoint(x, y); return !!h && (h === e || e.contains(h)); };
   const first = list => { for (const s of list) for (const e of document.querySelectorAll(s)) if (onTop(e)) return e; return null; };
