@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lavender Skyline Towers</title>
+<link rel="icon" href="../img/icon-192.png?v=7"><link rel="apple-touch-icon" href="../img/icon-180.png?v=7"><link rel="manifest" href="../manifest.webmanifest?v=5"><meta name="theme-color" content="#131c2e">
 <meta name="description" content="لاڤێندەر سکایلاین تاوەرز، هەولێر. بە 3D سەیری بکە: تاوەر، نهۆم و ناوەوە. نرخ و زانیاری بە واتسئاپ: 0750 150 0505">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Rasl Estate"><meta property="og:url" content="https://ibo-dotcom.github.io/Rasl-real-estate/rasl/lv/"><meta property="og:title" content="لاڤێندەر سکایلاین تاوەرز، هەولێر | Rasl Estate"><meta property="og:description" content="بە 3D سەیری بکە: تاوەر، نهۆم و ناوەوە. نرخ و زانیاری بە واتسئاپ: 0750 150 0505"><meta property="og:image" content="https://ibo-dotcom.github.io/Rasl-real-estate/rasl/og/lv.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Full-screen 3D sales app in Kurdish (Sorani) for a three-tower residential project in Erbil. Pick a tower, then a floor, then an apartment to see it lit on the facade, step inside in 3D, plan, 360° or walk mode, and use a menu for project facts, location map, apartment types, floor availability, video, brochure pages, ad texts, a sales CRM and contact. Dark brochure styling with taupe accents, like a property developer's interactive sales gallery or virtual tour.">
@@ -441,7 +442,7 @@ function closeSheet() { $('#sheet').hidden = true; }
 $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('#lbx').classList.contains('on')) $('#lbx').classList.remove('on'); else closeSheet(); } });
 const MENU = [['info', 'دەربارەی پڕۆژە', 'تاوەر، نهۆم، پارکینگ، سەوزایی'], ['map', 'شوێن و نەخشە', 'ناونیشان، گووگڵ ماپ، دەوروبەر'], ['units', 'جۆرەکانی شوقە', '17 نەخشە بە ڕووبەر و 3D'], ['floors', 'نهۆم و یەکەکان', 'دۆخی هەموو یەکەکان'],
-  ['life', 'خزمەتگوزارییەکان', 'بازرگانی، باخچە، ئاسایش'], ['inside', 'ناوەوە و ماددەکان', 'دیزاین و کەرەستە'], ['video', 'ڤیدیۆ', 'ڤیدیۆی ڕیکلام'], ['book', 'کەتەلۆگ', '66 لاپەڕە'],
+  ['life', 'خزمەتگوزارییەکان', 'بازرگانی، باخچە، ئاسایش'], ['inside', 'ناوەوە و ماددەکان', 'دیزاین و کەرەستە'], ['book', 'کەتەلۆگ', '66 لاپەڕە'],
   ['ads', 'دەقی ڕیکلام', 'کوردی و عەرەبی'], ['crm', 'CRM', 'کڕیاران و فرۆشتن'], ['contact', 'پەیوەندی', '0750 150 0505']];
 function openMenu() { sheet('مێنیو', `<div class="menu">${MENU.map(([k, a, b]) => `<button data-menu="${k}"><b>${a}</b><span>${b}</span></button>`).join('')}</div>`); }
 function tpl(id) { return $('#tp-' + id).innerHTML; }
@@ -483,7 +484,7 @@ function setUnit(t, k, v) {
 
 /* lightbox */
 let lbI = 1;
-function showPage(i) { lbI = (i + 65) % 66 + 1; let src = 'p/' + String(lbI).padStart(2, '0') + '.jpg'; if (IN_RASL && lbI > 7) { const pl = Object.values(PL).find(x => x.page === lbI); if (!pl) { toast('ئەم لاپەڕەیە لە پەڕەی تەواوی لاڤێندەردایە (لینک لە بەشی فایل و لینک)'); return; } src = 't/' + pl.id + '.jpg'; } $('#lbi').src = src; $('#lbn').textContent = 'لاپەڕە ' + lbI + ' / 66'; $('#lbx').classList.add('on'); }
+function showPage(i) { lbI = (i + 65) % 66 + 1; let src = 'p/' + String(lbI).padStart(2, '0') + '.jpg'; $('#lbi').src = src; $('#lbn').textContent = 'لاپەڕە ' + lbI + ' / 66'; $('#lbx').classList.add('on'); }
 $('#lbc').onclick = () => $('#lbx').classList.remove('on'); $('#lbN').onclick = () => showPage(lbI + 1); $('#lbP').onclick = () => showPage(lbI - 1);
 async function copyText(s) { try { await navigator.clipboard.writeText(s); toast('کۆپی کرا'); } catch (e) { toast('کۆپی نەکرا — دەقەکە هەڵبژێرە'); } }
 
