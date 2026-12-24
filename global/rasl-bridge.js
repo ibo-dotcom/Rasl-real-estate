@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var SB_URL = 'https://wmdegnafpgzhnpplnxqo.supabase.co', SB_KEY = 'sb_publishable_dxpf26f9ouYPLBDryIahKQ_53ZWlSIa';
-  var RASL = '../rasl/index.html?shell=1&v=135';
+  var RASL = '../rasl/index.html?shell=1&v=136';
   try { if (!localStorage.getItem('nh-lang')) localStorage.setItem('nh-lang', 'ku'); } catch (e) { }
   var sb = null; function client() { if (!sb && window.supabase) { try { sb = window.supabase.createClient(SB_URL, SB_KEY); } catch (e) { } } return sb; }
   function lang() { try { var l = (document.documentElement.lang || '').slice(0, 2); var s = JSON.parse(localStorage.getItem('rasl_st') || 'null'); return l || (s && s.lang) || 'ku'; } catch (e) { return 'ku'; } }
@@ -14,18 +14,18 @@
     '#rbx .rb-top{display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top) + 6px) 8px 6px;background:#102B46;color:#fff;font:600 14px Inter,"Noto Sans Arabic",system-ui,sans-serif}' +
     '#rbx .rb-top button{border:0;border-radius:10px;background:#ffffff1f;color:#fff;font:inherit;min-height:38px;padding:0 12px;cursor:pointer;white-space:nowrap}' +
     '#rbx .rb-top .rb-x{display:inline-flex;align-items:center;gap:4px;font-weight:700;flex-shrink:0}#rbx .rb-top button.on{background:#fff;color:#102B46}#rbx .rb-tabs{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}#rbx .rb-tabs::-webkit-scrollbar{display:none}' +
-    '#rbx [hidden]{display:none!important}#rbx iframe{flex:1;width:100%;border:0;background:#0b1220}' +
+    '#rbx .rb-top .rb-lg{padding:0;background:none;flex-shrink:0;line-height:0}#rbx .rb-lg img{border-radius:10px;display:block}#rbx [hidden]{display:none!important}#rbx iframe{flex:1;width:100%;border:0;background:#0b1220}' +
     '#rbs{position:fixed;inset:0;z-index:9100;display:none;align-items:flex-end;justify-content:center;background:rgba(16,43,70,.45)}#rbs.on{display:flex}' +
     '#rbs .p{width:100%;max-width:560px;background:#fff;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));font:14px Inter,"Noto Sans Arabic",system-ui,sans-serif;color:#172B3A;direction:rtl}' +
     '#rbs h3{margin:0 0 4px;color:#102B46;font-size:17px}#rbs label{display:block;margin:10px 0 4px;font-weight:600;font-size:13px}#rbs input{width:100%;box-sizing:border-box;min-height:44px;border:1px solid #DFE7EF;border-radius:10px;padding:0 12px;font:inherit}' +
     '#rbs .row{display:flex;gap:8px;margin-top:14px}#rbs .row button{flex:1;min-height:46px;border-radius:12px;border:1px solid #DFE7EF;background:#fff;font:600 15px inherit;cursor:pointer}#rbs .row .go{background:#173F63;color:#fff;border-color:#173F63}#rbs .m{min-height:18px;margin-top:8px;font-size:13px;color:#B42318}#rbs .m.ok{color:#1E7A4C}#rbs small{color:#5A6B7D}#rbs .pts{margin-top:10px;background:#FBF1DA;color:#5A430B;border-radius:10px;padding:8px 12px;font-size:14px}#rbs .p{max-height:88vh;max-height:calc(100dvh - env(safe-area-inset-top) - 24px);overflow:auto}#rbs .ch{display:flex;gap:6px;flex-wrap:wrap}#rbs .ch button{flex:1;min-width:70px;min-height:42px;border-radius:10px;border:1px solid #DFE7EF;background:#fff;font:600 13px inherit;cursor:pointer;color:#172B3A}#rbs .ch button.on{background:#173F63;color:#fff;border-color:#173F63}#rbs .pi{margin-top:6px;padding:8px 10px;border-radius:8px;background:#F5F8FB;font-size:12px;line-height:1.6;white-space:pre-line}' +
-    'nav[aria-label="Main"] a.rb-proj{cursor:pointer}';
+    'nav[aria-label="Main"] a.rb-proj{cursor:pointer}body.rb-open nav[aria-label="Main"] a{color:#5A6B7D!important;font-weight:500!important}body.rb-open nav[aria-label="Main"] a.rb-proj{color:#173F63!important;font-weight:700!important}';
   document.head.appendChild(css);
 
   // ---------- the projects screen ----------
   var box = document.createElement('div'); box.id = 'rbx'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Projects');
   var TABS = [['projects', 'پڕۆژەکان'], ['world', 'نەخشەی جیهان'], ['map', 'ڕێگا'], ['market', 'بازاڕ · کڕین و فرۆشتن'], ['accounts', 'گرێبەست و حیسابات'], ['contact', 'پەیوەندی']];
-  box.innerHTML = '<div class="rb-top"><button type="button" data-rb="x" aria-label="گەڕانەوە" class="rb-x"><svg width="18" height="18" viewBox="0 0 22 22" aria-hidden="true"><path d="M8 4l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>گەڕانەوە</button><div class="rb-tabs">' + TABS.map(function (x) { return '<button type="button" data-rb="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div></div>';
+  box.innerHTML = '<div class="rb-top"><button type="button" data-rb="home" class="rb-lg" aria-label="Rasl Estate Global"><img src="logo-mark.png" alt="" width="38" height="38"></button><button type="button" data-rb="x" aria-label="گەڕانەوە" class="rb-x"><svg width="18" height="18" viewBox="0 0 22 22" aria-hidden="true"><path d="M8 4l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>گەڕانەوە</button><div class="rb-tabs">' + TABS.map(function (x) { return '<button type="button" data-rb="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div></div>';
   var frame = null, pushed = false;
   function go(hash) {
     if (!frame) { frame = document.createElement('iframe'); frame.title = 'Rasl projects'; frame.allow = 'geolocation; web-share; fullscreen; xr-spatial-tracking; gyroscope; accelerometer; clipboard-write'; frame.src = RASL + '#' + hash; box.appendChild(frame); }
@@ -45,7 +45,7 @@
   }
   // a visitor without a code sees the projects first; the market and the accounts are for members
   var guest = function () { return !(window.raslSignedIn && window.raslSignedIn()); };
-  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-act="browse"]'); if (!b) return; e.preventDefault(); e.stopPropagation(); open('projects'); }, true);
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-act="browse"]'); if (!b) return; e.preventDefault(); e.stopPropagation(); open(b.getAttribute('data-open') || 'projects'); }, true);
   window.closeRasl = function () { close(); };
   function close(fromPop) {
     if (!box.classList.contains('on')) return; shut();
@@ -53,8 +53,26 @@
     if (pushed && !fromPop) { pushed = false; try { history.back(); } catch (e) { } } pushed = false;
   }
   window.addEventListener('popstate', function () { if (!window.RBack && box.classList.contains('on')) close(true); });
-  box.addEventListener('click', function (e) { var b = e.target.closest('[data-rb]'); if (!b) return; var k = b.getAttribute('data-rb'); if (k === 'x') { if (!stepBack()) close(); } else go(k); });
+  box.addEventListener('click', function (e) { var b = e.target.closest('[data-rb]'); if (!b) return; var k = b.getAttribute('data-rb'); if (k === 'home') { if (window.RBack && window.RBack.clear) window.RBack.clear(); shut(); location.hash = guest() ? '#Welcome' : '#Main'; return; } if (k === 'x') { if (!stepBack()) close(); } else go(k); });
   window.openRasl = open;
+  // the app's own bottom bar stays under the projects, so every part is one tap away
+  function fit() {
+    var on = box.classList.contains('on'), nav = document.querySelector('nav[aria-label="Main"]'), r = nav && nav.getBoundingClientRect();
+    var ok = on && !guest() && r && r.height > 0 && r.height < 120 && Math.abs(r.bottom - window.innerHeight) < 3;
+    box.style.bottom = ok ? Math.round(r.height) + 'px' : ''; document.body.classList.toggle('rb-open', on);
+    if (on) [].forEach.call(box.querySelectorAll('[data-rb=market],[data-rb=accounts]'), function (b) { b.hidden = guest(); });
+  }
+  new MutationObserver(fit).observe(box, { attributes: true, attributeFilter: ['class'] }); window.addEventListener('resize', fit); setInterval(function () { if (box.classList.contains('on')) fit(); }, 1000);
+  document.addEventListener('click', function (e) {
+    if (!box.classList.contains('on')) return; var a = e.target.closest && e.target.closest('nav[aria-label="Main"] a[href^="#"]'); if (!a) return;
+    e.preventDefault(); e.stopPropagation(); var h = a.getAttribute('href'); if (window.RBack && window.RBack.clear) window.RBack.clear(); shut(); if (location.hash !== h) location.hash = h;
+  }, true);
+  // ?open=p-ID: a shared project (or the map, the market...) opens at once, with or without an account
+  try {
+    var oq = new URLSearchParams(location.search).get('open');
+    if (oq) { sessionStorage.setItem('rasl_now', oq); } else { oq = sessionStorage.getItem('rasl_now'); }
+    if (oq && /^[A-Za-z0-9-]{1,60}$/.test(oq)) { history.replaceState(null, '', location.pathname + location.hash); var go1 = function () { setTimeout(function () { try { sessionStorage.removeItem('rasl_now'); } catch (e) { } open(oq); }, 350); }; if (document.readyState === 'complete') go1(); else window.addEventListener('load', go1); }
+  } catch (e) { }
   // a plot or home tapped on the world map opens on its own page of this site
   window.raslOpenLot = function (id) { var f = function () { if (window.raslLotPage) window.raslLotPage(id); }; shut(); if (window.RBack) window.RBack.closeAll(f); else { close(); f(); } };
 

@@ -30,7 +30,7 @@
       var stay = false; try { stay = top.close(true) === true; } catch (e) { }
       if (stay) { try { history.pushState({ rov: top.id }, '', location.href); } catch (e) { } } else stack.pop();
     });
-    return { push: push, done: done, swap: swap, closeAll: closeAll, has: function (id) { return idx(id) >= 0; }, size: function () { return stack.length; } };
+    return { push: push, done: done, swap: swap, closeAll: closeAll, clear: function () { stack.splice(0).reverse().forEach(function (x) { try { x.close(true, true); } catch (e) { } }); }, has: function (id) { return idx(id) >= 0; }, size: function () { return stack.length; } };
   })();
   var BACK_SVG = '<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M8 4l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   window.RBackButton = function (attrs) { return '<button type="button" class="rb-back" aria-label="گەڕانەوە" ' + (attrs || '') + '>' + BACK_SVG + '<span>گەڕانەوە</span></button>'; };
