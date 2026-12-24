@@ -117,10 +117,10 @@ for i in range(6):
 A=np.array(V,float);R=np.abs(A[:,:3]).max()*1.0001;vb=np.zeros(len(A),dtype=[('p','<i2',4),('n','i1',4),('c','u1',4),('u','<f2',2)]);vb['p'][:,:3]=np.round(A[:,:3]/R*32767);vb['n'][:,:3]=np.round(A[:,3:6]*127);vb['c'][:,:3]=A[:,6:9];vb['c'][:,3]=255;vb['u']=A[:,9:]
 h=json.dumps({'R':R,'nv':len(A),'ni':len(I0)+len(I1),'g':[{'k':0,'i':0,'n':len(I0)},{'k':-1,'i':len(I0),'n':len(I1)}],'t':[[0,len(jpg)]]},separators=(',',':'));h+=' '*(-len(h)%4)
 out=gzip.compress(b'RM3D'+struct.pack('<I',len(h))+h.encode()+vb.tobytes()+np.array(I0+I1,'<u4').tobytes()+jpg,9);open('rasl/m3d/salam-residences.gz','wb').write(out)
-cs=8;g0=-9;gw=18;bits=bytearray(math.ceil(gw*gw/8))
+cs=8;g0=-10;gw=20;bits=bytearray(math.ceil(gw*gw/8))
 for z in range(gw):
     for x in range(gw):
-        if abs((g0+x+.5)*cs)<HALF+1 and abs((g0+z+.5)*cs)<HALF+1:i=z*gw+x;bits[i>>3]|=128>>(i&7)
+        if abs((g0+x+.5)*cs)<HALF+11 and abs((g0+z+.5)*cs)<HALF+11:i=z*gw+x;bits[i>>3]|=128>>(i&7)
 json.dump({'la':LA,'lo':LO,'r':ROT,'s':1,'y':1,'a':1,'h':round(top),'R':round(R),'f':[LO,LA],'g':[cs,g0,g0,gw,gw,base64.b64encode(bits).decode()]},open(D+'/sl-m3.json','w'),separators=(',',':'))
 # storeys and flats: area, price, first payment and monthly payment from the project's own record in the app
 U={'1B':('1+1',93.18,88000,20000,500),'1B1':('1+1',92.86,86000,0,0),'1A':('1+1',96.74,99000,20000,800),'2F':('2+1',121.96,119000,23000,1000),'2E':('2+1',136.25,125000,25000,1000),'2D':('2+1',137.89,129000,25000,1000),'2B':('2+1',144.4,135000,0,0),'2C':('2+1',141.1,145000,32000,1100),'2A':('2+1',154.55,145000,0,0),
