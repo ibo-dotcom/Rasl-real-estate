@@ -364,9 +364,8 @@ table{border-collapse:collapse;width:100%}th,td{padding:9px 10px;border-bottom:1
  <div class="wrap">
   <h2>پەیوەندی</h2>
   <div class="ph">
-   <a href="tel:07705345000"><small>ژمارەی سەرەکی</small><b>0770 534 5000</b></a>
-   <a href="tel:07705395000"><small>ژمارەی تر</small><b>0770 539 5000</b></a>
-   <a href="tel:07703349000"><small>ژمارەی تر (لاپەڕەی نرخی A1)</small><b>0770 334 9000</b></a>
+   <a href="tel:07501500505"><small>Rasl Estate · تەلەفۆن</small><b>0750 150 0505</b></a>
+   <a href="https://wa.me/9647501500505" target="_blank" rel="noopener"><small>Rasl Estate · واتسئاپ</small><b>0750 150 0505</b></a>
   </div>
   <p class="addr">سلێمانی، شەقامی هەواری شار، بەرامبەر پارکی هەواری شار</p>
   <p class="foot">تێبینی: مۆدێلی سێ ڕەهەندی ڕوونکەرەوەیە و لە نەخشەی گشتی و وێنەکانی کاتالۆگەوە دروست کراوە. ژمارەی نهۆمەکان لە کاتالۆگدا نییە؛ لە مۆدێلەکەدا بە نزیکەیی لە وێنەکانەوە دانراوە (A: 24، B و C و D: 19). کاتالۆگ نرخ و نەخشەی تاوەرەکانی D03 و D04 تێدا نییە. لە هەندێک جۆردا ڕووبەری لیستی نرخ و ڕووبەری نەخشە کەمێک جیاوازن (وەک 162 و 160)؛ هەردووکیان لە وردەکاری شوقەکەدا نووسراون. نرخەکان لە کاتالۆگەوەن و دەکرێت بگۆڕێن.</p>
@@ -566,7 +565,7 @@ function floorSVG(g,f,sel){
 }
 function panelTower(){
  crumb();overlays(); const T=st.tw, G=GR[T.g];
- if(G.none){pb.innerHTML=`<h3><bdi>${T.id}</bdi></h3><p class="sub"><b>${G.fl} نهۆم</b> · نزیکەی ${Math.round(POD_+G.fl*FH_)} مەتر · تاوەری ${esc(G.n)}</p><p>کاتالۆگ نرخ و نەخشەی نهۆمی ئەم تاوەرەی تێدا نییە. بۆ زانیاری پەیوەندی بکە.</p><a class="callb" href="tel:07705345000">پەیوەندی: <bdi>0770 534 5000</bdi></a>`;return;}
+ if(G.none){pb.innerHTML=`<h3><bdi>${T.id}</bdi></h3><p class="sub"><b>${G.fl} نهۆم</b> · نزیکەی ${Math.round(POD_+G.fl*FH_)} مەتر · تاوەری ${esc(G.n)}</p><p>کاتالۆگ نرخ و نەخشەی نهۆمی ئەم تاوەرەی تێدا نییە. بۆ زانیاری پەیوەندی بکە.</p><a class="callb" href="tel:07501500505">پەیوەندی: <bdi>0750 150 0505</bdi></a>`;return;}
  const n=G.top.length+G.bot.length, ks=[...new Set([...G.top,...G.bot])].filter(k=>!TY[k].u).sort((a,b)=>TY[a].a-TY[b].a);
  let sold=0,held=0,na=0;for(const k in STS)if(k.startsWith(T.id+'-')){STS[k]==='sold'?sold++:STS[k]==='na'?na++:held++}
  pb.innerHTML=`<h3><bdi>${T.id}</bdi></h3><div class="rst"><span class="rbadge" style="--c:#2f9e6a">بەردەست ${n*G.fl-sold-held-na}</span>${na?`<span class="rbadge" style="--c:#6b7280">بەردەست نییە ${na}</span>`:''}<span class="rbadge" style="--c:#d39b2a">گیراو ${held}</span><span class="rbadge" style="--c:#a3324a">فرۆشراو ${sold}</span></div><p class="sub"><b>${G.fl} نهۆم</b> (+ 2 نهۆمی دوکان) · نزیکەی ${Math.round(POD_+G.fl*FH_)} مەتر بەرزی · ${n} شوقە لە هەر نهۆمێکدا · تاوەری ${esc(G.n)} · دیمەنی پرۆژە و ${esc(G.bv)}</p>
@@ -581,7 +580,7 @@ function panelTower(){
 function panelUnit(){
  crumb();overlays(); const T=st.tw,G=GR[T.g],u=st.u,t=TY[u.k],code=`${st.fl}${pad(u.no)}`;
  const view=u.row==='top'?'دیمەنی پرۆژە':'دیمەنی '+G.bv;
- if(t.u){pb.innerHTML=`<h3>شوقەی <bdi>${code}</bdi></h3><p class="sub"><bdi>${T.id}</bdi> · نهۆمی ${st.fl} · ${esc(view)}</p><p>نرخ و نەخشەی ئەم شوقەیە لە کاتالۆگدا نییە.</p><a class="callb" href="tel:07705345000">پرسیار بکە: <bdi>0770 534 5000</bdi></a>`;return;}
+ if(t.u){pb.innerHTML=`<h3>شوقەی <bdi>${code}</bdi></h3><p class="sub"><bdi>${T.id}</bdi> · نهۆمی ${st.fl} · ${esc(view)}</p><p>نرخ و نەخشەی ئەم شوقەیە لە کاتالۆگدا نییە.</p><a class="callb" href="tel:07501500505">پرسیار بکە: <bdi>0750 150 0505</bdi></a>`;return;}
  const rem=t.p-t.d-KEY, m=months(t), ba=cnt(t,'BA'), wc=cnt(t,'WC'), bl=cnt(t,'BL'), rc=rcode(T.id,st.fl,u.no), ss=stOf(T.id,st.fl,u.no);
  pb.innerHTML=`<h3>شوقەی <bdi>${code}</bdi></h3><p class="sub"><bdi>${T.id}</bdi> · نهۆمی ${st.fl} · ${esc(view)}${t.t?' · <bdi>'+t.t+'</bdi>':''}</p>
  <div class="rst"><span class="rbadge" style="--c:${STL[ss][1]}">${STL[ss][0]}</span><span>کۆدی شوقە: <bdi>${rc}</bdi></span></div>
@@ -602,7 +601,7 @@ function panelUnit(){
  <table class="rooms"><tbody>${rooms(t).map(([c,dm])=>`<tr><td>${RN[c]||c}</td><td><bdi>${dm||'—'}</bdi></td></tr>`).join('')}</tbody></table>
  <div class="tilt" id="tilt"><img src="p/p-${pad(t.pg)}.jpg" alt="نەخشەی شوقەی ${area(t)} مەتر" loading="lazy"></div>
  <p class="note">نەخشەکە ڕابکێشە بۆ لاربوونەوە. <a href="p/p-${pad(t.pg)}.jpg">کردنەوەی نەخشە بە گەورەیی</a>${t.nt?'<br>'+esc(t.nt):''}</p>
- <a class="callb" href="tel:07705345000">پەیوەندی بۆ ئەم شوقەیە: <bdi>0770 534 5000</bdi></a>`;
+ <a class="callb" href="tel:07501500505">پەیوەندی بۆ ئەم شوقەیە: <bdi>0750 150 0505</bdi></a>`;
  const rb=pb.querySelector('.rbook[data-rc]');if(rb)rb.onclick=()=>{try{parent.postMessage({type:'rasl-unit',code:rb.dataset.rc},location.origin)}catch(e){}};
  const tl=$('#tilt'),im=tl.querySelector('img');let sx=0,sy=0,dn=false;
  tl.addEventListener('pointerdown',e=>{dn=true;sx=e.clientX;sy=e.clientY;});

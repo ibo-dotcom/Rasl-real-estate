@@ -348,14 +348,13 @@ summary{cursor:pointer;color:var(--nv);font-weight:700;padding:6px 0}
 
 <section id="contact">
  <div class="wrap">
-  <h2>پەیوەندی و سەردانی بنکەی فرۆشتن</h2>
+  <h2>پەیوەندی</h2>
   <div class="ph">
-   <a href="tel:07508125050"><small>بنکەی فرۆشتن</small><b>0750 812 5050</b></a>
-   <a href="tel:07508126060"><small>بنکەی فرۆشتن</small><b>0750 812 6060</b></a>
-   <a href="https://wa.me/9647508125050"><small>واتسئەپ</small><b>0750 812 5050</b></a>
+   <a href="tel:07501500505"><small>Rasl Estate · تەلەفۆن</small><b>0750 150 0505</b></a>
+   <a href="https://wa.me/9647501500505" target="_blank" rel="noopener"><small>Rasl Estate · واتسئاپ</small><b>0750 150 0505</b></a>
    <a href="mailto:info@zagrostowers.com"><small>ئیمەیڵ · www.zagrostowers.com</small><b style="font-size:16px">info@zagrostowers.com</b></a>
   </div>
-  <p class="foot">ناونیشان: هەولێر، شەقامی 100 مەتری، چوارڕیانی عەنکاوە. جێبەجێکردن: VARBIN. تێبینی: مۆدێلی 3D و ناوەوەی شوقەکان ڕوونکەرەوەن و لە نەخشە و وێنەکانی کاتالۆگەوە دروست کراون؛ قەبارەی ژوورەکان نزیکەیین. نرخەکان لە لیستی نرخی پڕۆژەوەن و دەکرێت بگۆڕێن؛ بۆ نرخی کۆتایی پەیوەندی بە بنکەی فرۆشتنەوە بکە.</p>
+  <p class="foot">ناونیشان: هەولێر، شەقامی 100 مەتری، چوارڕیانی عەنکاوە. جێبەجێکردن: VARBIN. تێبینی: مۆدێلی 3D و ناوەوەی شوقەکان ڕوونکەرەوەن و لە نەخشە و وێنەکانی کاتالۆگەوە دروست کراون؛ قەبارەی ژوورەکان نزیکەیین. نرخەکان لە لیستی نرخی پڕۆژەوەن و دەکرێت بگۆڕێن؛ بۆ نرخی کۆتایی پەیوەندیمان پێوە بکە.</p>
  </div>
 </section>
 
@@ -460,7 +459,7 @@ $('#hero .bgi').src = IMG('r_sunset');
   ks.forEach(k => { const t = TY[k], p = plan(t);
     h += `<tr data-k="${k}"><td><b>${t.t}</b></td><td>${rname(t.br)} <bdi dir="ltr" class="q">${rcode(t.br)}</bdi></td><td class="n">${ar(t.a)}</td><td>${blocks(k)}</td><td class="n">${cnt(k)}</td>` +
       (p ? `<td class="n"><b>${Math.round(p.total).toLocaleString('en-US')}</b></td><td class="n">${p.down.toLocaleString('en-US')}</td><td class="n">${p.s.toLocaleString('en-US')}</td><td class="n">${p.key.toLocaleString('en-US')}</td><td class="n">${p.m.toLocaleString('en-US')}</td><td class="n">${p.ppm.toLocaleString('en-US')}</td>`
-        : `<td colspan="6" class="q">نرخ بە پرسیار · پەیوەندی بە بنکەی فرۆشتنەوە بکە</td>`) + `</tr>`; });
+        : `<td colspan="6" class="q">نرخ بە پرسیار · پەیوەندیمان پێوە بکە</td>`) + `</tr>`; });
   $('#ptab').innerHTML = h + '</tbody>';
   $('#pnote').textContent = 'لیستی نرخ ڕووبەرەکانی 80، 90، 140، 145، 150، 165، 285 و 290 م² ی تێدایە. بۆ جۆرەکانی کاتالۆگ نزیکترین ڕیزی لیستەکە بەکارهاتووە: 82→80، 95→90، 143→145، 167→165، 295→285، 300→290. جۆرەکانی 70، 85 و 110 م² لە لیستی نرخدا نین.';
   $('#ptab').addEventListener('click', e => { const r = e.target.closest('tr[data-k]'); if (!r) return; const k = r.dataset.k; for (const id in TW) { const u = TW[id].units.find(x => x.k === k); if (u) { location.hash = '#m3d'; pickTower(id, 15); pickUnit(u.n); break; } } });
@@ -550,7 +549,7 @@ function panelUnit() {
   <div class="btns"><button class="btn pri" type="button" id="bIn">🚶 چوونە ناو شوقە (3D)</button><button class="btn" type="button" id="b360">🌅 دیمەنی 360° لە بالکۆن</button><button class="btn" type="button" id="bVR2">👓 VR</button></div>
   <img class="timg" src="${IMG(t.img)}" data-k="${t.img}" alt="مۆدێلی 3Dی جۆری ${t.t} لە کاتالۆگ" data-zoom="${t.img}" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='img/'+this.dataset.k+'.jpg'}">
   ${p ? `<h4 style="margin:10px 0 2px">پلانی پارەدان</h4>${payRows(p)}` : ''}
-  <div class="btns" style="margin-top:12px">${IN_RASL ? `<button class="btn gr" type="button" id="bCRM">کڕین · حجزکردن · CRM</button>` : ''}<a class="btn ${IN_RASL ? '' : 'gr'}" href="https://wa.me/9647508125050?text=${msg}" target="_blank" rel="noopener">واتسئەپ</a><a class="btn" href="tel:07508125050">پەیوەندی</a></div>
+  <div class="btns" style="margin-top:12px">${IN_RASL ? `<button class="btn gr" type="button" id="bCRM">کڕین · حجزکردن · CRM</button>` : ''}<a class="btn ${IN_RASL ? '' : 'gr'}" href="https://wa.me/9647501500505?text=${msg}" target="_blank" rel="noopener">واتسئەپ</a><a class="btn" href="tel:07501500505">پەیوەندی</a></div>
   ${s === 'sold' ? '<p class="note">ئەم شوقەیە فرۆشراوە. شوقەیەکی تری هەمان جۆر هەڵبژێرە.</p>' : s === 'na' ? '<p class="note">ئەم شوقەیە هێشتا بۆ فرۆشتن نەکراوەتەوە.</p>' : ''}`;
   $('#bIn').onclick = enterUnit; $('#b360').onclick = () => balcony(true); $('#bVR2').onclick = () => startVR();
   const c = $('#bCRM'); if (c) c.onclick = () => toRasl(code);
