@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var SB_URL = 'https://wmdegnafpgzhnpplnxqo.supabase.co', SB_KEY = 'sb_publishable_dxpf26f9ouYPLBDryIahKQ_53ZWlSIa';
-  var RASL = '../rasl/index.html?shell=1&v=122';
+  var RASL = '../rasl/index.html?shell=1&v=135';
   try { if (!localStorage.getItem('nh-lang')) localStorage.setItem('nh-lang', 'ku'); } catch (e) { }
   var sb = null; function client() { if (!sb && window.supabase) { try { sb = window.supabase.createClient(SB_URL, SB_KEY); } catch (e) { } } return sb; }
   function lang() { try { var l = (document.documentElement.lang || '').slice(0, 2); var s = JSON.parse(localStorage.getItem('rasl_st') || 'null'); return l || (s && s.lang) || 'ku'; } catch (e) { return 'ku'; } }
@@ -14,7 +14,7 @@
     '#rbx .rb-top{display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top) + 6px) 8px 6px;background:#102B46;color:#fff;font:600 14px Inter,"Noto Sans Arabic",system-ui,sans-serif}' +
     '#rbx .rb-top button{border:0;border-radius:10px;background:#ffffff1f;color:#fff;font:inherit;min-height:38px;padding:0 12px;cursor:pointer;white-space:nowrap}' +
     '#rbx .rb-top .rb-x{display:inline-flex;align-items:center;gap:4px;font-weight:700;flex-shrink:0}#rbx .rb-top button.on{background:#fff;color:#102B46}#rbx .rb-tabs{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}#rbx .rb-tabs::-webkit-scrollbar{display:none}' +
-    '#rbx iframe{flex:1;width:100%;border:0;background:#0b1220}' +
+    '#rbx [hidden]{display:none!important}#rbx iframe{flex:1;width:100%;border:0;background:#0b1220}' +
     '#rbs{position:fixed;inset:0;z-index:9100;display:none;align-items:flex-end;justify-content:center;background:rgba(16,43,70,.45)}#rbs.on{display:flex}' +
     '#rbs .p{width:100%;max-width:560px;background:#fff;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));font:14px Inter,"Noto Sans Arabic",system-ui,sans-serif;color:#172B3A;direction:rtl}' +
     '#rbs h3{margin:0 0 4px;color:#102B46;font-size:17px}#rbs label{display:block;margin:10px 0 4px;font-weight:600;font-size:13px}#rbs input{width:100%;box-sizing:border-box;min-height:44px;border:1px solid #DFE7EF;border-radius:10px;padding:0 12px;font:inherit}' +
@@ -38,10 +38,14 @@
   function onBack(fromBack, all) { if (!all && stepBack()) return true; shut(); return false; }
   function open(hash) {
     if (!document.body.contains(box)) document.body.appendChild(box);
+    [].forEach.call(box.querySelectorAll('[data-rb=market],[data-rb=accounts]'), function (b) { b.hidden = guest(); });
     box.classList.add('on'); document.body.style.overflow = 'hidden'; go(hash || 'projects');
     if (window.RBack) window.RBack.push('rbx', onBack);
     else if (!pushed) { try { history.pushState({ rbx: 1 }, '', location.href); pushed = true; } catch (e) { } }
   }
+  // a visitor without a code sees the projects first; the market and the accounts are for members
+  var guest = function () { return !(window.raslSignedIn && window.raslSignedIn()); };
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-act="browse"]'); if (!b) return; e.preventDefault(); e.stopPropagation(); open('projects'); }, true);
   window.closeRasl = function () { close(); };
   function close(fromPop) {
     if (!box.classList.contains('on')) return; shut();
@@ -91,7 +95,7 @@
   function amt(n) { return n > 0 ? fmt(n) : ''; }
   function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
   window.addEventListener('message', function (e) {
-    if (e.origin !== location.origin) return; var d = e.data || {}; if (d.type === 'rasl-team-sale') sale(d);
+    if (e.origin !== location.origin) return; var d = e.data || {}; if (d.type === 'rasl-team-sale') { if (guest()) { try { sessionStorage.setItem('rasl_open', 'p-' + d.project); sessionStorage.setItem('rasl_sale', JSON.stringify({ title: d.title, amount: d.amount || 0, cur: d.cur, needUnit: !!d.needUnit, h: 'p-' + d.project, ts: Date.now() })); } catch (x) { } var f = function () { location.hash = '#Register'; }; shut(); if (window.RBack && window.RBack.closeAll) window.RBack.closeAll(f); else { close(); f(); } return; } sale(d); }
   });
   window.raslSale = sale; // the home screen's «فرۆشتن» button uses the same sheet
   function sale(d) {
