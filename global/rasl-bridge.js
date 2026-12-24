@@ -18,7 +18,7 @@
     '#rbs{position:fixed;inset:0;z-index:9100;display:none;align-items:flex-end;justify-content:center;background:rgba(16,43,70,.45)}#rbs.on{display:flex}' +
     '#rbs .p{width:100%;max-width:560px;background:#fff;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));font:14px Inter,"Noto Sans Arabic",system-ui,sans-serif;color:#172B3A;direction:rtl}' +
     '#rbs h3{margin:0 0 4px;color:#102B46;font-size:17px}#rbs label{display:block;margin:10px 0 4px;font-weight:600;font-size:13px}#rbs input{width:100%;box-sizing:border-box;min-height:44px;border:1px solid #DFE7EF;border-radius:10px;padding:0 12px;font:inherit}' +
-    '#rbs .row{display:flex;gap:8px;margin-top:14px}#rbs .row button{flex:1;min-height:46px;border-radius:12px;border:1px solid #DFE7EF;background:#fff;font:600 15px inherit;cursor:pointer}#rbs .row .go{background:#173F63;color:#fff;border-color:#173F63}#rbs .m{min-height:18px;margin-top:8px;font-size:13px;color:#B42318}#rbs .m.ok{color:#1E7A4C}#rbs small{color:#718096}#rbs .p{max-height:88vh;max-height:calc(100dvh - env(safe-area-inset-top) - 24px);overflow:auto}#rbs .ch{display:flex;gap:6px;flex-wrap:wrap}#rbs .ch button{flex:1;min-width:70px;min-height:42px;border-radius:10px;border:1px solid #DFE7EF;background:#fff;font:600 13px inherit;cursor:pointer;color:#172B3A}#rbs .ch button.on{background:#173F63;color:#fff;border-color:#173F63}#rbs .pi{margin-top:6px;padding:8px 10px;border-radius:8px;background:#F5F8FB;font-size:12px;line-height:1.6;white-space:pre-line}' +
+    '#rbs .row{display:flex;gap:8px;margin-top:14px}#rbs .row button{flex:1;min-height:46px;border-radius:12px;border:1px solid #DFE7EF;background:#fff;font:600 15px inherit;cursor:pointer}#rbs .row .go{background:#173F63;color:#fff;border-color:#173F63}#rbs .m{min-height:18px;margin-top:8px;font-size:13px;color:#B42318}#rbs .m.ok{color:#1E7A4C}#rbs small{color:#5A6B7D}#rbs .pts{margin-top:10px;background:#FBF1DA;color:#5A430B;border-radius:10px;padding:8px 12px;font-size:14px}#rbs .p{max-height:88vh;max-height:calc(100dvh - env(safe-area-inset-top) - 24px);overflow:auto}#rbs .ch{display:flex;gap:6px;flex-wrap:wrap}#rbs .ch button{flex:1;min-width:70px;min-height:42px;border-radius:10px;border:1px solid #DFE7EF;background:#fff;font:600 13px inherit;cursor:pointer;color:#172B3A}#rbs .ch button.on{background:#173F63;color:#fff;border-color:#173F63}#rbs .pi{margin-top:6px;padding:8px 10px;border-radius:8px;background:#F5F8FB;font-size:12px;line-height:1.6;white-space:pre-line}' +
     'nav[aria-label="Main"] a.rb-proj{cursor:pointer}';
   document.head.appendChild(css);
 
@@ -73,6 +73,9 @@
     if (++tries > 1200) { clearInterval(wait); return; }
     if (location.hash !== '#Main' || !window.raslSignedIn || !window.raslSignedIn()) return;
     clearInterval(wait); try { sessionStorage.removeItem('rasl_open'); } catch (e) { } open(h);
+    // the unit chosen on the public page: its sale form opens ready, with the name and price
+    var pre = null; try { pre = JSON.parse(sessionStorage.getItem('rasl_sale') || 'null'); sessionStorage.removeItem('rasl_sale'); } catch (e) { }
+    if (pre && pre.title && pre.h === h && Date.now() - pre.ts < 36e5) setTimeout(function () { sale({ title: String(pre.title).slice(0, 160), amount: +pre.amount || 0, cur: pre.cur, needUnit: !!pre.needUnit }); }, 900);
   }, 500);
 
   // ---------- Rasl project ads: open the project here instead of a new tab ----------
@@ -99,22 +102,32 @@
       (d.needUnit ? '<label for="rb_u">ژمارەی شوقە / ڤێلا</label><input id="rb_u" dir="ltr" autocomplete="off" placeholder="A-10-03">' : '') +
       (iqd ? '<label for="rb_q">نرخ بە دینار</label><input id="rb_q" inputmode="numeric" value="' + amt(d.amount) + '"><label for="rb_r">نرخی 1 دۆلار بە دینار (دەستکاری بکە)</label><input id="rb_r" inputmode="numeric" value="1,310">' : '') +
       '<label for="rb_a">بڕی فرۆشتن بە دۆلار</label><input id="rb_a" inputmode="numeric" value="' + (iqd ? amt(d.amount / 1310) : amt(d.amount)) + '">' +
+      '<div class="pts" id="rb_pts"></div>' +
       '<label>جۆری مامەڵە</label><div class="ch" id="rb_d"><button type="button" class="on" data-d="sale">🏷 فرۆشتن</button><button type="button" data-d="reserve">📌 حجز</button></div>' +
       '<label>شێوازی پارەدان</label><div class="ch" id="rb_pm"><button type="button" class="on" data-pm="cash">💵 کاش</button><button type="button" data-pm="bank">🏦 بانک</button><button type="button" data-pm="wallet">👛 جزدان</button><button type="button" data-pm="card">💳 کارت</button></div><div class="pi" id="rb_pi" hidden></div>' +
       '<div id="rb_refw" hidden><label for="rb_ref">ژمارەی گواستنەوە / وەسڵ</label><input id="rb_ref" dir="ltr" autocomplete="off" placeholder="#"></div>' +
       '<label for="rb_p" id="rb_pl">بڕی پارەی دراو بە دۆلار</label><input id="rb_p" inputmode="numeric" value="' + (iqd ? amt(d.amount / 1310) : amt(d.amount)) + '"><small id="rb_ph">بێ پارەدان تۆمار ناکرێت. کۆمیشن دوای پەسەندکردنی خاوەن (وەرگرتنی پارەکە) دابەش دەبێت.</small>' +
-      '<label for="rb_b">کۆدی ئەندامی کڕیار</label><input id="rb_b" dir="ltr" autocomplete="off" placeholder="IBO-1-…" style="text-transform:uppercase">' +
+      '<label for="rb_b">کۆدی ئەندامی کڕیار</label><input id="rb_b" dir="ltr" autocomplete="off" placeholder="IBO-1-…" style="text-transform:uppercase">' + joinHint() +
       (window.RBuyer ? window.RBuyer.section() : '') +
       '<div class="m" id="rb_m"></div><div class="row"><button type="button" data-s="x">داخستن</button><button type="button" class="go" data-s="go">تۆمارکردن</button></div></div>';
     sheet.classList.add('on'); sheet.firstChild.scrollTop = 0;
     if (window.RBack) window.RBack.push('rbs', function () { sheet.classList.remove('on'); });
     var num = function (id) { var el = document.getElementById(id); return el ? Number(String(el.value).replace(/[^0-9.]/g, '')) || 0 : 0; };
-    var recalc = function () { if (iqd) document.getElementById('rb_a').value = fmt(num('rb_q') / Math.max(1, num('rb_r'))); };
+    // every $1,000 of the sale is 1 point, the same rule the database applies
+    var pts = function () { var a = num('rb_a'); document.getElementById('rb_pts').innerHTML = '⭐ خاڵ: <b>' + (Math.round(a / 10) / 100).toLocaleString('en-US') + '</b> · هەر $1,000 = 1 خاڵ'; };
+    document.getElementById('rb_a').addEventListener('input', pts);
+    var recalc = function () { if (iqd) document.getElementById('rb_a').value = fmt(num('rb_q') / Math.max(1, num('rb_r'))); pts(); };
+    pts();
     if (iqd) { document.getElementById('rb_q').oninput = recalc; document.getElementById('rb_r').oninput = recalc; }
     sheet._deal = 'sale'; sheet._pm = 'cash';
     var bxf = sheet.querySelector('[data-bx-form]'); sheet._buyer = (window.RBuyer && bxf) ? window.RBuyer.bind(bxf, document.getElementById('rb_b')) : null;
     var c0 = client(); if (c0 && !sheet._cfg) c0.from('settings').select('pay_methods').eq('id', 1).maybeSingle().then(function (r) { sheet._cfg = (r.data && r.data.pay_methods) || {}; payInfo(); });
     payInfo();
+  }
+  // a buyer without a code joins under the seller: their own link carries the seller's code
+  function joinHint() {
+    var c = window.raslMyCode && window.raslMyCode(); if (!c) return ''; c = String(c).replace(/[^A-Za-z0-9-]/g, '');
+    return '<small>کڕیارەکە کۆدی نییە؟ با سەرەتا بە کۆدی تۆ <b dir="ltr">' + c + '</b> بەشدار بێت. <a target="_blank" rel="noopener" style="color:#173F63;font-weight:700" href="https://wa.me/?text=' + encodeURIComponent('بە کۆدی ' + c + ' بەشدار بە: ' + location.origin + location.pathname + '?ref=' + c) + '">ناردنی لینک ›</a></small>';
   }
   function closeSheet() { if (!sheet.classList.contains('on')) return; sheet.classList.remove('on'); if (window.RBack) window.RBack.done('rbs'); }
   function payInfo() {
