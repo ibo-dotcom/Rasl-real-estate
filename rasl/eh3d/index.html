@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl"><head><meta charset="utf-8"><title>ئەربیل هیڵز 3D</title>
+<link rel="icon" href="../img/icon-192.png?v=7"><link rel="apple-touch-icon" href="../img/icon-180.png?v=7"><link rel="manifest" href="../manifest.webmanifest?v=5"><meta name="theme-color" content="#1a3c34">
+<meta name="description" content="ئەربیل هیڵز، هەولێر. بە 3D سەیری بکە: یاریگای گۆڵف، دەریاچە و پێنج دیزاینی ڤێلا. نرخ و زانیاری بە واتسئاپ: 0750 150 0505">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Rasl Estate"><meta property="og:url" content="https://ibo-dotcom.github.io/Rasl-real-estate/rasl/eh3d/"><meta property="og:title" content="ئەربیل هیڵز، هەولێر | Rasl Estate"><meta property="og:description" content="بە 3D سەیری بکە: یاریگای گۆڵف، دەریاچە و پێنج دیزاینی ڤێلا. نرخ و زانیاری بە واتسئاپ: 0750 150 0505"><meta property="og:image" content="https://ibo-dotcom.github.io/Rasl-real-estate/rasl/og/eh3d.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e2620);--ink:light-dark(#17302a,#eef3f0);--soft:light-dark(#edf2ef,#173a31);--line:light-dark(#c9d6d0,#2f564b);--acc:light-dark(#9a5a33,#e0a880);--g:#1a3c34}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Vazirmatn,Tahoma,sans-serif;overflow-x:clip}
+section{padding:44px 0}.w{max-width:1180px;margin:auto;padding:0 18px}
+h1,h2,h3,p{margin:0}h2{font-size:30px;line-height:1.3;margin-bottom:14px}h3{font-size:21px}
+img,video{display:block;max-width:100%}a{color:var(--acc)}bdi{unicode-bidi:isolate}.n{font-size:14px;opacity:.82;margin-top:12px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}thead th{font-size:14px;color:var(--acc)}
+.scroll .name{position:sticky;inset-inline-start:0;background:var(--bg)}
+button{font:inherit;font-weight:600;min-height:44px;padding:6px 18px;border:1px solid currentColor;border-radius:6px;background:none;color:inherit;cursor:pointer}:focus-visible{outline:3px solid #e0a880;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<style>.rev{background:#e0b24a;color:#2a2005;text-align:center;font-weight:600;padding:9px 14px;font-size:15px}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.go a{background:#e0a880;color:#1b2b25;text-decoration:none;font-weight:600;padding:10px 20px;border-radius:6px}.go a+a{background:none;color:#fff;border:1px solid #fff}
+#stage{position:relative;height:min(86vh,820px);min-height:520px;background:#8fb7d3 url(ph2.jpg) center/cover;color:#fff;overflow:hidden}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s}#stage.ready canvas{opacity:1}#stage.cut canvas{opacity:0;transition:opacity .22s}#stage.nogl canvas{display:none}
+#g3{touch-action:pan-y;cursor:grab}#lb{pointer-events:none}
+.intro{position:absolute;inset:auto 0 0;padding:120px 0 30px;background:linear-gradient(#0e262000,#0e2620e0);pointer-events:none}.intro .go{pointer-events:auto}
+h1{font-size:clamp(40px,9vw,64px);line-height:1.2}.intro p{font-size:19px;max-width:36em}.go button{background:#e0a880;color:#1b2b25;border:0;font-size:17px;min-height:50px;padding:8px 22px}.go button+button{background:#0e262099;color:#fff;border:1px solid #fff}
+.nogl .intro button{display:none}
+.hud{display:none}#stage.full{position:fixed;inset:0;height:100dvh;z-index:50;min-height:0;max-height:none;background:#0e2620}.full .intro{display:none}.full .hud{display:flex}.full #g3{touch-action:none}
+.hud{position:absolute;inset-inline:0;gap:8px;padding:12px;pointer-events:none}.hud>*{pointer-events:auto}.hud button{background:#0f2b24d9;color:#fff;border:1px solid #ffffff38;font-size:15px;padding:6px 14px;white-space:nowrap;flex:none}.hud button[aria-pressed=true]{background:#e0a880;color:#152620;border-color:#e0a880}
+#top{top:0;justify-content:space-between;align-items:start}#suns{display:flex}#suns button{border-radius:0;margin-inline-start:-1px}#suns button:first-child{border-radius:0 6px 6px 0}#suns button:last-child{border-radius:6px 0 0 6px}
+#side{inset:auto auto auto 0;top:76px;inset-inline:auto 0;flex-direction:column;align-items:end}#side button.sq{width:46px;height:46px;padding:0;font-size:24px;display:grid;place-items:center}
+#bot{bottom:0;flex-direction:column;background:linear-gradient(#0e262000,#0e2620e6 45%);padding-top:44px;gap:10px}#info{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;max-width:760px}#info b{font-size:23px;line-height:1.5}#info span{font-size:16px;flex-basis:100%}#info button{margin-top:6px;background:#e0a880;color:#152620;font-size:16px}
+.strip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-12px;padding-inline:12px}.strip::-webkit-scrollbar{display:none}#sub i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-inline-end:7px}#track{height:3px;background:#ffffff30;display:none}.touring #track{display:block}.touring .strip{display:none}#bar{height:100%;width:0;background:#e0a880}
+.film #top,.film #side,.film .strip{display:none!important}.film #bot{padding:60px 44px 34px}.film #info b{font-size:34px}.film #info span{font-size:22px}@media(max-height:480px){#sub,#side{display:none!important}#info b{font-size:18px}}</style>
+<header id="stage"><canvas id="g3" tabindex="0" aria-label="مۆدێلی سێ ڕەهەندیی ئەربیل هیڵز"></canvas><canvas id="lb" aria-hidden="true"></canvas>
+<div class="intro"><div class="w"><h1>ئەربیل هیڵز</h1><p>ڤیلا و کۆشک لە دەوری یاریگای گۆڵف، لە شەقامی ١٠٠ مەتریی هەولێر</p><div class="go"><button id="open3">بینینی پڕۆژە بە 3D</button><button id="tour3">پێشاندانی خۆکار</button></div></div></div>
+<div class="hud" id="top"><button id="shut">داخستن</button><div id="suns"><button data-k="day">ڕۆژ</button><button data-k="dusk">ئێوارە</button><button data-k="night">شەو</button></div></div>
+<div class="hud" id="side"><button class="sq" id="zi" aria-label="نزیککردنەوە">+</button><button class="sq" id="zo" aria-label="دوورخستنەوە">−</button><button class="sq" id="spin"></button><button class="sq" id="playT"></button></div>
+<div class="hud" id="bot"><div id="info" aria-live="polite"></div><div id="track"><div id="bar"></div></div><div class="strip" id="sub"></div><div class="strip" id="tabs"><button data-k="site">هەموو پڕۆژە</button><button data-k="golf">گۆڵف و سروشت</button><button data-k="avignon"><bdi>Avignon A</bdi></button><button data-k="palmA"><bdi>Palm Springs A</bdi></button><button data-k="palmB"><bdi>Palm Springs B</bdi></button><button data-k="palmC"><bdi>Palm Springs C</bdi></button><button data-k="london"><bdi>London Palais</bdi></button></div></div></header>
+
+<style>.facts{background:var(--g);color:#fff}.facts dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px 20px}.facts dt{font-size:14px;color:#e6b896}.facts dd{margin:0;font-size:23px;font-weight:800;line-height:1.4}</style>
+<section class="facts"><div class="w"><dl>
+<div><dt>گەشەپێدەر</dt><dd><bdi>Pelican Hills</bdi></dd></div>
+<div><dt>ڤیلا لە نەخشەی ئەم قۆناغەدا</dt><dd>٥٤</dd></div>
+<div><dt>ڕووبەری زەوی</dt><dd>نزیکەی ٦٧٠ م²</dd></div>
+<div><dt>درێژی و پانیی زەوی</dt><dd><bdi dir="ltr">17.53 × 38.22</bdi> م</dd></div>
+<div><dt>ڕووبەری بینا</dt><dd>٥١٨ تا ٥٧٩ م²</dd></div>
+<div><dt>ژووری نووستن</dt><dd>٥</dd></div>
+<div><dt>مەلەوانگەی تایبەت</dt><dd>٤٠ م²</dd></div>
+<div><dt>شێوازی ڕادەستکردن</dt><dd>شێل و کۆر</dd></div>
+</dl></div></section>
+
+<style>.gal{display:grid;grid-auto-flow:column;grid-template-rows:1fr 1fr;grid-auto-columns:min(42vw,280px);gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;cursor:zoom-in;scroll-snap-align:start}.gal img:first-child{grid-row:span 2;grid-column:span 2}.vl>a{flex-basis:min(42vw,230px);text-decoration:none;color:inherit;font-weight:600;line-height:1.5}.vl span{position:relative;display:block;margin-bottom:6px}.vl i{position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:#1a3c34e0}.vl i::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border:11px solid transparent;border-left:17px solid #fff;border-right:0;translate:2px 0}</style>
+<section id="loc"><div class="w"><h2>شوێنی پڕۆژەکە</h2><p style="margin-bottom:14px">لە باکووری هەولێر، لە نێوان شەقامی ١٠٠ مەتری و ١٢٠ مەتری، نزیک عەنکاوە و فڕۆکەخانە. پلانی پڕۆژەکە لەسەر نەخشەی ڕاستەقینە دانراوە. وێنەکە دابگرە بۆ گەورەکردن.</p>
+<div class="lc"><figure><img class="z" loading="lazy" src="loc2.jpg" width="934" height="847" alt="پلانی ئەربیل هیڵز لەسەر نەخشەی شوێنی ڕاستەقینە"><figcaption>پلانی پڕۆژەکە لە شوێنی خۆی (بە نزیکەیی)</figcaption></figure><figure><img class="z" loading="lazy" src="loc1.jpg" width="1132" height="804" alt="شوێنی ئەربیل هیڵز لە شاری هەولێر"><figcaption>شوێنی لە شاری هەولێردا</figcaption></figure></div>
+<div class="go lg"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=36.231979,44.022915" target="_blank" rel="noopener">ڕێگام پیشان بدە</a><a href="https://maps.google.com/?q=36.231979,44.022915" target="_blank" rel="noopener">بینین لە گووگڵ ماپ</a></div><p class="n">نەخشە: <bdi dir="ltr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></bdi></p></div></section>
+<style>.go.lg a+a{color:var(--ink);border-color:var(--ink)}.lc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;align-items:start}.lc figure{margin:0}.lc img{width:100%;height:auto;aspect-ratio:1.2;object-fit:cover;border-radius:6px;cursor:zoom-in}.lc figcaption{font-weight:600;padding-top:6px}</style>
+
+<section id="nature"><div class="w"><h2>سروشتی ڕاستەقینەی ئەربیل هیڵز</h2><p style="margin-bottom:14px">وێنەی کۆمپانیا لە شوێنەکە خۆی: گۆڵف، دەریاچە، فوارە، پردی بەردین و کۆشکەکان. وێنەکە دابگرە بۆ گەورەکردن.</p><div class="gal" id="gal"></div>
+</div></section>
+
+
+<style>.type{border-top:1px solid var(--line);padding:30px 0}.hd{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;margin-bottom:12px}.hd b{color:var(--acc);font-size:19px}
+.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.row>*{flex:0 0 min(86%,570px);scroll-snap-align:start;margin:0}.row img{width:100%;border-radius:6px;cursor:zoom-in}.pl>*{flex-basis:min(72%,280px);background:#fff;color:#17302a;border-radius:6px}.pl figcaption{padding:4px 12px 10px;font-weight:600}.type ul{margin:14px 0;padding-inline-start:20px;columns:2 260px}</style>
+<section id="types"><div class="w"><h2>پێنج دیزاین</h2><p>چوار جۆری ڤیلا و باڵەخانەیەکی گراند پالێ. وێنە یان نەخشە دابگرە بۆ گەورەکردن.</p><div class="type"><h3>لە هەموو چوار جۆری ڤیلادا هەیە</h3><ul id="bs" style="margin-bottom:0"></ul></div><div id="tl"></div></div></section>
+
+<section style="background:var(--soft);--bg:var(--soft)"><div class="w"><h2>بەراوردی ڕووبەری ڤیلاکان</h2><div class="scroll"><table><thead><tr><th class="name">جۆر</th><th>نهۆمی زەوی</th><th>نهۆمی یەکەم</th><th>سەربان</th><th>ژێرزەمین</th><th>کۆی بینا</th><th>تێراس</th><th>تێراسی سەربان</th><th>لەگەڵ گەراج و مەلەوانگە</th></tr></thead><tbody id="tb"></tbody></table></div><p class="n">هەموو ڕووبەرەکان بە م² و نزیکەیین. بۆ <bdi>Château d’Avignon</bdi> کەتەلۆگ ٥٩٧ م² نووسیوە، بەڵام کۆی نهۆمەکان ٥٨٥ م² دەکات. مۆدێلی 3D ڕوونکردنەوەییە: لەسەر ماستەرپلان و نەخشەکانی کەتەلۆگ دروستکراوە و پێوانەی ورد نییە.</p>
+<h2 style="margin-top:38px">یەکەکانی <bdi>London Grand Palais</bdi></h2><div class="scroll"><table><thead><tr><th class="name">یەکە</th><th>شوێن</th><th>نووستن</th><th>ڕووبەری نهۆم</th><th>بەشی ژێرزەمین</th><th>کۆی گشتی</th><th>تێراس</th></tr></thead><tbody id="tf"></tbody></table></div><p class="n">کۆی باڵەخانەکە ٢٬٧٨٥ م²، بە ژێرزەمینی هاوبەشەوە: مەلەوانگەی داخراو ٤٠٫٩ م²، ساونا، هەڵم و هۆڵی وەرزش ٢٣٫١ م².</p></div></section>
+
+
+
+<section style="background:var(--soft)"><div class="w"><h2>خزمەتگوزاری و تایبەتمەندی</h2><ul style="columns:2 260px;margin:0;padding-inline-start:20px"><li>یاریگای گۆڵفی ١٨ چاڵ، دیزاینی <bdi>Dye Designs</bdi></li><li>کۆمەڵگەی داخراو بە دەروازە</li><li>دەریاچە، فوارە و ڕێگای پیاسە</li><li>سپا و سەنتەری تەندروستی</li><li>نزیکەی ١٠ خولەک لە فڕۆکەخانەی هەولێر</li><li>نزیکەی ٣٠٠ یەکە لە هەموو پڕۆژەکەدا</li></ul>
+<h2 style="margin-top:38px">چۆن ڕادەست دەکرێت؟</h2><p style="max-width:46em">ڤیلاکان بە پێکهاتەی کۆنکرێتی (شێل و کۆر) ڕادەست دەکرێن. دیواری ناوەوە و هەموو کاری ناوەوە لەسەر کڕیارە، و نەخشەی ناوەوەی کەتەلۆگ تەنها نموونەیە و بەشێک نییە لە گرێبەست. ڕووبەرەکان نزیکەیین و کۆمپانیا دەتوانێت بیانگۆڕێت.</p></div></section>
+
+<style>#contact{background:var(--g);color:#fff}#contact p a{color:#f0c4a4}#contact .ph{font-size:30px;font-weight:800;text-decoration:none;display:inline-block}</style>
+<section id="contact"><div class="w"><h2>پەیوەندی</h2><p>بۆ نرخ، شێوازی پارەدان و پارچە بەردەستەکان:</p><p><a class="ph" href="tel:+9647501500505" dir="ltr">0750 150 0505</a></p><p>شەقامی ١٠٠ مەتری، شەقامی گۆڵف، گەڕەکی ئەربیل هیڵز، ژمارە ١، هەولێر</p><div class="go"><a href="https://maps.google.com/?q=36.231979,44.022915">شوێن لە گووگڵ ماپ</a></div></div></section>
+
+<style>dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0a1a16}dialog::backdrop{background:#0a1a16}#bx{width:100%;height:100%;overflow:auto;direction:ltr}#bx img{max-width:none;margin:auto}#x{position:fixed;top:12px;inset-inline-end:12px;background:#fff;color:#17302a}</style>
+<dialog id="dg"><div id="bx"><img id="bi" alt=""></div><button id="x">داخستن</button></dialog>
+<script>{
+const $=i=>document.getElementById(i),V=['نهۆمی زەوی','نهۆمی یەکەم','سەربان','ژێرزەمین'],L=['نهۆمی زەوی','ژێرزەمین','نهۆمی یەکەم','سەربان'];
+const base=['دانیشتنی خێزان ٤٤ م²','چێشتخانەی خزمەتگوزاری ١٥ م²','ژووری کار','مەلەوانگە ٤٠ م² لەگەڵ چێشتخانە و دووشی دەرەوە','ژووری فرەمەبەست لە ژێرزەمین','شوێنی ئاسانسۆر (ئارەزوومەندانە)'];
+const T=[
+{k:'avignon',n:'Château d’Avignon A',a:'٥١٨ م²',d:'شێوازی کۆشکی فەرەنسی، بە بنمیچی بەرز و ڕووناکیی زۆر.',f:V,l:['٥ ژووری نووستن: ٢ ماستەر، ٢ ئاسایی، ١ میوان','دانیشتنی فەرمی ٣٣ م²','گەراج ٣٥ م²','٣ بالکۆن'],t:['192.4','227.3','–','98','518','170','–','585']},
+{k:'palmA',n:'Palm Springs A',a:'٥٧٠ م²',d:'دیزاینی مۆدێرن بە شووشە و هێڵی ڕێک، بە تێراسی گەورەی سەربان.',f:V,l:['٥ ژووری نووستن: ٢ ماستەر، ٢ ئاسایی، ١ میوان','دانیشتنی فەرمی ٣٢٫٥ م²','گەراج ٢٨ م²','لاونجی سەربان ٢٩ م² و تێراس ١٤٦ م²'],t:['187','225.9','60','98','570.2','168','146.1','642']},
+{k:'palmB',n:'Palm Springs B',a:'٥٧٩ م²',d:'گەورەترین ڕووبەری بینا لە نێو چوار جۆری ڤیلادا.',f:V,l:['٥ ژووری نووستن: ٢ ماستەر، ٢ ئاسایی، ١ میوان','دانیشتنی فەرمی ٣٢٫٥ م²','گەراج ٢٨ م²','لاونجی سەربان ٢٦ م² و تێراس ٧٣ م²','٣ بالکۆن'],t:['188','237','56','98','579','169.2','73','651']},
+{k:'palmC',n:'Palm Springs C',a:'٥٧٨ م²',d:'ڕووکاری بەرد و دار، بە تێراسی گەورەی سەربان.',f:V,l:['٥ ژووری نووستن: ٢ ماستەر، ٢ ئاسایی، ١ میوان','دانیشتنی فەرمی ٣٢ م²','گەراج ٢٨ م²','لاونجی سەربان ٢٩ م² و تێراس ١٤٦ م²'],t:['187.6','236.4','56','98','578','170','146.1','650']},
+{k:'london',n:'London Grand Palais',a:'٥ یەکە، ٤١١ تا ٦٩١ م²',d:'باڵەخانەیەک بە شێوازی ئینگلیزی و خشتی سوور، گونجاو بۆ خێزانی گەورە.',f:L,l:['٢ دوپلێکس بە باخچە و تێراسی ٧١٫٥ م²','٢ فلات لە نهۆمی یەکەم','١ پێنتهاوس لە سەربان','مەلەوانگەی داخراو، ساونا، هەڵم و وەرزش','ئاسانسۆر','ژووری خزمەتکار بۆ هەر یەکەیەک']}];
+$('bs').innerHTML=base.map(x=>`<li>${x}</li>`).join('');$('tl').innerHTML=T.map(t=>`<article class="type"><div class="hd"><h3><bdi dir="ltr">${t.n}</bdi></h3><b>${t.a}</b><button data-see="${t.k}">بینین بە 3D</button></div><p>${t.d}</p><div class="row" style="margin-top:12px"><img class="z" loading="lazy" src="${t.k}_a.jpg" alt="${t.n}، پێشەوە"><img class="z" loading="lazy" src="${t.k}_b.jpg" alt="${t.n}، پشتەوە"></div><ul>${t.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="row pl">${t.f.map((f,i)=>`<figure><img class="z" loading="lazy" src="${t.k}_p${i+1}.jpg" alt="نەخشەی ${f}"><figcaption>${f}</figcaption></figure>`).join('')}</div></article>`).join('');
+$('tb').innerHTML=T.filter(t=>t.t).map(t=>`<tr><th class="name"><bdi dir="ltr">${t.n}</bdi></th>${t.t.map((x,i)=>`<td>${i==4?`<b>${x}</b>`:x}</td>`).join('')}</tr>`).join('');
+$('tf').innerHTML=[['١','زەوی و ژێرزەمین','٤','341 + 228','58.7','627.7','71.5'],['٢','زەوی و ژێرزەمین','٤','341 + 232','59.2','632.2','71.5'],['٣','نهۆمی یەکەم','٣','383','39.6','422.6','–'],['٤','نهۆمی یەکەم','٣','373','38.5','411.5','–'],['٥','سەربان (پێنتهاوس)','٣','626','64.7','690.7','–']].map(r=>`<tr><th class="name">یەکەی ${r[0]}</th>${r.slice(1).map((x,i)=>`<td>${i==4?`<b>${x}</b>`:x}</td>`).join('')}</tr>`).join('');
+$('gal').innerHTML=['w8','w2','r1','w7','r3','w1','g2','r5','w4','g11','r4','w5','g1','r2','w10','g6','r6','w9','g15','w3','r8','g16','w6','g12','r7','g9','w11',...[17,4,8,5,3,13,7,10,14,18].map(n=>'g'+n),'ph1','ph2','ph3','ph4'].map(n=>`<img class="z" loading="lazy" src="${n}.jpg" alt="وێنەی ئەربیل هیڵز">`).join('');
+// zoom
+document.addEventListener('click',e=>{if(!e.target.matches('img.z'))return;$('bi').src=e.target.src;$('bi').alt=e.target.alt;$('dg').showModal();$('bi').decode().catch(()=>{}).then(()=>{const b=$('bi'),r=b.naturalWidth/b.naturalHeight;b.style.height=r>2?'75vh':'';b.style.width=r>2?'auto':Math.max(innerWidth,Math.min(b.naturalWidth,innerWidth*2.2))+'px';$('bx').scrollLeft=(b.offsetWidth-innerWidth)/2;$('bx').scrollTop=0})});
+$('x').onclick=()=>$('dg').close();
+}</script>
+<script src="models.js"></script><script src="site.js"></script><script src="nature.js"></script><script src="people.js"></script><script src="view3d.js"></script>
+<script src="../back.js"></script>
+<script src="../ways.js?v=1" data-buy="left:12px;top:312px" data-page data-pid="" data-name="ئەربیل هیڵز"></script>
+</body></html>
