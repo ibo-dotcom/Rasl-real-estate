@@ -19,7 +19,10 @@
     function closeAll(then) {
       var n = stack.length, s = stack.splice(0); s.reverse().forEach(function (x) { try { x.close(true, true); } catch (e) { } });
       if (!n) { if (then) then(); return; }
-      skip++; after = then || null; try { history.go(-n); } catch (e) { skip--; if (then) then(); }
+      skip++; after = then || null;
+      // a Back step can land inside a framed page and never report here: carry on without it
+      setTimeout(function () { if (then && after === then) { after = null; if (skip > 0) skip--; then(); } }, 700);
+      try { history.go(-n); } catch (e) { skip--; if (then) then(); }
     }
     window.addEventListener('popstate', function () {
       if (skip > 0) { skip--; if (!skip && after) { var f = after; after = null; setTimeout(f, 0); } return; }
