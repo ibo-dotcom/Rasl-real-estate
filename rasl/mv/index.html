@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>میرڤانۆس تاوەرز — پرۆژەی سێ ڕەهەندی</title>
+<meta name="description" content="میرڤانۆس تاوەرز، سلێمانی. بە 3D سەیری بکە: تاوەر، نهۆم و ناوەوە. نرخ و زانیاری بە واتسئاپ: 0750 150 0505">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Rasl Estate"><meta property="og:url" content="https://ibo-dotcom.github.io/Rasl-real-estate/rasl/mv/"><meta property="og:title" content="میرڤانۆس تاوەرز، سلێمانی | Rasl Estate"><meta property="og:description" content="بە 3D سەیری بکە: تاوەر، نهۆم و ناوەوە. نرخ و زانیاری بە واتسئاپ: 0750 150 0505"><meta property="og:image" content="https://ibo-dotcom.github.io/Rasl-real-estate/rasl/og/mv.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Interactive 3D explorer for the Mirvanos Towers residential project in Sulaymaniyah: tap a tower, pick a floor and an apartment to see its area, rooms, floor plan, price and payment plan. Includes the site master plan, a location map, a promo video and every catalogue page, in Kurdish Sorani with the brochure's maroon and gold colours. A real-estate brochure page and 3D site model.">
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -371,7 +373,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:9px 10px;border-bottom:1
 </section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="../nature.js?v=1"></script>
+<script src="../nature.js?v=2"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
@@ -504,7 +506,7 @@ const unitsOf = g=>{const G=GR[g];if(G.none)return [];const nb=G.bot.length,nt=G
 }
 
 // ---------- panel ----------
-const st = {tw:null,fl:0,u:null};
+const st = window.raslSt = {tw:null,fl:0,u:null};
 const pb = $('#pbody'), cr = $('#crumb');
 function crumb(){try{overlays()}catch(e){}
  const p=[`<button type="button" data-c="home">پرۆژە</button>`];
@@ -639,7 +641,7 @@ const flat=(pts,y,mat)=>{const sh=new NX.Shape(pts.map(p=>new NX.Vector2(p.x,-p.
 R.shadowMap.enabled=true;NAT.shadows(R);R.shadowMap.type=NX.PCFSoftShadowMap;
 sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-380,right:380,top:380,bottom:-380,near:50,far:1600});sun.shadow.bias=-.0008;sun.position.set(-260,520,300);sun.target.position.set(20,0,0);scene.add(sun.target);
 // ground
-const gnd=new NX.Mesh(new NX.PlaneGeometry(7000,7000),SF(lam('#9c8e64'),'soil'));gnd.rotation.x=-Math.PI/2;gnd.receiveShadow=true;scene.add(gnd);
+const gnd=new NX.Mesh(new NX.PlaneGeometry(7000,7000),SF(lam('#9c8e64'),'soil'));gnd.rotation.x=-Math.PI/2;gnd.position.y=-.4;gnd.receiveShadow=true;scene.add(gnd);
 scene.add(NAT.hills(SF(lam('#8a8a66'),'hill'),1500,3100,430));
 // roads with kerbs and lane marks
 const roadM=SF(lam('#5c5d5f'),'road'), medM=SF(lam('#7c9350'),'grass'), kerbM=SF(lam('#cfc9bc'),'paving'), markM=new NX.MeshBasicMaterial({color:'#f2f0ea'});
@@ -1158,6 +1160,7 @@ const IX = window.NAT ? NAT.colours() : window.THREE; // written colours as true
 let lastT=0;
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(.1,(now-(lastT||now))/1000);lastT=now;if(IN.open){IN.tick(dt);return;}
  if(fly){const k=Math.min(1,(now-fly.t0)/fly.ms),e=ease(k);cam.position.lerpVectors(fly.fp,fly.tp,e);ctl.target.lerpVectors(fly.ft,fly.tt,e);if(k>=1)fly=null;}
+ {const near=cam.position.y>110?8:2;if(cam.near!==near){cam.near=near;cam.updateProjectionMatrix();}}
  ctl.update();R.render(scene,cam);
  const w=stage.clientWidth,h=stage.clientHeight;
  for(const L of labels){if(L.d.style.display==='none')continue;v3.copy(L.pos).project(cam);if(v3.z>1||v3.x<-1.2||v3.x>1.2||v3.y<-1.2||v3.y>1.2){L.d.style.visibility='hidden';continue;}L.d.style.visibility='';L.d.style.transform=`translate(${(v3.x+1)/2*w}px,${(1-v3.y)/2*h}px) translate(-50%,-100%)`;}
@@ -1168,6 +1171,7 @@ $('#ld').remove();
 }catch(err){console.error(err);noGL();}
 }
 </script>
+<script src="../wa.js?v=1" data-name="میرڤانۆس تاوەرز، سلێمانی"></script>
 <script src="../back.js"></script>
 </body>
 </html>

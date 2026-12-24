@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070b16">
 <title>Quartier Français · مۆدێلی 3D</title>
+<meta name="description" content="Quartier Français، هەولێر. بە 3D سەیری بکە: تاوەر، نهۆم و ناوەوە. نرخ و زانیاری بە واتسئاپ: 0750 150 0505">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Rasl Estate"><meta property="og:url" content="https://ibo-dotcom.github.io/Rasl-real-estate/rasl/qf/"><meta property="og:title" content="Quartier Français، هەولێر | Rasl Estate"><meta property="og:description" content="بە 3D سەیری بکە: تاوەر، نهۆم و ناوەوە. نرخ و زانیاری بە واتسئاپ: 0750 150 0505"><meta property="og:image" content="https://ibo-dotcom.github.io/Rasl-real-estate/rasl/og/qf.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="An interactive 3D model of a residential tower complex on Bahrka Road in Erbil, with eleven named towers around a central park, a glass pyramid gym and a school. Visitors rotate the model, tap a tower, pick a floor that lights up on the building, then tap an apartment number to see its detailed floor plan, room areas and payment plan. Night scene with glowing cyan windows; works like a real-estate floor and unit picker, in Kurdish.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-arabic@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-arabic@5/700.css">
@@ -328,6 +330,7 @@ const rr = (a, b) => a + (b - a) * rand();
 
 /* Plan coordinates are pixels of the brochure site plan (page 13).
    1 px = 0.1 world units. x -> world X, y -> world Z (north = -Z).   */
+globalThis.THREE ??= THREE; await import('../nature.js?v=2'); const NT = window.NAT, SF = (m, k) => NT.surface(m, k, 3);
 const S = 0.1, CX = 570, CY = 410;
 const wx = x => (x - CX) * S, wz = y => (y - CY) * S;
 const PH = 3.2;                                   // podium (2 shop floors)
@@ -492,7 +495,7 @@ const ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x070b16);
-scene.fog = new THREE.Fog(0x070b16, 230, 560);
+scene.fog = new THREE.Fog(0x070b16, 230, 900);
 const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.5, 1400);
 
 const hemi = new THREE.HemisphereLight(0xffffff, 0x444444, 1);
@@ -635,16 +638,16 @@ function texMat(group, map, emi, o) {
 }
 
 const M = {
-  roof:  new THREE.MeshStandardMaterial({ color: 0xcbc5b8, roughness: 0.85 }),
+  roof:  SF(new THREE.MeshStandardMaterial({ color: 0xcfc7b8, roughness: 0.85 }), 'plaster'),
   pil:   new THREE.MeshStandardMaterial({ color: 0xddd7cc, roughness: 0.6 }),
-  crown: new THREE.MeshStandardMaterial({ color: 0x8e887a, roughness: 0.5, metalness: 0.3 }),
+  crown: SF(new THREE.MeshStandardMaterial({ color: 0xb09c7c, roughness: 0.6, metalness: 0.08 }), 'plaster'),
   white: new THREE.MeshStandardMaterial({ color: 0xf3f0e9, roughness: 0.6 }),
   led:   reg('led', new THREE.MeshStandardMaterial({ color: 0xffe2a8, emissive: 0xffbf5e, emissiveIntensity: 2.4, roughness: 0.4 })),
   strip: reg('win', new THREE.MeshStandardMaterial({ color: 0x8fd8e2, emissive: 0x45d6ea, emissiveIntensity: 1.2, roughness: 0.2 })),
-  podTop: new THREE.MeshStandardMaterial({ color: 0xd3cec4, roughness: 0.9 }),
-  lawn:  new THREE.MeshStandardMaterial({ color: 0x3f8b3e, roughness: 1 }),
+  podTop: SF(new THREE.MeshStandardMaterial({ color: 0xcfc6b6, roughness: 0.9 }), 'paving'),
+  lawn:  SF(new THREE.MeshStandardMaterial({ color: 0x7f9655, roughness: 1 }), 'grass'),
   trunk: new THREE.MeshStandardMaterial({ color: 0x6b4e33, roughness: 1 }),
-  leaf:  new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9, flatShading: true }),
+  leaf:  SF(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, vertexColors: true }), 'leaf'),
 };
 const PODSIDE = texMat('shop', SHOP_MAP, SHOP_EMI, { rx: 1 / 19.2, ry: -1 / PH, oy: 1 / PH, rough: 0.6 });
 
@@ -660,18 +663,22 @@ function drawGround() {
   const fillP = (pts, col) => { pathOf(pts, true); g.fillStyle = col; g.fill(); };
   const disc = (c, r, col) => { g.beginPath(); g.arc(c[0], c[1], r, 0, Math.PI * 2); g.fillStyle = col; g.fill(); };
 
-  g.fillStyle = '#4a8a3a'; g.fillRect(PX0, PY0, PX1 - PX0, PY1 - PY0);
+  g.fillStyle = '#8c9660'; g.fillRect(PX0, PY0, PX1 - PX0, PY1 - PY0);
   for (let i = 0; i < 2600; i++) { g.fillStyle = rand() < 0.5 ? 'rgba(255,255,255,.035)' : 'rgba(0,0,0,.05)'; g.fillRect(rr(PX0, PX1), rr(PY0, PY1), 3, 3); }
 
+  { // the lawn fades into the soil around it instead of ending in a straight line
+    g.globalCompositeOperation = 'destination-out'; const F = 210;
+    [[PX0, 0, PX0 + F, 0], [PX1, 0, PX1 - F * 0.5, 0], [0, PY0, 0, PY0 + F], [0, PY1, 0, PY1 - F]].forEach(q => { const l = g.createLinearGradient(...q); l.addColorStop(0, 'rgba(0,0,0,1)'); l.addColorStop(0.5, 'rgba(0,0,0,.55)'); l.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = l; g.fillRect(PX0, PY0, PX1 - PX0, PY1 - PY0); });
+    g.globalCompositeOperation = 'source-over'; }
   const roads = ROADS_S;
   g.lineJoin = 'round'; g.lineCap = 'butt';
   roads.forEach(p => strokeP(p, 52, '#e6e4dc'));
   disc(RB, 84, '#e6e4dc');
-  roads.forEach(p => strokeP(p, 45, '#46474c'));
+  roads.forEach(p => strokeP(p, 45, '#66676a'));
   roads.forEach(p => strokeP(p, 1.8, '#f2f2ee', [12, 14]));
-  disc(RB, 79, '#46474c');
+  disc(RB, 79, '#66676a');
   g.beginPath(); g.arc(RB[0], RB[1], 62, 0, Math.PI * 2); g.lineWidth = 1.8; g.strokeStyle = '#f2f2ee'; g.setLineDash([10, 12]); g.stroke(); g.setLineDash([]);
-  disc(RB, 48, '#e6e4dc'); disc(RB, 45, '#4f9a3e');
+  disc(RB, 48, '#e6e4dc'); disc(RB, 45, '#7f9655');
 
   g.lineCap = 'round';
   pathOf(SITE, true); g.lineWidth = 14; g.strokeStyle = '#bdb7ac'; g.stroke(); g.fillStyle = '#8d877e'; g.fill();
@@ -679,13 +686,13 @@ function drawGround() {
   for (let x = 30; x < 1110; x += 14) { g.beginPath(); g.moveTo(x, 50); g.lineTo(x, 770); g.stroke(); }
   for (let y = 50; y < 770; y += 14) { g.beginPath(); g.moveTo(30, y); g.lineTo(1110, y); g.stroke(); }
   g.restore();
-  fillP(CORNER_LAWN, '#4b9140');
+  fillP(CORNER_LAWN, '#7f9655');
 
   const inner = [RING, ...RING_EXT].map(p => smoothPts(p, 6));
-  inner.forEach(p => strokeP(p, 24, '#56575c'));
+  inner.forEach(p => strokeP(p, 24, '#717173'));
   inner.forEach(p => strokeP(p, 1.2, 'rgba(255,255,255,.5)', [6, 10]));
 
-  fillP(PARK, '#3f7f3a');
+  fillP(PARK, '#768f4e');
   PATHS.forEach(p => strokeP(p, 10, '#aaa397'));
   const tr = [...TRACK, TRACK[0]];
   strokeP(tr, 14, '#e8917f'); strokeP(tr, 10, '#b8453c');
@@ -723,15 +730,27 @@ const groundCv = drawGround();
 const plateW = (PX1 - PX0) * S, plateD = (PY1 - PY0) * S, plateCX = wx((PX0 + PX1) / 2), plateCZ = wz((PY0 + PY1) / 2);
 {
   const gt = tex(groundCv, false);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(plateW, plateD), new THREE.MeshStandardMaterial({ map: gt, roughness: 0.95 }));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(plateW, plateD), SF(new THREE.MeshStandardMaterial({ map: gt, roughness: 0.95, transparent: true }), 'road'));
   ground.rotation.x = -Math.PI / 2; ground.position.set(plateCX, 0, plateCZ); ground.receiveShadow = true;
   scene.add(ground);
-  const plate = new THREE.Mesh(new THREE.BoxGeometry(plateW, 3, plateD), new THREE.MeshStandardMaterial({ color: 0x121315, roughness: 0.55 }));
-  plate.position.set(plateCX, -1.52, plateCZ); scene.add(plate);
-  const plinth = new THREE.Mesh(new THREE.BoxGeometry(plateW + 8, 3, plateD + 8), new THREE.MeshStandardMaterial({ color: 0xb3ad9f, roughness: 0.9 }));
-  plinth.position.set(plateCX, -4.5, plateCZ); plinth.receiveShadow = true; scene.add(plinth);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1400), new THREE.MeshStandardMaterial({ color: 0x3a3732, roughness: 1 }));
-  floor.rotation.x = -Math.PI / 2; floor.position.y = -6; floor.receiveShadow = true; scene.add(floor);
+  // the land goes on past the drawn plan: soil, the same roads, simple houses and far hills (approximate surroundings)
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(2600, 2600), SF(new THREE.MeshStandardMaterial({ color: 0x9c8f68, roughness: 1 }), 'soil'));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = -0.12; floor.receiveShadow = true; scene.add(floor);
+  scene.add(NT.hills(SF(new THREE.MeshStandardMaterial({ color: 0x8a8766, roughness: 1 }), 'hill'), 480, 1000, 95));
+  const rm = SF(new THREE.MeshStandardMaterial({ color: 0x66676a, roughness: 0.95 }), 'road'), km = SF(new THREE.MeshStandardMaterial({ color: 0xcfc9bc, roughness: 0.95 }), 'paving'), EXT = [];
+  const inside = p => p[0] > PX0 + 25 && p[0] < PX1 - 25 && p[1] > PY0 + 25 && p[1] < PY1 - 25;
+  ROADS_S.forEach(r => [[r[0], r[Math.min(3, r.length - 1)]], [r[r.length - 1], r[Math.max(0, r.length - 4)]]].forEach(([a, b]) => {
+    if (inside(a)) return; const l = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, d = [(a[0] - b[0]) / l, (a[1] - b[1]) / l], L = 420, c = [wx(a[0]) + d[0] * (L / 2 - 1), wz(a[1]) + d[1] * (L / 2 - 1)];
+    EXT.push([[wx(a[0]), wz(a[1])], d]);
+    [[5.2, km, -0.1], [4.5, rm, -0.07]].forEach(([w, m, y]) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(L, w), m); o.rotation.set(-Math.PI / 2, 0, -Math.atan2(d[1], d[0])); o.position.set(c[0], y, c[1]); o.receiveShadow = true; scene.add(o); }); }));
+  const hs = [], q = new THREE.Object3D(), cc = new THREE.Color(), PAL = ['#d9cdb8', '#cbbda3', '#e2d9c8', '#bfae92', '#d3c6b2', '#e6dfd2'];
+  for (let gx = -26; gx <= 26; gx++) for (let gz = -26; gz <= 26; gz++) {
+    const x = plateCX + gx * 14 + rr(-3, 3), z = plateCZ + gz * 14 + rr(-3, 3), out = Math.max(Math.abs(x - plateCX) - plateW / 2, Math.abs(z - plateCZ) - plateD / 2); if (out < 9 || Math.hypot(gx, gz) > 26 || rand() < 0.14) continue;
+    if (EXT.some(([a, d]) => { const vx = x - a[0], vz = z - a[1], t = vx * d[0] + vz * d[1]; return t > -8 && Math.abs(vx * d[1] - vz * d[0]) < 8; })) continue;
+    const k = rand() < 0.1; hs.push([x, z, rr(4.2, 8), k ? rr(7, 14) : 2.2 + Math.floor(rand() * 3) * 1.1, rr(4.2, 7.5)]); }
+  const bg = new THREE.BoxGeometry(1, 1, 1); bg.translate(0, 0.5, 0);
+  const city = new THREE.InstancedMesh(bg, SF(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95 }), 'city'), hs.length);
+  hs.forEach(([x, z, w, h, d], i) => { q.position.set(x, -0.12, z); q.scale.set(w, h, d); q.updateMatrix(); city.setMatrixAt(i, q.matrix); city.setColorAt(i, cc.set(PAL[Math.floor(rand() * PAL.length)])); }); city.receiveShadow = true; scene.add(city);
 }
 
 /* ------------------------------------------------------------------ */
@@ -969,13 +988,13 @@ scene.add(pyramid);
 {
   const n = TREES.length;
   const trunkGeo = new THREE.CylinderGeometry(0.07, 0.1, 0.9, 5); trunkGeo.translate(0, 0.45, 0);
-  const leafGeo = new THREE.IcosahedronGeometry(0.75, 0); leafGeo.translate(0, 1.45, 0);
+  const leafGeo = NT.crown(0.95, 1.55);
   const trunks = new THREE.InstancedMesh(trunkGeo, M.trunk, n), leaves = new THREE.InstancedMesh(leafGeo, M.leaf, n);
   const o = new THREE.Object3D(), col = new THREE.Color();
   TREES.forEach(([x, y, by, s], i) => {
     o.position.set(wx(x), by, wz(y)); o.rotation.set(0, rand() * 6.28, 0); o.scale.setScalar(s); o.updateMatrix();
     trunks.setMatrixAt(i, o.matrix); leaves.setMatrixAt(i, o.matrix);
-    col.setHSL(0.27 + rand() * 0.07, 0.42 + rand() * 0.15, 0.22 + rand() * 0.1); leaves.setColorAt(i, col);
+    col.setHSL(0.21 + rand() * 0.08, 0.3 + rand() * 0.12, 0.3 + rand() * 0.1); leaves.setColorAt(i, col);
   });
   trunks.instanceMatrix.needsUpdate = true; leaves.instanceMatrix.needsUpdate = true;
   if (leaves.instanceColor) leaves.instanceColor.needsUpdate = true;
@@ -1133,11 +1152,12 @@ function stepAnim(dt) {
 /* ------------------------------------------------------------------ */
 const MODES = {
   night: { bg: 0x070b16, sky: 0x3a4f86, gnd: 0x0b0b14, hi: 0.6, sunC: 0x9db4ff, si: 0.5, exp: 1.05, win: 1.1, led: 2.4, shop: 1.2, lamp: 2.2, car: 2.5, name: 0.55, school: 0.9, gym: 1.0 },
-  day:   { bg: 0xc6dbea, sky: 0xdbeaff, gnd: 0x7a7266, hi: 1.25, sunC: 0xfff1d6, si: 2.7, exp: 1.0, win: 0.1, led: 0.5, shop: 0.06, lamp: 0.0, car: 0.25, name: 0.0, school: 0.05, gym: 0.2 },
+  day:   { bg: 0xc3dbec, sky: 0xdbeaff, gnd: 0x9a8d74, hi: 2.1, sunC: 0xffe8c8, si: 3.1, exp: 0.82, win: 0.1, led: 0.5, shop: 0.06, lamp: 0.0, car: 0.25, name: 0.0, school: 0.05, gym: 0.2 },
 };
-let nightT = 1, nightGoal = 1;
+let nightT = 0, nightGoal = 0;   // opens in daylight, the moon button shows the lights
 const cA = new THREE.Color(), cB = new THREE.Color();
 function applyMode(t) {
+  NT.night(t > 0.5);
   const N = MODES.night, D = MODES.day, L = (a, b) => b + (a - b) * t;
   const lc = (a, b) => cA.setHex(b).lerp(cB.setHex(a), t);
   scene.background.copy(lc(N.bg, D.bg)); scene.fog.color.copy(scene.background);
@@ -1146,7 +1166,7 @@ function applyMode(t) {
   renderer.toneMappingExposure = L(N.exp, D.exp);
   for (const k of Object.keys(EM)) { const v = L(N[k], D[k]); EM[k].forEach(m => { m.emissiveIntensity = v; }); }
 }
-applyMode(1);
+applyMode(0);
 
 /* ------------------------------------------------------------------ */
 /* labels                                                              */
@@ -1224,7 +1244,7 @@ function openPrices(towerId) {
 }
 $('#filterAll').addEventListener('click', () => openPrices(null));
 
-const st = { id: null, sub: 'G', floor: null, unit: null, view: null };
+const st = window.raslSt = { id: null, sub: 'G', floor: null, unit: null, view: null };
 const IN_RASL = (() => { try { return window.parent !== window; } catch (e) { return false; } })();
 let SALE = {};   // 'D-12-05' -> 'held' | 'sold' | 'na' (sent by the Rasl app)
 const SL = { av: ['بەردەستە', '#3fbf7f'], held: ['حجزکراوە', '#e0a93a'], sold: ['فرۆشراوە', '#d0566e'], na: ['بەردەست نییە', '#7b818a'] };
@@ -1589,9 +1609,9 @@ const IN = { open: false, tick() {} };
       wood: new THREE.MeshStandardMaterial({ map: wood, roughness: 0.6 }), tile: new THREE.MeshStandardMaterial({ map: tile, roughness: 0.35 }),
       deck: new THREE.MeshStandardMaterial({ map: deck, roughness: 0.85 }), rug: new THREE.MeshStandardMaterial({ map: rug, roughness: 1 }),
       art: new THREE.MeshStandardMaterial({ map: art, roughness: 0.6 }),
-      wall: S(0xf1ece3, 0.95), ceil: S(0xfbf9f5, 1), fab: S(0xe5dfd3, 0.95), fab2: S(0xb4a790, 0.95), dark: S(0x2b2622, 0.6), walnut: S(0x6b4a33, 0.6),
+      wall: S(0xefe8dc, 0.95), ceil: S(0xfbf9f5, 1), fab: S(0xc9bca6, 0.95), fab2: S(0x8f9478, 0.95), dark: S(0x2b2622, 0.6), walnut: S(0x6b4a33, 0.6),
       white: S(0xfdfdfb, 0.25), steel: S(0xb9bdc1, 0.3, 0.6), counter: S(0xe9e6e0, 0.3), bedding: S(0xf6f3ee, 0.95), pillow: S(0xd6cab4, 0.95), tv: S(0x0d0d0d, 0.25),
-      green: S(0x4f7f3a, 0.9), pot: S(0x8a6d55, 0.8), frame: S(0x2a2a2c, 0.5, 0.4),
+      green: S(0x5f7d46, 0.9), pot: S(0x8a6d55, 0.8), frame: S(0x2a2a2c, 0.5, 0.4),
       glass: new THREE.MeshStandardMaterial({ color: 0xd4ebf5, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.18, depthWrite: false }),
       lamp: new THREE.MeshBasicMaterial({ color: 0xfff1d6 })
     };
@@ -1829,6 +1849,7 @@ frame();
 window.__qf = { groundCanvas: groundCv, TOWERS, TREES, ROUTES, select, openPrices, pickFloor, pickUnit, st, IN };
 routeHash();
 </script>
+<script src="../wa.js?v=1" data-name="Quartier Français، هەولێر"></script>
 <script src="../back.js"></script>
 </body>
 </html>

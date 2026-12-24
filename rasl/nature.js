@@ -48,7 +48,7 @@ float nLit;`;
         win*=step(.16,r); float fade=1.-smoothstep(.35,.9,px); win=mix(.24,win,fade);
         diffuseColor.rgb*=.9+.14*nF(vec2(u,v)*.7); diffuseColor.rgb*=1.-.1*step(.93,f.y)*fade; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.055,.075,.095)*(1.+r),win*.86); nLit=win*step(.6,r)*uNight; } diffuseColor.rgb*=1.-.55*uNight;`
   };
-  function surface(m, kind) {
+  function surface(m, kind, metres = 1) {   // metres: how many metres one unit of the scene is
     if (!gl2 || !KIND[kind]) return m;
     m.onBeforeCompile = s => { s.uniforms.uNight = uNight;
       s.vertexShader = 'varying vec3 vNP; varying vec3 vNT;\n' + s.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
@@ -56,10 +56,10 @@ float nLit;`;
         #ifdef USE_INSTANCING
         q=instanceMatrix*q; o=instanceMatrix*o;
         #endif
-        vNP=(modelMatrix*q).xyz; vNT=(modelMatrix*o).xyz; }`);
+        vNP=(modelMatrix*q).xyz*${metres.toFixed(3)}; vNT=(modelMatrix*o).xyz*${metres.toFixed(3)}; }`);
       s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + LIB).replace('#include <color_fragment>', '#include <color_fragment>\n nLit=0.; {' + KIND[kind] + '}')
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance+=vec3(1.,.62,.27)*nLit*.9;'); };
-    m.customProgramCacheKey = () => 'nat-' + kind; return m;
+    m.customProgramCacheKey = () => 'nat-' + kind + metres; return m;
   }
 
   /* one buffer from [geometry, colour(y0..1) => brightness] parts, for instancing */
