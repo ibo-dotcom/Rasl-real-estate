@@ -1,16 +1,16 @@
 import * as T from 'three';
 import { OrbitControls } from '../sc3d/vendor/OrbitControls.js';
-import { city, PLACES } from './city.js';
+import { city, PLACES } from './city.js?v=2';
 import { towers, TX, TZ, FH, fy, dup, ROT } from './towers.js';
 import { floorPlan, flat, centre, m, H } from './home.js';
 import { inPoly } from './geo.js';
 import { PID, WA, unit, count, HUE, ROOMS, PRICES } from './data.js';
-import { L } from './text.js';
+import { L } from './text.js?v=2';
 const $ = s => document.querySelector(s), Q = new URLSearchParams(location.search), EMBED = Q.has('embed') || window.parent !== window; if (EMBED) document.body.classList.add('embed');
 let lang = Q.get('lang') || (() => { try { return localStorage.getItem('tl_l'); } catch (e) { } })() || 'ku'; if (!L[lang]) lang = 'ku'; let X = L[lang];
 const n = v => Math.round(v).toLocaleString('en-US'), bd = s => `<bdi>${s}</bdi>`, usd = v => bd(n(v) + '$'), two = v => String(v).padStart(2, '0');
 const S = { mode: 'site', tab: 'tw', t: null, f: 12, u: null, up: false, room: null, night: false, sat: false, lab: true, min: false }; let ST = null; // ST: public sale record, null while unknown
-const R = new T.WebGLRenderer({ canvas: $('#c'), antialias: true, powerPreference: 'high-performance' }); R.outputColorSpace = T.SRGBColorSpace; R.toneMapping = T.ACESFilmicToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.shadowMap.autoUpdate = false; R.xr.enabled = true;
+let R; try { R = new T.WebGLRenderer({ canvas: $('#c'), antialias: true, powerPreference: 'high-performance' }); } catch (e) { $('#load').innerHTML = `<b>TULIP TOWERS</b><span style="padding:0 24px;text-align:center;letter-spacing:0">${X.nogl}</span><a class="b g" style="color:#fff" href="https://wa.me/${WA}">${X.ask}</a>`; $('#sheet').hidden = true; throw e; } R.outputColorSpace = T.SRGBColorSpace; R.toneMapping = T.ACESFilmicToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.shadowMap.autoUpdate = false; R.xr.enabled = true;
 const sc = new T.Scene(), cam = new T.PerspectiveCamera(46, 1, 1, 5200), rig = new T.Group(); rig.add(cam); sc.add(rig); const oc = new OrbitControls(cam, R.domElement); oc.enableDamping = true; oc.dampingFactor = .09; oc.maxPolarAngle = 1.53; oc.zoomToCursor = false;
 const hemi = new T.HemisphereLight(0xdfeeff, 0xa08c6c, 1.5), sun = new T.DirectionalLight(0xfff1da, 3.1); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .35; sc.add(hemi, sun, sun.target); const lamps = [0, 1, 2, 3].map(() => { const l = new T.PointLight(0xffd3a0, 0, 11, 1.7); sc.add(l); return l; });
 // sky
