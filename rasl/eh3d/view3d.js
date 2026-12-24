@@ -1,7 +1,9 @@
 // Erbil Hills 3D: WebGL2 renderer, camera, guided tour and controls. Needs models.js and site.js.
 (()=>{
 const $=i=>document.getElementById(i),stage=$('stage'),cv=$('g3'),lb=$('lb'),lx=lb.getContext('2d');
-const gl=cv.getContext('webgl2',{antialias:true,stencil:true,powerPreference:'high-performance'});
+/* phones: smaller pictures; if the phone still runs out of graphics memory the page starts once more in its light form */
+const LITE=/[?&]lite=1/.test(location.search),PHONE=matchMedia('(max-width:800px),(pointer:coarse)').matches,again=()=>{if(LITE){stage.classList.add('nogl');return}const u=new URL(location.href);u.searchParams.set('lite','1');location.replace(u)};
+const gl=cv.getContext('webgl2',{antialias:!LITE,stencil:true,powerPreference:'high-performance'});
 if(!gl){stage.classList.add('nogl');return}
 const VS=`#version 300 es
 precision highp float;
@@ -150,7 +152,7 @@ function build(){
   // plan sheets: x0,x1,z0,z1 in lot coordinates; key colour cut on upper floors
   const pq=(y,...rs)=>{const m=new Mesh(),cut=0;for(const[x0,x1,a,b]of rs){const u=[x0/17.53,x1/17.53],v=[a/38.22,b/38.22],V=(x,z,s,t)=>m.v.push(x-8.765,y,z-19.11,0,1,0,s,t,cut?1:0,MAT.plan);V(x0,b,u[0],v[1]);V(x1,b,u[1],v[1]);V(x1,a,u[1],v[0]);V(x0,b,u[0],v[1]);V(x1,a,u[1],v[0]);V(x0,a,u[0],v[0])}return inst(upload(m),[{x:SX,z:0}])};
   planQ={g:pq(.2,[0,17.53,0,38.22]),f:pq(H1+.25,[1.9,8.1,8.95,31.9],[8.1,14.6,11.6,32]),r:pq(8.42,[.4,9.6,7.5,32.2],[9.6,15.6,10.2,32.2]),rB:pq(8.42,[3.15,13.85,12.6,28.4]),b:pq(.2,[0,17.53,0,38.22])};
-  const max=gl.getParameter(gl.MAX_TEXTURE_SIZE),small=matchMedia('(max-width:800px)').matches;texG=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texG);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,groundCanvas(Math.min(max,small?3072:4096)));gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);for(const w of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE);
+  const max=gl.getParameter(gl.MAX_TEXTURE_SIZE),small=matchMedia('(max-width:800px)').matches;texG=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texG);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,groundCanvas(Math.min(max,LITE?1536:small||PHONE?2048:4096)));gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);for(const w of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE);
   const an=gl.getExtension('EXT_texture_filter_anisotropic');if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,8);
 }
 // ---- living landscape
@@ -199,7 +201,7 @@ function animate(t){
 // mirror image of the scene for the water
 const rTex=gl.createTexture(),rFB=gl.createFramebuffer(),rRB=gl.createRenderbuffer();let rw=0,rh=0;
 function mirror(w,h){if(w==rw&&h==rh)return;rw=w;rh=h;gl.bindTexture(gl.TEXTURE_2D,rTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);gl.bindRenderbuffer(gl.RENDERBUFFER,rRB);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,w,h);gl.bindFramebuffer(gl.FRAMEBUFFER,rFB);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,rTex,0);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,rRB);gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
-const SZ=matchMedia('(max-width:800px)').matches?2048:4096,sTex=gl.createTexture(),sFB=gl.createFramebuffer();gl.bindTexture(gl.TEXTURE_2D,sTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,SZ,SZ,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);gl.bindFramebuffer(gl.FRAMEBUFFER,sFB);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,sTex,0);gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+const SZ=LITE?1024:PHONE?1536:4096,sTex=gl.createTexture(),sFB=gl.createFramebuffer();gl.bindTexture(gl.TEXTURE_2D,sTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,SZ,SZ,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);gl.bindFramebuffer(gl.FRAMEBUFFER,sFB);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,sTex,0);gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
 // plan images, loaded when a floor is opened
 const planT={},blank=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,blank);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([235,235,230,255]));
 const plan=(k,i)=>{const n=k+'_p'+i;if(planT[n]===undefined){planT[n]=null;const im=new Image;im.onload=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);for(const w of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE);planT[n]=t;dirty=1};im.src=n+'.jpg'}return planT[n]||blank};
@@ -302,8 +304,8 @@ let gv='';
 const hole=()=>{const p=players[SHOWHOLE];return p},GV={play:()=>{const p=hole();return{t:[p.a[0]+p.u[0]*3-p.u[1]*(narrow()?0:1.4),1.5,p.a[1]+p.u[1]*3+p.u[0]*(narrow()?0:1.4)],d:narrow()?13:11,a:Math.atan2(-p.u[0],-p.u[1])+.42,e:.13}},cart:()=>{const q=cartAt(0,clock);return{t:[q.x,1.2,q.z],d:narrow()?17:14,a:q.r+2.7,e:.22}},fall:()=>({t:[flow[0][0]-1,1.2,flow[0][1]+.5],d:narrow()?26:19,a:-1.15,e:.2}),park:()=>{const b=bridges[1];return{t:[b.x,1.4,b.z],d:narrow()?30:21,a:b.r+1.05,e:.17}},round:()=>({t:[RA[0],1.6,RA[1]],d:narrow()?58:39,a:.78,e:.40}),lake:()=>({t:[...W(...z2([800,400])).flatMap((v,i)=>i?[2,v]:[v])],d:190,a:.75,e:.34}),top:()=>({t:[90,0,-170],d:560,a:.35,e:.62})};
 const GN={play:['یاریکەران','یاری گۆڵف بە زیندوویی: لێدان، تۆپ و ئاڵا'],cart:['سەیارەی گۆڵف','لەگەڵ سەیارەکەدا بە ڕێگاکانی یاریگادا بڕۆ'],fall:['تاڤگە و فوارە','ئاو بە نێوان بەرد و دەریاچەکاندا دەڕوات'],park:['باخچە و پرد','پردی بەردین، ڕێگای پیاسە و گیای ڕازاوە، وەک شوێنە ڕاستەقینەکە'],round:['فوارەی مەیدان','فوارەی سێ پلەیی، دارخورما و باخچە لە سەرەتای شەقامی گۆڵف'],lake:['دەریاچەکان','دەریاچە، قامیش، دار و باڵندە'],top:['لە سەرەوە','هەموو یاریگاکە، ڕێگا و سەیارەکان']};
 function setGolf(k,quick){const go=()=>{mode='site';floor='';pin=null;gv=k;auto=k=='lake'||k=='top'||k=='round';const o=GV[k]();jump({...o,d:o.d});ui()};fade(go)}
-let scale=1,few=1;
-function size(){const d=Math.min(devicePixelRatio||1,narrow()?1.8:1.6)*scale,w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(w&&h&&(cv.width!=w||cv.height!=h)){cv.width=w;cv.height=h}dirty=1}
+let scale=1,few=LITE?.5:1;
+function size(){const d=Math.min(devicePixelRatio||1,LITE?1:PHONE?1.5:1.6)*scale,w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(w&&h&&(cv.width!=w||cv.height!=h)){cv.width=w;cv.height=h}dirty=1}
 const ptr=new Map;let moved=0,pd=0;
 cv.addEventListener('pointerdown',e=>{ptr.set(e.pointerId,[e.clientX,e.clientY]);try{cv.setPointerCapture(e.pointerId)}catch(_){}moved=0;pd=0;if(tour>=0)tourStop();Object.assign(goal,{t:[...cur.t],d:cur.d,a:cur.a,e:cur.e})});
 const pan=(dx,dy)=>{if(mode!='site')return;const k=cur.d*.0016,s=Math.sin(goal.a),c=Math.cos(goal.a);goal.t[0]=Math.max(-700,Math.min(740,goal.t[0]-(dx*c+dy*s)*k));goal.t[2]=Math.max(-560,Math.min(540,goal.t[2]-(-dx*s+dy*c)*k))};
@@ -325,7 +327,7 @@ stage.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
   else{const stop=()=>{if(tour>=0){tour=-1;sky='day'}};if(b.closest('#tabs')){stop();setMode(d.k)}else if(b.closest('#suns')){if(tour>=0)tourStop();setSky(d.k)}else if(d.gv){stop();setGolf(d.gv)}else if(d.only!==undefined){stop();gv='';only=d.only;pin=null;Object.assign(goal,wide({t:[...phase],d:300,a:.2,e:.72}));dirty=1;ui()}else if(d.fl!==undefined){stop();setFloor(d.fl)}else if(d.side!==undefined){stop();floor='';auto=false;Object.assign(goal,wide({...SHOW(mode),a:+d.side+(+d.side?-.4:.35),e:.2}));ui()}else if(d.open){setMode(d.open)}}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-see]');if(b){open(true);setMode(b.dataset.see)}});
 new ResizeObserver(size).observe(cv);new IntersectionObserver(e=>{vis=e[0].isIntersecting;dirty=1}).observe(stage);
-cv.addEventListener('webglcontextlost',e=>{e.preventDefault();stage.classList.add('nogl')});
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();again()});
 let last=0,slow=0,cnt=0;
 function step(dt){
   clock+=dt;
@@ -337,5 +339,5 @@ function loop(t){if(manual)return;requestAnimationFrame(loop);const dt=Math.min(
   const idle=calm&&!auto&&tour<0&&!dirty&&Math.abs(cur.a-goal.a)+Math.abs(cur.e-goal.e)<.0005&&Math.abs(cur.d-goal.d)<.05&&Math.hypot(cur.t[0]-goal.t[0],cur.t[2]-goal.t[2])<.05&&L.night==SKYS[sky].night&&L.sun[0]==SKYS[sky].sun[0];if(idle)return;
   step(dt);render();dirty=0;if(dt>.045)slow++;if(++cnt==45){if(slow>25){if(scale>.6){scale*=.8;size()}else few=.5}cnt=slow=0}}
 window.EH={film(){manual=true;full=true;stage.classList.add('full','film');size()},at(i,t,c=i*9+t){clock=c;const n=tour!=i;tour=i;tourSet(i,t);if(n)ui();snapSky();render()},view(o){manual=true;if(o.full){full=true;stage.classList.add('full')}if(o.clock!=null)clock=o.clock;mode=o.mode||'site';gv=o.gv||'';if(gv)o.cam=GV[gv]();floor=o.floor||'';sky=o.sky||'day';only=o.only||'';tour=-1;Object.assign(cur,o.cam?{...o.cam}:wide(mode=='site'?HOME:SHOW(mode)));Object.assign(goal,cur);snapSky();size();render();ui()},TOUR,plots};
-setTimeout(async()=>{try{await assets();build()}catch(e){console.error(e);stage.classList.add('nogl');return}size();stage.classList.add('ready');ui();if(!window.EHhold)requestAnimationFrame(t=>{last=t;loop(t)})},30);
+setTimeout(async()=>{try{await assets();build()}catch(e){console.error(e);again();return}size();stage.classList.add('ready');ui();if(!window.EHhold)requestAnimationFrame(t=>{last=t;loop(t)})},30);
 })();

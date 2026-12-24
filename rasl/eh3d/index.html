@@ -25,7 +25,7 @@ button{font:inherit;font-weight:600;min-height:44px;padding:6px 18px;border:1px 
 #g3{touch-action:pan-y;cursor:grab}#lb{pointer-events:none}
 .intro{position:absolute;inset:auto 0 0;padding:120px 0 30px;background:linear-gradient(#0e262000,#0e2620e0);pointer-events:none}.intro .go{pointer-events:auto}
 h1{font-size:clamp(40px,9vw,64px);line-height:1.2}.intro p{font-size:19px;max-width:36em}.go button{background:#e0a880;color:#1b2b25;border:0;font-size:17px;min-height:50px;padding:8px 22px}.go button+button{background:#0e262099;color:#fff;border:1px solid #fff}
-.nogl .intro button{display:none}
+.nogl .intro button{display:none}#stage.nogl{background:url(../og/eh3d.jpg) center/cover}
 .hud{display:none}#stage.full{position:fixed;inset:0;height:100dvh;z-index:50;min-height:0;max-height:none;background:#0e2620}.full .intro{display:none}.full .hud{display:flex}.full #g3{touch-action:none}
 .hud{position:absolute;inset-inline:0;gap:8px;padding:12px;pointer-events:none}.hud>*{pointer-events:auto}.hud button{background:#0f2b24d9;color:#fff;border:1px solid #ffffff38;font-size:15px;padding:6px 14px;white-space:nowrap;flex:none}.hud button[aria-pressed=true]{background:#e0a880;color:#152620;border-color:#e0a880}
 #top{top:0;justify-content:space-between;align-items:start}#suns{display:flex}#suns button{border-radius:0;margin-inline-start:-1px}#suns button:first-child{border-radius:0 6px 6px 0}#suns button:last-child{border-radius:6px 0 0 6px}
@@ -95,7 +95,7 @@ $('gal').innerHTML=['w8','w2','r1','w7','r3','w1','g2','r5','w4','g11','r4','w5'
 document.addEventListener('click',e=>{if(!e.target.matches('img.z'))return;$('bi').src=e.target.src;$('bi').alt=e.target.alt;$('dg').showModal();$('bi').decode().catch(()=>{}).then(()=>{const b=$('bi'),r=b.naturalWidth/b.naturalHeight;b.style.height=r>2?'75vh':'';b.style.width=r>2?'auto':Math.max(innerWidth,Math.min(b.naturalWidth,innerWidth*2.2))+'px';$('bx').scrollLeft=(b.offsetWidth-innerWidth)/2;$('bx').scrollTop=0})});
 $('x').onclick=()=>$('dg').close();
 }</script>
-<script src="models.js"></script><script src="site.js"></script><script src="nature.js"></script><script src="people.js"></script><script src="view3d.js"></script>
+<script src="models.js"></script><script src="site.js"></script><script src="nature.js"></script><script src="people.js"></script><script src="view3d.js?v=2"></script>
 <script src="../back.js"></script>
 <script src="../ways.js?v=1" data-buy="left:12px;top:312px" data-page data-pid="" data-name="ئەربیل هیڵز"></script>
 </body></html>

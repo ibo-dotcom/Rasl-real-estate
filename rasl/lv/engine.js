@@ -351,7 +351,7 @@ async function loadFloor(k) {
   if (FP[k] || !window.DecompressionStream) return;
   FP[k] = {};
   try {
-    const [r, j] = await Promise.all([fetch('../m3d/p-lav-' + k.toLowerCase() + '.gz?v=4'), fetch('../m3d/floors.json?v=3').then(r => r.json())]);
+    const [r, j] = await Promise.all([fetch('../m3d/p-lav-' + k.toLowerCase() + '.gz?v=4'), fetch('../m3d/floors.json?v=4').then(r => r.json())]);
     if (!r.ok) throw Error(r.status);
     let b = await r.arrayBuffer();
     if (new Uint8Array(b, 0, 2)[0] === 31) b = await new Response(new Response(b).body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
