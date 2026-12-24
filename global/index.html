@@ -427,7 +427,9 @@ async function loadAds(){if(!SB)return;try{var r=await SB.from('ads').select('*'
 var RASL_SB='https://wmdegnafpgzhnpplnxqo.supabase.co/storage/v1/object/public/rasl/';
 function raslImg(d){var c=String(d.cover||d.coverAid||d.local||'');if(!c&&d.gallery&&d.gallery[0])c=String(d.gallery[0].local||d.gallery[0].url||d.gallery[0].aid||'');var m=c.match(/^\/_blob\/(u\/.+)$/)||c.match(/^(u\/.+)$/);if(m)return RASL_SB+m[1];m=c.match(/([0-9a-f]{32})/);if(m)return '../rasl/blob/'+m[1]+'.jpg';if(/^https?:/.test(c))return c;return c?'../rasl/'+c.replace(/^\.?\//,''):'';}
 var RP=[];window.raslSignedIn=function(){return !!me;};window.raslMyCode=function(){return me&&me.code||"";};
-async function raslAds(){var r=await SB.from('rasl_docs').select('id,data').eq('col','projects');RP=raslList(r.data||[]);return (r.data||[]).filter(function(x){var d=x.data||{};return d.ad&&d.name&&d.kind!=='شوقە'&&(d.types||[]).length&&raslImg(d);}).map(function(x){var d=x.data,pf=Number(d.priceFrom||0);return {id:'rasl-'+x.id,title:d.name,place:d.city||'',price:pf?(d.cur==='IQD'?pf.toLocaleString('en-US')+' IQD':'$'+pf.toLocaleString('en-US')):'',image_url:raslImg(d),video_url:'',slot:'top',active:true,paid:true,position:900,link_url:'rasl:'+x.id,created_at:new Date(d.ts||Date.now()).toISOString()};});}
+// Projects that ship with the site itself (same list as SEED in rasl/index.html); a database row with the same id takes their place.
+var RASL_SEED=[{id:'mxbeverly01',data:{ad:true,name:'بێڤەرلی هیلز · Beverly Hills',kind:'ڤێلا',city:'هەولێر · شەقامی 120 مەتری',area:'270 - 1050',priceFrom:405000,cur:'USD',types:[{}],cover:'bh3d/r/site-5-1.jpg',ts:1798153744585}}];
+async function raslAds(){var r=await SB.from('rasl_docs').select('id,data').eq('col','projects'),rows=r.data||[];rows=rows.concat(RASL_SEED.filter(function(s){return !rows.some(function(x){return x.id===s.id;});}));RP=raslList(rows);return rows.filter(function(x){var d=x.data||{};return d.ad&&d.name&&d.kind!=='شوقە'&&(d.types||[]).length&&raslImg(d);}).map(function(x){var d=x.data,pf=Number(d.priceFrom||0);return {id:'rasl-'+x.id,title:d.name,place:d.city||'',price:pf?(d.cur==='IQD'?pf.toLocaleString('en-US')+' IQD':'$'+pf.toLocaleString('en-US')):'',image_url:raslImg(d),video_url:'',slot:'top',active:true,paid:true,position:900,link_url:'rasl:'+x.id,created_at:new Date(d.ts||Date.now()).toISOString()};});}
 // Buy and sell on the home screen: every project of the Rasl app, with its lowest price and what is in it.
 function raslFrom(d){var iq=d.cur==='IQD',tx=function(n){return iq?Math.round(n).toLocaleString('en-US')+' IQD':'$'+Math.round(n).toLocaleString('en-US');},low=function(a){a=a.map(Number).filter(function(x){return x>0;});return a.length?Math.min.apply(null,a):0;};
 var v=Number(d.priceFrom||0)||low((d.types||[]).map(function(t){return t.cash||t.inst||0;}));if(v>0)return tx(v);v=low(((d.villas||{}).list||[]).map(function(x){return x.ppm||0;}));return v?tx(v)+' / m²':'';}
@@ -2250,7 +2252,7 @@ function kindSheet(){var k=st.kindView,K={sale:'k11',rent:'k12',offplan:'k13',in
  return h+'</div></div>';}
 
 // ---- Auto-update: every phone moves to the newest version by itself ----
-var APP_VER='20261225120000';
+var APP_VER='20261225130000';
 (function(){if(APP_VER.indexOf('__')===0)return;var busy=false,shown=false;
  function busyNow(){var a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||!!document.querySelector('.tm-sheet');}
  function go(v){try{var k='rasl_upd_'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}

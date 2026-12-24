@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl"><head><meta charset="utf-8"><title>بێڤەرلی هیلز هەولێر</title>
+<meta name="description" content="436 ڤێلا لەسەر شەقامی 120 مەتری هەولێر. پڕۆژەکە بە 3D و 360 و VR ببینە، نرخەکان بزانە و سەردان داوا بکە.">
+<meta property="og:site_name" content="Rasl Estate"><meta property="og:url" content="https://ibo-dotcom.github.io/Rasl-real-estate/rasl/bh3d/"><meta property="og:title" content="بێڤەرلی هیلز، هەولێر | Rasl Estate"><meta property="og:description" content="436 ڤێلا، شەقامی 120 مەتری. بە 3D و 360 و VR ببینە."><meta property="og:image" content="https://ibo-dotcom.github.io/Rasl-real-estate/rasl/og/bh3d.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="website"><link rel="icon" href="../img/icon-192.png?v=7"><link rel="apple-touch-icon" href="../img/icon-180.png?v=7"><link rel="manifest" href="../manifest.webmanifest?v=5">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#32161c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Vazirmatn:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--wine:#32161c;--deep:#240d13;--plum:#4a1c2a;--cream:#f1e2d0;--sand:#d9c5ac;--gold:#d3a866;--ink:#32161c;--line:#ffffff24}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--wine);color:var(--cream);font:16px/1.75 Vazirmatn,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.3;margin:0;font-weight:600;text-wrap:balance}h2{font-size:clamp(28px,4.4vw,42px)}p{margin:0;text-wrap:pretty}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+a{color:inherit}.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}img{max-width:100%;display:block}
+.band{padding:clamp(44px,7vw,88px) max(20px,calc(50vw - 600px))}
+.light{background:var(--cream);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 20px;border-radius:4px;font-weight:600;text-decoration:none;white-space:nowrap}
+.gold{background:var(--gold);color:var(--deep)}.gold:hover{background:#e2bb7d}.wine{background:var(--wine);color:var(--cream)}.wine:hover{background:var(--plum)}.line{border:1px solid currentColor}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#draft{background:var(--gold);color:var(--deep);text-align:center;font-size:14px;font-weight:600;padding:6px 14px}
+#view{position:relative;height:calc(100svh - 36px);min-height:560px;background:#1c1012;overflow:hidden;user-select:none;-webkit-user-select:none}
+#view.full{position:fixed;inset:0;height:100%;z-index:50}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-3px}
+#labels span{position:absolute;left:0;top:0;pointer-events:none;font-size:13px;font-weight:500;white-space:nowrap;padding:1px 9px;border-radius:3px;background:#1c0c10b8;color:var(--cream);transition:opacity .25s;opacity:0}
+#labels .own{background:var(--gold);color:var(--deep)}
+#fade{position:absolute;inset:0;background:#1c0c10;opacity:0;transition:opacity .18s;pointer-events:none}
+.top{position:absolute;inset:0 0 auto;padding:16px 18px 60px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;background:linear-gradient(#1c0c108c,#1c0c1000);pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{display:flex;gap:12px;align-items:center}.brand svg{width:34px;height:54px;flex:none}.brand h1{font:500 clamp(22px,4vw,32px)/1.1 'Playfair Display',Georgia,serif;direction:ltr;text-align:right}.brand p{font-size:14px;color:var(--sand);line-height:1.5}
+.ic{width:46px;height:46px;border-radius:4px;background:#1c0c10c4;display:grid;place-items:center;flex:none}.ic:hover{background:var(--plum)}.ic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.ic[aria-pressed=true]{background:var(--gold);color:var(--deep)}
+.side{position:absolute;inset-inline-end:14px;top:84px;display:grid;gap:8px}
+#dock{position:absolute;inset:auto 0 0;padding:0 14px 14px;display:grid;gap:10px;justify-items:center;pointer-events:none}#dock>*{pointer-events:auto;max-width:100%}
+.seg{display:flex;background:#1c0c10d9;border-radius:6px;padding:4px;gap:2px;overflow-x:auto;scrollbar-width:none;max-width:100%}.seg::-webkit-scrollbar{display:none}
+.seg button{min-height:44px;padding:4px 15px;border-radius:4px;white-space:nowrap;font-size:15px;font-weight:500;flex:none}.seg button:hover{background:#ffffff14}.seg button[aria-pressed=true]{background:var(--gold);color:var(--deep);font-weight:700}
+#card{background:#1c0c10ee;border-radius:8px;padding:14px 16px;width:min(560px,100%);display:grid;gap:10px}
+#card .h{display:flex;justify-content:space-between;align-items:center;gap:10px}#card .h b{font:500 27px/1.1 'Playfair Display',serif;direction:ltr}#card .h span{color:var(--sand);font-size:14px}
+#card .pr{font-size:20px;font-weight:700;color:var(--gold);line-height:1.4}#card .ac{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}#card .btn{padding:6px 10px;font-size:15px}
+#hint{font-size:14px;color:var(--cream);background:#1c0c1099;border-radius:4px;padding:3px 12px;text-align:center}
+#load{position:absolute;inset:0;background:var(--wine);display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:24px;transition:opacity .5s}#load svg{width:74px;height:118px}#load i{display:block;width:220px;height:3px;background:#ffffff1f}#load i b{display:block;height:100%;width:4%;background:var(--gold);transition:width .3s}
+.vr .top,.vr #dock,.vr .side,.vr #labels{display:none}#vrx{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:3}
+#vrn{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:min(420px,90%);z-index:3;background:#1c0c10dd;border-radius:5px;padding:8px 14px;font-size:14px;text-align:center}
+@media(max-width:640px){.top{padding:12px 14px 50px}.side{top:78px;inset-inline-end:10px;gap:6px}.brand svg{width:27px;height:43px}.seg button{padding:4px 11px;font-size:14.5px}#card{padding:12px 13px}.ic{width:44px;height:44px}}
+@media(max-height:620px){.side{grid-template-columns:repeat(2,auto)}}
+</style>
+<section id="view" aria-label="نمایشی سێ ڕەهەندی">
+<canvas id="cv" tabindex="0" aria-label="مۆدێلی سێ ڕەهەندی پڕۆژەکە. بە پەنجە بیسوڕێنەوە"></canvas><div id="labels" aria-hidden="true"></div><div id="fade"></div>
+<div class="top"><div class="brand"><svg viewBox="0 0 60 96" fill="none" stroke="#d3a866" stroke-width="4"><path d="M16 3h28l13 14v62L44 93H16L3 79V17z"/><path d="M21 14h18l8 9v50l-8 9H21l-8-9V23z" stroke-width="3"/><path d="M22 24v48h9c13 0 13-23 0-23H22h9c11 0 11-25 0-25zM36 24v48" stroke-width="3.4"/></svg><div><h1>Beverly Hills</h1><p>436 ڤێلا، شەقامی 120 مەتری، هەولێر</p></div></div>
+<button class="btn gold" data-ask style="min-height:44px">پەیوەندی</button></div>
+<div class="side">
+<button class="ic" id="b360" aria-pressed="false" aria-label="سوڕانەوەی 360 پلە" title="سوڕانەوەی 360 پلە"><svg viewBox="0 0 24 24"><path d="M3 12c0-2.5 4-4.5 9-4.5s9 2 9 4.5-4 4.5-9 4.5"/><path d="m14 13-3 3.4 3.4 2.8"/></svg></button>
+<button class="ic" id="bvr" aria-label="بینین بە چاویلکەی VR" title="VR"><svg viewBox="0 0 24 24"><path d="M3 8h18v9h-6l-1.7-2.4a1.6 1.6 0 0 0-2.6 0L9 17H3z"/><circle cx="7.6" cy="12" r="1.5"/><circle cx="16.4" cy="12" r="1.5"/></svg></button>
+<button class="ic" id="bday" aria-label="ڕۆژ، خۆرئاوابوون، شەو" title="ڕۆژ / ئێوارە / شەو"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg></button>
+<button class="ic" id="bfull" aria-label="پڕ بە شاشە" title="پڕ بە شاشە"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+<div class="ic" id="north" title="باکوور" aria-hidden="true" style="border-radius:50%"><svg viewBox="0 0 24 24"><path d="M12 3l4 9h-8z" fill="#d3a866" stroke="none"/><path d="M12 21l4-9h-8z"/></svg></div>
+</div>
+<div id="dock"><div id="hint"></div><div id="card" hidden></div><div class="seg" id="sub" role="group"></div><div class="seg" id="modes" role="group" aria-label="دیمەن"></div></div>
+<button id="vrx" class="btn gold" hidden>دەرچوون لە VR</button><div id="vrn" hidden></div>
+<div id="load"><svg viewBox="0 0 60 96" fill="none" stroke="#d3a866" stroke-width="3"><path d="M16 3h28l13 14v62L44 93H16L3 79V17z"/><path d="M21 14h18l8 9v50l-8 9H21l-8-9V23z" stroke-width="2.4"/><path d="M22 24v48h9c13 0 13-23 0-23H22h9c11 0 11-25 0-25zM36 24v48" stroke-width="2.8"/></svg><p id="ltx">پڕۆژەکە ئامادە دەکرێت</p><i><b id="lb"></b></i></div>
+</section>
+
+<style>
+#villas .tabs{display:flex;gap:6px;overflow-x:auto;margin:26px 0 22px;padding-bottom:4px;scrollbar-width:none}#villas .tabs button{flex:1 0 auto;min-height:64px;padding:8px 18px;border:1px solid #32161c40;border-radius:4px;text-align:center;line-height:1.35}#villas .tabs b{display:block;font-size:19px}#villas .tabs span{font-size:14px}#villas .tabs button[aria-pressed=true]{background:var(--wine);color:var(--cream);border-color:var(--wine)}
+#ty{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:start}
+.snap{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent;overscroll-behavior-x:contain}.snap>*{scroll-snap-align:center;flex:none}
+#gal>img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;background:#d9c5ac}.nav{display:flex;gap:8px;margin-top:10px;align-items:center}.nav .btn{min-width:48px;padding:0}.nav span{margin-inline-start:auto;font-size:14px}
+#price{font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1.2;color:#7b2338}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:0 18px;margin:16px 0 20px}.facts dt,.facts dd{margin:0;padding:8px 0;border-bottom:1px solid #32161c24}.facts dd{font-weight:600}
+.go{display:grid;grid-template-columns:1fr 1fr;gap:8px}.note{font-size:14px;margin-top:14px;opacity:.82}
+table{width:100%;border-collapse:collapse;margin-top:14px}th,td{padding:11px 8px;text-align:start;border-bottom:1px solid #32161c2b}th{font-size:14px;font-weight:600}td.n{font-weight:700;white-space:nowrap}
+.scroll{overflow-x:auto}
+@media(max-width:820px){#ty{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){th,td{padding:9px 5px;font-size:14px}}
+</style>
+<section id="villas" class="band light"><h2>جۆری ڤێلاکان و نرخ</h2><div class="tabs" id="tabs" role="group" aria-label="جۆری ڤێلا"></div>
+<div id="ty"><div><div class="snap" id="gal" tabindex="0" aria-label="وێنەکانی ڤێلا"></div><div class="nav"><button class="btn line" id="gp" aria-label="وێنەی پێشوو">→</button><button class="btn line" id="gn" aria-label="وێنەی دواتر">←</button><span id="gc"></span></div></div>
+<div><p id="tn" style="font-weight:600"></p><div id="price"></div><dl class="facts" id="facts"></dl><div class="go"><button class="btn wine" id="gext">دەرەوە 360</button><button class="btn wine" id="gin">بچۆ ژوورەوە</button><button class="btn line" data-ask style="grid-column:1/-1">داوای نرخ و سەردان بکە</button></div><p class="note" id="tnote"></p></div></div>
+<h3 style="margin-top:46px;font-size:22px">هەموو نرخەکان</h3><div class="scroll"><table><thead><tr><th>جۆر</th><th>زەوی</th><th>نرخی مەتر</th><th>نرخی نزیکەیی</th><th>ژمارە</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="note">نرخی نزیکەیی = ڕووبەری زەوی × نرخی مەتر. نرخی کۆتایی و بەردەستبوونی هەر ڤێلایەک لە تیمی فرۆش وەردەگیرێت.</p></section>
+
+<style>
+#loc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center;background:var(--plum)}
+.bar{margin:16px 0}.bar div{display:flex;justify-content:space-between;gap:12px;font-weight:500}.bar i{display:block;height:10px;background:var(--gold);margin-top:6px;border-radius:0 0 0 0}
+#loc img{border-radius:4px}@media(max-width:820px){#loc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="loc" class="band"><div><h2>لە تەنیشت شەقامی 120 مەتری، نزیک پارکی ڕەشکین</h2>
+<div style="margin-top:22px"><div class="bar"><div><span>فڕۆکەخانەی نێودەوڵەتی هەولێر</span><b>5 خولەک</b></div><i style="width:33%"></i></div><div class="bar"><div><span>پارکی سامی عەبدولڕەحمان</span><b>10 خولەک</b></div><i style="width:66%"></i></div><div class="bar"><div><span>فامیلی مۆڵ و قەڵای هەولێر</span><b>15 خولەک</b></div><i style="width:100%"></i></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:22px"><button class="btn gold" id="gcity">دەوروبەر بە 3D</button><a class="btn line" id="gmap" target="_blank" rel="noopener">Google Maps</a></div></div>
+<div style="display:grid;gap:10px"><iframe title="شوێنی پڕۆژە لەسەر نەخشەی سەتەلایت" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:clamp(300px,46vw,460px);border:0;border-radius:4px;background:#240d13" src="https://maps.google.com/maps?q=36.21321,43.96742&amp;t=k&amp;z=16&amp;output=embed" allowfullscreen></iframe><img src="r/site-5-1.jpg" loading="lazy" alt="دیمەنی ئاسمانی پڕۆژەکە لە تەنیشت شەقامی 120 مەتری"></div></section>
+
+<style>
+#am .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px 0}#am .g img{width:100%;height:clamp(150px,22vw,280px);object-fit:cover;border-radius:4px}#am .g img:first-child,#am .g img:last-child{grid-column:span 2}
+#am ul{list-style:none;margin:0;padding:0;columns:3 220px;column-gap:36px}#am li{padding:9px 0;border-bottom:1px solid #32161c24;break-inside:avoid;font-weight:500}@media(max-width:700px){#am .g{grid-template-columns:1fr 1fr}}
+#films{background:var(--deep)}#films .f{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}video{width:100%;aspect-ratio:16/9;background:#000;border-radius:4px;display:block}@media(max-width:760px){#films .f{grid-template-columns:minmax(0,1fr)}}
+#cat .snap{margin-top:22px}#cat .snap img{height:clamp(190px,42vw,520px);width:auto;border-radius:4px;background:var(--plum);aspect-ratio:2/1}
+</style>
+<section id="am" class="band light"><h2>خزمەتگوزارییەکانی ناو پڕۆژە</h2><div class="g"><img src="r/site-12-12.jpg" loading="lazy" alt="فوارە و باخی ناوەند"><img src="r/am-15-16.jpg" loading="lazy" alt="یاریگای تێنس و پادڵ"><img src="r/am-14-15.jpg" loading="lazy" alt="یاریگای منداڵان"><img src="r/am-13-13.jpg" loading="lazy" alt="ئەسپسواری"><img src="r/am-13-14.jpg" loading="lazy" alt="ڕێڕەوی ڕاکردن"><img src="r/am-15-17.jpg" loading="lazy" alt="بارگاویکردنی ئۆتۆمبێل"></div>
+<ul id="aml"></ul></section>
+<section id="films" class="band"><h2>فیلمی پڕۆژە</h2><div class="f"><video controls playsinline preload="none" poster="v/pool.jpg" src="v/pool.mp4"></video><video controls playsinline preload="none" poster="v/sport.jpg" src="v/sport.mp4"></video></div></section>
+<section id="cat" class="band"><h2>کەتەلۆگی تەواو</h2><div class="snap" id="cats" tabindex="0" aria-label="لاپەڕەکانی کەتەلۆگ"></div><div class="nav"><button class="btn line" id="cp" aria-label="لاپەڕەی پێشوو">→</button><button class="btn line" id="cn" aria-label="لاپەڕەی دواتر">←</button><span>45 لاپەڕە</span></div></section>
+
+<style>
+#ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);background:var(--gold);color:var(--deep)}@media(max-width:820px){#ask{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}.fm{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fm .w{grid-column:1/-1}
+input,select,textarea{width:100%;min-height:48px;border:1px solid #240d1366;background:#fff6e9;color:#240d13;border-radius:4px;padding:8px 12px;font-size:16px;font-weight:400}textarea{min-height:84px;resize:vertical}
+#ask .ct{margin-top:20px;display:grid;gap:4px;font-weight:500}footer{padding:26px max(20px,calc(50vw - 600px));display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;background:var(--deep);font-size:14px;color:var(--sand)}
+#msg{font-weight:600}
+</style>
+<section id="ask" class="band"><div><h2>سەردان یان نرخ داوا بکە</h2><p style="margin-top:12px;max-width:44ch">ڤێلاکەت هەڵبژێرە. تیمی فرۆش پەیوەندیت پێوە دەکات و کاتی سەردان دیاری دەکات.</p>
+<div class="ct"><span>تیمی فرۆش</span><a class="ltr" href="tel:+9647501500505">+964 750 150 0505</a><a href="https://wa.me/9647501500505" target="_blank" rel="noopener">واتساپ</a><span>پڕۆژە: هەولێر، شەقامی 120 مەتری، پارکی ڕەشکین</span></div></div>
+<form class="fm" id="lead"><label>ناو<input id="l-name" autocomplete="name" required></label><label>ژمارەی مۆبایل<input id="l-tel" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="0750 000 0000" required></label><label>جۆری ڤێلا<select id="l-type"></select></label><label>ژمارەی ڤێلا<input id="l-unit" dir="ltr" placeholder="D45"></label><label class="w">تێبینی<textarea id="l-note" placeholder="کاتی گونجاو بۆ سەردان، بودجە"></textarea></label><button class="btn wine w" id="l-go">ناردن بۆ تیم بە واتساپ</button><p class="w" id="msg" role="status"></p></form></section>
+<footer><span>Beverly Hills Erbil، لە پەرەپێدانی NorthLight Living. مۆدێلی 3D بۆ ڕوونکردنەوەیە و لە نەخشە و وێنەکانی کەتەلۆگ دروستکراوە.</span><span>داتای نەخشەی دەوروبەر © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></span><a class="btn line" href="../#projects" id="toapp">Rasl Estate Global</a></footer>
+<script src="gl.js"></script><script src="build.js"></script><script src="view.js"></script><script src="ui.js"></script><script src="rasl.js"></script>
+<script src="../back.js"></script>
+<script src="../ways.js?v=1" data-page data-pid="mxbeverly01" data-name="بێڤەرلی هیلز"></script>
+</body></html>
