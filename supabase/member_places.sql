@@ -1,0 +1,4 @@
+-- Applied 2026-12-24 as migration member_places. One place per member, saved only by that member and only after they agree.
+-- Columns: member_id, city, lat, lng (rounded to 3 decimals by trigger, about 100 m), consent_at (required with a point), updated_at.
+-- Row level security: a member reads and writes only their own row; owners (rasl_admins) read and delete, never write; no public access.
+-- A member's row is deleted with their account.

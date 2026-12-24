@@ -94,5 +94,12 @@
   function candidates(){return loadSB().then(function(c){if(!session)return [];return c.rpc('rasl_claim_member',{p_code:null}).then(function(r){return (r.data&&r.data.candidates)||[]})}).catch(function(){return []})}
   function claim(code){return loadSB().then(function(c){return c.rpc('rasl_claim_member',{p_code:code})}).then(function(r){return r.data||{}})}
   function claimOwner(code){return loadSB().then(function(c){return c.rpc('rasl_claim_owner',{code:code})}).then(function(r){return r.data===true})}
-  window.raslAuth={claimOwner:claimOwner,candidates:candidates,claim:claim,open:open,signed:function(){return !!session},phone:function(){return user.phone()},reset:function(phone,pw){return api({action:'reset',phone:phone,password:pw},true)}};
+  /* a member's own place (row level security: own row, and owners may read) */
+  function T(f){return loadSB().then(function(c){if(!session)throw new Error('signin');return f(c.from('member_places'),session.user.id)}).then(function(r){if(r.error)throw err(r.error);return r.data})}
+  var PC='member_id,city,lat,lng,updated_at';
+  var places={mine:function(){return T(function(t,u){return t.select(PC).eq('member_id',u).maybeSingle()})},
+    save:function(o){return T(function(t,u){return t.upsert({member_id:u,city:o.city||'',lat:o.lat,lng:o.lng,consent_at:o.consent_at},{onConflict:'member_id'})})},
+    remove:function(){return T(function(t,u){return t.delete().eq('member_id',u)})},
+    all:function(){return T(function(t){return t.select(PC).order('updated_at',{ascending:false}).limit(2000)}).then(function(d){return d||[]})}};
+  window.raslAuth={places:places,claimOwner:claimOwner,candidates:candidates,claim:claim,open:open,signed:function(){return !!session},phone:function(){return user.phone()},reset:function(phone,pw){return api({action:'reset',phone:phone,password:pw},true)}};
 })();
