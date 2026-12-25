@@ -31,7 +31,12 @@
     if (c.end) w.push('<span style="color:#B42318;font-weight:700">' + c.end + ' تەواو بووە</span>'); if (c.soon) w.push('<span style="color:#8A5A00;font-weight:700">' + c.soon + ' بەم زووانە تەواو دەبێت</span>'); if (c.no) w.push(c.no + ' بەرواریان نییە');
     return '<div class="tmbar-w"><button type="button" class="tmbar" data-terms="open"><b dir="ltr">' + L.length + '</b><span><strong>پڕۆژەی بەشداربوو</strong><small>' + (on ? on + ' چالاک (' + pc + '%)' + (w.length ? ' · ' : '') : '') + w.join(' · ').replace(/<span /g, '<em ').replace(/<\/span>/g, '</em>').replace(/<em style="/g, '<em style="font-style:normal;') + '</small></span><i aria-hidden="true">‹</i></button></div>';
   }
-  function paint() { [].forEach.call(document.querySelectorAll('.tmbar-w'), function (w) { w.outerHTML = strip(); }); }
+  // the small button on Home: red = ended, amber = 30 days or less
+  function pill() {
+    var c = count(), n = st.list ? st.list.length : '', ic = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 21V5l9-2v18M13 9h7v12M2 21h20M7 8h3M7 12h3M7 16h3M16 13h1M16 17h1"/></svg>';
+    return '<span class="hb-w"><button type="button" class="hb-b" data-terms="open">' + ic + '<b>پڕۆژەکان</b>' + (c.end ? '<em style="background:#FDE7E4;color:#B42318" title="تەواو بووە">' + c.end + '</em>' : '') + (c.soon ? '<em style="background:#FFF3D6;color:#8A5A00" title="بەم زووانە تەواو دەبێت">' + c.soon + '</em>' : '') + '<i dir="ltr">' + n + '</i></button></span>';
+  }
+  function paint() { [].forEach.call(document.querySelectorAll('.hb-w'), function (w) { w.outerHTML = pill(); }); [].forEach.call(document.querySelectorAll('.tmbar-w'), function (w) { w.outerHTML = strip(); }); }
   function err(x) { var o = box && box.querySelector('.err'); if (o) o.textContent = x || 'نەکرا. ئینتەرنێت ببینە و دووبارە هەوڵ بدەرەوە.'; }
   function page(title, body, back) {
     if (!box) { box = document.createElement('div'); box.id = 'rterms'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); document.body.appendChild(box); box.addEventListener('click', click); box.addEventListener('input', function (e) { if (e.target.id === 'tm-d') days(); }); if (window.RBack) window.RBack.push('terms', function () { close(true); }); }
@@ -66,8 +71,9 @@
     } catch (x) { b.disabled = false; err(); }
   }
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-terms]'); if (!b) return; e.preventDefault(); e.stopPropagation(); window.RTerms.open(); }, true);
+  function fresh(c) { sb = c || sb; if (sb && Date.now() - st.at > 60000) { st.at = Date.now(); load().then(paint, function () { st.at = 0; }); } }
   window.RTerms = {
-    strip: function (c) { sb = c || sb; if (sb && Date.now() - st.at > 60000) { st.at = Date.now(); load().then(paint, function () { st.at = 0; }); } return strip(); },
+    strip: function (c) { fresh(c); return strip(); }, pill: function (c) { fresh(c); return pill(); },
     open: function () { if (st.list) list(); else { page('بەشداریی پڕۆژەکان', '<p class="m">چاوەڕێ بکە…</p>'); load().then(function () { if (box) list(); }, function () { err(); }); } }
   };
 })();
