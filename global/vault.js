@@ -52,8 +52,10 @@
     var v = all.filter(function (x) { return x.status === 'verified'; })[0];
     if (v) { st.fid = v.id; return page('شوێنی تایبەت', '<div class="c"><p>کۆدی ئێستای ئەپی کۆدەکەت بنووسە.</p>' + CODE + '<button class="p" data-v="pin">تەواو</button></div>'); }
     var d = ok(await sb.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Rasl Estate', issuer: 'Rasl Estate Global' })); st.fid = d.id;
-    page('دانانی کۆد', '<div class="c"><h3>1. کلیلەکە بخە ناو مۆبایلەکەت</h3><a class="b p" href="' + esc(d.totp.uri) + '">کردنەوە لە Passwords</a><p class="m">ئەگەر نەکرایەوە، ئەم کلیلە لە Passwords ← Set Up Verification Code دابنێ:</p><code id="v-k">' + esc(d.totp.secret) + '</code><button data-v="copy">کۆپی کلیل</button></div>' +
-      '<div class="c"><h3>2. کۆدی 6 ژمارەیی بنووسە</h3>' + CODE + '<button class="p" data-v="pin">تەواو</button></div><p class="m">⚠️ ئەم کلیلە بە کەس مەدە و وێنەی شاشە مەنێرە. هەر کەسێک کلیلەکەی هەبێت، کۆدەکانی تۆ دەبینێت.</p>');
+st.key = d.totp.secret;
+    page('دانانی کۆد', '<div class="c"><h3>1. شوێنێک لە Passwords دروست بکە</h3><ol><li>ئەپی Passwords بکەرەوە، <b dir="ltr">+</b> و <b dir="ltr">New Password</b> دابگرە.</li><li>ناو: <b dir="ltr">Rasl</b>، ‏<bdi>User Name</bdi>: <b dir="ltr">ibo</b>، دوایی <b dir="ltr">Save</b>.</li></ol></div>' +
+      '<div class="c"><h3>2. کلیلەکە کۆپی بکە</h3><button class="p" data-v="copy">کۆپی کلیل</button><p class="m">کلیلەکە شاراوەیە، بۆ پاراستنت. بە کەس مەدە.</p><ol><li>لە Passwords: ‏<b dir="ltr">Rasl</b>، دوایی <b dir="ltr">Edit</b>، دوایی <b dir="ltr">Set Up Code</b>.</li><li><b dir="ltr">Paste</b> بکە و <b dir="ltr">Use Setup Key</b> دابگرە.</li></ol><a class="b" href="' + esc(d.totp.uri) + '">یان ڕاستەوخۆ بیکەرەوە لە Passwords</a></div>' +
+      '<div class="c"><h3>3. کۆدی 6 ژمارەیی بنووسە</h3>' + CODE + '<button class="p" data-v="pin">تەواو</button></div>');
   }
   async function verify() {
     var c = digits(box.querySelector('#v-c').value); if (c.length !== 6) throw 'invalid code';
@@ -87,7 +89,7 @@
     var b = e.target.closest('[data-v]'); if (!b || b.disabled) return; var k = b.dataset.v, id = b.dataset.id; if (k === 'x') return close();
     b.disabled = true; var o = box.querySelector('#v-e'); if (o) o.textContent = '';
     try {
-      if (k === 'enroll') await enroll(); else if (k === 'copy') { await navigator.clipboard.writeText(box.querySelector('#v-k').textContent); b.textContent = 'کۆپی کرا ✓'; }
+      if (k === 'enroll') await enroll(); else if (k === 'copy') { await navigator.clipboard.writeText(st.key); b.textContent = 'کۆپی کرا ✓'; }
       else if (k === 'pin') { await verify(); await rpc('vault_pin'); await show(); } else if (k === 'unlock') { await verify(); await show(); }
       else if (k === 'lock') { await rpc('vault_lock'); await show(); } else if (k === 'back') await show(); else if (k === 'new') form(); else if (k === 'edit') form(item(id)); else if (k === 'share') share(item(id));
       else if (k === 'notes') { close(); setTimeout(function () { if (window.raslNotes) window.raslNotes(); }, 300); }
