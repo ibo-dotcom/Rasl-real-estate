@@ -437,7 +437,10 @@ var v=Number(d.priceFrom||0)||low((d.types||[]).map(function(t){return t.cash||t
 function raslList(rows){return [{id:'manhattan',name:'مانهاتن تاوەرز · Manhattan Towers',city:'هەولێر · ڕێگای 120 مەتری',price:'$85,500',cur:'USD',area:'95 - 213.13',img:'../rasl/img/hero.jpg',ts:Infinity}].concat(rows.filter(function(x){return x.data&&x.data.name;}).map(function(x){var d=x.data;return {id:x.id,name:d.name,city:d.city||'',price:raslFrom(d),cur:d.cur||'USD',area:String(d.area||'').replace(/\s*m²/,''),img:raslImg(d),ts:Number(d.ts||0)};}).sort(function(a,b){return b.ts-a.ts;}));}
 // Photos are made small on the phone before they are sent, so they load fast for everyone.
 function shownL(){return listings.filter(function(l){return l.active!==false;});}
-async function loadListings(){if(!SB)return;try{var r=await SB.from('listings').select('*').order('featured',{ascending:false}).order('created_at',{ascending:false});listings=r.data||[];}catch(e){}window.raslLots=shownL();if(MAP.gl)placePins();}
+async function loadListings(){if(!SB)return;try{var q=function(c){return SB.from('listings').select(c).order('featured',{ascending:false}).order('created_at',{ascending:false});};var r=await q('*');
+// a guest may read only the public columns (no commission, fees or inside notes)
+if(r.error&&!me)r=await q('id,title,place,price,details,images,featured,active,created_at,lat,lng,plot,tour_url,units_total,kind,offplan,buildings,videos,pay_steps,vis_rank,ptype,cond,pay_mode,logo_url,model_url,site_url,nearby');
+listings=r.data||[];}catch(e){}window.raslLots=shownL();if(MAP.gl)placePins();}
 // The 3D world map (Rasl app) shows this public list too and opens a plot or home on its page here.
 window.raslLotPage=function(id){st.pidNext=id;if(location.hash==='#Main')window.dispatchEvent(new Event('hashchange'));else location.hash='#Main';};
 function worldBtn(){var i={en:0,ku:1,ar:2,tr:3}[st.lang]||0,a=[['3D world map','Countries, cities, projects, streets and houses'],['نەخشەی جیهان بە 3D','وڵات، شار، پڕۆژە، شەقام و ماڵ'],['خريطة العالم 3D','الدول والمدن والمشاريع والشوارع والبيوت'],['3D dünya haritası','Ülkeler, şehirler, projeler, sokaklar ve evler']][i];return '<button type="button" data-act="world3d" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 14px; border: 0; border-radius: 10px; background: #102B46; color: #FFFFFF; text-align: start; cursor: pointer; font: 600 16px '+FONT+'; flex-shrink: 0"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#E9C98A" stroke-width="1.5" style="flex-shrink: 0"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3.500 3 14.500 0 18M12 3c-3 3.500-3 14.500 0 18"></path></svg><span style="flex: 1; min-width: 0">'+esc(a[0])+'<span style="display: block; font-size: 13px; font-weight: 400; color: #C9D6E3; margin-top: 2px">'+esc(a[1])+'</span></span></button>';}
@@ -2254,7 +2257,7 @@ function kindSheet(){var k=st.kindView,K={sale:'k11',rent:'k12',offplan:'k13',in
  return h+'</div></div>';}
 
 // ---- Auto-update: every phone moves to the newest version by itself ----
-var APP_VER='20261225220000';
+var APP_VER='20261225223000';
 (function(){if(APP_VER.indexOf('__')===0)return;var busy=false,shown=false;
  function busyNow(){var a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||!!document.querySelector('.tm-sheet');}
  function go(v){try{var k='rasl_upd_'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}

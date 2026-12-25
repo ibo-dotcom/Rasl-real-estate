@@ -1,0 +1,5 @@
+-- Applied to the live database on 2026-12-25 (migration launch_open_joining_guest_listings_lock_property_docs).
+-- 1) private.handle_new_user(): every new member is active at once; private.kyc_required() returns false. No purchase, no ID to join.
+-- 2) rasl_docs, col = 'listings': trigger private.rasl_listing_owner keeps updated_by = the member who added the record;
+--    only that member or the admin can change or remove it.
+-- 3) listings: guests (anon) read active projects only, and only the public columns (no commission, fees, notes, created_by).
