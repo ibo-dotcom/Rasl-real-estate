@@ -20,6 +20,8 @@ label{display:grid;gap:4px;font-weight:600;font-size:13px}input,textarea{width:1
   var W = {
     title: ['خاوەن پڕۆژە', 'مالك المشروع', 'Project owner'], login: ['چوونەژوورەوە', 'تسجيل الدخول', 'Sign in'], phone: ['ژمارەی مۆبایل', 'رقم الجوال', 'Mobile number'], pass: ['وشەی نهێنی', 'كلمة المرور', 'Password'],
     hint: ['ئەم بەشە تەنها بۆ خاوەن پڕۆژەکانە. هەژمار لە لایەن Rasl Estate Global ـەوە دەکرێتەوە.', 'هذا القسم لمالكي المشاريع فقط. تفتح الحساب إدارة Rasl Estate Global.', 'For project owners only. Rasl Estate Global opens the account.'],
+    mem: ['ئەندام یان خاوەنی ئەپیت؟ ئەم پەڕەیە بۆ تۆ نییە.', 'عضو أو مالك التطبيق؟ هذه الصفحة ليست لك.', 'A member or the app owner? This page is not for you.'], memgo: ['چوونەژوورەوەی ئەندام', 'دخول الأعضاء', 'Member sign-in'],
+    mail: ['لێرە ژمارەی مۆبایل بنووسە، نەک ئیمەیڵ.', 'اكتب هنا رقم الجوال وليس البريد.', 'Write your mobile number here, not an email.'],
     bad: ['ژمارە یان وشەی نهێنی هەڵەیە.', 'الرقم أو كلمة المرور غير صحيحة.', 'Wrong number or password.'], net: ['نەکرا. ئینتەرنێت ببینە و دووبارە هەوڵ بدەرەوە.', 'لم يتم. تحقق من الإنترنت وحاول مجدداً.', 'It did not work. Check the internet and try again.'],
     blocked: ['ئەم هەژمارە ڕاگیراوە. پەیوەندی بە Rasl Estate Global بکە.', 'هذا الحساب موقوف. تواصل مع Rasl Estate Global.', 'This account is paused. Contact Rasl Estate Global.'], mine: ['پڕۆژەکانت', 'مشاريعك', 'Your projects'], none: ['هێشتا هیچ پڕۆژەیەکت بۆ دانەنراوە.', 'لا يوجد مشروع مخصص لك بعد.', 'No project has been given to you yet.'],
     how: ['لەسەر یەکەکان دابگرە، پاشان دۆخەکە هەڵبژێرە.', 'اضغط على الوحدات ثم اختر الحالة.', 'Tap the units, then choose the state.'], av: ['بەردەست', 'متاح', 'Available'], res: ['حجز', 'محجوز', 'Reserved'], sold: ['فرۆشراو', 'مباع', 'Sold'], na: ['داخراو', 'مغلق', 'Closed'],
@@ -48,7 +50,7 @@ label{display:grid;gap:4px;font-weight:600;font-size:13px}input,textarea{width:1
   function draw() {
     document.documentElement.lang = ['ku', 'ar', 'en'][L]; document.documentElement.dir = L === 2 ? 'ltr' : 'rtl'; $('lg').textContent = ['ع', 'EN', 'کو'][L]; $('bk').hidden = !st.p; $('bk').textContent = T('back'); $('t').textContent = st.p ? st.p.name : T('title'); $('bar').innerHTML = '';
     var h = '';
-    if (!st.me) h = '<form class="c" id="f"><h1>' + T('login') + '</h1><p class="m">' + T('hint') + '</p><label>' + T('phone') + '<input id="ph" type="tel" dir="ltr" autocomplete="username" placeholder="0750 000 0000" required></label><label>' + T('pass') + '<input id="pw" type="password" dir="ltr" autocomplete="current-password" required></label><button class="b p">' + T('login') + '</button></form>';
+    if (!st.me) h = '<form class="c" id="f"><h1>' + T('login') + '</h1><p class="m">' + T('hint') + '</p><label>' + T('phone') + '<input id="ph" type="tel" dir="ltr" autocomplete="tel" inputmode="tel" placeholder="0750 000 0000" required></label><label>' + T('pass') + '<input id="pw" type="password" dir="ltr" autocomplete="current-password" required></label><button class="b p">' + T('login') + '</button></form><div class="c"><p>' + T('mem') + '</p><a class="b" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="index.html#Login">' + T('memgo') + '</a></div>';
     else if (st.me.blocked) h = '<div class="c"><p>' + T('blocked') + '</p><button class="b" data-d="out">' + T('out') + '</button></div>';
     else if (st.p) h = project();
     else h = '<div class="c"><h1>' + esc(st.me.name) + '</h1>' + (st.me.company ? '<p class="m">' + esc(st.me.company) + '</p>' : '') + '</div><div class="c"><h2>' + T('mine') + '</h2>' + (st.list.map(function (p) { return '<button class="b pj" data-d="open" data-id="' + esc(p.id) + '"><span>' + esc(p.name) + term(p.id) + '</span><span aria-hidden="true">‹</span></button>'; }).join('') || '<p class="m">' + T('none') + '</p>') + '</div>' +
@@ -71,7 +73,7 @@ label{display:grid;gap:4px;font-weight:600;font-size:13px}input,textarea{width:1
   $('bk').onclick = function () { history.back(); };
   $('lg').onclick = function () { L = (L + 1) % 3; try { localStorage.setItem('dev_lang', L); } catch (e) { } draw(); };
   document.addEventListener('submit', async function (e) {
-    e.preventDefault(); var b = e.target.querySelector('button'); b.disabled = true;
+    e.preventDefault(); var b = e.target.querySelector('button'); if (/@|[a-z]/i.test($('ph').value) || D.phone($('ph').value).length < 8) return msg(T('mail')); b.disabled = true;
     try { var r = await sb.auth.signInWithPassword({ email: D.phone($('ph').value) + '@dev.rasl.invalid', password: $('pw').value.trim() }); if (r.error) { msg(T(/fetch|network/i.test(r.error.message) ? 'net' : 'bad')); b.disabled = false; return; } await load(); $('msg').textContent = ''; draw(); } catch (x) { msg(T('net')); b.disabled = false; }
   });
   document.addEventListener('click', async function (e) {
