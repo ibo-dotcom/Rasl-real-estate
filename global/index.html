@@ -17,7 +17,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap">
 <style>
 html,body{height:100%;margin:0;background:#F5F8FB;overscroll-behavior:none}
-#app{height:100vh;height:100dvh;max-width:600px;margin:0 auto;box-sizing:border-box;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background:#F5F8FB}
+#app{height:100vh;height:100dvh;max-width:600px;margin:0 auto;box-sizing:border-box;padding:env(safe-area-inset-top) 0 0;background:#F5F8FB}
+/* The page runs to the very bottom of the screen. The bar or buttons at the end keep clear of the iPhone's home line
+   with a border in their own colour; a page that only scrolls gets the same room after its last item. */
+#app>div>:last-child:not(:only-child){border-bottom:env(safe-area-inset-bottom) solid transparent!important}
+#app>div>:only-child::after{content:'';display:block;flex:none;height:env(safe-area-inset-bottom)}
 /* The host adds its own badge. It sits at the very end of the page, under the app, instead of floating over it.
    If the host ever pins it again, the app ends above it so it never covers a button. */
 #nl-badge-frame{position:static!important;display:block!important;margin:0 0 0 auto!important}
@@ -2284,7 +2288,7 @@ function kindSheet(){var k=st.kindView,K={sale:'k11',rent:'k12',offplan:'k13',in
  return h+'</div></div>';}
 
 // ---- Auto-update: every phone moves to the newest version by itself ----
-var APP_VER='20261226030000';
+var APP_VER='20261226040000';
 (function(){if(APP_VER.indexOf('__')===0)return;var busy=false,shown=false;
  function busyNow(){var a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||!!document.querySelector('.tm-sheet');}
  function go(v){try{var k='rasl_upd_'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
