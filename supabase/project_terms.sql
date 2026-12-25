@@ -1,0 +1,2 @@
+-- Applied to the live database on 2026-12-25 (migration project_terms): when a project joined and when its participation ends.
+-- project_terms(pid, starts_on, ends_on). The app owner reads and writes; a project's own owner reads its dates; nobody else.
