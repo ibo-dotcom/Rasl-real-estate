@@ -70,11 +70,13 @@ body.hasdraft header.top{top:24px}
   <div class="hrow">
     <button class="ib" id="menuBtn" aria-label="مێنیو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>مێنیو</span></button>
     <button class="ib" id="backBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg><span>دەرەوە</span></button>
-    <div class="ttl"><small class="lat">LAVENDER SKYLINE TOWERS</small><b id="ttl">لاڤێندەر سکایلاین · هەولێر</b></div>
-    <a class="ib gold" id="waTop" href="https://wa.me/9647501500505" aria-label="واتسئاپ"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.3z"/></svg></a>
+    <div class="ttl"><svg class="logo" viewBox="0 0 64 40" aria-hidden="true"><ellipse cx="32" cy="22" rx="6.5" ry="15" transform="rotate(-64 32 37)"/><ellipse cx="32" cy="22" rx="6.5" ry="15" transform="rotate(-32 32 37)"/><ellipse cx="32" cy="22" rx="6.5" ry="15"/><ellipse cx="32" cy="22" rx="6.5" ry="15" transform="rotate(32 32 37)"/><ellipse cx="32" cy="22" rx="6.5" ry="15" transform="rotate(64 32 37)"/></svg><div><small class="lat">Lavender Skyline</small><b id="ttl">لاڤێندەر سکایلاین · هەولێر</b></div></div>
+    <a class="ib gold" id="waTop" href="https://wa.me/9647501500505" aria-label="واتسئاپ"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.3z"/></svg><span>پەیوەندی</span></a>
   </div>
   <div class="chips" id="towers" role="group" aria-label="تاوەر"></div>
+  <button class="ib" id="cleanBtn" aria-label="نیشاندانی پڕۆژە بە شاشەی پڕ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
 </header>
+<button id="showBtn" aria-label="پیشاندانی دوگمەکان">دوگمەکان</button>
 
 <style>
 .rail{position:fixed;inset-inline-end:8px;top:calc(max(8px,env(safe-area-inset-top)) + 112px);bottom:170px;width:62px;z-index:15;display:none;flex-direction:column;background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;overflow:hidden}
@@ -169,6 +171,34 @@ pre.ad{white-space:pre-wrap;font:14px/1.8 Vazirmatn,system-ui;background:rgba(25
 .lbx .nv{display:flex;justify-content:center;gap:14px;padding:10px 10px max(10px,env(safe-area-inset-bottom))}
 .toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);z-index:70;background:var(--gold2);color:#1b1819;font-weight:700;padding:8px 16px;border-radius:12px;display:none}
 </style>
+<style>
+/* Beverly layout: brand at the top, gold contact button, square icons on the side, dark segment bars at the bottom */
+header.top{display:block;padding:0;height:0}header.top .hrow{display:block}
+#tfade{position:fixed;inset:0 0 auto;height:150px;z-index:12;pointer-events:none;background:linear-gradient(#141112b3,#14111200)}
+header.top .ttl{position:absolute;top:max(12px,env(safe-area-inset-top));inset-inline-start:14px;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;min-height:0;display:flex;flex-direction:row;align-items:center;gap:10px;max-width:calc(100vw - 150px);text-shadow:0 1px 10px #0009;pointer-events:none}
+.ttl .logo{width:46px;height:29px;flex:none;stroke:var(--gold2);fill:none;stroke-width:1.7}.ttl small{font:500 26px/1.05 'Cormorant Garamond',Georgia,serif!important;letter-spacing:.02em!important;color:#f6eadb!important;text-align:right!important;display:block}.ttl b{font-size:12.5px!important;font-weight:400;color:#e2d6c8;display:block}
+#waTop{position:absolute;top:max(12px,env(safe-area-inset-top));inset-inline-end:14px;height:42px;min-height:42px;border-radius:4px;background:var(--gold2);border:0;color:#1b1819;padding:0 14px;font-weight:700;font-size:14px;-webkit-backdrop-filter:none;backdrop-filter:none}#waTop svg{width:18px;height:18px}
+#menuBtn,#backBtn,#cleanBtn{position:absolute;top:calc(max(12px,env(safe-area-inset-top)) + 52px);inset-inline-end:14px;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;border-radius:4px;background:#1b1819c4;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+#menuBtn span{display:none}#backBtn{width:auto;padding:0 12px}#cleanBtn{top:calc(max(12px,env(safe-area-inset-top)) + 104px)}
+#menuBtn:hover,#cleanBtn:hover{background:#3a3234}
+#towers{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(10px,env(safe-area-inset-bottom)) + 60px);max-width:calc(100% - 24px);background:#1b1819d9;border-radius:6px;padding:4px;gap:2px;z-index:15}
+#towers .ch{background:transparent;border:0;border-radius:4px;min-height:40px;-webkit-backdrop-filter:none;backdrop-filter:none;font-weight:500}#towers .ch[aria-pressed=true]{background:var(--gold2);color:#1b1819}
+body:has(#chips [data-un]) #towers{display:none!important}
+.dock #chips{order:-1;justify-self:center;max-width:100%;background:#1b1819d9;border-radius:6px;padding:4px;gap:2px}.dock #chips:has([data-menu]),.dock #chips:empty{display:none}
+.dock .ch{background:transparent;border:0;border-radius:4px;-webkit-backdrop-filter:none;backdrop-filter:none;font-weight:500}.dock .ch[aria-pressed=true]{background:var(--gold2);color:#1b1819}.dock .ch[aria-pressed=true] small{color:#3a2c22}
+.seg{background:#1b1819d9;border:0;border-radius:6px;-webkit-backdrop-filter:none;backdrop-filter:none}.seg button{border-radius:4px;font-weight:500;font-size:14.5px;min-height:44px;padding:0 15px}.seg button[aria-pressed=true]{background:var(--gold2);color:#1b1819;font-weight:700}
+.rail{top:calc(max(8px,env(safe-area-inset-top)) + 168px);bottom:180px;width:52px;border-radius:6px;background:#1b1819c4;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}body.hasdraft .rail{top:calc(max(8px,env(safe-area-inset-top)) + 192px)}
+.rail b{border-color:#ffffff1f}.rail button{border-radius:4px;min-height:34px}.rail button[aria-pressed=true]{background:var(--gold2);color:#1b1819}
+.ucard{background:#1b1819f2;border:0;border-radius:8px;box-shadow:0 10px 30px #0007;-webkit-backdrop-filter:none;backdrop-filter:none}.ucard h2{font-size:16px}.ucard .x{border-radius:4px}
+.btn{border-radius:4px}.btn.fill{background:var(--gold2);border-color:var(--gold2);color:#1b1819}
+.lb{border-radius:3px;background:#1b1819cc;font-weight:600;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}.lb.on{background:var(--gold2)}.lb.pt{border-radius:4px}
+#hint{top:calc(max(8px,env(safe-area-inset-top)) + 64px);border-radius:4px;background:#1b1819cc;max-width:calc(100vw - 150px)}body.hasdraft #hint{top:calc(max(8px,env(safe-area-inset-top)) + 88px)}
+#mini{top:calc(max(8px,env(safe-area-inset-top)) + 64px);border-radius:6px}
+#showBtn{display:none;position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));height:36px;padding:0 14px;border:0;border-radius:4px;background:#1b1819b3;color:#fff;font-size:12.5px;font-weight:600}
+body.clean #waTop,body.clean #menuBtn,body.clean #backBtn,body.clean #cleanBtn,body.clean #towers,body.clean .dock,body.clean .rail,body.clean .ucard,body.clean #hint,body.clean #labels,body.clean #mini,body.clean #joy,body.clean .draft{display:none!important}body.clean #showBtn{display:block}
+@media (max-width:420px){.ttl small{font-size:23px!important}.ttl .logo{width:38px;height:24px}}
+</style>
+<div id="tfade" aria-hidden="true"></div>
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shT"><div class="panel" id="panel"></div></div>
 <div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="لاپەڕەی کەتەلۆگ"><div class="t"><span id="lbn"></span><button id="lbc" aria-label="داخستن">×</button></div><div class="i"><img id="lbi" alt=""></div><div class="nv"><button id="lbN" aria-label="دواتر">‹</button><button id="lbP" aria-label="پێشتر">›</button></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -372,6 +402,8 @@ document.addEventListener('click', e => {
   const pg = t.closest('[data-page]'); if (pg) { showPage(+pg.dataset.page); return; }
   const cp = t.closest('[data-copy]'); if (cp) { copyText($('#' + cp.dataset.copy).textContent); return; }
   if (t.closest('#vrx')) { E.vr(false); return; }
+  if (t.closest('#cleanBtn')) { if (ok3d && E.state().apt) { E.exit(); mode = 'orbit'; } choose({ tower: null }); document.body.classList.add('clean'); if (ok3d && E.spin) E.spin(); return; }
+  if (t.closest('#showBtn')) { document.body.classList.remove('clean'); return; }
 });
 function setMode(m) {
   if (!ok3d) { toast('3D لەم ئامێرەدا بەردەست نییە'); return; }

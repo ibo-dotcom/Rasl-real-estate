@@ -701,5 +701,6 @@ E.mini = function (c, img) {
   }
 };
 E.dirty = () => { dirty = true; };
+E.spin = () => { cam.auto = true; cam.idle = 9; dirty = true; };
 E.view = () => cur;
 })();
