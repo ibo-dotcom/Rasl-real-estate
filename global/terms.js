@@ -34,7 +34,7 @@
   function paint() { [].forEach.call(document.querySelectorAll('.tmbar-w'), function (w) { w.outerHTML = strip(); }); }
   function err(x) { var o = box && box.querySelector('.err'); if (o) o.textContent = x || 'نەکرا. ئینتەرنێت ببینە و دووبارە هەوڵ بدەرەوە.'; }
   function page(title, body, back) {
-    if (!box) { box = document.createElement('div'); box.id = 'rterms'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); document.body.appendChild(box); box.addEventListener('click', click); if (window.RBack) window.RBack.push('terms', function () { close(true); }); }
+    if (!box) { box = document.createElement('div'); box.id = 'rterms'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); document.body.appendChild(box); box.addEventListener('click', click); box.addEventListener('input', function (e) { if (e.target.id === 'tm-d') days(); }); if (window.RBack) window.RBack.push('terms', function () { close(true); }); }
     box.innerHTML = '<div class="in"><div class="hd"><img src="logo-mark.png" alt="" width="36" height="36"><b>' + title + '</b><button data-v="' + (back ? 'list' : 'x') + '">' + (back ? 'گەڕانەوە' : 'داخستن') + '</button></div>' + body + '<p class="err" role="alert"></p></div>'; box.scrollTop = 0;
   }
   function close(b) { if (box) { box.remove(); box = null; } if (!b && window.RBack) window.RBack.done('terms'); }
@@ -42,17 +42,24 @@
     var c = count(), free = st.list.filter(function (t) { return !t.e && t.add; }).length;
     page('بەشداریی پڕۆژەکان', '<div class="n"><div><b>' + st.list.length + '</b>هەموو</div><div class="ok"><b>' + (c.ok + c.soon) + '</b>چالاک</div><div class="soon"><b>' + c.soon + '</b>30 ڕۆژ یان کەمتر</div><div class="end"><b>' + c.end + '</b>تەواو بووە</div></div>' +
       (free ? '<div class="c"><p>' + free + ' پڕۆژە بەرواریان بۆ نەنووسراوە. دەتوانیت یەک یەک بیاننووسیت، یان هەموویان پێکەوە:</p><button data-v="all">بۆ هەموویان 1 ساڵ، لە ڕۆژی زیادکردنیانەوە</button></div>' : '') +
-      st.list.map(function (t) { var k = kind(t); return '<div class="c"><div class="t"><h3>' + esc(t.name) + '</h3><span class="s ' + k + '">' + word(t) + '</span></div>' + (t.e ? '<div class="d"><span>دەستپێک<b>' + show(t.s) + '</b></span><span>کۆتایی<b>' + show(t.e) + '</b></span></div>' : t.add ? '<p class="m">لە ئەپ زیاد کراوە: <bdi dir="ltr">' + show(t.add) + '</bdi></p>' : '') + '<button data-v="edit" data-id="' + esc(t.id) + '">' + (t.e ? (k === 'ok' ? 'گۆڕینی بەروار' : 'نوێکردنەوە') : 'بەروار بنووسە') + '</button></div>'; }).join(''));
+      st.list.map(function (t) { var k = kind(t); return '<div class="c"><div class="t"><h3>' + esc(t.name) + '</h3><span class="s ' + k + '">' + word(t) + '</span></div>' + (t.e ? '<div class="d"><span>دەستپێک<b>' + show(t.s) + '</b></span><span>کۆتایی<b>' + show(t.e) + '</b></span></div>' : t.add ? '<p class="m">لە ئەپ زیاد کراوە: <bdi dir="ltr">' + show(t.add) + '</bdi></p>' : '') + '<button data-v="edit" data-id="' + esc(t.id) + '">' + (t.e ? 'درێژکردنەوە یان گۆڕین' : 'بەروار بنووسە') + '</button></div>'; }).join(''));
+  }
+  // a few more days: from the end date, or from today when it has already ended
+  function days() {
+    var n = parseInt(String(box.querySelector('#tm-d').value).replace(/[٠-٩]/g, function (c) { return c.charCodeAt(0) - 0x660; }), 10), ok = n > 0 && n <= 365, to = box.querySelector('#tm-to'), d = '';
+    if (ok) { d = day(left(cur.e) < 0 ? iso(new Date()) : cur.e); d.setDate(d.getDate() + n); d = iso(d); }
+    to.innerHTML = ok ? 'کۆتایی نوێ: <b dir="ltr">' + show(d) + '</b>' : ''; box.querySelector('[data-v=ext]').disabled = !ok; return d;
   }
   async function click(e) {
     var b = e.target.closest('[data-v]'); if (!b || b.disabled) return; var k = b.dataset.v; if (k === 'x') return close(); if (k === 'list') return list();
-    if (k === 'edit') { cur = st.list.filter(function (t) { return t.id === b.dataset.id; })[0]; var s = cur.s || cur.add || iso(new Date()); return page(esc(cur.name), '<div class="c"><label>ڕۆژی بەشداربوون<input id="tm-s" type="date" value="' + s + '"></label><label>ڕۆژی تەواوبوون<input id="tm-e" type="date" value="' + (cur.e || '') + '"></label><p class="m">یان ماوەکە هەڵبژێرە:</p><div class="q"><button data-v="m" data-n="3">3 مانگ</button><button data-v="m" data-n="6">6 مانگ</button><button data-v="m" data-n="12">1 ساڵ</button></div><button class="p" data-v="save">پاشەکەوت</button></div>', true); }
+    if (k === 'edit') { cur = st.list.filter(function (t) { return t.id === b.dataset.id; })[0]; var s = cur.s || cur.add || iso(new Date()); return page(esc(cur.name), (cur.e ? '<div class="c"><h3>درێژکردنەوە بەپێی ڕێککەوتن</h3><p class="m">کۆتایی ئێستا: <bdi dir="ltr">' + show(cur.e) + '</bdi> · ' + word(cur) + '</p><div class="q"><button data-v="d" data-n="3">+3 ڕۆژ</button><button data-v="d" data-n="7">+7 ڕۆژ</button><button data-v="d" data-n="15">+15 ڕۆژ</button></div><label>یان چەند ڕۆژ؟<input id="tm-d" type="number" inputmode="numeric" min="1" max="365" dir="ltr"></label><p id="tm-to"></p><button class="p" data-v="ext" disabled>درێژی بکەرەوە</button></div>' : '') + '<div class="c">' + (cur.e ? '<h3>گۆڕینی بەروار</h3>' : '') + '<label>ڕۆژی بەشداربوون<input id="tm-s" type="date" value="' + s + '"></label><label>ڕۆژی تەواوبوون<input id="tm-e" type="date" value="' + (cur.e || '') + '"></label><p class="m">یان ماوەکە هەڵبژێرە:</p><div class="q"><button data-v="m" data-n="3">3 مانگ</button><button data-v="m" data-n="6">6 مانگ</button><button data-v="m" data-n="12">1 ساڵ</button></div><button class="p" data-v="save">پاشەکەوت</button></div>', true); }
+    if (k === 'd') { box.querySelector('#tm-d').value = b.dataset.n; return days(); }
     // a renewal runs from the old end, a first period from the start
     if (k === 'm') { var a = box.querySelector('#tm-s').value; if (!a) return err('سەرەتا ڕۆژی بەشداربوون بنووسە.'); err(' '); box.querySelector('#tm-e').value = plus(cur.e && kind(cur) !== 'ok' && a === cur.s ? cur.e : a, +b.dataset.n); return; }
     if (k === 'all' && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'دڵنیایت؟ دووبارە دایبگرە'; return; }
     b.disabled = true; err(' ');
     try {
-      var rows = k === 'all' ? st.list.filter(function (t) { return !t.e && t.add; }).map(function (t) { return { pid: t.id, starts_on: t.add, ends_on: plus(t.add, 12) }; }) : [{ pid: cur.id, starts_on: box.querySelector('#tm-s').value, ends_on: box.querySelector('#tm-e').value }];
+      var rows = k === 'all' ? st.list.filter(function (t) { return !t.e && t.add; }).map(function (t) { return { pid: t.id, starts_on: t.add, ends_on: plus(t.add, 12) }; }) : k === 'ext' ? [{ pid: cur.id, starts_on: cur.s, ends_on: days() }] : [{ pid: cur.id, starts_on: box.querySelector('#tm-s').value, ends_on: box.querySelector('#tm-e').value }];
       if (rows.some(function (r) { return !r.starts_on || !r.ends_on || r.ends_on <= r.starts_on; })) { b.disabled = false; return err('هەردوو بەروار بنووسە. کۆتایی دەبێت دوای دەستپێک بێت.'); }
       rows.forEach(function (r) { r.updated_at = new Date().toISOString(); });
       var q = await sb.from('project_terms').upsert(rows, { onConflict: 'pid' }); if (q.error) throw q.error; await load(); paint(); list();
