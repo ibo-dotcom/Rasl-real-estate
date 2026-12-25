@@ -1,0 +1,6 @@
+-- Applied to the live database on 2026-12-25 (migrations project_owner_accounts, project_owner_accounts_invites).
+-- Project owners (developers) sign in at global/dev.html with a phone number; the app owner makes the account (function add-developer).
+-- Tables: project_devs, project_dev_links (which projects), dev_requests (waits for the app owner), dev_log, dev_invites.
+-- dev_set_units(pid, tower, keys, state): sold / reserved are written at once into rasl_docs "units" (what every screen reads);
+--   back on sale, or sold -> reserved, becomes a request. dev_ask_project(info). Owner only: dev_decide, dev_manage.
+-- Restrictive policies "dev_wall" keep these accounts away from everything that belongs to the members.

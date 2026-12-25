@@ -1450,7 +1450,7 @@ homeType:function(a){var k=a.getAttribute('data-k');st.homeType=st.homeType===k?
 homeCond:function(a){var k=a.getAttribute('data-k');st.homeCond=st.homeCond===k?'':k;render();},
 homeReset:function(){st.homeKind='';st.homeQ='';st.homeType='';st.homeCond='';st.hf=null;st.hsort='best';render();},
 menuOpen:function(){st.menu=true;render();if(window.RVault&&me)window.RVault.check(SB,me,function(){if(st.menu)render();});},
-vaultOpen:function(){window.RVault.open(SB,me,stats);if(!(stats||[]).length)loadStats();},vaultGuest:function(){window.RVault.guest(SB,me);},
+vaultOpen:function(){window.RVault.open(SB,me,stats);if(!(stats||[]).length)loadStats();},devsOpen:function(){window.RDevs.open(SB);},vaultGuest:function(){window.RVault.guest(SB,me);},
 notesOpen:function(){notesOpen();},
 linkSave:async function(a){var id=a.getAttribute('data-id'),u=val('pl_url'),m=$('plmsg');if(u&&!/^https:\/\//i.test(u)){if(m)m.textContent=mt15('bad');return;}a.disabled=true;try{var r=await SB.rpc('set_project_link',{p_listing:id,p_url:u});if(r.error)throw r.error;listings.forEach(function(x){if(x.id===id)x.site_url=u||null;});render();}catch(e){a.disabled=false;if(m)m.textContent=errText(e);}},
 linkShare:async function(a){var l=listings.filter(function(x){return x.id===a.getAttribute('data-id');})[0];if(!l||!l.site_url)return;var t=mt15('msg').replace('{p}',l.title).replace('{u}',l.site_url).replace('{n}',(me?who(me)+' · '+me.code:''));try{if(navigator.share){await navigator.share({title:l.title,text:t});return;}}catch(e){if(e&&e.name==='AbortError')return;}try{await navigator.clipboard.writeText(t);alert(mt10('copied'));}catch(e){prompt(mt15('share'),t);}},
@@ -2257,7 +2257,7 @@ function kindSheet(){var k=st.kindView,K={sale:'k11',rent:'k12',offplan:'k13',in
  return h+'</div></div>';}
 
 // ---- Auto-update: every phone moves to the newest version by itself ----
-var APP_VER='20261225223000';
+var APP_VER='20261225230000';
 (function(){if(APP_VER.indexOf('__')===0)return;var busy=false,shown=false;
  function busyNow(){var a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||!!document.querySelector('.tm-sheet');}
  function go(v){try{var k='rasl_upd_'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
@@ -2774,7 +2774,7 @@ function menuSheet(){var own=me&&me.role==='owner';
  if(me)h+='<div class="mgrp"><span class="mgrp-t">'+esc(mt7('dash'))+'</span>'+homeStats()+'<div class="mtiles">'+tile('🏢',esc(T('browse')),'data-act="browse"')+tile('🗺',esc(T('h_map')),'data-act="browse" data-open="world"')+tile('🏠',esc(st.lang==='ku'?'شوێنی کڕین':'Buy'),ma('statGo',' data-k="proj"'))+tile('🏷',esc(st.lang==='ku'?'شوێنی فرۆشتن':'Sell'),'href="#Sales"')+tile('💳',esc(T('k3')),'href="#Wallet"')+tile('👥',esc(T('nav_team')),'href="#Network"')+tile('📊',st.lang==='ku'?'پەیوەندیی کڕیاران':'CRM','href="#Dashboard"')+tile('🎓',esc(T('ac_short')),'href="#Learn"')+tile('tag',esc(T('of_short')),ma('offOpen'))+tile('crown',esc(T('ld_short')),ma('leadOpen'))+tile('👤',esc(mt7('card')),'href="#Network" data-go="card"')+tile('📢',esc(T('pub_title')),ma('pubOpen'))+'</div></div>';
  h+=grp(T('mn_props')?T('mn_props'):'',row('sliders',esc(T('f_btn')),ma('filtOpen'))+(agentProjects().length?row('🏢',esc(T('ag_title')),ma('agentOpen')):''));
  if(me)h+=grp(T('mn_account'),(own?row('👤',esc(T('am_title')),ma('amOpen')):'')+row('shield',esc(mt13('bio')),ma('bioOpen')));
- if(own)h+=grp('تایبەت بە خۆم',row('shield','شوێنی تایبەت 🔒',ma('vaultOpen')))+grp('ڕاهێنان',row('📄',esc('ڕاهێنانی ڕاسڵ ئێستەیت گلۆبال'),'href="guide/rasl.html"')+row('📄',esc('ڕاهێنانی تیم'),'href="guide/team.html"'));
+ if(own)h+=grp('تایبەت بە خۆم',row('shield','شوێنی تایبەت 🔒',ma('vaultOpen')))+grp('خاوەن پڕۆژەکان',row('bank','هەژمار و ڕەزامەندی خاوەن پڕۆژەکان',ma('devsOpen')))+grp('ڕاهێنان',row('📄',esc('ڕاهێنانی ڕاسڵ ئێستەیت گلۆبال'),'href="guide/rasl.html"')+row('📄',esc('ڕاهێنانی تیم'),'href="guide/team.html"'));
  if(me&&!own&&window.RVault&&window.RVault.n)h+=grp('تایبەت',row('shield','ڕێگای تایبەتی پێدراو',ma('vaultGuest')));
 if(me&&(own||canAds()))h+=grp(mt7('manage'),(own?row('shield',esc(mt13('sec')),ma('secOpen')):'')+row('📢',esc(T('a_manage')),'href="#Ads"')+(own?row('🏢',esc(T('l_manage')),'href="#Listings"')+row('🧾',esc(T('acc_title')),'href="#Accounts"')+row('🏛',esc(T('tx_short')),ma('govOpen')):''));
  if(me)h+=grp(T('mn_company'),row('💵',esc(T('pm_short')),ma('payOpen'))+row('🤲',esc(T('ch_short')),ma('charityOpen')));
@@ -3103,6 +3103,8 @@ loadMe().then(function(){if(isRec&&me){location.hash='#Profile';setTimeout(funct
 <script src="buyer.js?v=3"></script>
 <script src="vault.js?v=3"></script>
 <script src="countries.js?v=1"></script>
+<script src="dev-data.js?v=1"></script>
+<script src="devs.js?v=1"></script>
 <script src="rasl-bridge.js?v=21"></script>
 </body>
 </html>
