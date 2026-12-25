@@ -21,6 +21,9 @@ html,body{height:100%;margin:0;background:#F5F8FB;overscroll-behavior:none}
 /* The host adds its own badge. It sits at the very end of the page, under the app, instead of floating over it.
    If the host ever pins it again, the app ends above it so it never covers a button. */
 #nl-badge-frame{position:static!important;display:block!important;margin:0 0 0 auto!important}
+/* Opened from the Home Screen, iOS gives a viewport one status bar short unless the page itself is as tall as the screen
+   (WebKit 301108); then the header slid under the clock and a strip stayed empty at the bottom. */
+@media (display-mode: standalone){html,body{height:100vh}#app{height:100vh}}
 body.nl-fixed #app{height:calc(100vh - 54px);height:calc(100dvh - 54px)}
 .desk-side{display:none;position:fixed;top:50%;transform:translateY(-50%);flex-direction:column;align-items:center;gap:10px;color:#718096;font:500 13px Inter,'Noto Sans Arabic',system-ui,sans-serif;pointer-events:none;text-align:center;max-width:220px}
 /* Desktop / laptop: the app sits in a phone-like frame in the middle, rows can be dragged with the mouse */
@@ -228,6 +231,7 @@ html,body{overflow-x:hidden}
 .ast{background:#FFFFFF;border:1px solid #DFE7EF;border-radius:10px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;min-width:0}
 .ast b{font-size:17px;color:#102B46;font-weight:700}.ast small{font-size:11px;color:#3D5166;line-height:1.25;overflow-wrap:anywhere}.ast em{font-style:normal;font-size:10px;color:#1F8A5B}
 .ast-i{color:#173F63;display:inline-flex}.ast-i svg{width:16px;height:16px}
+.tstrip,.tnames{background:#FFFFFF;border:1px solid #DFE7EF;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;flex-shrink:0;min-width:0}.tstrip-h{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#172B3A!important;text-decoration:none;min-height:28px}.tstrip-h b{font-size:15px;color:#173F63;overflow-wrap:anywhere}.tstrip-h span{font-size:12px;color:#5A6B7D;white-space:nowrap}.tstrip-r{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none}.tstrip-p{width:60px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:#172B3A!important}.tstrip-p b{font-size:12px;font-weight:600;max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tstrip .tm-face,.tnames .tm-face{width:44px;height:44px;border-radius:50%;overflow:hidden;border:1px solid #DFE7EF;background:#F5F8FB;display:grid;place-items:center;flex-shrink:0;color:#718096}.tnames p{margin:0;color:#5A6B7D;font-size:14px}.tnames-r{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 0;border:0;border-top:1px solid #EEF2F6;background:transparent;font:inherit;color:#172B3A;text-align:start;cursor:pointer;width:100%}.tnames-r>span:last-child{min-width:0;display:flex;flex-direction:column}.tnames-r b{font-size:15px;overflow-wrap:anywhere}.tnames-r small{font-size:12px;color:#5A6B7D}
 .obrand{display:flex;align-items:center;gap:10px;background:#FFFFFF;border:1px solid #DFE7EF;border-radius:12px;padding:10px 12px}
 .obrand img,.ologo{width:40px;height:40px;border-radius:8px;object-fit:contain;background:#F5F8FB;flex-shrink:0}
 .ocard{background:#FFFFFF;border:1px solid #DFE7EF;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
@@ -1250,6 +1254,20 @@ var node='<button data-act="memberInfo" data-id="'+esc(m.id)+'" class="tm-card'+
 if(ch.length)node+='<button data-act="toggleT" data-id="'+esc(m.id)+'" class="tm-more" aria-expanded="'+open+'">'+(open?'−':'+'+ch.length)+'</button>';
 return '<li>'+node+(ch.length&&open?'<ul>'+ch.map(function(c){return mapNode(c,kids,depth+1);}).join('')+'</ul>':'')+'</li>';
 }
+// the team's name: its approved company or office, otherwise the person's own first name
+function teamName(){var b=(typeof ofs==='function'&&ofs().brand)||null,n=b?b.name:String((me&&me.full_name)||(me&&me.code)||'').split(' ')[0];return ({ku:'تیمی {n}',ar:'فريق {n}',tr:'{n} ekibi',en:'{n} team'}[st.lang]||'{n} team').replace('{n}',n);}
+function teamCount(){return team.length+' '+({ku:'ئەندام',ar:'عضو',tr:'üye',en:'members'}[st.lang]||'members');}
+// Home: who is in the team, one tap from the team page
+function teamStrip(){if(!me||!team.length)return '';
+return '<section class="tstrip"><a href="#Network" class="tstrip-h"><b>'+esc(teamName())+'</b><span>'+esc(teamCount())+' ›</span></a><div class="tstrip-r">'+team.slice(0,20).map(function(m){return '<a href="#Network" class="tstrip-p"><span class="tm-face">'+face(m.avatar_url)+'</span><b>'+esc(String(m.full_name||m.code||'').split(' ')[0])+'</b></a>';}).join('')+'</div></section>';}
+// Team page: the names first, a tap opens the member
+function teamNames(){if(!me)return '';
+var h='<section class="tnames"><div class="tstrip-h"><b>'+esc(teamName())+'</b><span>'+esc(teamCount())+'</span></div>';
+if(!team.length)return h+'<p>'+esc(T('nomembers'))+'</p></section>';
+var all=!!st.tnAll,L=all?team:team.slice(0,8);
+h+=L.map(function(m){return '<button data-act="memberInfo" data-id="'+esc(m.id)+'" class="tnames-r"><span class="tm-face">'+face(m.avatar_url)+'</span><span><b>'+esc([m.full_name,m.last_name].filter(Boolean).join(' ')||m.code)+'</b><small><bdi dir="ltr">'+esc(m.code||'')+'</bdi>'+(m.city?' · '+esc(m.city):'')+'</small></span></button>';}).join('');
+if(!all&&team.length>8)h+='<button data-act="tnAll" class="crm-b" style="min-height: 44px">'+esc({ku:'هەموو '+team.length+' ئەندام ببینە',ar:'عرض كل الأعضاء ('+team.length+')',tr:'Tüm üyeler ('+team.length+')'}[st.lang]||'Show all '+team.length)+'</button>';
+return h+'</section>';}
 function teamMap(){
 var kids={},root=null;stats.forEach(function(m){if(m.lvl===0)root=m;else(kids[m.sponsor_id]=kids[m.sponsor_id]||[]).push(m);});
 if(!root)return '';
@@ -1452,7 +1470,7 @@ homeType:function(a){var k=a.getAttribute('data-k');st.homeType=st.homeType===k?
 homeCond:function(a){var k=a.getAttribute('data-k');st.homeCond=st.homeCond===k?'':k;render();},
 homeReset:function(){st.homeKind='';st.homeQ='';st.homeType='';st.homeCond='';st.hf=null;st.hsort='best';render();},
 menuOpen:function(){st.menu=true;render();if(window.RVault&&me)window.RVault.check(SB,me,function(){if(st.menu)render();});},
-vaultOpen:function(){window.RVault.open(SB,me,stats);if(!(stats||[]).length)loadStats();},devsOpen:function(){window.RDevs.open(SB);},vaultGuest:function(){window.RVault.guest(SB,me);},
+vaultOpen:function(){window.RVault.open(SB,me,stats);if(!(stats||[]).length)loadStats();},tnAll:function(){st.tnAll=true;render();},devsOpen:function(){window.RDevs.open(SB);},vaultGuest:function(){window.RVault.guest(SB,me);},
 notesOpen:function(){notesOpen();},
 linkSave:async function(a){var id=a.getAttribute('data-id'),u=val('pl_url'),m=$('plmsg');if(u&&!/^https:\/\//i.test(u)){if(m)m.textContent=mt15('bad');return;}a.disabled=true;try{var r=await SB.rpc('set_project_link',{p_listing:id,p_url:u});if(r.error)throw r.error;listings.forEach(function(x){if(x.id===id)x.site_url=u||null;});render();}catch(e){a.disabled=false;if(m)m.textContent=errText(e);}},
 linkShare:async function(a){var l=listings.filter(function(x){return x.id===a.getAttribute('data-id');})[0];if(!l||!l.site_url)return;var t=mt15('msg').replace('{p}',l.title).replace('{u}',l.site_url).replace('{n}',(me?who(me)+' · '+me.code:''));try{if(navigator.share){await navigator.share({title:l.title,text:t});return;}}catch(e){if(e&&e.name==='AbortError')return;}try{await navigator.clipboard.writeText(t);alert(mt10('copied'));}catch(e){prompt(mt15('share'),t);}},
@@ -1808,10 +1826,10 @@ map.SAVE=esc(D[st.saved?KSAVED:KSAVE][i]);
 if(r==='Welcome'){
 map.MENU=st.open?sub(X.MENU,{LROWS:LANGS.map(function(id,n){var on=n===i;return sub(X.LROW,{'l.id':id,'l.bg':on?'#173F63':'transparent','l.color':on?'#FFFFFF':'#172B3A','l.name':NAMES[n],'l.code':id.toUpperCase()});}).join('')}):'';
 }
-if(r==='Network'){map.TEAM=brandBar()+nameCheckCard()+myCardBox()+officeCard()+teamHtml(i);if(me&&SB&&!st.teamBusy&&Date.now()-(st.teamAt||0)>5000){st.teamBusy=true;st.teamAt=Date.now();var before=JSON.stringify(stats);loadStats().then(function(){st.teamBusy=false;if(JSON.stringify(stats)!==before&&route()==='Network')render();},function(){st.teamBusy=false;});}}
+if(r==='Network'){map.TEAM=brandBar()+teamNames()+myCardBox()+teamHtml(i)+officeCard()+nameCheckCard();if(me&&SB&&!st.teamBusy&&Date.now()-(st.teamAt||0)>5000){st.teamBusy=true;st.teamAt=Date.now();var before=JSON.stringify(stats);loadStats().then(function(){st.teamBusy=false;if(JSON.stringify(stats)!==before&&route()==='Network')render();},function(){st.teamBusy=false;});}}
 if(r==='Main'){map.HOMEQ=esc(st.homeQ||'');map.CHIPS=[['sale','k11'],['rent','k12'],['offplan','k13'],['invest','k14']].map(function(c){var on=st.homeKind===c[0];return '<button data-act="homeKind" data-k="'+c[0]+'" aria-pressed="'+on+'" style="height: 44px; padding: 0 18px; border-radius: 14px; border: '+(on?'0':'1px solid #DFE7EF')+'; background: '+(on?'#173F63':'transparent')+'; color: '+(on?'#FFFFFF':'#172B3A')+'; font: inherit; font-size: 13px; font-weight: '+(on?'600':'400')+'; cursor: pointer; flex-shrink: 0">'+esc(T(c[1]))+'</button>';}).join('');}
 if(r==='Main'&&me&&!st.acHome){st.acHome=1;loadAcademy().then(function(){if(route()==='Main')render();});}
-if(r==='Main'){map.ADS=adsHtml();map.QUICK='<a href="studio.html" aria-label="'+esc(T('st_btn'))+'" title="'+esc(T('st_btn'))+'" style="width: 40px; height: 40px; margin-inline-start: 6px; border-radius: 50%; border: 1px solid #173F63; background: #FFFFFF; color: #173F63; display: flex; align-items: center; justify-content: center; text-decoration: none; font: 700 11px Inter, system-ui, sans-serif; flex-shrink: 0">360°</a>'+'<a href="tour.html" aria-label="'+esc(T('tour_btn'))+'" title="'+esc(T('tour_btn'))+'" style="width: 40px; height: 40px; margin-inline-start: 6px; border-radius: 50%; border: 1px solid #173F63; background: #FFFFFF; color: #173F63; display: flex; align-items: center; justify-content: center; text-decoration: none; font: 700 13px Inter, system-ui, sans-serif; flex-shrink: 0">3D</a>';map.CITIES=citiesHtml();var filt=!!(st.homeQ||st.homeKind);map.LISTTOP=filt?'':listingsHtml();map.RESULTS=filt?listingsHtml():'';map.EXTRA=(st.kindView?kindSheet():'')+(st.off?offerSheet():'')+(st.mEdit?meSheet():'')+(st.lead?leadSheet():'')+(st.kyc?kycSheet():'')+(st.am?amSheet():'')+(st.pay?paySheet():'')+(st.filt?filtSheet():'')+(st.charity?charitySheet():'')+(st.gov?govSheet():'')+(st.agent?agentSheet():'')+(st.ptax?ptaxSheet():'')+(st.pid?projSheet():'')+(st.slist?salesListSheet():'')+(st.pub?pubSheet():'')+(st.mid?memberSheet():'')+(st.menu?menuSheet():'');map.HDR=homeHdr2()+(me&&me.role==='owner'?(window.RTerms?window.RTerms.strip(SB):'<div class="tmbar-w"></div>'):'');map.QROW=brandBar()+leadBanner()+offersStrip();map.CITIES=slotGrid('mid',1);map.BEST=slotGrid('bottom',2)+'<div id="homeRes" style="display: flex; flex-direction: column; gap: inherit; flex-shrink: 0">'+bestHtml()+'</div>';map.AVATAR=face(me&&me.avatar_url);}
+if(r==='Main'){map.ADS=adsHtml();map.QUICK='<a href="studio.html" aria-label="'+esc(T('st_btn'))+'" title="'+esc(T('st_btn'))+'" style="width: 40px; height: 40px; margin-inline-start: 6px; border-radius: 50%; border: 1px solid #173F63; background: #FFFFFF; color: #173F63; display: flex; align-items: center; justify-content: center; text-decoration: none; font: 700 11px Inter, system-ui, sans-serif; flex-shrink: 0">360°</a>'+'<a href="tour.html" aria-label="'+esc(T('tour_btn'))+'" title="'+esc(T('tour_btn'))+'" style="width: 40px; height: 40px; margin-inline-start: 6px; border-radius: 50%; border: 1px solid #173F63; background: #FFFFFF; color: #173F63; display: flex; align-items: center; justify-content: center; text-decoration: none; font: 700 13px Inter, system-ui, sans-serif; flex-shrink: 0">3D</a>';map.CITIES=citiesHtml();var filt=!!(st.homeQ||st.homeKind);map.LISTTOP=filt?'':listingsHtml();map.RESULTS=filt?listingsHtml():'';map.EXTRA=(st.kindView?kindSheet():'')+(st.off?offerSheet():'')+(st.mEdit?meSheet():'')+(st.lead?leadSheet():'')+(st.kyc?kycSheet():'')+(st.am?amSheet():'')+(st.pay?paySheet():'')+(st.filt?filtSheet():'')+(st.charity?charitySheet():'')+(st.gov?govSheet():'')+(st.agent?agentSheet():'')+(st.ptax?ptaxSheet():'')+(st.pid?projSheet():'')+(st.slist?salesListSheet():'')+(st.pub?pubSheet():'')+(st.mid?memberSheet():'')+(st.menu?menuSheet():'');map.HDR=homeHdr2()+(me&&me.role==='owner'?(window.RTerms?window.RTerms.strip(SB):'<div class="tmbar-w"></div>'):'')+teamStrip();var bb=brandBar();map.QROW=(team.length?'':bb)+leadBanner()+offersStrip();map.CITIES=slotGrid('mid',1);map.BEST=slotGrid('bottom',2)+'<div id="homeRes" style="display: flex; flex-direction: column; gap: inherit; flex-shrink: 0">'+bestHtml()+'</div>';map.AVATAR=face(me&&me.avatar_url);}
 if(r==='Listings'){map.LISTADMIN=listAdminHtml();}
 if((r==='Listing'||r==='Main')&&SB&&Date.now()-(st.soldAt||0)>15000){st.soldAt=Date.now();var b4=JSON.stringify(soldMap);loadSold().then(function(){if(JSON.stringify(soldMap)!==b4&&(route()==='Listing'||route()==='Main'))render();});}
 if(r==='Listing'){var cur=listings.filter(function(x){return x.id===st.lid;})[0];map.LNAME=esc(cur?cur.title:T('l_title'));map.LISTING=listingHtml();}
@@ -1965,6 +1983,9 @@ var h=Math.max(window.innerHeight,document.documentElement.clientHeight),full=wi
 if(full>h&&full-h<160)h=full;
 app.style.height=h+'px';
 }
+// the frame itself never scrolls (its pages do): after the keyboard closes iOS can leave it pushed up under the clock
+function holdTop(){if(!(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches))return;var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;if(window.scrollY)window.scrollTo({top:0,left:0,behavior:'instant'});}
+window.addEventListener('scroll',holdTop,{passive:true});document.addEventListener('focusout',function(){setTimeout(holdTop,120);});
 fitScreen();window.addEventListener('resize',fitScreen);window.addEventListener('orientationchange',function(){setTimeout(fitScreen,300);});
 render();
 [1500,4000,9000].forEach(function(ms){setTimeout(function(){var b=document.getElementById('nl-badge-frame');document.body.classList.toggle('nl-fixed',!!b&&getComputedStyle(b).position==='fixed');fitScreen();},ms);});
@@ -2259,7 +2280,7 @@ function kindSheet(){var k=st.kindView,K={sale:'k11',rent:'k12',offplan:'k13',in
  return h+'</div></div>';}
 
 // ---- Auto-update: every phone moves to the newest version by itself ----
-var APP_VER='20261226013000';
+var APP_VER='20261226020000';
 (function(){if(APP_VER.indexOf('__')===0)return;var busy=false,shown=false;
  function busyNow(){var a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||!!document.querySelector('.tm-sheet');}
  function go(v){try{var k='rasl_upd_'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
@@ -2662,7 +2683,7 @@ function qrSvg(text){try{var q=qrcode(0,'M');q.addData(text);q.make();return q.c
 function cardBody(c){var nm=c.name||c.code,mon=function(v){return '$'+Number(v||0).toLocaleString('en-US',{maximumFractionDigits:0});};
 var stat=function(l,v){return '<div class="mcs"><b dir="ltr">'+v+'</b><small>'+esc(l)+'</small></div>';};
 return '<div class="mc"><div class="mc-top">'+(c.avatar_url?'<img src="'+esc(c.avatar_url)+'" alt="" class="mc-av">':'<span class="mc-av gico big">'+mIco('team')+'</span>')+'<div class="gtx"><b style="font-size: 17px; white-space: normal">'+esc(nm)+'</b><small dir="ltr">'+esc(c.code)+'</small>'+(c.verified?'<span class="ochip ok" style="align-self: flex-start; margin-top: 4px">'+esc(mt5('verified'))+'</span>':'')+'</div></div>'
-+(c.office?'<div class="obrand" style="padding: 8px 10px">'+(c.office.logo_url?'<img src="'+esc(c.office.logo_url)+'" alt="">':'<span class="gico">'+mIco('bank')+'</span>')+'<div class="gtx"><b>'+esc(c.office.name)+'</b><small>'+esc(mt3(c.office.kind==='company'?'company':'office'))+'</small></div></div>':'')
++(c.office?'<div class="obrand" style="padding: 8px 10px">'+(c.office.logo_url?'<img src="'+esc(c.office.logo_url)+'" alt="">':'<span class="gico">'+mIco('bank')+'</span>')+'<div class="gtx"><b>'+esc(({ku:'تیمی {n}',ar:'فريق {n}',tr:'{n} ekibi',en:'{n} team'}[st.lang]||'{n} team').replace('{n}',c.office.name))+'</b><small>'+esc(mt3(c.office.kind==='company'?'company':'office'))+'</small></div></div>':'')
 +'<div class="mc-grid">'+stat(mt5('rank'),esc(c.rank||mt5('norank')))+stat(mt5('pts'),nfmt(c.points))+stat(mt5('tpts'),nfmt(c.team_points))+stat(mt5('team'),nfmt(c.team))+stat(mt5('direct'),nfmt(c.direct))+(c.income_month!=null?stat(mt5('income'),mon(c.income_month)):stat(mt5('joined'),new Date(c.joined).toLocaleDateString('en-GB',{month:'short',year:'numeric'})))+'</div></div>';}
 // "My card" on the Team page
 function myCardBox(){if(!me)return '';var Q=window.__myc||(window.__myc={c:null,at:0});
