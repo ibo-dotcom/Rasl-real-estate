@@ -25,7 +25,9 @@
   function page(title, body) {
     if (!box) {
       box = document.createElement('div'); box.id = 'rvault'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); document.body.appendChild(box); box.addEventListener('click', click);
-      box.addEventListener('submit', function (e) { e.preventDefault(); }); if (window.RBack) window.RBack.push('vault', function () { close(true); });
+      box.addEventListener('submit', function (e) { e.preventDefault(); });
+      // six digits are in: go on by itself, no button needed
+      box.addEventListener('input', function (e) { if (e.target.id !== 'v-c' || digits(e.target.value).length !== 6) return; var b = box.querySelector('[data-v=pin],[data-v=unlock]'); if (b && !b.disabled) { e.target.blur(); b.click(); } }); if (window.RBack) window.RBack.push('vault', function () { close(true); });
     }
     box.innerHTML = '<div class="in"><div class="hd"><img src="logo-mark.png" alt="" width="36" height="36"><b>' + title + '</b><button data-v="x">داخستن</button></div>' + body + '<p class="err" id="v-e" role="alert"></p></div>';
   }
@@ -42,6 +44,9 @@
       if (s.state === 'open') return list(s);
       if (s.state === 'locked') { page('شوێنی تایبەت 🔒', '<div class="c"><h3>قفڵە</h3><p>کۆدی 6 ژمارەیی لە ئەپی Passwords (یان Authenticator) بنووسە. کۆدەکە هەموو 30 چرکە دەگۆڕێت.</p>' + CODE + '<button class="p" data-v="unlock">کردنەوە</button></div>'); return; }
       if (s.state === 'broken') { page('شوێنی تایبەت 🔒', '<div class="c"><h3>بە تەواوی قفڵ کراوە</h3><p>ئەپی کۆد گۆڕدراوە یان یەکێکی تر زیاد کراوە، بۆیە بۆ پاراستنت داخرا. تەنها لە ناو داتابەیسەوە دەکرێتەوە.</p></div>'); return; }
+      // a key that is already in the phone but not confirmed yet: ask for its code, do not make a new key
+      if (s.state === 'off') { var w = ((ok(await sb.auth.mfa.listFactors()) || {}).all || []).filter(function (x) { return x.status !== 'verified' && (x.factor_type || 'totp') === 'totp'; })[0];
+        if (w) { st.fid = w.id; return page('دانانی کۆد', '<div class="c"><h3>کۆدی 6 ژمارەیی بنووسە</h3><p>ئەپی Passwords بکەرەوە، <b dir="ltr">Rasl</b> دابگرە و 6 ژمارەکە لێرە بنووسە.</p>' + CODE + '<button class="p" data-v="pin">تەواو</button></div><div class="c"><p class="m">ئەگەر کلیلەکەت هێشتا نەخستووەتە ناو Passwords:</p><button data-v="enroll">کلیلی نوێ دروست بکە</button></div>'); } }
       if (s.state === 'off') return page('شوێنی تایبەت', '<div class="c"><h3>یەکەم جار: کۆدی خۆت دابنێ</h3><ol><li>ئەم شوێنە بە کۆدێک دەکرێتەوە کە هەموو 30 چرکە خۆی دەگۆڕێت.</li><li>کۆدەکە تەنها لەسەر مۆبایلی خۆت دەردەکەوێت، لە ئەپی Passwords.</li><li>دوای 10 خولەک خۆی قفڵ دەبێتەوە.</li></ol><button class="p" data-v="enroll">دەستپێکردن</button></div>');
       page('شوێنی تایبەت', '<p>تەنها بۆ خاوەنی ئەپە.</p>');
     } catch (e) { err(e); }
@@ -53,7 +58,7 @@
     if (v) { st.fid = v.id; return page('شوێنی تایبەت', '<div class="c"><p>کۆدی ئێستای ئەپی کۆدەکەت بنووسە.</p>' + CODE + '<button class="p" data-v="pin">تەواو</button></div>'); }
     var d = ok(await sb.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Rasl Estate', issuer: 'Rasl Estate Global' })); st.fid = d.id;
 st.key = d.totp.secret;
-    page('دانانی کۆد', '<div class="c"><h3>1. شوێنێک لە Passwords دروست بکە</h3><ol><li>ئەپی Passwords بکەرەوە، <b dir="ltr">+</b> و <b dir="ltr">New Password</b> دابگرە.</li><li>ناو: <b dir="ltr">Rasl</b>، ‏<bdi>User Name</bdi>: <b dir="ltr">ibo</b>، دوایی <b dir="ltr">Save</b>.</li></ol></div>' +
+    page('دانانی کۆد', '<div class="c"><h3>1. شوێنێک لە Passwords دروست بکە</h3><ol><li>ئەپی Passwords بکەرەوە، <b dir="ltr">+</b> و <b dir="ltr">New Password</b> دابگرە.</li><li>ناو: <b dir="ltr">Rasl</b>، ‏<bdi>User Name</bdi>: <b dir="ltr">ibo</b>، ‏<bdi>Website</bdi>: <b dir="ltr">ibo-dotcom.github.io</b>، دوایی <b dir="ltr">Save</b>.</li></ol></div>' +
       '<div class="c"><h3>2. کلیلەکە کۆپی بکە</h3><button class="p" data-v="copy">کۆپی کلیل</button><p class="m">کلیلەکە شاراوەیە، بۆ پاراستنت. بە کەس مەدە.</p><ol><li>لە Passwords: ‏<b dir="ltr">Rasl</b>، دوایی <b dir="ltr">Edit</b>، دوایی <b dir="ltr">Set Up Code</b>.</li><li><b dir="ltr">Paste</b> بکە و <b dir="ltr">Use Setup Key</b> دابگرە.</li></ol><a class="b" href="' + esc(d.totp.uri) + '">یان ڕاستەوخۆ بیکەرەوە لە Passwords</a></div>' +
       '<div class="c"><h3>3. کۆدی 6 ژمارەیی بنووسە</h3>' + CODE + '<button class="p" data-v="pin">تەواو</button></div>');
   }
