@@ -1,0 +1,6 @@
+-- Live since 2026-12-26 as migration one_commission_plan_and_box.
+-- One plan for the Rasl app and Rasl Estate Global, as % of a sale's whole commission:
+--   15 company, 50 buyer, 10 buyer's sponsor, 10 seller, generations 4/3/2/1, 1 first line; the rest pays points and the rank pool.
+-- public.settings (id 1) and public.plan_levels hold the numbers; the owner edits them in Global > Accounts.
+-- public.commission_plan(): what both apps read (visitors only get the buyer's share).
+-- public.commission_box(): owner only; what came in from approved sales and where it went, in total and by project.

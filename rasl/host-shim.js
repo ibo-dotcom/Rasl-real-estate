@@ -8,6 +8,7 @@
   var BX={daf00f18f853d9d50419ebdacc915f05:'pdf','ec50be953b6aba78329dbba67b43931e':'mp4','44eba170d44d62d9ff5b39ded1675698':'mp4'};
   function fixU(u){if(typeof u!=='string'||u.indexOf('/_blob/')<0)return u;return u.replace(/(^|["'(\s])\/_blob\/(u\/[^"')\s]+|[0-9a-f]{32})/g,function(m,pre,id){return pre+(id.indexOf('u/')===0?SB_URL+'/storage/v1/object/public/rasl/'+id:'blob/'+id+'.'+(BX[id]||'jpg'))})}
   window.raslFixBlob=fixU;
+  window.raslRpc=function(n){return loadSB().then(function(c){return c.rpc(n)}).then(function(r){if(r.error)throw r.error;return r.data})};
   function fixEl(el){if(!el||el.nodeType!==1)return;['src','href','poster'].forEach(function(a){var v=el.getAttribute(a);if(v&&v.indexOf('/_blob/')>=0)el.setAttribute(a,fixU(v))});var st=el.getAttribute('style');if(st&&st.indexOf('/_blob/')>=0)el.setAttribute('style',fixU(st))}
   function fixTree(r){fixEl(r);if(r.querySelectorAll)r.querySelectorAll('[src*="/_blob/"],[href*="/_blob/"],[poster*="/_blob/"],[style*="/_blob/"]').forEach(fixEl)}
   new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes')fixEl(m.target);else m.addedNodes.forEach(fixTree)})}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src','href','poster','style']});
