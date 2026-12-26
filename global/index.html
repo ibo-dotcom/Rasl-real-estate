@@ -416,7 +416,7 @@ function put(k,v){try{window.localStorage.setItem(k,v);}catch(e){}}
 if(!get('reg_ku_v1')){if(!get('reg_lang')||get('reg_lang')==='en')put('reg_lang','ku');put('reg_ku_v1','1');}var l0=get('reg_lang');if(LANGS.indexOf(l0)>=0)st.lang=l0;
 try{var p0=JSON.parse(get('reg_plan'));if(p0&&p0.ranks&&p0.levels)st.plan=p0;}catch(e){}
 var app=document.getElementById('app');
-var BUILD='1798500000';
+var BUILD='1798600000';
 (function(){if(!/^https?:$/.test(location.protocol)||/claude/.test(location.hostname))return;try{var base=location.origin+location.pathname;fetch(base+'?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var m=t.match(/var BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;var k='reg_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}location.replace(base+'?u='+m[1]+location.hash);}).catch(function(){});}catch(e){}})();
 try{var refq=new URLSearchParams(location.search).get('ref'),rslq=new URLSearchParams(location.search).get('rasl');if(rslq&&/^[A-Za-z0-9-]{1,60}$/.test(rslq))sessionStorage.setItem('rasl_open',rslq);if(refq){put('reg_ref',refq.toUpperCase().slice(0,60));history.replaceState(null,'',location.pathname+(location.hash||'#Register'));}}catch(e){}
 var SB=null,me=null,team=[],ads=[],listings=[],pf={blob:null,url:''},adBlobs=[],lBlobs=[],FONT="Inter, 'Noto Sans Arabic', system-ui, sans-serif";
@@ -1835,7 +1835,7 @@ map.SAVE=esc(D[st.saved?KSAVED:KSAVE][i]);
 if(r==='Welcome'){
 map.MENU=st.open?sub(X.MENU,{LROWS:LANGS.map(function(id,n){var on=n===i;return sub(X.LROW,{'l.id':id,'l.bg':on?'#173F63':'transparent','l.color':on?'#FFFFFF':'#172B3A','l.name':NAMES[n],'l.code':id.toUpperCase()});}).join('')}):'';
 }
-if(r==='Network'){map.TEAM=brandBar()+myCardBox()+teamNames()+teamHtml(i)+officeCard()+nameCheckCard();if(me&&SB&&!st.teamBusy&&Date.now()-(st.teamAt||0)>5000){st.teamBusy=true;st.teamAt=Date.now();var before=JSON.stringify(stats);loadStats().then(function(){st.teamBusy=false;if(JSON.stringify(stats)!==before&&route()==='Network')render();},function(){st.teamBusy=false;});}}
+if(r==='Network'){map.TEAM=brandBar()+myCardBox()+teamNames()+teamHtml(i)+officeCard()+nameCheckCard()+(st.mEdit&&me&&me.role==='owner'?meSheet():'');if(me&&SB&&!st.teamBusy&&Date.now()-(st.teamAt||0)>5000){st.teamBusy=true;st.teamAt=Date.now();var before=JSON.stringify(stats);loadStats().then(function(){st.teamBusy=false;if(JSON.stringify(stats)!==before&&route()==='Network')render();},function(){st.teamBusy=false;});}}
 if(r==='Main'){map.HOMEQ=esc(st.homeQ||'');map.CHIPS=[['sale','k11'],['rent','k12'],['offplan','k13'],['invest','k14']].map(function(c){var on=st.homeKind===c[0];return '<button data-act="homeKind" data-k="'+c[0]+'" aria-pressed="'+on+'" style="height: 44px; padding: 0 18px; border-radius: 14px; border: '+(on?'0':'1px solid #DFE7EF')+'; background: '+(on?'#173F63':'transparent')+'; color: '+(on?'#FFFFFF':'#172B3A')+'; font: inherit; font-size: 13px; font-weight: '+(on?'600':'400')+'; cursor: pointer; flex-shrink: 0">'+esc(T(c[1]))+'</button>';}).join('');}
 if(r==='Main'&&me&&!st.acHome){st.acHome=1;loadAcademy().then(function(){if(route()==='Main')render();});}
 if(r==='Main'){map.ADS=adsHtml();map.QUICK='<a href="studio.html" aria-label="'+esc(T('st_btn'))+'" title="'+esc(T('st_btn'))+'" style="width: 40px; height: 40px; margin-inline-start: 6px; border-radius: 50%; border: 1px solid #173F63; background: #FFFFFF; color: #173F63; display: flex; align-items: center; justify-content: center; text-decoration: none; font: 700 11px Inter, system-ui, sans-serif; flex-shrink: 0">360°</a>'+'<a href="tour.html" aria-label="'+esc(T('tour_btn'))+'" title="'+esc(T('tour_btn'))+'" style="width: 40px; height: 40px; margin-inline-start: 6px; border-radius: 50%; border: 1px solid #173F63; background: #FFFFFF; color: #173F63; display: flex; align-items: center; justify-content: center; text-decoration: none; font: 700 13px Inter, system-ui, sans-serif; flex-shrink: 0">3D</a>';map.CITIES=citiesHtml();var filt=!!(st.homeQ||st.homeKind);map.LISTTOP=filt?'':listingsHtml();map.RESULTS=filt?listingsHtml():'';map.EXTRA=(st.kindView?kindSheet():'')+(st.off?offerSheet():'')+(st.mEdit?meSheet():'')+(st.lead?leadSheet():'')+(st.kyc?kycSheet():'')+(st.am?amSheet():'')+(st.pay?paySheet():'')+(st.filt?filtSheet():'')+(st.charity?charitySheet():'')+(st.gov?govSheet():'')+(st.agent?agentSheet():'')+(st.ptax?ptaxSheet():'')+(st.pid?projSheet():'')+(st.slist?salesListSheet():'')+(st.pub?pubSheet():'')+(st.mid?memberSheet():'')+(st.menu?menuSheet():'');map.HDR=homeHdr2();var hb=homeBtns();document.body.classList.toggle('has-hb',!!hb);var bb=brandBar();map.QROW=(team.length?'':bb)+leadBanner()+offersStrip();map.CITIES=slotGrid('mid',1);map.BEST=slotGrid('bottom',2)+hb+'<div id="homeRes" style="display: flex; flex-direction: column; gap: inherit; flex-shrink: 0">'+bestHtml()+'</div>';map.AVATAR=face(me&&me.avatar_url);}
@@ -2295,7 +2295,7 @@ function kindSheet(){var k=st.kindView,K={sale:'k11',rent:'k12',offplan:'k13',in
  return h+'</div></div>';}
 
 // ---- Auto-update: every phone moves to the newest version by itself ----
-var APP_VER='20261228180000';
+var APP_VER='20261229180000';
 (function(){if(APP_VER.indexOf('__')===0)return;var busy=false,shown=false;
  function busyNow(){var a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||!!document.querySelector('.tm-sheet');}
  function go(v){try{var k='rasl_upd_'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
@@ -2946,6 +2946,12 @@ if(!/\.glb$/i.test(f.name)){m(mt11('bad'));inp.value='';return;}if(f.size>50*102
 m(mt11('wait'));try{var path=me.id+'/model-'+id+'-'+Date.now()+'.glb';var up=await SB.storage.from('models').upload(path,f,{contentType:'model/gltf-binary',cacheControl:'31536000'});if(up.error)throw up.error;
  var url=SB.storage.from('models').getPublicUrl(path).data.publicUrl;var r=await SB.rpc('set_project_model',{p_listing:id,p_url:url});if(r.error)throw r.error;listings.forEach(function(x){if(x.id===id)x.model_url=url;});m('');render();}catch(e){m(errText(e));}inp.value='';}
 app.addEventListener('change',function(e){if(e.target&&e.target.id==='pj_model')modelUp(e.target);});
+
+// A link straight to one member: ?member=IBO-02#Network. The owner gets the edit form of a direct member; others see the member's sheet.
+(function(){var c='';try{c=(new URLSearchParams(location.search).get('member')||'').toUpperCase().slice(0,60);if(!/^[A-Z0-9-]{3,60}$/.test(c))return;history.replaceState(null,'',location.pathname+(location.hash||'#Network'));}catch(e){return;}
+var n=0,t=setInterval(function(){if(++n>1200){clearInterval(t);return;}if(!me){if(n===8&&!/^(Login|Register|Welcome)$/.test(route()))location.hash='#Login';return;}if(route()!=='Network'){location.hash='#Network';return;}
+ var m=stats.filter(function(x){return x.code===c;})[0];if(!m)return;clearInterval(t);
+ if(me.role==='owner'&&m.sponsor_id===me.id&&!notIn(m)){var b=document.createElement('button');b.setAttribute('data-id',m.id);actions.meOpen(b);}else{st.mid=m.id;render();}},500);})();
 
 // Back button (phone or browser) closes whatever is open on top first: ad view, card view, menu, any sheet.
 (function(){var pushed=false,pushedHash='',seen=location.hash;
