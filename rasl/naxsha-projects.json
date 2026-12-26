@@ -1,4 +1,76 @@
 {
+ "0cc15709-f819-4555-ab0d-bbd7de702a63": {
+  "k": "ئۆکلاند ڤێلاز · Oakland Villas",
+  "note": "$180,000 · هەولێر · ڕێگای 150 مەتری",
+  "t": "v",
+  "s": "r",
+  "la": 36.256968,
+  "lo": 44.103642,
+  "u": "https://ibo-dotcom.github.io/Rasl-real-estate/rasl/#p-mxoakland01"
+ },
+ "1bfa888f-bbca-424e-b61e-2879e432aa44": {
+  "k": "تارین هیلز · Tarin Hills",
+  "note": "هەولێر · قەزای بەستۆرە",
+  "t": "v",
+  "s": "r",
+  "la": 36.3248,
+  "lo": 44.1725,
+  "u": "https://ibo-dotcom.github.io/Rasl-real-estate/rasl/#p-mx2zotxnt237d"
+ },
+ "2513778d-9283-4da3-bc1f-ece727a5b759": {
+  "k": "پاڤیلۆن · Pavilion by RAMS",
+  "note": "$1,023,000 · هەولێر",
+  "t": "v",
+  "s": "r",
+  "la": 36.22227,
+  "lo": 43.97868,
+  "u": "https://ibo-dotcom.github.io/Rasl-real-estate/rasl/#p-mxpavilion01"
+ },
+ "2c87ef2e-3c0b-455e-b3e0-e1bdef5c2c91": {
+  "k": "ڤارپارک · Var Park",
+  "note": "$36,385 · هەولێر · ڕێگای پیرمام",
+  "t": "a",
+  "s": "r",
+  "la": 36.24889,
+  "lo": 44.07536,
+  "u": "https://ibo-dotcom.github.io/Rasl-real-estate/rasl/#p-mxvarpark01"
+ },
+ "2cfe81c0-d10d-4c50-b371-063a3463e2b2": {
+  "k": "ئەربیل هیڵز · Erbil Hills",
+  "note": "هەولێر · نزیک عەنکاوە",
+  "t": "v",
+  "s": "c",
+  "la": 36.231979,
+  "lo": 44.022915,
+  "u": "https://ibo-dotcom.github.io/Rasl-real-estate/rasl/#p-mxerbilhills1"
+ },
+ "33a8e613-a699-4334-8cdd-1c0f39bfb106": {
+  "k": "لاڤێندەر سکایلاین تاوەرز · Lavender Skyline Towers",
+  "note": "$58,480 · هەولێر",
+  "t": "t",
+  "s": "c",
+  "la": 36.13061,
+  "lo": 44.02539,
+  "u": "https://ibo-dotcom.github.io/Rasl-real-estate/rasl/#p-mxlavender01"
+ },
+ "3489af9f-6c53-46db-a14f-6986a6fda3c6": {
+  "k": "سکای سلاڤا · Sky Slava",
+  "note": "سلاڤا سیتی، هەولێر",
+  "t": "a",
+  "s": "r",
+  "la": 36.27512,
+  "lo": 44.08591,
+  "u": "https://ibo-dotcom.github.io/Rasl-real-estate/rasl/#p-mx23x4i9dtivl"
+ },
+ "3d768fad-cbcf-4565-8f05-cd657a041f55": {
+  "k": "ڤانا تاوەرز · Vana Towers",
+  "note": "$78,520 · هه ولير ره شكين نزيك 120م",
+  "t": "t",
+  "s": "c",
+  "la": 36.209954,
+  "lo": 43.959836,
+  "u": "https://ibo-dotcom.github.io/Rasl-real-estate/rasl/#p-mxvanatowers1"
+ },
  "404adda6-b3e5-4197-adb8-b61a099fee97": {
   "k": "تولیپ تاوەرز · Tulip Towers",
   "note": "$99,771 · هەولێر",
@@ -7,5 +79,122 @@
   "la": 36.20093,
   "lo": 43.98161,
   "u": "https://ibo-dotcom.github.io/Rasl-real-estate/rasl/#p-mxtulip01"
+ },
+ "41e92ebe-e11f-47f7-9845-a4040ca309d0": {
+  "k": "ڕووبی تاوەرس · Ruby Towers",
+  "note": "$81,840 · هەولێر",
+  "t": "t",
+  "s": "r",
+  "la": 36.219047,
+  "lo": 44.003508,
+  "u": "https://ibo-dotcom.github.io/Rasl-real-estate/rasl/#p-mxrubytowers1"
+ },
+ "4bd2091f-9bce-4a5a-84b6-36a69a325a60": {
+  "k": "ئارام تاوەرز · Aram Towers",
+  "note": "$149,617 · هەولێر",
+  "t": "t",
+  "s": "r",
+  "la": 36.2325,
+  "lo": 44.0085,
+  "u": "https://ibo-dotcom.github.io/Rasl-real-estate/rasl/#p-mxawbjiqjh5dv"
+ },
+ "862c9810-99cc-425c-a1e1-d5140b3a481d": {
+  "k": "سولی کۆڕنیش · Suli Corniche",
+  "note": "$70,000 · سلێمانی",
+  "t": "a",
+  "s": "c",
+  "la": 35.573918,
+  "lo": 45.374596,
+  "u": "https://ibo-dotcom.github.io/Rasl-real-estate/rasl/#p-mxsulicorn01"
+ },
+ "9131fabd-c13f-4a0d-83e7-7291c29dfd6a": {
+  "k": "مانهاتن تاوەرز · Manhattan Towers",
+  "note": "$85,500 · هەولێر · ڕێگای 120 مەتری",
+  "t": "t",
+  "s": "c",
+  "la": 36.2168,
+  "lo": 44.0628,
+  "u": "https://ibo-dotcom.github.io/Rasl-real-estate/rasl/#manhattan"
+ },
+ "91ebad68-39c2-4ff9-bcb1-ba9763b6f518": {
+  "k": "کوارتییە فرانسە · Quartier Français",
+  "note": "$71,100 · هەولێر",
+  "t": "a",
+  "s": "r",
+  "la": 36.26878,
+  "lo": 44.017394,
+  "u": "https://ibo-dotcom.github.io/Rasl-real-estate/rasl/#p-mxquartierfr1"
+ },
+ "9c67bc05-222f-4542-b85e-4931cfe89968": {
+  "k": "زاگرۆس تاوەر · Zagros Towers",
+  "note": "هەولێر",
+  "t": "t",
+  "s": "r",
+  "la": 36.22026,
+  "lo": 43.99265,
+  "u": "https://ibo-dotcom.github.io/Rasl-real-estate/rasl/#p-mxzagros01"
+ },
+ "9edf71fb-1a6a-4b7d-b6a0-1a9484d23c05": {
+  "k": "میرڤانۆس تاوەرز · Mirvanos Towers",
+  "note": "$72,000 · سلێمانی",
+  "t": "t",
+  "s": "c",
+  "la": 35.61934,
+  "lo": 45.41329,
+  "u": "https://ibo-dotcom.github.io/Rasl-real-estate/rasl/#p-mxmirvanos01"
+ },
+ "a6a5d4c3-76ac-4a62-b745-14d0424824fb": {
+  "k": "شاری لاڤێندەر · Lavender City",
+  "note": "$159,000 · هەولێر",
+  "t": "v",
+  "s": "r",
+  "la": 36.303146,
+  "lo": 44.064942,
+  "u": "https://ibo-dotcom.github.io/Rasl-real-estate/rasl/#p-mxlavcity01"
+ },
+ "b1319453-5025-46a4-9fe5-f3c9710144ea": {
+  "k": "بیرا توین تاوەرز · Bira Twin Towers",
+  "note": "$80,000 · دهۆک",
+  "t": "t",
+  "s": "c",
+  "la": 36.85568,
+  "lo": 42.97932,
+  "u": "https://ibo-dotcom.github.io/Rasl-real-estate/rasl/#p-mxbira01"
+ },
+ "b1d449c8-aed2-4b45-b921-101de2c02bc2": {
+  "k": "101 کۆمپلێکس · 101 Complex",
+  "note": "هەولێر · ڕێگای 120 مەتری",
+  "t": "a",
+  "s": "c",
+  "la": 36.2191,
+  "lo": 44.0619,
+  "u": "https://ibo-dotcom.github.io/Rasl-real-estate/rasl/#p-mx101complex1"
+ },
+ "d45d0f30-a14e-4daa-8c0c-124b4657cb67": {
+  "k": "بێڤەرلی هیلز · Beverly Hills",
+  "note": "$405,000 · هەولێر · شەقامی 120 مەتری",
+  "t": "v",
+  "s": "c",
+  "la": 36.21321,
+  "lo": 43.96742,
+  "u": "https://ibo-dotcom.github.io/Rasl-real-estate/rasl/#p-mxbeverly01"
+ },
+ "e6284c12-3484-4536-b3eb-21c276440630": {
+  "k": "سەلام ڕێزیدێنس · Salam Residences",
+  "note": "$86,000 · هەولێر",
+  "t": "a",
+  "s": "c",
+  "la": 36.215923,
+  "lo": 43.991138,
+  "u": "https://ibo-dotcom.github.io/Rasl-real-estate/rasl/#p-mxsalam01"
+ },
+ "fcff0ae8-dd46-45cd-8041-0d32e5d14006": {
+  "k": "سیراج تاوەرز · Siraj Towers",
+  "note": "$79,000 · هەولێر · عەنکاوە",
+  "t": "t",
+  "s": "r",
+  "la": 36.222067,
+  "lo": 44.005628,
+  "u": "https://ibo-dotcom.github.io/Rasl-real-estate/rasl/#p-mxsiraj01"
  }
 }
