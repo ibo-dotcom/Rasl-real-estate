@@ -1,6 +1,6 @@
 -- Live since 2026-12-26 as migration one_commission_plan_and_box.
 -- One plan for the Rasl app and Rasl Estate Global, as % of a sale's whole commission:
---   50 buyer, 25 company safe, 25 members in five parts: seller 10, buyer's sponsor 5, generations above the seller 5/3/2.
+--   50 buyer, 15 company safe, 35 members in five parts: seller 14, buyer's sponsor 8, generations above the seller 6/4/3.
 --   1 point = $1,000 or 1,500,000 IQD of the sale, and always carries $1 (point_value) for the seller,
 --   from what is left of the members' part, then from the company safe. A part nobody can take goes to the rank pool.
 -- public.settings (id 1) and public.plan_levels hold the numbers; the owner edits them in Global > Accounts.

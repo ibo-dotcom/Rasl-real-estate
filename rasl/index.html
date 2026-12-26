@@ -652,7 +652,7 @@ svg text{font-family:Vazirmatn,Tahoma,sans-serif}
 <div class="modal lb" id="lb"><img id="lbimg" alt=""></div>
 <div class="toast" id="toast"></div>
 
-<script src="host-shim.js?v=131"></script><script src="place.js?v=126"></script><script src="ways.js?v=2"></script>
+<script src="host-shim.js?v=131"></script><script src="place.js?v=126"></script><script src="ways.js?v=3"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script>
@@ -1606,11 +1606,11 @@ $('#acc').addEventListener('click',async e=>{
 
 
 /* ---------- Nashville House: members, codes, sponsors ---------- */
-const SITE='https://ibo-dotcom.github.io/Rasl-real-estate/rasl/',HOSTED=!!window.RASL_HOSTED,BASE=(PUBLIC||HOSTED)?location.href.split('#')[0].split('?')[0]:SITE,ROOT='IBO-01',CODE_ALIAS={NASHVILLE:'IBO-01'};
+const SITE='https://ibo-dotcom.github.io/Rasl-real-estate/rasl/',HOSTED=!!window.RASL_HOSTED,BASE=(PUBLIC||HOSTED)?location.href.split('#')[0].split('?')[0]:SITE,ROOT='IBO-01',CODE_ALIAS={NASHVILLE:'IBO-01','IBO-1':'IBO-01','IBO-03':'IBO-01','IBO-13':'IBO-04','RASL-01':'IBO-04','RASL-02':'IBO-05','RASL-03':'IBO-05','RASL-04':'IBO-02','RASL-05':'IBO-09','RASL-06':'IBO-11','RASL-07':'IBO-07'};
 const normCode=c=>{c=String(c||'').trim().toUpperCase();return CODE_ALIAS[c]||c};
 let assets=null,refCode=null,isOwnerU=true,memberMap={};
 function readRef(){const m=/^#ref-([A-Za-z0-9-]{3,20})$/.exec(location.hash);if(m){refCode=normCode(m[1]);try{localStorage.setItem('nh_ref',refCode)}catch(e){}}if(!refCode){try{refCode=localStorage.getItem('nh_ref')}catch(e){}}}
-function allRefs(){const own=S.refs.map(r=>({...r,code:normCode(r.code),sponsor:r.sponsor?normCode(r.sponsor):null}));const add=[];S.added.forEach(d=>(d.list||[]).forEach(m=>add.push({...m,id:'a:'+m.code,code:normCode(m.code),sponsor:normCode(m.sponsor),by:d.id,offline:true})));const oc=new Set(own.map(r=>r.code));return own.concat(add.filter(a=>!oc.has(a.code)))}
+function allRefs(){const main=new Set(S.refs.filter(r=>!r.second).map(r=>normCode(r.code))),own=S.refs.filter(r=>!r.second||!main.has(normCode(r.code))).map(r=>({...r,code:normCode(r.code),sponsor:r.sponsor?normCode(r.sponsor):null}));const add=[];S.added.forEach(d=>(d.list||[]).forEach(m=>add.push({...m,id:'a:'+m.code,code:normCode(m.code),sponsor:normCode(m.sponsor),by:d.id,offline:true})));const oc=new Set(own.map(r=>r.code));return own.concat(add.filter(a=>!oc.has(a.code)))}
 const myRef=()=>{const r=S.refs.find(r=>r.id===uid);return r?{...r,code:normCode(r.code),sponsor:r.sponsor?normCode(r.sponsor):null}:null};
 const refByCode=c=>{c=normCode(c);return allRefs().find(r=>r.code===c)};
 const kids=c=>{c=normCode(c);return allRefs().filter(r=>r.sponsor===c)};
@@ -1766,7 +1766,7 @@ document.addEventListener('click',async e=>{const cl=e.target.closest('[data-cla
   openM(`<h3>شێرکردن</h3><p class="small mut">ئەم لینکە بنێرە. بە هەر وێبگەڕێک دەکرێتەوە و پێویستی بە کلاود نییە.</p><input readonly value="${esc(url)}" style="direction:ltr" onclick="this.select()"><div class="row"><button class="btn gold" type="button" id="sh-cp">کۆپیکردن</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(text+' '+url)}">واتسئەپ</a><a class="btn" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}">تێلێگرام</a><button class="btn" type="button" data-close>داخستن</button></div>`);
   $('#sh-cp').onclick=()=>copy(url,'لینکەکە کۆپی کرا.')},true);
 /* ---------- auto-update: everyone who opens the website link gets the newest version without doing anything ---------- */
-const APPV='144';
+const APPV='145';
 (()=>{if(!HOSTED)return;let busy=false;
   const idle=()=>!document.querySelector('.modal.on,#modal.on,.ra-ov,#pf2')&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   const check=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.v&&String(j.v)!==APPV){
@@ -2654,7 +2654,7 @@ function renderProject(){const p=S.projects.find(x=>x.id===curProj),el=$('#gproj
 
 /* commission: $ per m², half back to the buyer, 4 member levels, the rest to the company */
 /* the one commission plan, shared with Rasl Estate Global: % of a sale's whole commission. The live numbers come from Global (Accounts); these are the same numbers for when it can't be reached */
-const PLAN={company:25,buyer:50,sponsor:5,seller:10,first:0,point:1,def:2,levels:[5,3,2]};let BOX=null;
+const PLAN={company:15,buyer:50,sponsor:8,seller:14,first:0,point:1,def:2,levels:[6,4,3]};let BOX=null;
 function planLoad(){if(!window.raslRpc)return;raslRpc('commission_plan').then(p=>{if(!p)return;for(const k of ['company','buyer','sponsor','seller','first','point','def'])if(p[k]!=null&&isFinite(+p[k]))PLAN[k]=+p[k];if(Array.isArray(p.levels)&&p.levels.length)PLAN.levels=p.levels.map(Number);refresh();
   if(isAdmin&&!BOX)raslRpc('commission_box').then(b=>{BOX=b;refresh()}).catch(()=>{})}).catch(()=>{})}
 /* the buyer's cashback on a project's page: a share of the price, paid when the purchase goes through the team */
