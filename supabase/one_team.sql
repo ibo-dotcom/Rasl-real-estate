@@ -149,3 +149,6 @@ $f$;
 revoke all on function public.team_stats_v3() from public, anon; grant execute on function public.team_stats_v3() to authenticated;
 revoke all on function private.real_code(text), private.next_ibo(), private.sponsor_uid(text), private.refs_guard(), private.refs_sync(), private.profiles_to_refs() from public, anon, authenticated;
 select set_config('rasl.sys','',true), set_config('rasl.syncing','',true);
+
+-- migration my_main_login: public.my_main_login() tells a person's second sign-in which account holds their wallet
+-- (code, name and a shortened e-mail or phone; only about the caller).

@@ -416,7 +416,7 @@ function put(k,v){try{window.localStorage.setItem(k,v);}catch(e){}}
 if(!get('reg_ku_v1')){if(!get('reg_lang')||get('reg_lang')==='en')put('reg_lang','ku');put('reg_ku_v1','1');}var l0=get('reg_lang');if(LANGS.indexOf(l0)>=0)st.lang=l0;
 try{var p0=JSON.parse(get('reg_plan'));if(p0&&p0.ranks&&p0.levels)st.plan=p0;}catch(e){}
 var app=document.getElementById('app');
-var BUILD='1798600000';
+var BUILD='1798700000';
 (function(){if(!/^https?:$/.test(location.protocol)||/claude/.test(location.hostname))return;try{var base=location.origin+location.pathname;fetch(base+'?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var m=t.match(/var BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;var k='reg_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}location.replace(base+'?u='+m[1]+location.hash);}).catch(function(){});}catch(e){}})();
 try{var refq=new URLSearchParams(location.search).get('ref'),rslq=new URLSearchParams(location.search).get('rasl');if(rslq&&/^[A-Za-z0-9-]{1,60}$/.test(rslq))sessionStorage.setItem('rasl_open',rslq);if(refq){put('reg_ref',refq.toUpperCase().slice(0,60));history.replaceState(null,'',location.pathname+(location.hash||'#Register'));}}catch(e){}
 var SB=null,me=null,team=[],ads=[],listings=[],pf={blob:null,url:''},adBlobs=[],lBlobs=[],FONT="Inter, 'Noto Sans Arabic', system-ui, sans-serif";
@@ -425,11 +425,15 @@ function T(k){var v=D[k]?D[k][LANGS.indexOf(st.lang)]:'';return v&&typeof eStrip
 function $(id){return document.getElementById(id);}
 function val(id){var el=$(id);return el?String(el.value).trim():'';}
 function msg(text,ok){var el=$('msg');if(el){el.textContent=text;el.style.color=ok?'#173F63':'#B42318';}}
+// Members of the Rasl part sign in with their phone number: the same number works here.
+function loginId(v){v=String(v||'').replace(/\s+/g,'').toLowerCase();if(v.indexOf('@')>=0)return v;var d=v.replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-0x660;}).replace(/[۰-۹]/g,function(c){return c.charCodeAt(0)-0x6F0;}).replace(/\D/g,'').replace(/^00/,'');if(d.charAt(0)==='0')d='964'+d.slice(1);if(/^7\d{9}$/.test(d))d='964'+d;return /^\d{10,15}$/.test(d)?d+'@m.rasl.app':v;}
+function mainLoginText(){var m=st.mainLogin;return m?({ku:'ئەمە هەژماری دووەمی تۆیە. جزدان و تیمەکەت لە هەژماری {c}دان. بەمە بچۆ ژوورەوە: {l}',ar:'هذا حسابك الثاني. محفظتك وفريقك في الحساب {c}. ادخل بـ: {l}',tr:'Bu ikinci hesabınız. Cüzdanınız ve ekibiniz {c} hesabında. Şununla girin: {l}',en:'This is your second account. Your wallet and team are in {c}. Sign in with: {l}'}[st.lang]||'').replace('{c}',m.code).replace('{l}',m.login):'';}
 async function loadMe(){
 me=null;team=[];if(!SB)return;
 try{
 var s=await SB.auth.getSession();var u=s.data&&s.data.session&&s.data.session.user;if(!u)return;
 var r=await SB.from('profiles').select('*').eq('id',u.id).maybeSingle();me=r.data||null;
+st.mainLogin=null;if(!r.error&&(!me||me.merged_into)){me=null;var ml=await SB.rpc('my_main_login');st.mainLogin=ml.data&&ml.data.code?ml.data:null;if(!st.mainLogin)return;}
 await loadStats();
 await loadAds();await loadListings();await loadCfg();await loadSold();
 var a=await SB.from('plan_ranks').select('*').order('position'),b=await SB.from('plan_levels').select('*').order('level');
@@ -1368,16 +1372,17 @@ else{st.loginMsg='m_sent';location.hash='#Login';}
 },
 forgotPw:async function(){
 if(!SB){msg(T('m_offline'));return;}
-var email=val('email').replace(/\s+/g,'').toLowerCase();
+var email=loginId(val('email'));
 if(!email){msg(T('fe_need'));return;}
+if(/@m\.rasl\.app$/.test(email)){msg({ku:'بۆ هەژماری مۆبایل: لە بەشی پڕۆژەکان، لە «ئەکاونت»، کۆدی گەڕاندنەوە بەکاربهێنە، یان داوا لە خاوەنی کۆمپانیا بکە وشەی نوێت بۆ دابنێت.',ar:'لحساب الهاتف: استخدم رمز الاستعادة في قسم المشاريع، أو اطلب من صاحب الشركة كلمة مرور جديدة.',tr:'Telefon hesabı için: Projeler bölümünde kurtarma kodunu kullanın veya şirket sahibinden yeni şifre isteyin.',en:'For a phone account: use your recovery code in the projects part, or ask the company owner for a new password.'}[st.lang]||'');return;}
 msg(T('m_wait'),true);
 try{var r=await SB.auth.resetPasswordForEmail(email,{redirectTo:location.href.split('#')[0]});if(r.error)throw r.error;msg(T('fe_sent').replace('{e}',email),true);}catch(e){msg(T('m_offline'));}
 },
 signin:async function(){
 if(!SB){msg(T('m_offline'));return;}
-var email=val('email').replace(/\s+/g,'').toLowerCase(),pass=$('pass')?$('pass').value:'';if(!email||!pass){msg(T('m_login'));return;}
+var email=loginId(val('email')),pass=$('pass')?$('pass').value:'';if(!email||!pass){msg(T('m_login'));return;}
 msg(T('m_wait'),true);
-try{var r=await SB.auth.signInWithPassword({email:email,password:pass});if(r.error){var em=String(r.error.message||'').toLowerCase();msg(T(em.indexOf('confirm')>=0?'m_unconfirmed':em.indexOf('invalid')>=0?'m_badlogin':'m_offline'));return;}put('reg_email',email);await loadMe();location.hash='#Main';}catch(e){msg(T('m_offline'));}
+try{var r=await SB.auth.signInWithPassword({email:email,password:pass});if(r.error){var em=String(r.error.message||'').toLowerCase();msg(T(em.indexOf('confirm')>=0?'m_unconfirmed':em.indexOf('invalid')>=0?'m_badlogin':'m_offline'));return;}put('reg_email',val('email')||email);await loadMe();if(!me&&st.mainLogin){msg(mainLoginText());return;}location.hash='#Main';}catch(e){msg(T('m_offline'));}
 },
 signout:async function(){try{if(SB)await SB.auth.signOut();}catch(e){}me=null;team=[];location.hash='#Welcome';render();},
 changePass:async function(a){
@@ -1868,7 +1873,7 @@ if(r==='Search'&&!MAP.failed)setTimeout(initMap,0);
 app.querySelectorAll('.cz-track[data-cz]').forEach(function(t){var i=(st.cz||{})[t.getAttribute('data-cz')]||0;if(i>=t.children.length)i=0;czSet(t,i,false);});document.documentElement.lang=st.lang;
 if(r==='Register')initRegister();
 if(r==='Welcome')welcomeState();
-if(r==='Login'){var em=$('email'),last=get('reg_email');if(em&&last&&!em.value)em.value=last;if(st.loginMsg){msg(T(st.loginMsg),true);st.loginMsg='';}}
+if(r==='Login'){var em=$('email'),last=get('reg_email');if(em){em.type='text';em.autocomplete='username';em.setAttribute('autocapitalize','none');em.dir='ltr';var el0=document.querySelector('label[for=email]');if(el0)el0.textContent={ku:'ئیمەیڵ یان ژمارەی مۆبایل',ar:'البريد أو رقم الهاتف',tr:'E-POSTA VEYA TELEFON',en:'EMAIL OR PHONE NUMBER'}[st.lang]||el0.textContent;}if(!me&&st.mainLogin)msg(mainLoginText());if(em&&last&&!em.value)em.value=last;if(st.loginMsg){msg(T(st.loginMsg),true);st.loginMsg='';}}
 if(r==='Register'){regIntro();var cf=$('code'),ref=get('reg_ref');if(cf&&ref&&!cf.value){cf.value=ref;checkCodeSoon(ref);}}
 }
 function setLang(l){st.lang=l;put('reg_lang',l);if(MAP.gl)setTimeout(labelsInLang,0);}
@@ -2295,7 +2300,7 @@ function kindSheet(){var k=st.kindView,K={sale:'k11',rent:'k12',offplan:'k13',in
  return h+'</div></div>';}
 
 // ---- Auto-update: every phone moves to the newest version by itself ----
-var APP_VER='20261229180000';
+var APP_VER='20261230180000';
 (function(){if(APP_VER.indexOf('__')===0)return;var busy=false,shown=false;
  function busyNow(){var a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||!!document.querySelector('.tm-sheet');}
  function go(v){try{var k='rasl_upd_'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
