@@ -1347,7 +1347,7 @@ function unitHTML(x){
     <div class="pb"><span>نرخی هەر مەترێک</span><b class="num">${fmt(x.ppm)}</b></div>
     <div class="pb small mut"><span>ژماردن</span><span class="num">${x.T.area} m² × ${fmt(x.ppm)} = ${fmt(x.T.area*x.ppm)}</span></div>
     <div class="pb big"><span>نرخی قیست (10 ساڵ)</span><b class="num">${fmt(x.total)}</b></div>
-    <div class="pb big"><span>نرخی نەقد</span><b class="num">${fmt(cashP)}</b></div><div class="pb"><span>کاشباک بۆ کڕیار</span><b class="num" style="color:#2f8f5b">${fmt(x.T.area*cfg().cpm*cfg().buyer/100)}</b></div>
+    <div class="pb big"><span>نرخی نەقد</span><b class="num">${fmt(cashP)}</b></div><div class="pb"><span>کاشباک بۆ کڕیار</span><b class="num" style="color:#2f8f5b">${fmt(cashP*MANH.cmPct/100*cfg().buyer/100)}</b></div>
     <div class="small mut">${cash?`داشکاندنی ${cash}% بۆ نەقد، واتە ${fmt(x.total-cashP)} کەمتر.`:'لیستی نرخەکە داشکاندنی نەقدی تێدا نییە، بۆیە نرخی نەقد وەک نرخی لیستە هەتا بەڕێوەبەر دیاری دەکات.'}</div>
   </div>
   ${lst?`<div class="note">بۆ فرۆشتنەوە خراوەتە ڕوو بە <b class="num">${fmt(lst.ask)}</b>.</div>`:''}
@@ -1372,7 +1372,7 @@ function unitHTML(x){
   <div class="strip">${x.T.ph.map(p=>`<img src="img/${p}.jpg" alt="ناوەوەی شوقە" data-zoom loading="lazy">`).join('')}</div>`;
 }
 function priceBox(x){const cash=+S.settings.cash||0,cashP=Math.round(x.total*(1-cash/100));
-  return `<div class="pricebox"><div class="pb"><span>ڕووبەری شوقە</span><b class="num">${x.T.area} m²</b></div><div class="pb"><span>نرخی هەر مەترێک</span><b class="num">${fmt(x.ppm)}</b></div><div class="pb small mut"><span>ژماردن</span><span class="num">${x.T.area} × ${fmt(x.ppm)} = ${fmt(x.T.area*x.ppm)}</span></div><div class="pb big"><span>نرخی قیست (10 ساڵ)</span><b class="num">${fmt(x.total)}</b></div><div class="pb big"><span>نرخی نەقد</span><b class="num">${fmt(cashP)}</b></div><div class="pb"><span>کاشباک بۆ کڕیار</span><b class="num" style="color:#2f8f5b">${fmt(x.T.area*cfg().cpm*cfg().buyer/100)}</b></div><div class="small mut">${cash?`داشکاندنی ${cash}% بۆ نەقد، واتە ${fmt(x.total-cashP)} کەمتر.`:'داشکاندنی نەقد هێشتا دیاری نەکراوە، بۆیە نرخی نەقد وەک نرخی لیستە.'}</div></div>`}
+  return `<div class="pricebox"><div class="pb"><span>ڕووبەری شوقە</span><b class="num">${x.T.area} m²</b></div><div class="pb"><span>نرخی هەر مەترێک</span><b class="num">${fmt(x.ppm)}</b></div><div class="pb small mut"><span>ژماردن</span><span class="num">${x.T.area} × ${fmt(x.ppm)} = ${fmt(x.T.area*x.ppm)}</span></div><div class="pb big"><span>نرخی قیست (10 ساڵ)</span><b class="num">${fmt(x.total)}</b></div><div class="pb big"><span>نرخی نەقد</span><b class="num">${fmt(cashP)}</b></div><div class="pb"><span>کاشباک بۆ کڕیار</span><b class="num" style="color:#2f8f5b">${fmt(cashP*MANH.cmPct/100*cfg().buyer/100)}</b></div><div class="small mut">${cash?`داشکاندنی ${cash}% بۆ نەقد، واتە ${fmt(x.total-cashP)} کەمتر.`:'داشکاندنی نەقد هێشتا دیاری نەکراوە، بۆیە نرخی نەقد وەک نرخی لیستە.'}</div></div>`}
 function sheetHTML(x){
   return `<button class="btn sm x" data-x aria-label="داخستن">✕</button><div style="padding-inline-start:46px"><h3 style="margin:0">${x.t} · نهۆمی ${x.f} · شوقەی ${x.u} ${badge(x.code)}</h3><div class="small mut">Type ${x.ty} · <bdi dir="ltr">${x.T.rooms}</bdi> · ${x.T.bed} ژووری نووستن · ${FA[x.fa]}</div></div>
   ${priceBox(x)}
@@ -1765,7 +1765,7 @@ document.addEventListener('click',async e=>{const cl=e.target.closest('[data-cla
   openM(`<h3>شێرکردن</h3><p class="small mut">ئەم لینکە بنێرە. بە هەر وێبگەڕێک دەکرێتەوە و پێویستی بە کلاود نییە.</p><input readonly value="${esc(url)}" style="direction:ltr" onclick="this.select()"><div class="row"><button class="btn gold" type="button" id="sh-cp">کۆپیکردن</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(text+' '+url)}">واتسئەپ</a><a class="btn" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}">تێلێگرام</a><button class="btn" type="button" data-close>داخستن</button></div>`);
   $('#sh-cp').onclick=()=>copy(url,'لینکەکە کۆپی کرا.')},true);
 /* ---------- auto-update: everyone who opens the website link gets the newest version without doing anything ---------- */
-const APPV='139';
+const APPV='140';
 (()=>{if(!HOSTED)return;let busy=false;
   const idle=()=>!document.querySelector('.modal.on,#modal.on,.ra-ov,#pf2')&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   const check=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.v&&String(j.v)!==APPV){
@@ -1880,7 +1880,7 @@ const CATS=['ڕیکلام','دەرەوە','ناوەوە','باخچە','بالک�
 const STARTER=[['hero','دەرەوە'],['night','دەرەوە'],['aerial','دەرەوە'],['gardenAerial','باخچە'],['garden','باخچە'],['fountain','باخچە'],['gardenNight','باخچە'],['promenade','باخچە'],['cycling','باخچە'],['balcony','بالکۆن'],['lobby','ناوەوە'],['living1','ناوەوە'],['living3','ناوەوە'],['living4','ناوەوە'],['dining','ناوەوە'],['kitchen2','ناوەوە'],['suite','ناوەوە']];
 let slI=0,mediaKey='',mCat='',slTimer=null,slHold=0;
 /* projects that ship with the site itself; a database row with the same id takes their place */
-const SEED=[{id:'mxbeverly01',ext:'bh3d/project.json',name:'بێڤەرلی هیلز · Beverly Hills',kind:'ڤێلا',city:'هەولێر · شەقامی 120 مەتری',color:'#7b2338',local:'bh3d/r/site-5-1.jpg',priceFrom:405000,cur:'USD',ts:1798153659196}];
+const SEED=[{id:'mxbeverly01',cmPct:3,ext:'bh3d/project.json',name:'بێڤەرلی هیلز · Beverly Hills',kind:'ڤێلا',city:'هەولێر · شەقامی 120 مەتری',color:'#7b2338',local:'bh3d/r/site-5-1.jpg',priceFrom:405000,cur:'USD',ts:1798153659196}];
 /* a project whose long lists (villas, pictures) are kept in a file of the site: the database row only names the file */
 const EXT={};function extLoad(){for(const p of S.projects)if(p.ext&&!EXT[p.ext]&&/^[\w/.-]+\.json$/.test(p.ext)){const k=p.ext;EXT[k]={};fetch(k+'?v='+APPV).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{EXT[k]=j;S.projects=S.projects.map(q=>q.ext===k?{...j,...q}:q);refresh();if(curPage==='proj'&&curProj)renderProject()}).catch(e=>{delete EXT[k];console.error(e)})}}
 function mediaList(){const up=S.media.map(m=>({kind:m.kind,src:m.local||('/_blob/'+(m.aid||m.id)),title:m.title||'',cat:m.cat||(m.kind==='video'?'ڤیدیۆ':'ڕیکلام'),id:m.id,up:1,pr:m.proj||''}));
@@ -2064,7 +2064,7 @@ $('#subnav').addEventListener('click',e=>{const b=e.target.closest('[data-sub]')
 $('#menu-btn').onclick=openDrawer;$('#back-btn').onclick=goBack;$('#b-back').onclick=goBack;$('#dexp').onclick=e=>{e.stopPropagation();clearTimeout(dTimer);$('#drawer').classList.toggle('wide')};$('#drawer').addEventListener('click',e=>{if(e.target.id==='drawer'||e.target.closest('[data-x-drawer]'))closeDrawer()});
 
 /* projects */
-const MANH={id:'manhattan',name:'مانهاتن تاوەرز',kind:'پڕۆژە',city:'هەولێر · ڕێگای 120 مەتری',cover:'img/hero.jpg',blocks:'9 تاوەر',floors:'26',area:'95 - 213.13',rooms:'1+1 تا 3+1',adText:'قیستی 10 ساڵ · پێشەکی لە $3,000ەوە',get priceFrom(){return Math.min(...ALL.map(x=>x.total))},desc:'9 تاوەر، 1,804 شوقە، 1+1 تا 3+1، پلانی قیستی 10 ساڵە.'};
+const MANH={id:'manhattan',cmPct:3,name:'مانهاتن تاوەرز',kind:'پڕۆژە',city:'هەولێر · ڕێگای 120 مەتری',cover:'img/hero.jpg',blocks:'9 تاوەر',floors:'26',area:'95 - 213.13',rooms:'1+1 تا 3+1',adText:'قیستی 10 ساڵ · پێشەکی لە $3,000ەوە',get priceFrom(){return Math.min(...ALL.map(x=>x.total))},desc:'9 تاوەر، 1,804 شوقە، 1+1 تا 3+1، پلانی قیستی 10 ساڵە.'};
 function renderRsLogo(){const el=$('#rs-logo');if(!el)return;const a=S.settings&&S.settings.rsLogo,src=a?(a.startsWith('blob:')?a:'/_blob/'+a):'';el.classList.toggle('has',!!src);el.classList.toggle('adm',!!isAdmin);el.dataset.ph=tr('لۆگۆ');el.classList.add('has');el.classList.toggle('ico',!src);el.innerHTML=`<img src="${src||'img/rasl-icon.png?v=1'}" alt="Rasl Estate Global">`}
 $('#rs-logo').addEventListener('click',()=>{if(isAdmin)$('#rs-file').click()});
 $('#rs-file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
@@ -2655,7 +2655,7 @@ function renderProject(){const p=S.projects.find(x=>x.id===curProj),el=$('#gproj
 function cfg(){const st=S.settings||{};return{cpm:st.cpm??30,buyer:st.buyerPct??50,lv:[st.lv1??4,st.lv2??3,st.lv3??2,st.lv4??1],rs:st.rsPct??0,rsCode:st.rsCode||'',rsName:st.rsName||''}}
 const PT_USD=1000;const ptIQD=()=>+(S.settings&&S.settings.ptIQD)||1310000;const projCur=id=>id&&id!=='manhattan'?(S.projects.find(x=>x.id===id)?.cur||'USD'):'USD';const ptUnit=id=>projCur(id)==='IQD'?ptIQD():PT_USD;const ptsOf=s=>Math.round((+s.value||0)/ptUnit(s.project)*100)/100;
 const ptLabel=()=>`<span class="num">$${PT_USD.toLocaleString('en-US')}</span> یان <span class="num">${ptIQD().toLocaleString('en-US')}</span> دینار`;
-function projCfg(id){const c=cfg(),p=id&&id!=='manhattan'?S.projects.find(x=>x.id===id):null;const cpm=p&&+p.cpm>0?+p.cpm:c.cpm,f=cpm/c.cpm;return{cpm,pct:p&&+p.cmPct>0?+p.cmPct:0,manual:!!(p&&p.cmManual),fix:p&&+p.cfix>0?+p.cfix:0,buyer:c.buyer,lv:c.lv.map(v=>v*f),rs:c.rs,rsCode:c.rsCode}}
+function projCfg(id){const c=cfg(),p=!id||id==='manhattan'?MANH:S.projects.find(x=>x.id===id);const cpm=p&&+p.cpm>0?+p.cpm:c.cpm,f=cpm/c.cpm;return{cpm,pct:p&&+p.cmPct>0?+p.cmPct:0,manual:!!(p&&p.cmManual),fix:p&&+p.cfix>0?+p.cfix:0,buyer:c.buyer,lv:c.lv.map(v=>v*f),rs:c.rs,rsCode:c.rsCode}}
 function saleBase(s){return s.buyerCode||s.seller||ROOT}
 /* a project can pay a share of the price (cmPct) instead of $ per m² */
 function splitSale(s){const c=projCfg(s.project),area=+s.area||0,own=s.cm!=null&&s.cm!==''&&isFinite(+s.cm),man=own||c.pct>0,total=own?+s.cm:c.pct>0?Math.round((+s.value||0)*c.pct)/100:c.manual?0:(area>0?area*c.cpm:c.fix),k=area>0?area:(c.cpm?c.fix/c.cpm:0),buyer=total*c.buyer/100,rs=c.rsCode?total*c.rs/100:0,parts=[];let code=s.buyerCode?refByCode(s.buyerCode)?.sponsor:(s.seller||ROOT),used=rs;

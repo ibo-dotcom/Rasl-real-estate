@@ -12,6 +12,13 @@ begin
      where col = 'projects' and jsonb_typeof(data->'cmPct') = 'number' and (data->>'cmPct')::numeric > 0
        and coalesce(data->>'name', '') <> '' and starts_with(new.title, data->>'name')
      order by length(data->>'name') desc limit 1;
+    if v_pct is null then
+      -- Manhattan and Beverly Hills live in the app's code, not in rasl_docs: take the percent from their listing
+      select commission_pct into v_pct from public.listings
+       where commission_pct is not null and length(split_part(title, ' · ', 1)) >= 6
+         and site_url like '%/rasl/#%' and starts_with(new.title, split_part(title, ' · ', 1))
+       order by length(title) desc limit 1;
+    end if;
   end if;
   new.buyer_code := upper(regexp_replace(coalesce(new.buyer_code, ''), '\s+', '', 'g'));
   if new.buyer_id is null then
