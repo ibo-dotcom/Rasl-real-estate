@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سەلام ڕێزیدێنس بە 3D · Rasl Estate</title>
+<meta name="description" content="سەلام ڕێزیدێنس، هەولێر: 4 تاوەر و 1,024 شوقە بە 3D. 0750 150 0505">
+<meta property="og:title" content="سەلام ڕێزیدێنس بە 3D">
+<meta property="og:description" content="تاوەر، نهۆم و شوقە هەڵبژێرە. Rasl Estate · 0750 150 0505">
+<meta property="og:image" content="https://ibo-dotcom.github.io/Rasl-real-estate/rasl/sl/s1.jpg">
+<meta name="theme-color" content="#102b46">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;background:#102b46;color:#fff;font-family:"Vazirmatn","Noto Sans Arabic",system-ui,sans-serif;overflow:hidden}
+.top{display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px}.top b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
+.embed .top{display:none}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 14px;border:1px solid #ffffff3d;border-radius:12px;background:#ffffff14;color:#fff;font-family:inherit;font-size:16px;font-weight:700;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+.b.go{background:#1e7a4c;border-color:#1e7a4c}
+#v{position:relative;flex:1;min-height:0;background:#c9d6df url(../sl/s1.jpg) center/cover}#v iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+form{padding:8px 10px calc(8px + env(safe-area-inset-bottom));max-width:720px;width:100%;margin:0 auto}
+.r{display:flex;gap:8px;align-items:center}
+input{flex:1;min-width:0;min-height:46px;border:0;border-radius:12px;padding:0 12px;font-family:inherit;font-size:17px;font-weight:700;direction:ltr;text-align:center;text-transform:uppercase;background:#fff;color:#14283c}
+label,#m{display:block;font-size:13.5px;line-height:1.5}label{margin-bottom:5px;color:#d5e2ee}#m:empty{display:none}#m{margin-top:5px;color:#ffd98a}
+:focus-visible{outline:3px solid #ffd98a;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="top"><a class="b" id="bk" href="../index.html#p-mxsalam01"></a><b id="t"></b></div>
+<div id="v"><iframe id="f" title="Salam Residences 3D" allow="fullscreen; clipboard-write; accelerometer; gyroscope" allowfullscreen></iframe></div>
+<form id="q" novalidate>
+<label for="n" id="l"></label>
+<div class="r"><input id="n" autocomplete="off" autocapitalize="characters" enterkeyhint="go" placeholder="A-1205"><button class="b go" id="g"></button><a class="b" id="mp"></a></div>
+<div id="m" role="alert"></div>
+</form>
+<script src="../live.js?v=1"></script>
+<script src="../ways.js?v=1" data-pid="mxsalam01" data-name="سەلام ڕێزیدێنس"></script>
+<script>
+/* The developer's own 3D page (towers, floors, prices, what is free) with our own way to buy under it. */
+(() => {
+  const q = new URLSearchParams(location.search), $ = i => document.getElementById(i), NAME = 'سەلام ڕێزیدێنس · Salam Residences';
+  const lg = /^ar/.test(q.get('lang') || '') ? 'ar' : /^en/.test(q.get('lang') || '') ? 'en' : 'ckb';
+  const embed = q.has('embed') && parent !== self;
+  const T = {
+    ckb: { bk: '‹ گەڕانەوە', t: 'سەلام ڕێزیدێنس بە 3D', l: 'شوقەت هەڵبژارد؟ ژمارەکەی بنووسە و بیکڕە', g: '🛒 کڕین', mp: '🗺 نەخشە', bad: 'ژمارەکە وەک A-1205 بنووسە: تاوەری A، نهۆمی 12، شوقەی 05.', no: c => `شوقەی ${c} لەم پڕۆژەیەدا نییە.`, sold: c => `شوقەی ${c} فرۆشراوە. یەکێکی تر هەڵبژێرە.`, held: c => `شوقەی ${c} حجز کراوە. پێش کڕین بپرسە.`, w: 'سڵاو، دەمەوێت زانیاری لەسەر ' },
+    ar: { bk: '‹ رجوع', t: 'سلام ريزيدنس ثلاثي الأبعاد', l: 'اخترت شقة؟ اكتب رقمها واشترِها', g: '🛒 شراء', mp: '🗺 الخريطة', bad: 'اكتب الرقم مثل A-1205: البرج A، الطابق 12، الشقة 05.', no: c => `الشقة ${c} غير موجودة في هذا المشروع.`, sold: c => `الشقة ${c} مباعة. اختر غيرها.`, held: c => `الشقة ${c} محجوزة. اسأل قبل الشراء.`, w: 'مرحباً، أريد معلومات عن ' },
+    en: { bk: '‹ Back', t: 'Salam Residences in 3D', l: 'Chosen an apartment? Type its number to buy it', g: '🛒 Buy', mp: '🗺 Map', bad: 'Type the number like A-1205: tower A, floor 12, apartment 05.', no: c => `There is no apartment ${c} in this project.`, sold: c => `Apartment ${c} is sold. Please choose another.`, held: c => `Apartment ${c} is reserved. Ask before buying.`, w: 'Hello, I would like information about ' }
+  }[lg];
+  document.documentElement.lang = lg; document.documentElement.dir = lg === 'en' ? 'ltr' : 'rtl'; document.body.classList.toggle('embed', embed);
+  for (const k of ['bk', 't', 'l', 'g', 'mp']) $(k).textContent = T[k];
+  $('mp').href = '../naxsha.html?p=salam-residences&go=1&lang=' + lg;
+  $('f').src = 'https://allinone.prod.resimo.io/farzad-company/salam-residence/#/?app=0&lang=' + (lg === 'ar' ? 'ar' : 'en');
+  let live = null; window.raslLive('mxsalam01').then(x => live = x, () => { });
+  // A-1205, a 12 5, A-12-05 -> A-12-05 ; towers A and B have 9 apartments on a floor, C and D have 7
+  const read = v => {
+    v = v.replace(/[٠-٩]/g, c => c.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, c => c.charCodeAt(0) - 0x6f0).toUpperCase().trim();
+    const m = v.match(/^([A-D])[\s.-]*(\d{1,2})[\s.-]+(\d{1,2})$/) || v.match(/^([A-D])[\s.-]*(\d{1,2})(\d{2})$/);
+    if (!m) return null; const f = +m[2], n = +m[3];
+    return { c: `${m[1]}-${String(f).padStart(2, '0')}-${String(n).padStart(2, '0')}`, s: `${m[1]}-${f}${String(n).padStart(2, '0')}`, ok: f >= 1 && f <= 32 && n >= 1 && n <= (m[1] < 'C' ? 9 : 7) };
+  };
+  $('q').addEventListener('submit', e => {
+    e.preventDefault(); const u = read($('n').value), M = t => { $('m').textContent = t; };
+    if (!u) { M(T.bad); $('n').focus(); return; } if (!u.ok) { M(T.no(u.s)); return; }
+    const st = live && live.units[u.c]; if (st === 'sold' || st === 'na') { M(T.sold(u.s)); return; } M(st === 'held' ? T.held(u.s) : '');
+    if (embed) { parent.postMessage({ type: 'rasl-unit', code: u.c }, location.origin); return; }
+    const t = NAME + ' · ' + u.c; window.raslWays({ title: t, needUnit: false, wa: 'https://wa.me/9647501500505?text=' + encodeURIComponent(T.w + t) });
+  });
+})();
+</script>
+</body>
+</html>
