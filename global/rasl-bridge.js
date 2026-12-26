@@ -122,13 +122,13 @@
     sheet.innerHTML = '<div class="p" role="dialog" aria-label="فرۆشتن لە ڕێگەی تیم"><div class="rb-hd">' + (window.RBackButton ? window.RBackButton('data-s="x"') : '<button type="button" class="rb-back" data-s="x" aria-label="گەڕانەوە">› گەڕانەوە</button>') + '<b>فرۆشتن لە ڕێگەی تیم</b></div><small>فرۆشتنەکە بە ناوی تۆوە تۆمار دەبێت. دوای پەسەندکردنی خاوەن، کۆمیشن بۆ تۆ و تیمەکەت دابەش دەبێت.</small>' +
       '<label for="rb_t">شوقە</label><input id="rb_t" value="' + String(d.title || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;') + '">' +
       (d.needUnit ? '<label for="rb_u">ژمارەی شوقە / ڤێلا</label><input id="rb_u" dir="ltr" autocomplete="off" placeholder="A-10-03">' : '') +
-      (iqd ? '<label for="rb_q">نرخ بە دینار</label><input id="rb_q" inputmode="numeric" value="' + amt(d.amount) + '"><label for="rb_r">نرخی 1 دۆلار بە دینار (دەستکاری بکە)</label><input id="rb_r" inputmode="numeric" value="1,310">' : '') +
-      '<label for="rb_a">بڕی فرۆشتن بە دۆلار</label><input id="rb_a" inputmode="numeric" value="' + (iqd ? amt(d.amount / 1310) : amt(d.amount)) + '">' +
+      (iqd ? '<label for="rb_q">نرخ بە دینار</label><input id="rb_q" inputmode="numeric" value="' + amt(d.amount) + '"><label for="rb_r">نرخی 1 دۆلار بە دینار (دەستکاری بکە)</label><input id="rb_r" inputmode="numeric" value="1,500">' : '') +
+      '<label for="rb_a">بڕی فرۆشتن بە دۆلار</label><input id="rb_a" inputmode="numeric" value="' + (iqd ? amt(d.amount / 1500) : amt(d.amount)) + '">' +
       '<div class="pts" id="rb_pts"></div>' +
       '<label>جۆری مامەڵە</label><div class="ch" id="rb_d"><button type="button" class="on" data-d="sale">🏷 فرۆشتن</button><button type="button" data-d="reserve">📌 حجز</button></div>' +
       '<label>شێوازی پارەدان</label><div class="ch" id="rb_pm"><button type="button" class="on" data-pm="cash">💵 کاش</button><button type="button" data-pm="bank">🏦 بانک</button><button type="button" data-pm="wallet">👛 جزدان</button><button type="button" data-pm="card">💳 کارت</button></div><div class="pi" id="rb_pi" hidden></div>' +
       '<div id="rb_refw" hidden><label for="rb_ref">ژمارەی گواستنەوە / وەسڵ</label><input id="rb_ref" dir="ltr" autocomplete="off" placeholder="#"></div>' +
-      '<label for="rb_p" id="rb_pl">بڕی پارەی دراو بە دۆلار</label><input id="rb_p" inputmode="numeric" value="' + (iqd ? amt(d.amount / 1310) : amt(d.amount)) + '"><small id="rb_ph">بێ پارەدان تۆمار ناکرێت. کۆمیشن دوای پەسەندکردنی خاوەن (وەرگرتنی پارەکە) دابەش دەبێت.</small>' +
+      '<label for="rb_p" id="rb_pl">بڕی پارەی دراو بە دۆلار</label><input id="rb_p" inputmode="numeric" value="' + (iqd ? amt(d.amount / 1500) : amt(d.amount)) + '"><small id="rb_ph">بێ پارەدان تۆمار ناکرێت. کۆمیشن دوای پەسەندکردنی خاوەن (وەرگرتنی پارەکە) دابەش دەبێت.</small>' +
       '<label for="rb_b">کۆدی ئەندامی کڕیار</label><input id="rb_b" dir="ltr" autocomplete="off" placeholder="IBO-1-…" style="text-transform:uppercase">' + joinHint() +
       (window.RBuyer ? window.RBuyer.section() : '') +
       '<div class="m" id="rb_m"></div><div class="row"><button type="button" data-s="x">داخستن</button><button type="button" class="go" data-s="go">تۆمارکردن</button></div></div>';

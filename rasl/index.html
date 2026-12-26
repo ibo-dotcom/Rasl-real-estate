@@ -652,7 +652,7 @@ svg text{font-family:Vazirmatn,Tahoma,sans-serif}
 <div class="modal lb" id="lb"><img id="lbimg" alt=""></div>
 <div class="toast" id="toast"></div>
 
-<script src="host-shim.js?v=131"></script><script src="place.js?v=126"></script><script src="ways.js?v=1"></script>
+<script src="host-shim.js?v=131"></script><script src="place.js?v=126"></script><script src="ways.js?v=2"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script>
@@ -1595,7 +1595,7 @@ $('#acc').addEventListener('click',async e=>{
     if(!codes.length)return toast('هیچ شوقەیەک هەڵنەبژێردراوە.');if(!b.dataset.sure){b.dataset.sure=1;b.textContent=`دڵنیایت؟ ${codes.length} شوقە دەبن بە «${ST[st][0]}»`;return}
     if(await setStatus(codes,st))toast(`${codes.length} شوقە گۆڕدران.`)}
   else if(b.id==='cash-go'){const v=Math.max(0,Math.min(50,+$('#cash-d').value||0));const st2={...(S.settings||{}),cash:v,ts:Date.now()};delete st2.id;if(!db){S.settings=st2;refresh()}else{try{await db.collection('settings').doc('main').set(st2)}catch(e){return toast('پاشەکەوت نەکرا.')}}toast('نرخی نەقد نوێ کرایەوە.')}
-  else if(b.id==='cm-go'){const st={...(S.settings||{}),activeMonths:+$('#cm-am').value||12,ptIQD:+$('#cm-pti').value||1310000,ts:Date.now()};delete st.id;if(!db){S.settings=st;refresh()}else{try{await db.collection('settings').doc('main').set(st)}catch(err){return toast('پاشەکەوت نەکرا.')}}toast('ڕێژەکان پاشەکەوت کران.')}
+  else if(b.id==='cm-go'){const st={...(S.settings||{}),activeMonths:+$('#cm-am').value||12,ptIQD:+$('#cm-pti').value||1500000,ts:Date.now()};delete st.id;if(!db){S.settings=st;refresh()}else{try{await db.collection('settings').doc('main').set(st)}catch(err){return toast('پاشەکەوت نەکرا.')}}toast('ڕێژەکان پاشەکەوت کران.')}
   else if(d.payC)payoutForm(d.payC);
   else if(d.pay)payForm(d.pay);
   else if(d.delc){const c=S.contracts.find(x=>x.id===d.delc);if(b.dataset.sure){await put('contracts',c.id,null);await putDoc('sales/'+c.id,null);if(!c.project||c.project==='manhattan')await setStatus([c.unit],'av')}else{b.dataset.sure=1;b.textContent='دڵنیایت؟'}}
@@ -1766,7 +1766,7 @@ document.addEventListener('click',async e=>{const cl=e.target.closest('[data-cla
   openM(`<h3>شێرکردن</h3><p class="small mut">ئەم لینکە بنێرە. بە هەر وێبگەڕێک دەکرێتەوە و پێویستی بە کلاود نییە.</p><input readonly value="${esc(url)}" style="direction:ltr" onclick="this.select()"><div class="row"><button class="btn gold" type="button" id="sh-cp">کۆپیکردن</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(text+' '+url)}">واتسئەپ</a><a class="btn" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}">تێلێگرام</a><button class="btn" type="button" data-close>داخستن</button></div>`);
   $('#sh-cp').onclick=()=>copy(url,'لینکەکە کۆپی کرا.')},true);
 /* ---------- auto-update: everyone who opens the website link gets the newest version without doing anything ---------- */
-const APPV='143';
+const APPV='144';
 (()=>{if(!HOSTED)return;let busy=false;
   const idle=()=>!document.querySelector('.modal.on,#modal.on,.ra-ov,#pf2')&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   const check=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.v&&String(j.v)!==APPV){
@@ -2654,22 +2654,22 @@ function renderProject(){const p=S.projects.find(x=>x.id===curProj),el=$('#gproj
 
 /* commission: $ per m², half back to the buyer, 4 member levels, the rest to the company */
 /* the one commission plan, shared with Rasl Estate Global: % of a sale's whole commission. The live numbers come from Global (Accounts); these are the same numbers for when it can't be reached */
-const PLAN={company:25,buyer:50,sponsor:5,seller:10,first:0,point:0,def:2,levels:[5,3,2]};let BOX=null;
+const PLAN={company:25,buyer:50,sponsor:5,seller:10,first:0,point:1,def:2,levels:[5,3,2]};let BOX=null;
 function planLoad(){if(!window.raslRpc)return;raslRpc('commission_plan').then(p=>{if(!p)return;for(const k of ['company','buyer','sponsor','seller','first','point','def'])if(p[k]!=null&&isFinite(+p[k]))PLAN[k]=+p[k];if(Array.isArray(p.levels)&&p.levels.length)PLAN.levels=p.levels.map(Number);refresh();
   if(isAdmin&&!BOX)raslRpc('commission_box').then(b=>{BOX=b;refresh()}).catch(()=>{})}).catch(()=>{})}
 /* the buyer's cashback on a project's page: a share of the price, paid when the purchase goes through the team */
 function cashNote(pc,p){const v=pc.pct*PLAN.buyer/100;if(!(v>0))return '';const ex=+p.priceFrom>0?Math.round(p.priceFrom*v/100):0;return `<div class="note cashb" style="margin-top:12px;border-color:#2f8f5b"><b>🎁 کاشباکی کڕیار</b> <b class="num" style="color:#2f8f5b">${+v.toFixed(2)}%</b>${ex?` · <span>نزمترین نرخ</span>: <b class="num" style="color:#2f8f5b">${pfmt(ex,p)}</b>`:''}<div class="small mut">کاتێک بە کۆدی تیم دەکڕیت، دوای پەسەندکردنی فرۆشتنەکە دەچێتە جزدانت.</div></div>`}
 const LVN=()=>PLAN.levels.length;
-const PT_USD=1000;const ptIQD=()=>+(S.settings&&S.settings.ptIQD)||1310000;const projCur=id=>id&&id!=='manhattan'?(S.projects.find(x=>x.id===id)?.cur||'USD'):'USD';const ptUnit=id=>projCur(id)==='IQD'?ptIQD():PT_USD;const ptsOf=s=>Math.round((+s.value||0)/ptUnit(s.project)*100)/100;
+const PT_USD=1000;const ptIQD=()=>+(S.settings&&S.settings.ptIQD)||1500000;const projCur=id=>id&&id!=='manhattan'?(S.projects.find(x=>x.id===id)?.cur||'USD'):'USD';const ptUnit=id=>projCur(id)==='IQD'?ptIQD():PT_USD;const ptsOf=s=>Math.round((+s.value||0)/ptUnit(s.project)*100)/100;
 const ptLabel=()=>`<span class="num">$${PT_USD.toLocaleString('en-US')}</span> یان <span class="num">${ptIQD().toLocaleString('en-US')}</span> دینار`;
 function projCfg(id){const p=!id||id==='manhattan'?MANH:S.projects.find(x=>x.id===id),cpm=p&&+p.cpm>0?+p.cpm:0,fix=p&&+p.cfix>0?+p.cfix:0,manual=!!(p&&p.cmManual);return{cpm,fix,manual,pct:p&&+p.cmPct>0?+p.cmPct:cpm||fix||manual?0:PLAN.def}}
 function saleBase(s){return s.buyerCode||s.seller||ROOT}
 /* every sale's commission goes into one box and is shared the way Global pays it: company, buyer's cashback, buyer's sponsor, seller, the generations above the seller; the rest pays the seller's points and the rank bonus */
 function splitSale(s){const c=projCfg(s.project),area=+s.area||0,own=s.cm!=null&&s.cm!==''&&isFinite(+s.cm),total=own?+s.cm:c.pct>0?Math.round((+s.value||0)*c.pct)/100:c.manual?0:(area>0&&c.cpm?area*c.cpm:c.fix),sh=x=>total*x/100,parts=[],bsp=s.buyerCode?refByCode(s.buyerCode)?.sponsor:'',seller=s.seller||bsp||'',ok=k=>k&&k!==ROOT,
-  add=(code,kind,level,amt)=>{if(ok(code)&&amt>0)parts.push({code,kind,level,amt})},buyer=s.buyerCode?sh(PLAN.buyer):0,company=sh(PLAN.company),pts=ptsOf(s);
+  add=(code,kind,level,amt)=>{if(ok(code)&&amt>0)parts.push({code,kind,level,amt})},buyer=s.buyerCode?sh(PLAN.buyer):0,pts=ptsOf(s);let company=sh(PLAN.company);
   add(bsp,'sponsor',0,sh(PLAN.sponsor));add(seller,'seller',0,sh(PLAN.seller));let code=ok(seller)?refByCode(seller)?.sponsor:'';
   for(let i=0;i<LVN();i++){if(!ok(code))break;add(code,'level',i+1,sh(PLAN.levels[i]));code=refByCode(code)?.sponsor}
-  let rest=total-company-buyer-parts.reduce((x,p)=>x+p.amt,0);const pm=Math.min(pts*PLAN.point,Math.max(0,rest));if(ok(seller)&&pm>0){add(seller,'points',0,pm);rest-=pm}
+  let rest=total-company-buyer-parts.reduce((x,p)=>x+p.amt,0);rest=Math.max(0,rest);const pm=Math.min(pts*PLAN.point,rest+company);if(ok(seller)&&pm>0){add(seller,'points',0,pm);const x=Math.min(rest,pm);rest-=x;company-=pm-x}
   return{area,total,buyer,parts,company,rest:Math.max(0,rest),pts}}
 const saleGot=(r,code,buyerCode)=>r.parts.reduce((x,p)=>x+(p.code===code?p.amt:0),0)+(buyerCode===code?r.buyer:0);
 function uplines(code){const out=[],seen=new Set();let c=refByCode(code)?.sponsor;while(c&&!seen.has(c)){seen.add(c);out.push(c);c=refByCode(c)?.sponsor}return out}
@@ -2682,7 +2682,7 @@ function payoutForm(code){const r=refByCode(code);openM(`<h3>پێدانی کۆم
 const planParts=()=>[['کاشباکی کڕیار',PLAN.buyer,'#2f8f5b'],['سپۆنسەری کڕیار',PLAN.sponsor,'#d9533b'],['فرۆشیار',PLAN.seller,'#c98a2b'],...PLAN.levels.map((v,i)=>['پلەی '+(i+1),v,['#b8574a','#8a6a62','#6b6f7a','#52606f'][i]||'#52606f']),['خاڵ و بۆنەس',Math.max(0,100-PLAN.company-PLAN.buyer-PLAN.sponsor-PLAN.seller-PLAN.levels.reduce((x,y)=>x+y,0)),'#6b7a8f'],['قاسەی کۆمپانیا',PLAN.company,'#243049']].filter(x=>x[1]>0);
 function planHTML(){const P=planParts(),ex=3000;return `<div class="cm-bar">${P.map(([n,v,c])=>`<i style="flex:${v};background:${c}" title="${n}"></i>`).join('')}</div>
   <div class="pricebox">${P.map(([n,v,c])=>`<div class="pb"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${c};margin-inline-end:6px"></i>${n} <b class="num">${v}%</b></span><b class="num">${fmt(ex*v/100)}</b></div>`).join('')}</div>
-  <p class="small mut">نموونە: فرۆشتنی $100,000 بە کۆمیشنی 3% = $3,000 لە سندوقدا.</p>`}
+  <p class="small mut">نموونە: فرۆشتنی $100,000 بە کۆمیشنی 3% = $3,000 لە سندوقدا. هەر خاڵێک <b class="num">$${PLAN.point}</b>ی لەگەڵە بۆ فرۆشیار.</p>`}
 function boxHTML(){const b=BOX;if(!b)return '';return `<h3 style="margin-top:16px">سندوقی کۆمیشن</h3><div class="kpis"><div class="kpi"><span>هاتووە بۆ سندوق</span><b class="num">${fmt(+b.com)}</b></div><div class="kpi"><span>کاشباکی کڕیاران</span><b class="num">${fmt(+b.buyer)}</b></div><div class="kpi"><span>بۆ ئەندامان</span><b class="num">${fmt(+b.members)}</b></div><div class="kpi"><span>بەشی کۆمپانیا</span><b class="num">${fmt(+b.company)}</b></div><div class="kpi"><span>بۆنەسی پلەکان</span><b class="num">${fmt(+b.rank)}</b></div><div class="kpi"><span>چاوەڕوانی پەسەند</span><b class="num">${fmt(+b.pend)} · ${+b.pend_n}</b></div></div>`}
 function commissionAdminHTML(){const {by,company,buyers,total}=commissionTable();
   const PJ=commissionTable().proj;const rows=Object.entries(by).filter(([k])=>k!==ROOT).sort((a,b)=>(b[1].lv.reduce((x,y)=>x+y,0)+b[1].cash+b[1].rs)-(a[1].lv.reduce((x,y)=>x+y,0)+a[1].cash+a[1].rs));
