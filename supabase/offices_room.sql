@@ -376,3 +376,25 @@ begin if not coalesce(private.is_owner(), false) then raise exception 'owner_onl
   update public.offices set status = case when p_on then 'approved' else 'rejected' end, reviewed_at = now() where id = p_id and owner_id <> (select auth.uid()); end $f$;
 revoke all on function private.office_paid(uuid), private.office_limit(uuid, text), public.office_fresh(uuid), public.office_hide(uuid), public.office_power(uuid, boolean) from public, anon, authenticated;
 grant execute on function public.office_fresh(uuid), public.office_hide(uuid), public.office_power(uuid, boolean) to authenticated;
+
+-- An office is registered only with proof: the government licence, passport and national card really uploaded by its owner,
+-- and the written acceptance that the office pays its own tax. Checked again when Rasl approves it.
+alter table public.offices add column if not exists tax_ok_at timestamptz;
+create or replace function private.offices_papers() returns trigger language plpgsql security definer set search_path to '' as $f$
+declare p text;
+begin
+  if (select role from public.profiles where id = new.owner_id) = 'owner' then return new; end if;
+  if tg_op = 'UPDATE' then
+    new.tax_ok_at := case when old.tax_ok_at is not null then old.tax_ok_at when new.tax_ok_at is not null then now() end;
+    if not coalesce(private.is_owner(), false) and (new.passport_path is distinct from old.passport_path or new.id_card_path is distinct from old.id_card_path) then new.status := 'pending'; new.reviewed_at := null; end if;
+  elsif new.tax_ok_at is not null then new.tax_ok_at := now(); end if;
+  if new.status = 'rejected' then return new; end if;
+  foreach p in array array[coalesce(new.license_path, ''), coalesce(new.passport_path, ''), coalesce(new.id_card_path, '')] loop
+    if not starts_with(p, new.owner_id::text || '/') or not exists (select 1 from storage.objects where bucket_id = 'kyc' and name = p) then raise exception 'papers_required'; end if;
+  end loop;
+  if new.tax_ok_at is null then raise exception 'tax_required'; end if;
+  return new;
+end $f$;
+revoke all on function private.offices_papers() from public, anon, authenticated;
+drop trigger if exists offices_papers on public.offices;
+create trigger offices_papers before insert or update on public.offices for each row execute function private.offices_papers();
