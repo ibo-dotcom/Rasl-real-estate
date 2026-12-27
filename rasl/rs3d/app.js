@@ -1,11 +1,11 @@
 import * as T from 'three';
 import { OrbitControls } from '../sc3d/vendor/OrbitControls.js';
-import { city, PLACES } from './city.js';
-import { towers, TX, TZ, FH, fy, Y0, NF } from './towers.js';
-import { PL } from './plan.js';
-import { floorPlan, flat, centre, m, H } from './home.js';
+import { city, PLACES } from './city.js?v=2';
+import { towers, TX, TZ, FH, fy, Y0, NF } from './towers.js?v=2';
+import { PL } from './plan.js?v=2';
+import { floorPlan, flat, centre, m, H } from './home.js?v=2';
 import { inPoly } from '../tl3d/geo.js';
-import { PID, WA, unit, count, HUE, TYPES } from './data.js';
+import { PID, WA, unit, count, HUE, TYPES } from './data.js?v=2';
 const ROT = 0, LL = 'ABC'.split('');
 import { L } from './text.js';
 const $ = s => document.querySelector(s), Q = new URLSearchParams(location.search), EMBED = Q.has('embed') || window.parent !== window; if (EMBED) document.body.classList.add('embed');
@@ -50,7 +50,7 @@ const lay = () => { ui(); lens(); };
 const seen = {};
 function set(mode, o = {}) {
   if (mode != S.mode || !W) S.min = small() || mode == 'in'; oc.maxPolarAngle = mode == 'unit' || mode == 'floor' ? 1.12 : 1.53; Object.assign(S, { mode }, o); document.body.classList.toggle('site', mode == 'site'); clear(); const t = S.t; for (const k of LL) { W.W[k].cut(0); W.W[k].G.visible = true; } W.br.visible = true; ring.visible = false; look.on = false; stopGyro();
-  if (mode == 'site') { S.t = null; S.u = null; oc.minDistance = 40; oc.maxDistance = 1500; lay(); fit([-93, 90].flatMap(x => [[-20, 0], [32, 0], [-20, 78], [32, 78]].map(a => V(x, a[1], a[0]))), V(-2, 30, 5), V(-.42, wide() ? .42 : .55, .9), wide() ? [0] : [-32], .97); }
+  if (mode == 'site') { S.t = null; S.u = null; oc.minDistance = 40; oc.maxDistance = 1500; lay(); fit([-93, 90].flatMap(x => [[-20, 0], [32, 0], [-20, 84], [32, 84]].map(a => V(x, a[1], a[0]))), V(-2, 30, 5), V(-.42, wide() ? .42 : .55, .9), wide() ? [0] : [-32], .97); }
   if (mode == 'tower') { oc.minDistance = 40; oc.maxDistance = 900; const x = TX[t]; oc.minDistance = 30; oc.maxDistance = 900; go(V(x + (t == 'A' ? 48 : -48), 78, wide() ? 125 : 165), V(x, 36, TZ)); markFloor(); }
   if (mode == 'floor' || mode == 'unit' || mode == 'in') { const f = low(); W.W[t].cut(f); inner.position.set(TX[t], fy(f) + .3, TZ); inner.rotation.y = ROT; const key = 't' + t;
     if (mode == 'floor') { for (const k of LL) if (k != t) W.W[k].G.visible = false; FG = floorPlan(PL, key, i => colOf(unit(t, f, i)), dirty); inner.add(FG); oc.minDistance = 8; oc.maxDistance = 180; lay(); fit(PL[key].o.map(a => inner.localToWorld(V(m(a[0]), .5, m(a[1])))), inner.position, V(.06, .84, .5), [0, 45, -45]); }
@@ -90,7 +90,7 @@ addEventListener('keydown', e => { if (!look.on || e.target.matches('input,selec
 /* ---------- names on the picture ---------- */
 const tags = $('#tags'); let TG = [];
 function mkTags() { tags.textContent = ''; TG = []; const add = (cls, html, p, a, pr) => { const d = document.createElement(a ? 'button' : 'div'); d.className = 'tg ' + cls; d.innerHTML = html; if (a) { d.dataset.a = a; d.style.font = 'inherit'; } tags.append(d); TG.push({ d, p, pr }); };
-  if (S.mode == 'site') for (const k of LL) add('t', k, V(TX[k], 82, TZ), 'tower:' + k, 2);
+  if (S.mode == 'site') for (const k of LL) add('t', k, V(TX[k], 90, TZ), 'tower:' + k, 2);
   if (S.mode == 'floor') { const f = low(), key = 't' + S.t; PL[key].u.forEach((_, i) => { const [x, z] = centre(PL, key, i), u = unit(S.t, f, i); add('u', `${u.n}<small>${bd(u.a + ' m²')}</small>`, inner.localToWorld(V(x, .8, z)), 'unit:' + i, 3); }); }
   if (S.lab && (S.mode == 'site' || S.mode == 'tower' || S.mode == 'in' && S.room == 'T')) for (const [k, x, z, h] of PLACES) add('', `${X.PL[k]} <bdi>${k == 'road' ? '' : dist(x, z)}</bdi>`, V(x, h, z), 0, 1); }
 const dist = (x, z) => { const d = Math.max(0, Math.hypot(Math.max(0, Math.abs(x) - 92), Math.max(0, Math.abs(z) - 32))); return d < 40 ? '' : d < 950 ? Math.round(d / 10) * 10 + ' m' : (d / 1000).toFixed(1) + ' km'; };
