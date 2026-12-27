@@ -417,7 +417,7 @@ function put(k,v){try{window.localStorage.setItem(k,v);}catch(e){}}
 if(!get('reg_ku_v1')){if(!get('reg_lang')||get('reg_lang')==='en')put('reg_lang','ku');put('reg_ku_v1','1');}try{var lq=new URLSearchParams(location.search).get('lang');if(LANGS.indexOf(lq)>=0)put('reg_lang',lq);}catch(e){}var l0=get('reg_lang');if(LANGS.indexOf(l0)>=0)st.lang=l0;
 try{var p0=JSON.parse(get('reg_plan'));if(p0&&p0.ranks&&p0.levels)st.plan=p0;}catch(e){}
 var app=document.getElementById('app');
-var BUILD='1798920012';
+var BUILD='1798920013';
 (function(){if(!/^https?:$/.test(location.protocol)||/claude/.test(location.hostname))return;try{var base=location.origin+location.pathname;fetch(base+'?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var m=t.match(/var BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;var k='reg_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}location.replace(base+'?u='+m[1]+location.hash);}).catch(function(){});}catch(e){}})();
 try{var refq=new URLSearchParams(location.search).get('ref'),rslq=new URLSearchParams(location.search).get('rasl');if(rslq&&/^[A-Za-z0-9-]{1,60}$/.test(rslq))sessionStorage.setItem('rasl_open',rslq);if(refq){put('reg_ref',refq.toUpperCase().slice(0,60));history.replaceState(null,'',location.pathname+(location.hash||'#Register'));}}catch(e){}
 var SB=null,me=null,team=[],ads=[],listings=[],pf={blob:null,url:''},adBlobs=[],lBlobs=[],FONT="Inter, 'Noto Sans Arabic', system-ui, sans-serif";
@@ -2312,7 +2312,7 @@ function kindSheet(){var k=st.kindView,K={sale:'k11',rent:'k12',offplan:'k13',in
  return h+'</div></div>';}
 
 // ---- Auto-update: every phone moves to the newest version by itself ----
-var APP_VER='20270101230000';
+var APP_VER='20270101240000';
 (function(){if(APP_VER.indexOf('__')===0)return;var busy=false,shown=false;
  function busyNow(){var a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||!!document.querySelector('.tm-sheet');}
  function go(v){try{var k='rasl_upd_'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
@@ -2867,11 +2867,17 @@ function propCard(l){var a={listing_id:l.id,title:l.title,place:l.place,price:l.
 function adsHtml(){loadPub();var list=topAds();
 if(!list.length)return canAds()?slotPh('top',1):'';
 return '<div class="adedge top">'+carousel('ads',list.map(function(a){return '<div '+(a.listing_id?'data-act="projOpen" data-id="'+esc(a.listing_id)+'" ':'')+'style="position: relative; cursor: '+(a.listing_id?'pointer':'default')+'">'+adCard(a,'100%',adCtl(a,'top'))+'</div>';}))+'</div>';}
+// On a phone the project pictures come from small copies (rasl/ad), so all of them arrive also on a weak line.
+var ADT={"sk/ext1.jpg":"a7341584","vana/hero.jpg":"2b896001","qf/img/cover.jpg":"2dfb9e1e","og/rs3d.jpg":"e9b6663a","mv/model.jpg":"61725f53","lv/poster.jpg":"b41b3a43","rb/r1.jpg":"3e8e6030","sj/ext1.jpg":"65e88951","vp3d/g/71.jpg":"beaa9e3e","tl/p15.webp":"555cb0ba","sl/s1.jpg":"9cc3c10b","c101/cover.jpg":"29d358c5","og/eh3d.jpg":"69f354ef","sc3d/p/dusk.jpg":"468722da","bh3d/r/site-5-1.jpg":"ccbe6c83","blob/785995ac8d487e7bdbd22829e28b6ab5.jpg":"25f66947","blob/de95d223029203c8099bd5f19d9207dd.jpg":"8fbbe312","blob/4f14ec67223e18a7a2e1c72cb7aec9f2.jpg":"0b31f0eb","blob/48edaa8bbb5f3ac483ad419eba71c2b9.jpg":"84cb8b7a","blob/d438a0c54408839e0dad8722b2efb148.jpg":"21939063","blob/c7d3a919c619886f4acccb40cb165119.jpg":"a1c82d0a","blob/7501ef0f13c3695c1887a945e57f52a2.jpg":"c3af952a"},adMediaFull=adMedia;
+adMedia=function(a){var k=String(a.image_url||'').replace('../rasl/',''),t=!a.video_url&&innerWidth<900&&ADT.hasOwnProperty(k)&&ADT[k];return t?adMediaFull(Object.assign({},a,{image_url:'../rasl/ad/'+t+'.jpg'})).replace('<img ','<img data-full="'+esc(a.image_url)+'" '):adMediaFull(a);};
+// A picture that did not arrive is asked for again; until then its place stays plain, without the browser's broken sign.
+app.addEventListener('error',function(e){var i=e.target;if(!i||i.tagName!=='IMG'||!i.closest('.adedge'))return;i.style.visibility='hidden';var n=+i.getAttribute('data-try')||0;if(n>=5)return;i.setAttribute('data-try',n+1);setTimeout(function(){if(!i.isConnected)return;var f=i.getAttribute('data-full'),u=(n>=2&&f?f:i.getAttribute('src')).replace(/[?&]r=\d+$/,'');i.removeAttribute('loading');i.src=u+(u.indexOf('?')<0?'?':'&')+'r='+(n+1);},[700,2000,4000,8000,15000][n]);},true);
+app.addEventListener('load',function(e){var i=e.target;if(i&&i.tagName==='IMG'&&i.style.visibility==='hidden'&&i.closest('.adedge'))i.style.visibility='';},true);
 // Every project has one place in a row: its pictures change inside it. Places nobody has booked show projects of the app, others every day.
 function adKey(a){return a.listing_id||foldKey(String(a.title||a.id));}
 function adGroups(items){var g=[],by={};items.forEach(function(a){var k=adKey(a);if(!by[k]){by[k]=[];g.push(by[k]);}by[k].push(a);});return g;}
 function adTurn(n){return Math.floor(Date.now()/4500)%n;}
-function adGroup(g,n){var m=g.filter(function(a){return a.image_url||a.video_url;});if(m.length)g=m;if(g.length===1)return poster(g[0],n);var on=adTurn(g.length);return '<div class="adgrp" data-n="'+g.length+'">'+g.map(function(a,i){return '<div class="adg'+(i===on?' on':'')+'"'+(i===on?'':' inert')+'>'+poster(a,n).replace('loading="lazy"','loading="eager"')+'</div>';}).join('')+'<span class="adgd" aria-hidden="true">'+g.map(function(a,i){return '<i'+(i===on?' class="on"':'')+'></i>';}).join('')+'</span></div>';}
+function adGroup(g,n){var m=g.filter(function(a){return a.image_url||a.video_url;});if(m.length)g=m;if(g.length===1)return poster(g[0],n);var on=adTurn(g.length);return '<div class="adgrp" data-n="'+g.length+'">'+g.map(function(a,i){return '<div class="adg'+(i===on?' on':'')+'"'+(i===on?'':' inert')+'>'+poster(a,n).replace('loading="lazy"','loading="eager"').replace('<video src=','<video data-src=').replace(' autoplay','')+'</div>';}).join('')+'<span class="adgd" aria-hidden="true">'+g.map(function(a,i){return '<i'+(i===on?' class="on"':'')+'></i>';}).join('')+'</span></div>';}
 function slotAds(slot){return ads.filter(function(a){return a.slot===slot;}).concat(postAds(slot)).filter(function(a){return adVisible(a,slot);});}
 var ADW={};['tower','towers','tawars','hills','city','villas','twin','park','تاوەرز','تاوەرس','تاوەر','هیلز','هیڵز','ڤێلاز','شاری'].forEach(function(x){ADW[foldKey(x).slice(0,5)]=1;});
 // the first letters of a name's words, to know the same project in two spellings
@@ -2884,7 +2890,7 @@ if(!g.length)return mgr?slotPh(slot,1):'';
 if(g.length%n)g=g.concat(houseAds(slot,n-g.length%n).map(function(a){return [a];}));
 var pages=[];for(var i=0;i<g.length;i+=n)pages.push(g.slice(i,i+n));var page=function(p){return '<div class="adrow" style="grid-template-columns: repeat('+n+', minmax(0, 1fr))">'+p.map(function(x){return adGroup(x,n);}).join('')+(p.length<n?'<div></div>'.repeat(n-p.length):'')+'</div>';};
 return '<div class="adedge">'+(pages.length>1?carousel('slot'+slot,pages.map(page)):page(pages[0]))+'</div>';}
-setInterval(function(){if(document.hidden||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;[].forEach.call(app.querySelectorAll('.adgrp'),function(e){if(e.contains(document.activeElement)||e.matches(':hover'))return;var rd=[];[].forEach.call(e.querySelectorAll('.adg'),function(x,i){var im=x.querySelector('.adposter>img'),vd=x.querySelector('video');if(im?im.complete&&im.naturalWidth:vd?vd.readyState>1:x.querySelector('iframe'))rd.push(i);});if(!rd.length)return;var on=rd[adTurn(rd.length)];[].forEach.call(e.querySelectorAll('.adg'),function(x,i){x.classList.toggle('on',i===on);x.inert=i!==on;});[].forEach.call(e.querySelectorAll('.adgd i'),function(x,i){x.classList.toggle('on',i===on);});});},900);
+setInterval(function(){if(document.hidden||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;[].forEach.call(app.querySelectorAll('.adgrp'),function(e){var fv=e.querySelector('video[data-src]');if(fv&&!(navigator.connection&&navigator.connection.saveData)&&[].every.call(app.querySelectorAll('.adgrp .adposter>img'),function(i){return i.complete;})){fv.muted=true;fv.preload='auto';fv.src=fv.getAttribute('data-src');fv.removeAttribute('data-src');var fp=fv.play();if(fp&&fp.catch)fp.catch(function(){});}if(e.contains(document.activeElement)||e.matches(':hover'))return;var rd=[];[].forEach.call(e.querySelectorAll('.adg'),function(x,i){var im=x.querySelector('.adposter>img'),vd=x.querySelector('video');if(im?im.complete&&im.naturalWidth:vd?vd.readyState>1:x.querySelector('iframe'))rd.push(i);});if(!rd.length)return;var on=rd[adTurn(rd.length)];[].forEach.call(e.querySelectorAll('.adg'),function(x,i){x.classList.toggle('on',i===on);x.inert=i!==on;var pv=x.querySelector('video');if(pv&&pv.src){if(i===on){if(pv.paused){var pp=pv.play();if(pp&&pp.catch)pp.catch(function(){});}}else if(!pv.paused&&pv.readyState>2)pv.pause();}});[].forEach.call(e.querySelectorAll('.adgd i'),function(x,i){x.classList.toggle('on',i===on);});});},900);
 // Every running ad is shown to everyone the same way; a project link only adds the project button.
 function adVisible(a,slot){return !adEnded(a);}
 
@@ -3186,6 +3192,6 @@ loadMe().then(function(){if(isRec&&me){location.hash='#Profile';setTimeout(funct
 <script src="vault.js?v=3"></script>
 <script src="countries.js?v=1"></script>
 <script src="devs.js?v=4"></script>
-<script src="rasl-bridge.js?v=26"></script>
+<script src="rasl-bridge.js?v=27"></script>
 </body>
 </html>

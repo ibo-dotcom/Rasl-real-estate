@@ -45,7 +45,7 @@
   }
   // a visitor without a code sees the projects first; the market and the accounts are for members
   var guest = function () { return !(window.raslSignedIn && window.raslSignedIn()); };
-  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-act="browse"]'); if (!b) return; e.preventDefault(); e.stopPropagation(); open(b.getAttribute('data-open') || 'projects'); }, true);
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-act="browse"]'); if (!b) return; e.preventDefault(); e.stopPropagation(); if (!b.getAttribute('data-open') && /^#?(Welcome)?$/.test(location.hash)) { location.hash = '#Main'; return; } open(b.getAttribute('data-open') || 'projects'); }, true);
   window.closeRasl = function () { close(); };
   function close(fromPop) {
     if (!box.classList.contains('on')) return; shut();
