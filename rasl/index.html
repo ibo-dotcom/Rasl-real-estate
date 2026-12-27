@@ -652,7 +652,7 @@ svg text{font-family:Vazirmatn,Tahoma,sans-serif}
 <div class="modal lb" id="lb"><img id="lbimg" alt=""></div>
 <div class="toast" id="toast"></div>
 
-<script src="host-shim.js?v=131"></script><script src="place.js?v=126"></script><script src="ways.js?v=3"></script><script src="plan-ui.js?v=1"></script>
+<script src="host-shim.js?v=131"></script><script src="place.js?v=126"></script><script src="ways.js?v=3"></script><script src="plan-ui.js?v=2"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script>
@@ -1769,7 +1769,7 @@ document.addEventListener('click',async e=>{const cl=e.target.closest('[data-cla
   openM(`<h3>شێرکردن</h3><p class="small mut">ئەم لینکە بنێرە. بە هەر وێبگەڕێک دەکرێتەوە و پێویستی بە کلاود نییە.</p><input readonly value="${esc(url)}" style="direction:ltr" onclick="this.select()"><div class="row"><button class="btn gold" type="button" id="sh-cp">کۆپیکردن</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(text+' '+url)}">واتسئەپ</a><a class="btn" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}">تێلێگرام</a><button class="btn" type="button" data-close>داخستن</button></div>`);
   $('#sh-cp').onclick=()=>copy(url,'لینکەکە کۆپی کرا.')},true);
 /* ---------- auto-update: everyone who opens the website link gets the newest version without doing anything ---------- */
-const APPV='147';
+const APPV='148';
 (()=>{if(!HOSTED)return;let busy=false;
   const idle=()=>!document.querySelector('.modal.on,#modal.on,.ra-ov,#pf2')&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   const check=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.v&&String(j.v)!==APPV){
@@ -2657,10 +2657,10 @@ function renderProject(){const p=S.projects.find(x=>x.id===curProj),el=$('#gproj
 
 /* commission: $ per m², half back to the buyer, 4 member levels, the rest to the company */
 /* the one commission plan, shared with Rasl Estate Global: % of a sale's whole commission. The live numbers come from Global (Accounts); these are the same numbers for when it can't be reached */
-const PLAN={tax:15,taxBase:'commission',company:15,buyer:50,sponsor:7,seller:12,first:0,point:1,def:3,diamond:2,days:90,need:50,levels:[5,3,2],ranks:[['Supervisor',100,1],['Manager',400,1.5],['Senior Manager',800,2],['General Manager',1200,3],['Director',1800,4],['Diamond',5000,4,1,2,5],['Double Diamond',15000,4,2,3,5],['Triple Diamond',40000,4,3,2,6],['Crown Diamond',100000,4,5,3,6]].map(([n,pv,p,s=0,legs=0,lr=0])=>({n,pv,p,s,legs,lr}))};let BOX=null,PEOPLE=null;
+const PLAN={tax:15,taxBase:'commission',company:15,buyer:50,sponsor:7,seller:12,first:0,point:1,def:3,diamond:2,days:90,trial:30,levels:[5,3,2],ranks:[['Supervisor',100,1],['Manager',400,1.5],['Senior Manager',800,2],['General Manager',1200,3],['Director',1800,4],['Diamond',5000,4,1,2,5],['Double Diamond',15000,4,2,3,5],['Triple Diamond',40000,4,3,2,6],['Crown Diamond',100000,4,5,3,6]].map(([n,pv,p,s=0,legs=0,lr=0])=>({n,pv,p,s,legs,lr}))};let BOX=null,PEOPLE=null;
 /* the share of a commission that is left after the government's tax */
 const netK=()=>PLAN.taxBase==='commission'?1-PLAN.tax/100:1;
-function planLoad(){if(!window.raslRpc)return;raslRpc('commission_plan').then(p=>{if(!p)return;for(const k of ['tax','company','buyer','sponsor','seller','first','point','def','diamond','days','need'])if(p[k]!=null&&isFinite(+p[k]))PLAN[k]=+p[k];if(Array.isArray(p.levels)&&p.levels.length)PLAN.levels=p.levels.map(Number);if(p.taxBase)PLAN.taxBase=p.taxBase;if(Array.isArray(p.ranks)&&p.ranks.length)PLAN.ranks=p.ranks;refresh();
+function planLoad(){if(!window.raslRpc)return;raslRpc('commission_plan').then(p=>{if(!p)return;for(const k of ['tax','company','buyer','sponsor','seller','first','point','def','diamond','days','trial'])if(p[k]!=null&&isFinite(+p[k]))PLAN[k]=+p[k];if(Array.isArray(p.levels)&&p.levels.length)PLAN.levels=p.levels.map(Number);if(p.taxBase)PLAN.taxBase=p.taxBase;if(Array.isArray(p.ranks)&&p.ranks.length)PLAN.ranks=p.ranks;refresh();
   if(!PEOPLE)raslRpc('plan_people').then(L=>{if(!Array.isArray(L)||!L.length)return;PEOPLE={};L.forEach(x=>PEOPLE[normCode(x.code)]=x);teamKey='';refresh()}).catch(()=>{});
   if(isAdmin&&!BOX)raslRpc('commission_box').then(b=>{BOX=b;refresh()}).catch(()=>{})}).catch(()=>{})}
 /* the buyer's cashback on a project's page: a share of the price, paid when the purchase goes through the team */

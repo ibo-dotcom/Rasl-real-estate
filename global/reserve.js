@@ -75,7 +75,7 @@
   }
   function err(e) {
     var x = String((e && e.message) || e || ''), M = { receipt_required: 'کۆدی وەسڵی پارەکە بنووسە (لانیکەم 3 پیت).', deposit_short: 'پارەکە لە بڕی حجزی ئەم پڕۆژەیە کەمترە.', deposit_too_big: 'پارەکە لە نرخی یەکەکە زیاترە.', code_used: 'ئەم کۆدە پێشتر بۆ حجزێکی تر بەکارهاتووە.', unit_taken: T('taken'), hold_expired: 'کاتی حجزەکە تەواو بووە. ئەگەر کڕیارەکە لە کاتی خۆیدا هاتبوو، سەرەتا کاتی بۆ زیاد بکە.', terms_required: T('terms'), unit_required: T('unit'), not_pending: 'ئەم داوایە پێشتر بڕیاری لەسەر دراوە.', owner_only: 'تەنها خاوەنی ئەپ دەتوانێت.' };
-    for (var k in M) if (x.indexOf(k) >= 0) return M[k]; return '';
+    for (var k in M) if (x.indexOf(k) >= 0) return M[k]; return window.RActive ? RActive.err(e) : '';
   }
   // the owner's desk: requests waiting for money, running reservations, ended ones
   function split(s) { var d = Number(s.deposit) || 0; var r = Math.round(d * (s.forfeit_pct == null ? 50 : s.forfeit_pct)) / 100; return '<span class="m">بەپێی ڕێککەوتن: ڕاسڵ <bdi dir="ltr">' + usd(r) + '</bdi> · خاوەن پڕۆژە <bdi dir="ltr">' + usd(d - r) + '</bdi></span>'; }
