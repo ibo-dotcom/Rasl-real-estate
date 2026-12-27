@@ -1,5 +1,5 @@
 <!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><pre id="o">start
-</pre><script src="pm.js?v=2"></script><script src="door.js?v=3"></script><script>
+</pre><script src="pm.js?v=2"></script><script src="door.js?v=4"></script><script>
 const o=document.getElementById('o'),say=(...a)=>o.textContent+=a.map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' ')+'\n';
 (async()=>{for(const q of[{cc:'DE',city:'Berlin',street:'Friedrichstraße',num:'43'},{cc:'GB',city:'London',street:'Baker Street',num:'221'},{cc:'NL',city:'Amsterdam',street:'Utrechtsestraat',num:'93'},{cc:'US',city:'Nashville',street:'Broadway',num:'501'},{cc:'SE',city:'Göteborg',street:'Avenyn',num:'10'},{cc:'IQ',city:'Erbil',street:'100 Meter',num:'7'},{cc:'DE',city:'Köln',street:'Hohe Str.',num:'50'},{cc:'US',city:'New York',street:'5th Avenue',num:'350'},{cc:'IT',city:'Roma',street:'Via del Corso',num:'20'},{cc:'JP',city:'Tokyo',street:'Ginza',num:'4'},{cc:'IQ',city:'سلێمانی',street:'سالم',num:'5'},{cc:'IQ',city:'هەولێر',street:'گوڵان',num:''}])try{const t=performance.now(),r=await DOOR.find(q,'ckb');say(q,'=>',r,Math.round(performance.now()-t)+'ms')}catch(e){say(q,'ERR',String(e))}
 say('AT',await DOOR.at(35.5617,45.4329));say('END')})()</script>
