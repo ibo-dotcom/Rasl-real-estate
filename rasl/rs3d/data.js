@@ -1,5 +1,5 @@
 // Flats come from the printed brochure (numbers of storeys 9-20; the same places on 1-8 with the numbers corrected by hand on the sheet).
-import { UN } from './plan.js';
+import { UN } from './plan.js?v=2';
 export const PID = 'mxrasan01', WA = '9647501500505', NF = 20;
 // monthly rent in dollars by printed area; 0 = not given yet, the page says "ask"
 export const RENT = { 74: 0, 75: 0, 80: 0, 110: 0, 115: 0, 135: 0, 150: 0 };
