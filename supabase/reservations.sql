@@ -261,3 +261,34 @@ declare k text;
 begin
   foreach k in array p_keys loop perform private.board_set(p_pid, p_tower, k, p_state); end loop;
 end $$;
+
+-- Money of a buyer who did not come: Rasl holds it; the split with the project's owner is an agreement per project.
+-- rasl_pct = Rasl's percent; null = not agreed yet. Only the app owner can read it.
+alter table public.reserve_rules add column if not exists rasl_pct numeric check (rasl_pct between 0 and 100);
+alter table public.sales add column if not exists forfeit_pct numeric;
+create or replace function private.forfeit_share() returns trigger language plpgsql security definer set search_path to '' as $$
+begin
+  if new.status = 'expired' and old.status <> 'expired' then new.forfeit_pct := (select rasl_pct from public.reserve_rules where pid = new.pid);
+  elsif new.status <> 'expired' then new.forfeit_pct := null; end if;
+  return new;
+end $$;
+drop trigger if exists sales_d_forfeit on public.sales;
+create trigger sales_d_forfeit before update on public.sales for each row execute function private.forfeit_share();
+create or replace function public.set_reserve_rule(p_pid text, p_amount numeric, p_hours integer, p_rasl numeric) returns void language plpgsql security definer set search_path to '' as $$
+begin
+  if not coalesce(private.is_owner(), false) then raise exception 'owner_only'; end if;
+  insert into public.reserve_rules (pid, amount, hours, rasl_pct) values (p_pid, p_amount, p_hours, p_rasl)
+    on conflict (pid) do update set amount = excluded.amount, hours = excluded.hours, rasl_pct = excluded.rasl_pct, updated_at = now();
+  if p_rasl is not null then update public.sales set forfeit_pct = p_rasl where pid = p_pid and status = 'expired' and forfeit_pct is null; end if;
+end $$;
+revoke all on function public.set_reserve_rule(text, numeric, integer, numeric) from public, anon;
+grant execute on function public.set_reserve_rule(text, numeric, integer, numeric) to authenticated;
+revoke select on public.reserve_rules from anon, authenticated;
+grant select (pid, amount, hours, updated_at) on public.reserve_rules to anon, authenticated;
+create or replace function public.reserve_rules_owner() returns setof public.reserve_rules language plpgsql stable security definer set search_path to '' as $$
+begin
+  if not coalesce(private.is_owner(), false) then raise exception 'owner_only'; end if;
+  return query select * from public.reserve_rules;
+end $$;
+revoke all on function public.reserve_rules_owner() from public, anon;
+grant execute on function public.reserve_rules_owner() to authenticated;

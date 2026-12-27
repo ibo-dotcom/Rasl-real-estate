@@ -65,6 +65,7 @@
     for (var k in M) if (x.indexOf(k) >= 0) return M[k]; return '';
   }
   // the owner's desk: requests waiting for money, running reservations, ended ones
+  function split(s) { var d = Number(s.deposit) || 0; if (s.forfeit_pct == null) return '<span class="m">هێشتا لەگەڵ خاوەن پڕۆژە ڕێکنەکەوتوون. پارەکە لای ڕاسڵە.</span>'; var r = Math.round(d * s.forfeit_pct) / 100; return '<span class="m">بەپێی ڕێککەوتن: ڕاسڵ <bdi dir="ltr">' + usd(r) + '</bdi> · خاوەن پڕۆژە <bdi dir="ltr">' + usd(d - r) + '</bdi></span>'; }
   function desk(list, who) {
     var pd = list.filter(function (s) { return s.status === 'pending'; }), on = list.filter(function (s) { return s.status === 'approved'; }), ex = list.filter(function (s) { return s.status === 'expired'; });
     var head = function (s) { return '<b>' + esc(s.title) + '</b><span class="m">' + esc(who(s.member_id) || '') + ' · <bdi dir="ltr">' + usd(s.amount) + '</bdi>' + (s.pay_ref ? ' · ' + T('code') + ' <bdi dir="ltr">' + esc(s.pay_ref) + '</bdi>' : '') + '</span>' + status(s) + '<div class="bx-sale" data-sale="' + esc(s.id) + '"></div>'; };
@@ -72,7 +73,7 @@
     var box = function (t, a, f) { return a.length ? '<div style="background:#fff;border:1px solid #DFE7EF;border-radius:14px;padding:14px 16px 4px"><b style="font-size:15px">' + t + ' (' + a.length + ')</b>' + a.map(f).join('') + '</div>' : ''; };
     return box('⏳ حجز: پارەکە پشتڕاست بکەرەوە', pd, function (s) { return row(s, '<div class="r"><input data-c dir="ltr" aria-label="کۆدی وەسڵ / گواستنەوە" placeholder="کۆدی وەسڵ" value="' + esc(s.pay_ref) + '"><input data-a dir="ltr" inputmode="numeric" aria-label="پارەی وەرگیراو بە دۆلار" value="' + Math.round(s.deposit) + '"></div><div class="r"><button class="p" data-rv-do="ok">✓ پارەکەم وەرگرت</button><button class="x" data-rv-do="no">ڕەتکردنەوە</button></div>'); }) +
       box('📌 حجزە چالاکەکان', on, function (s) { return row(s, '<div class="r"><button class="p" data-rv-do="sale">بوو بە فرۆشتن</button><button data-rv-do="ext">+24 کاتژمێر</button><button class="x" data-rv-do="cancel">هەڵوەشاندنەوە</button></div>'); }) +
-      box('⌛ کاتیان تەواو بوو · پارەکە نەگەڕاوەتەوە: ' + usd(ex.reduce(function (n, s) { return n + Number(s.deposit || 0); }, 0)), ex, function (s) { return row(s, '<div class="r"><button data-rv-do="ext">کردنەوە بۆ 24 کاتژمێر</button></div>'); });
+      box('⌛ کاتیان تەواو بوو · پارەکە نەگەڕاوەتەوە: ' + usd(ex.reduce(function (n, s) { return n + Number(s.deposit || 0); }, 0)), ex, function (s) { return row(s, split(s) + '<div class="r"><button data-rv-do="ext">کردنەوە بۆ 24 کاتژمێر</button></div>'); });
   }
   async function act(sb, b, done) {
     var o = b.closest('[data-rv]'), id = o.dataset.rv, k = b.dataset.rvDo, e = o.querySelector('.e'), r, sure = { no: 'دڵنیایت؟ ڕەتی بکەرەوە', sale: 'دڵنیایت؟ بیکە فرۆشتن', cancel: 'دڵنیایت؟ یەکەکە ئازاد دەبێت' }[k];
