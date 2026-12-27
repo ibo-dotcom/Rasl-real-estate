@@ -1,7 +1,7 @@
 /* The sign of Nashville House at Rasan Towers: a lit bubble with an arrow that points at the office. Used by the world map and by the 3D page.
    NHPin({lang, base, see}) gives the element; its bottom centre is the office. Tap: the sign, both numbers and, with see(), a way to the door. */
 (() => {
-  const css = `.nhp{position:absolute;left:0;top:0;display:block;width:0;height:0;font:600 14px/1.35 Vazirmatn,"Noto Sans Arabic",Tahoma,sans-serif;z-index:4}
+  const css = `.nhp{position:absolute;left:0;top:0;display:block;width:0;height:0;font-weight:600;font-size:14px;line-height:1.35;z-index:4}
 .nhp *{box-sizing:border-box}.nhp .bx{position:absolute;bottom:44px;left:0;transform:translateX(calc(-50% + var(--sx,0px)));width:max-content;max-width:250px;pointer-events:auto;border-radius:16px;overflow:hidden;background:#0f86f5;color:#fff;border:2px solid #f2fcff;box-shadow:0 0 0 3px #38b4ff66,0 0 22px 4px #38b4ff,0 6px 18px #0007}
 .nhp .hd{display:flex;align-items:center;gap:9px;width:100%;min-height:46px;margin:0;padding:5px 11px 5px 9px;border:0;border-radius:0;background:linear-gradient(#34b2ff,#0074f6);color:#fff;font:inherit;text-align:start;cursor:pointer;box-shadow:none}
 .nhp .hd img{width:46px;height:25px;display:block;flex:none}.nhp .hd b{display:block;font-size:15px;font-weight:800;white-space:nowrap}.nhp .hd small{display:flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;white-space:nowrap}.nhp .hd svg{width:15px;height:15px;flex:none}
