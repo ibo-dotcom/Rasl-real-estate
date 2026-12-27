@@ -321,3 +321,58 @@ do $x$ declare d text; e text; begin
     if e = d then raise exception 'contract_tax_row not patched'; end if; execute e;
   end if;
 end $x$;
+
+-- Nothing is free: the room opens when its monthly or yearly payment (or a publishing package) is confirmed. Rasl's own office is always open.
+update public.settings set office_rules = '{"room":{"m":10,"y":100,"items":50,"clients":500,"staff":5}}'::jsonb || office_rules where id = 1;
+alter table public.office_ads drop constraint if exists office_ads_plan_check;
+alter table public.office_ads add constraint office_ads_plan_check check (plan in ('room', 'single', 'small', 'medium', 'large'));
+create or replace function private.office_paid(p uuid) returns timestamptz language sql stable security definer set search_path to '' as $f$
+  select case when (select m.role from public.offices o join public.profiles m on m.id = o.owner_id where o.id = p) = 'owner' then 'infinity'::timestamptz
+    else (select max(ends_at) from public.office_ads where office_id = p and status = 'approved' and plan <> 'single' and starts_at <= now() and ends_at > now()) end $f$;
+create or replace function private.office_limit(p uuid, k text) returns int language sql stable security definer set search_path to '' as $f$
+  select greatest((s.office_rules->'room'->>k)::int, case when k = 'items' then 2 * coalesce((select max(slots) from public.office_ads where office_id = p and status = 'approved' and plan <> 'single' and starts_at <= now() and ends_at > now()), 0) end)
+  from public.settings s where s.id = 1 $f$;
+create or replace function private.office_need() returns uuid language plpgsql stable security definer set search_path to '' as $f$
+declare o uuid := private.office_of((select auth.uid()));
+begin if o is null then raise exception 'office_only'; end if; if private.office_paid(o) is null then raise exception 'room_closed'; end if; return o; end $f$;
+do $x$ declare r record; d text; e text; begin
+  for r in select * from (values
+    ('private.office_live(uuid)', 'from a where plan <> ''single''', 'from a where plan not in (''single'', ''room'')'),
+    ('public.office_buy(text,text,uuid,boolean,text,text)', 'oid uuid := private.office_need();', 'oid uuid := private.office_of((select auth.uid()));'),
+    ('public.office_buy(text,text,uuid,boolean,text,text)', 'if p_plan = ''single'' then', 'if oid is null then raise exception ''office_only''; end if;
+  if p_plan = ''room'' then p_item := null; p_video := false; n := 0; v := (r->''room''->>case when p_period = ''year'' then ''y'' else ''m'' end)::numeric;
+  elsif p_plan = ''single'' then
+    if private.office_paid(oid) is null then raise exception ''room_closed''; end if;'),
+    ('public.office_save_item(jsonb)', 'where office_id = oid) >= 1000', 'where office_id = oid and state <> ''sold'') >= private.office_limit(oid, ''items'')'),
+    ('public.office_save_need(jsonb)', 'where office_id = oid) >= 2000', 'where office_id = oid and stage not in (''won'', ''lost'')) >= private.office_limit(oid, ''clients'')'),
+    ('public.office_invite(text)', 'where office_id = oid) >= 50', 'where office_id = oid) >= private.office_limit(oid, ''staff'')'),
+    ('public.office_invite(text)', 'select id, full_name, role into m', 'if private.office_paid(oid) is null then raise exception ''room_closed''; end if;
+  select id, full_name, role into m'),
+    ('public.office_room()', 'select * into o from public.offices where id = oid;', 'select * into o from public.offices where id = oid;
+  r := r || jsonb_build_object(''closed'', private.office_paid(oid) is null, ''room_until'', nullif(private.office_paid(oid), ''infinity''), ''limits'', jsonb_build_object(''items'', private.office_limit(oid, ''items''), ''clients'', private.office_limit(oid, ''clients''), ''staff'', private.office_limit(oid, ''staff'')));'),
+    ('public.office_room()', 'where i.office_id = oid), ''[]'')', 'where i.office_id = oid and private.office_paid(oid) is not null), ''[]'')'),
+    ('public.office_room()', 'where n.office_id = oid), ''[]'')', 'where n.office_id = oid and private.office_paid(oid) is not null), ''[]'')'),
+    ('public.office_room()', 'where i.office_id <> oid and i.shared', 'where private.office_paid(oid) is not null and private.office_paid(f.id) is not null and i.updated_at > now() - interval ''30 days'' and i.office_id <> oid and i.shared'),
+    ('public.office_room()', 'where n.office_id <> oid and n.shared', 'where private.office_paid(oid) is not null and private.office_paid(f.id) is not null and n.updated_at > now() - interval ''30 days'' and n.office_id <> oid and n.shared'),
+    ('public.office_desk()', 'jsonb_build_object(''name'', o.name, ''city'', o.city,', 'jsonb_build_object(''id'', o.id, ''on'', o.status = ''approved'', ''own'', private.office_paid(o.id) = ''infinity'', ''until'', nullif(private.office_paid(o.id), ''infinity''), ''name'', o.name, ''city'', o.city,'),
+    ('public.office_desk()', 'where o.status = ''approved''), ''[]'')', 'where o.status = ''approved'' or (o.status = ''rejected'' and exists (select 1 from public.office_ads a where a.office_id = o.id and a.status = ''approved''))), ''[]'')'),
+    ('public.office_set_rules(jsonb)', 'foreach k in array', 'if not coalesce((p->''room''->>''m'')::numeric between 1 and 10000 and (p->''room''->>''y'')::numeric between 1 and 100000 and (p->''room''->>''items'')::int between 1 and 1000 and (p->''room''->>''clients'')::int between 1 and 5000 and (p->''room''->>''staff'')::int between 1 and 50, false) then raise exception ''bad_value''; end if;
+  foreach k in array'),
+    ('public.office_set_rules(jsonb)', 'jsonb_build_object(''single'', p->''single''', 'jsonb_build_object(''room'', p->''room'', ''single'', p->''single''')
+  ) t(f, a, b) loop
+    select pg_get_functiondef(r.f::regprocedure) into d;
+    if position(r.b in d) = 0 then e := replace(d, r.a, r.b); if e = d then raise exception 'not patched: % / %', r.f, r.a; end if; execute e; end if;
+  end loop; end $x$;
+-- "still available": puts a property or a request back on the board for 30 more days
+create or replace function public.office_fresh(p_id uuid) returns void language plpgsql security definer set search_path to '' as $f$
+declare oid uuid := private.office_need(); begin
+  update public.office_items set updated_at = now() where id = p_id and office_id = oid; update public.office_needs set updated_at = now() where id = p_id and office_id = oid; end $f$;
+-- the owner of Rasl takes something off the board, or stops an office and lets it work again; nothing is deleted
+create or replace function public.office_hide(p_id uuid) returns void language plpgsql security definer set search_path to '' as $f$
+begin if not coalesce(private.is_owner(), false) then raise exception 'owner_only'; end if;
+  update public.office_items set shared = false where id = p_id; update public.office_needs set shared = false where id = p_id; end $f$;
+create or replace function public.office_power(p_id uuid, p_on boolean) returns void language plpgsql security definer set search_path to '' as $f$
+begin if not coalesce(private.is_owner(), false) then raise exception 'owner_only'; end if;
+  update public.offices set status = case when p_on then 'approved' else 'rejected' end, reviewed_at = now() where id = p_id and owner_id <> (select auth.uid()); end $f$;
+revoke all on function private.office_paid(uuid), private.office_limit(uuid, text), public.office_fresh(uuid), public.office_hide(uuid), public.office_power(uuid, boolean) from public, anon, authenticated;
+grant execute on function public.office_fresh(uuid), public.office_hide(uuid), public.office_power(uuid, boolean) to authenticated;
