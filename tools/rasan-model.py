@@ -45,5 +45,9 @@ m=lambda v:round((v-750)/36.5,2);TX={'A':-66,'B':-1,'C':63};S={};FT=[]
 for t in 'ABC':
     S['t'+t]=[{'n':str(u['n']),'r':{'2+1':'1+2','3+1':'1+3'}.get(u['t'],u['t']),'a':u['a'],'p':0,'c':'USD','b':[[m(x),m(y)] for x,y in u['p']]} for u in D['PL']['t'+t]['u']]
     FT.append({'i':t,'m':[1,0,0,1,TX[t],6],'y':6.4,'h':3.5,'f':[1,20],'w':[26,26],'o':[[round((24-x) if t=='A' else (x-24),2),round(z-24,2)] for x,z in ((0,0),(48,0),(48,47.7),(29.2,47.7),(29.2,19.5),(0,19.5))],'s':[[1,20,'t'+t]]})
+RENT={74:([200],[300]),75:([200],[300]),110:([300],[350,400]),135:([325,350],[400,450]),150:([400,500],[500])}  # usual monthly rent, empty and furnished; the same as rs3d/data.js
+for q in S.values():
+    for u in q:
+        if u['a'] in RENT:u['w']=RENT[u['a']]
 F=json.load(open('rasl/m3d/floors.json'));F['rasan-towers']={'T':FT,'S':S};open('rasl/m3d/floors.json','w').write(json.dumps(F,ensure_ascii=False,separators=(',',':')))
 print('points',len(A),'triangles',len(idx)//3,'file',len(out),'R',R,G,'textures',[len(t) for t in T]);print(json.dumps(S['tA'],ensure_ascii=False)[:700])
