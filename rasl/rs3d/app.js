@@ -1,7 +1,7 @@
 import * as T from 'three';
 import { OrbitControls } from '../sc3d/vendor/OrbitControls.js';
 import { city, PLACES } from './city.js?v=2';
-import { towers, DOOR, TX, TZ, FH, fy, Y0, NF } from './towers.js?v=3';
+import { towers, DOOR, TX, TZ, FH, fy, Y0, NF } from './towers.js?v=4';
 import { PL } from './plan.js?v=2';
 import { floorPlan, flat, centre, m, H } from './home.js?v=3';
 import { inPoly } from '../tl3d/geo.js';
