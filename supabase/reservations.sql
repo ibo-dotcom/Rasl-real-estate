@@ -292,3 +292,14 @@ begin
 end $$;
 revoke all on function public.reserve_rules_owner() from public, anon;
 grant execute on function public.reserve_rules_owner() to authenticated;
+
+-- the agreement for every project unless the owner writes another: half Rasl, half the project's owner
+alter table public.reserve_rules alter column rasl_pct set default 50;
+update public.reserve_rules set rasl_pct = 50 where rasl_pct is null;
+alter table public.reserve_rules alter column rasl_pct set not null;
+create or replace function private.forfeit_share() returns trigger language plpgsql security definer set search_path to '' as $$
+begin
+  if new.status = 'expired' and old.status <> 'expired' then new.forfeit_pct := coalesce((select rasl_pct from public.reserve_rules where pid = new.pid), 50);
+  elsif new.status <> 'expired' then new.forfeit_pct := null; end if;
+  return new;
+end $$;

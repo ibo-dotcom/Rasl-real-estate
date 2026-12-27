@@ -9,8 +9,11 @@
     r1: ['The unit is reserved only after Rasl confirms that the money was received.', 'یەکەکە تەنها دوای ئەوە حجز دەبێت کە ڕاسڵ وەرگرتنی پارەکە پشتڕاست بکاتەوە.', 'لا تُحجز الوحدة إلا بعد أن تؤكد راسل استلام المبلغ.', 'Birim, ancak Rasl ödemeyi onayladıktan sonra ayrılır.'],
     r2: ['If you complete the purchase in time, this money counts toward the price.', 'ئەگەر لە کاتی خۆیدا کڕینەکە تەواو بکەیت، ئەم پارەیە لە نرخی یەکەکە دادەشکێت.', 'إذا أكملت الشراء في الوقت، يُحسب المبلغ من السعر.', 'Alımı süresinde tamamlarsanız bu tutar fiyattan düşülür.'],
     r3: ['If you do not come in time, the money is not returned and the unit goes back on sale.', 'ئەگەر لە کاتی خۆیدا نەیەیت، پارەکە ناگەڕێتەوە و یەکەکە دەگەڕێتەوە بۆ فرۆشتن.', 'إذا لم تأتِ في الوقت، لا يُسترد المبلغ وتعود الوحدة للبيع.', 'Süresinde gelmezseniz para iade edilmez ve birim yeniden satışa çıkar.'],
-    agree: ['The buyer read this and agrees.', 'کڕیار ئەمەی خوێندەوە و ڕازییە.', 'قرأ المشتري هذا ويوافق.', 'Alıcı bunu okudu ve kabul ediyor.'],
-    need: ['Tick the box: the buyer must agree to the terms first.', 'سەرەتا نیشانەی ڕازیبوونی کڕیار دابنێ.', 'ضع علامة موافقة المشتري أولاً.', 'Önce alıcının onayını işaretleyin.'],
+    agree: ['I am sure: I will not ask for the reservation money ({a}) back.', 'دڵنیام: داوای پارەی حجز ({a}) ناکەمەوە.', 'أنا متأكد: لن أطالب باسترداد مبلغ الحجز ({a}).', 'Eminim: rezervasyon bedelini ({a}) geri istemeyeceğim.'],
+    warn: ['Important: reservation money is never returned, whether it is little or much.', 'ئاگاداری: پارەی حجز، کەم بێت یان زۆر، ناگەڕێتەوە.', 'تنبيه: مبلغ الحجز، قليلاً كان أو كثيراً، لا يُسترد.', 'Dikkat: rezervasyon bedeli, az ya da çok, iade edilmez.'],
+    sure: ['Are you sure?', 'دڵنیایت؟', 'هل أنت متأكد؟', 'Emin misiniz?'], sure2: ['You pay {a}. This money is not returned.', 'پارەی حجز {a} دەدەیت. ئەم پارەیە ناگەڕێتەوە.', 'تدفع {a}. هذا المبلغ لا يُسترد.', '{a} ödüyorsunuz. Bu para iade edilmez.'],
+    yes: ['Yes, I am sure', 'بەڵێ، دڵنیام', 'نعم، متأكد', 'Evet, eminim'], no: ['No, go back', 'نەخێر، بگەڕێوە', 'لا، رجوع', 'Hayır, geri dön'],
+    need: ['Tick the box first: the buyer must be sure that the money is not returned.', 'سەرەتا نیشانەی «دڵنیام» دابنێ: کڕیار دەبێت بزانێت پارەکە ناگەڕێتەوە.', 'ضع علامة «أنا متأكد» أولاً: يجب أن يعلم المشتري أن المبلغ لا يُسترد.', 'Önce «Eminim» kutusunu işaretleyin: alıcı paranın iade edilmediğini bilmeli.'],
     sent: ['Request sent. The unit is NOT reserved yet: it is reserved when Rasl confirms the money.', 'داواکە نێردرا. هێشتا حجز نەبووە: کاتێک ڕاسڵ پارەکەی پشتڕاست کردەوە، حجز دەبێت.', 'أُرسل الطلب. لم تُحجز الوحدة بعد: تُحجز عند تأكيد المبلغ.', 'Talep gönderildi. Birim henüz ayrılmadı; ödeme onaylanınca ayrılır.'],
     hour: ['{n} hours', '{n} کاتژمێر', '{n} ساعة', '{n} saat'], day: ['{n} days', '{n} ڕۆژ', '{n} يوم', '{n} gün'],
     left: ['{t} left', '{t} ماوە', 'متبقي {t}', '{t} kaldı'], over: ['Time is over', 'کاتەکەی تەواو بوو', 'انتهى الوقت', 'Süre doldu'], wait: ['Waiting for the money to be confirmed', 'چاوەڕێی پشتڕاستکردنەوەی پارەیە', 'بانتظار تأكيد المبلغ', 'Ödeme onayı bekleniyor'],
@@ -25,7 +28,7 @@
   var span = function (h) { return h >= 48 && h % 24 === 0 ? T('day', h / 24) : T('hour', h); };
   function left(t) { var m = Math.floor((new Date(t) - Date.now()) / 6e4); if (m < 0) return T('over'); var h = Math.floor(m / 60), d = Math.floor(h / 24); return T('left', '<bdi dir="ltr">' + (d ? d + 'd ' + h % 24 + 'h' : h + 'h ' + m % 60 + 'm') + '</bdi>'); }
   var cache = {}, css = document.createElement('style');
-  css.textContent = '.rv-t{display:grid;gap:10px;padding:14px;border-radius:12px;background:#FFF9EC;border:1px solid #E3C583;color:#172B3A;font-size:14px;line-height:1.7;text-align:start}.rv-t .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rv-t .g span{display:block;font-size:12px;color:#6B5320}.rv-t .g b{font-size:18px}.rv-t ul{margin:0;padding-inline-start:18px;display:grid;gap:4px}.rv-t .no{color:#B42318;font-weight:700}.rv-t label.ag{display:flex!important;gap:10px;align-items:center;min-height:44px;font-weight:700;margin:0;cursor:pointer}.rv-t label.ag input{width:24px!important;height:24px!important;min-height:0;flex:none;margin:0;accent-color:#173F63}' +
+  css.textContent = '.rv-t{display:grid;gap:10px;padding:14px;border-radius:12px;background:#FFF9EC;border:1px solid #E3C583;color:#172B3A;font-size:14px;line-height:1.7;text-align:start}.rv-t .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rv-t .g span{display:block;font-size:12px;color:#6B5320}.rv-t .g b{font-size:18px}.rv-t ul{margin:0;padding-inline-start:18px;display:grid;gap:4px}.rv-t .wn{background:#FDE7E4;border:1px solid #E5A29A;color:#8F1D13;border-radius:10px;padding:10px 12px;font-weight:700}.rv-t .no{color:#B42318;font-weight:700}.rv-t label.ag{display:flex!important;gap:10px;align-items:center;min-height:44px;font-weight:700;margin:0;cursor:pointer}.rv-t label.ag input{width:24px!important;height:24px!important;min-height:0;flex:none;margin:0;accent-color:#173F63}' +
     '.rv-s{display:inline-flex;gap:6px;flex-wrap:wrap;font-size:12px;line-height:1.6;color:#6B5320}.rv-s.end{color:#B42318}' +
     '.rv-d{display:grid;gap:8px;padding:14px 0;border-top:1px solid #EAF1F7}.rv-d:first-child{border-top:0}.rv-d b{overflow-wrap:anywhere}.rv-d .m{font-size:13px;color:#5A6B7D;line-height:1.7}.rv-d .r{display:flex;gap:8px;flex-wrap:wrap}.rv-d .r>*{flex:1 1 110px;min-width:0;box-sizing:border-box;min-height:44px;border-radius:10px;font:600 14px Inter,"Noto Sans Arabic",system-ui,sans-serif}.rv-d input{border:1px solid #C9D6E2;padding:0 12px;font-size:16px!important;font-weight:400!important;background:#fff;color:#172B3A}.rv-d button{border:1px solid #DFE7EF;background:#fff;color:#173F63;cursor:pointer}.rv-d .p{background:#173F63;color:#fff;border-color:#173F63}.rv-d .x{color:#B42318}.rv-d .e{color:#B42318;font-size:13px;font-weight:600}.rv-d .e:empty{display:none}';
   document.head.appendChild(css);
@@ -36,8 +39,18 @@
     if (!r.data || !(r.data.amount > 0)) throw new Error('no rule'); cache[k] = { t: Date.now(), r: r.data }; return r.data;
   }
   function terms(r) {
-    return '<div class="rv-t"><b>📌 ' + T('title') + '</b><div class="g"><div><span>' + T('amount') + '</span><b dir="ltr">' + usd(r.amount) + '</b></div><div><span>' + T('time') + '</span><b>' + span(r.hours) + '</b></div></div>' +
-      '<div>⏰ ' + T('until') + ': <b dir="ltr">' + when(Date.now() + r.hours * 36e5) + '</b></div><ul><li>' + T('r1') + '</li><li>' + T('r2') + '</li><li class="no">' + T('r3') + '</li></ul><label class="ag"><input type="checkbox" data-rv-ok><span>' + T('agree') + '</span></label></div>';
+    return '<div class="rv-t"><b>📌 ' + T('title') + '</b><div class="wn" role="note">⚠️ ' + T('warn') + '</div><div class="g"><div><span>' + T('amount') + '</span><b dir="ltr">' + usd(r.amount) + '</b></div><div><span>' + T('time') + '</span><b>' + span(r.hours) + '</b></div></div>' +
+      '<div>⏰ ' + T('until') + ': <b dir="ltr">' + when(Date.now() + r.hours * 36e5) + '</b></div><ul><li>' + T('r1') + '</li><li>' + T('r2') + '</li><li class="no">' + T('r3') + '</li></ul><label class="ag"><input type="checkbox" data-rv-ok><span>' + T('agree', '<bdi dir="ltr">' + usd(r.amount) + '</bdi>') + '</span></label></div>';
+  }
+  // last question before anything is sent: true only for "yes, I am sure"
+  function sure(r) {
+    return new Promise(function (done) {
+      var o = document.createElement('div'); o.setAttribute('role', 'alertdialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('dir', lang() === 0 || lang() === 3 ? 'ltr' : 'rtl');
+      o.style.cssText = 'position:fixed;inset:0;z-index:9900;background:rgba(16,43,70,.65);display:grid;place-items:center;padding:16px;font-family:Inter,"Noto Sans Arabic",system-ui,sans-serif';
+      o.innerHTML = '<div style="width:100%;max-width:400px;box-sizing:border-box;background:#fff;color:#172B3A;border-radius:18px;padding:20px;text-align:center"><div style="font-size:34px;line-height:1">⚠️</div><h3 style="margin:8px 0;font-size:20px">' + T('sure') + '</h3><p style="margin:0 0 16px;font-size:16px;line-height:1.8;color:#8F1D13;font-weight:700">' + T('sure2', '<bdi dir="ltr">' + usd(r.amount) + '</bdi>') + '</p><div class="rv-d" style="padding:0;border:0"><div class="r"><button class="p" data-sy type="button">' + T('yes') + '</button><button data-sn type="button">' + T('no') + '</button></div></div></div>';
+      o.addEventListener('click', function (e) { e.stopPropagation(); var y = e.target.closest('[data-sy]'); if (y || e.target === o || e.target.closest('[data-sn]')) { o.remove(); done(!!y); } });
+      document.body.appendChild(o); o.querySelector('[data-sn]').focus();
+    });
   }
   // the terms open over the page; resolves with the rule when the buyer agrees, null when closed
   function ask(sb, pid, lid) {
@@ -47,7 +60,7 @@
         o.style.cssText = 'position:fixed;inset:0;z-index:9800;background:rgba(16,43,70,.55);display:grid;place-items:end center;font-family:Inter,"Noto Sans Arabic",system-ui,sans-serif';
         o.innerHTML = '<div style="width:100%;max-width:560px;box-sizing:border-box;max-height:94vh;overflow:auto;background:#fff;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))">' + terms(r) + '<p role="alert" style="margin:8px 0;min-height:20px;color:#B42318;font-size:13px;font-weight:600"></p><div class="rv-d" style="padding:0;border:0"><div class="r"><button data-n type="button">✕</button><button class="p" data-y type="button" style="flex:3 1 200px">📌 ' + ['Reserve', 'حجز بکە', 'احجز', 'Ayır'][lang()] + '</button></div></div></div>';
         var end = function (v) { o.remove(); done(v); };
-        o.addEventListener('click', function (e) { e.stopPropagation(); if (e.target === o || e.target.closest('[data-n]')) end(null); else if (e.target.closest('[data-y]')) { if (o.querySelector('[data-rv-ok]').checked) end(r); else o.querySelector('p').textContent = T('need'); } });
+        o.addEventListener('click', function (e) { e.stopPropagation(); if (e.target === o || e.target.closest('[data-n]')) end(null); else if (e.target.closest('[data-y]')) { if (o.querySelector('[data-rv-ok]').checked) sure(r).then(function (y) { if (y) end(r); }); else o.querySelector('p').textContent = T('need'); } });
         document.body.appendChild(o);
       });
     });
@@ -65,7 +78,7 @@
     for (var k in M) if (x.indexOf(k) >= 0) return M[k]; return '';
   }
   // the owner's desk: requests waiting for money, running reservations, ended ones
-  function split(s) { var d = Number(s.deposit) || 0; if (s.forfeit_pct == null) return '<span class="m">هێشتا لەگەڵ خاوەن پڕۆژە ڕێکنەکەوتوون. پارەکە لای ڕاسڵە.</span>'; var r = Math.round(d * s.forfeit_pct) / 100; return '<span class="m">بەپێی ڕێککەوتن: ڕاسڵ <bdi dir="ltr">' + usd(r) + '</bdi> · خاوەن پڕۆژە <bdi dir="ltr">' + usd(d - r) + '</bdi></span>'; }
+  function split(s) { var d = Number(s.deposit) || 0; var r = Math.round(d * (s.forfeit_pct == null ? 50 : s.forfeit_pct)) / 100; return '<span class="m">بەپێی ڕێککەوتن: ڕاسڵ <bdi dir="ltr">' + usd(r) + '</bdi> · خاوەن پڕۆژە <bdi dir="ltr">' + usd(d - r) + '</bdi></span>'; }
   function desk(list, who) {
     var pd = list.filter(function (s) { return s.status === 'pending'; }), on = list.filter(function (s) { return s.status === 'approved'; }), ex = list.filter(function (s) { return s.status === 'expired'; });
     var head = function (s) { return '<b>' + esc(s.title) + '</b><span class="m">' + esc(who(s.member_id) || '') + ' · <bdi dir="ltr">' + usd(s.amount) + '</bdi>' + (s.pay_ref ? ' · ' + T('code') + ' <bdi dir="ltr">' + esc(s.pay_ref) + '</bdi>' : '') + '</span>' + status(s) + '<div class="bx-sale" data-sale="' + esc(s.id) + '"></div>'; };
@@ -87,5 +100,5 @@
       if (r.error) throw r.error; await done();
     } catch (x) { b.disabled = false; e.textContent = err(x) || 'نەکرا. ئینتەرنێت ببینە و دووبارە هەوڵ بدەرەوە.'; }
   }
-  window.RReserve = { rule: rule, terms: terms, ask: ask, status: status, err: err, desk: desk, act: act, T: T, clear: function () { cache = {}; } };
+  window.RReserve = { rule: rule, terms: terms, ask: ask, sure: sure, status: status, err: err, desk: desk, act: act, T: T, clear: function () { cache = {}; } };
 })();

@@ -203,7 +203,8 @@
     var bd = sheet._buyer ? sheet._buyer.collect() : null; if (bd && bd.err) { m.textContent = bd.err; return; }
     var c = client(); if (!c) { m.textContent = 'پەیوەندی نییە، دووبارە هەوڵ بدەوە.'; return; }
     var s = await c.auth.getSession(); if (!s.data || !s.data.session) { m.textContent = 'سەرەتا بچۆ ژوورەوە.'; return; }
-    b.disabled = true; m.textContent = 'چاوەڕێ بکە…';
+    if (rv && !await window.RReserve.sure(sheet._rule)) return;
+    if (b.disabled) return; b.disabled = true; m.textContent = 'چاوەڕێ بکە…';
     var uid = s.data.session.user.id;
     var dup = await c.from('sales').select('id').eq('member_id', uid).eq('title', title).in('status', ['pending', 'approved']).limit(1);
     if (dup.data && dup.data.length) { m.innerHTML = 'ئەم شوقەیە پێشتر تۆمار کراوە. <a href="#Sales" data-go="1" style="color:#173F63;font-weight:700;text-decoration:underline">بینینی فرۆشتنەکان ›</a>'; return; }
