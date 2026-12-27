@@ -2,7 +2,7 @@
    NHPin({lang, base, see}) gives the element; its bottom centre is the office. Tap: the sign, both numbers and, with see(), a way to the door. */
 (() => {
   const css = `.nhp{position:absolute;left:0;top:0;display:block;width:0;height:0;font:600 14px/1.35 Vazirmatn,"Noto Sans Arabic",Tahoma,sans-serif;z-index:4}
-.nhp *{box-sizing:border-box}.nhp .bx{position:absolute;bottom:44px;left:0;transform:translateX(calc(-50% + var(--sx,0px)));width:max-content;max-width:250px;pointer-events:auto;border-radius:16px;overflow:hidden;background:#0f86f5;color:#fff;border:2px solid #f2fcff;box-shadow:0 0 0 3px #38b4ff66,0 0 22px 4px #38b4ff,0 6px 18px #0007;animation:nhin .5s .2s both}
+.nhp *{box-sizing:border-box}.nhp .bx{position:absolute;bottom:44px;left:0;transform:translateX(calc(-50% + var(--sx,0px)));width:max-content;max-width:250px;pointer-events:auto;border-radius:16px;overflow:hidden;background:#0f86f5;color:#fff;border:2px solid #f2fcff;box-shadow:0 0 0 3px #38b4ff66,0 0 22px 4px #38b4ff,0 6px 18px #0007}
 .nhp .hd{display:flex;align-items:center;gap:9px;width:100%;min-height:46px;margin:0;padding:5px 11px 5px 9px;border:0;border-radius:0;background:linear-gradient(#34b2ff,#0074f6);color:#fff;font:inherit;text-align:start;cursor:pointer;box-shadow:none}
 .nhp .hd img{width:46px;height:25px;display:block;flex:none}.nhp .hd b{display:block;font-size:15px;font-weight:800;white-space:nowrap}.nhp .hd small{display:flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;white-space:nowrap}.nhp .hd svg{width:15px;height:15px;flex:none}
 .nhp .pn{display:none;gap:7px;padding:8px;background:#fff;color:#0d2149}.nhp.open .pn{display:grid}.nhp .pn img{display:block;width:100%;border-radius:8px}
@@ -10,7 +10,7 @@
 .nhp .ar{position:absolute;left:-13px;bottom:8px;width:26px;height:32px;filter:drop-shadow(0 0 5px #38b4ff);animation:nhb 1.1s ease-in-out infinite;pointer-events:none}
 .nhp .rg{position:absolute;left:-15px;bottom:-8px;width:30px;height:16px;border-radius:50%;border:3px solid #5cc6ff;animation:nhr 1.7s ease-out infinite;pointer-events:none}
 .nhp.dn:not(.open) .bx{bottom:auto;top:40px}.nhp.dn:not(.open) .ar{bottom:auto;top:6px;rotate:180deg}
-@keyframes nhb{50%{transform:translateY(-7px)}}@keyframes nhr{from{transform:scale(.3);opacity:1}to{transform:scale(1.9);opacity:0}}@keyframes nhin{from{opacity:0}to{opacity:1}}
+@keyframes nhb{50%{transform:translateY(-7px)}}@keyframes nhr{from{transform:scale(.3);opacity:1}to{transform:scale(1.9);opacity:0}}
 @media(prefers-reduced-motion:reduce){.nhp *{animation:none!important}}`;
   const TX = {
     ku: ['ناشڤیل هاوس', 'هەڵبژاردەی باش', 'بیبینە', 'سڵاو، لە نەخشەی ڕەسەن تاوەرزەوە نامە دەنێرم.'],
