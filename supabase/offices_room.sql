@@ -398,3 +398,110 @@ end $f$;
 revoke all on function private.offices_papers() from public, anon, authenticated;
 drop trigger if exists offices_papers on public.offices;
 create trigger offices_papers before insert or update on public.offices for each row execute function private.offices_papers();
+
+-- The office's own team: its agents get a part of the office's share (never of Rasl's), clients are given to agents, every agent has a link,
+-- and every sale in the app adds a month to the room.
+alter table public.offices add column if not exists agent_pct numeric not null default 40 check (agent_pct between 0 and 90);
+alter table public.office_staff add column if not exists pct numeric check (pct between 0 and 90), add column if not exists show_phone boolean not null default false;
+alter table public.office_needs add column if not exists agent_id uuid references public.profiles(id) on delete set null;
+alter table public.sales add column if not exists team_office_id uuid references public.offices(id) on delete set null,
+  add column if not exists agent_id uuid references public.profiles(id) on delete set null, add column if not exists agent_pct numeric check (agent_pct between 0 and 90);
+create index if not exists sales_team_office on public.sales(team_office_id);
+alter table public.office_ads add column if not exists sale_id uuid unique references public.sales(id) on delete set null;
+alter table public.wallet_entries drop constraint if exists wallet_entries_kind_check;
+alter table public.wallet_entries add constraint wallet_entries_kind_check check (kind in ('seller','level','office','agent','points','firstline','buyer','buyer_sponsor','rankpool','rankbonus','manager','diamond','diamondbonus'));
+-- who sold, for which office and for which part is written down when the sale is recorded; later changes count only for new sales
+create or replace function private.sales_team() returns trigger language plpgsql security definer set search_path to '' as $f$
+begin
+  new.team_office_id := private.office_of(new.member_id); new.agent_id := null; new.agent_pct := null;
+  if new.office_id is not null then
+    select s.member_id, coalesce(s.pct, o.agent_pct) into new.agent_id, new.agent_pct from public.office_staff s join public.offices o on o.id = s.office_id
+     where s.office_id = new.office_id and s.member_id = new.member_id and s.accepted;
+  end if;
+  return new;
+end $f$;
+drop trigger if exists sales_g_team on public.sales;
+create trigger sales_g_team before insert on public.sales for each row execute function private.sales_team();
+-- a sale of the office's property, or a sale by somebody of its team, earns one month of the room
+create or replace function private.sales_room_month() returns trigger language plpgsql security definer set search_path to '' as $f$
+declare oid uuid := coalesce(new.office_id, new.team_office_id); f timestamptz; e timestamptz;
+begin
+  if oid is null then return null; end if;
+  if new.status = 'approved' and new.deal = 'sale' then
+    e := private.office_paid(oid); if e = 'infinity' then return null; end if;
+    select greatest(now(), e, max(ends_at)) into f from public.office_ads where office_id = oid and status = 'approved' and plan = 'room' and sale_id is distinct from new.id;
+    insert into public.office_ads(office_id, plan, period, slots, amount, pay_method, pay_ref, status, decided_at, starts_at, ends_at, sale_id)
+    values (oid, 'room', 'month', 0, 0, 'cash', 'SALE-' || new.id, 'approved', now(), f, f + interval '1 month', new.id)
+    on conflict (sale_id) do update set status = 'approved', decided_at = now(), starts_at = excluded.starts_at, ends_at = excluded.ends_at where public.office_ads.status <> 'approved';
+  else update public.office_ads set status = 'rejected', decided_at = now() where sale_id = new.id and status = 'approved'; end if;
+  return null;
+end $f$;
+drop trigger if exists sales_zd_room on public.sales;
+create trigger sales_zd_room after update of status, deal on public.sales for each row when (new.status is distinct from old.status or new.deal is distinct from old.deal) execute function private.sales_room_month();
+create or replace function private.office_staff_gone() returns trigger language plpgsql security definer set search_path to '' as $f$
+begin update public.office_needs set agent_id = null where office_id = old.office_id and agent_id = old.member_id; return null; end $f$;
+drop trigger if exists staff_gone on public.office_staff;
+create trigger staff_gone after delete on public.office_staff for each row execute function private.office_staff_gone();
+-- the office sets the part of its agents: for all of them (no member), or for one (null puts the one back to the common part)
+create or replace function public.office_set_agent(p_member uuid, p_pct numeric) returns void language plpgsql security definer set search_path to '' as $f$
+declare oid uuid;
+begin
+  select id into oid from public.offices where owner_id = (select auth.uid()) and status = 'approved'; if oid is null then raise exception 'office_only'; end if;
+  if private.office_paid(oid) is null then raise exception 'room_closed'; end if;
+  if p_pct is not null and not (p_pct between 0 and 90) or (p_member is null and p_pct is null) then raise exception 'bad_value'; end if;
+  if p_member is null then update public.offices set agent_pct = p_pct where id = oid;
+  else update public.office_staff set pct = p_pct where office_id = oid and member_id = p_member; if not found then raise exception 'not_found'; end if; end if;
+end $f$;
+create or replace function public.office_show_phone(p_on boolean) returns void language plpgsql security definer set search_path to '' as $f$
+begin update public.office_staff set show_phone = p_on where member_id = (select auth.uid()) and accepted; end $f$;
+do $x$ declare r record; d text; e text; begin
+  for r in select * from (values
+    ('private.sale_payout()', 'select new.id, o.owner_id, ''office'', 0, new.office_pct, v_amt from public.offices o where o.id = new.office_id;',
+     'select new.id, o.owner_id, ''office'', 0, new.office_pct, v_amt - case when new.agent_id is not null then round(v_amt * coalesce(new.agent_pct, 0) / 100, 2) else 0 end from public.offices o where o.id = new.office_id;
+      if new.agent_id is not null and round(v_amt * coalesce(new.agent_pct, 0) / 100, 2) > 0 then
+        insert into public.wallet_entries(sale_id, member_id, kind, level, pct, amount) values (new.id, new.agent_id, ''agent'', 0, new.agent_pct, round(v_amt * new.agent_pct / 100, 2));
+      end if;'),
+    ('public.office_room()', '''name'', f.name)) from public.office_staff s', '''name'', f.name, ''pct'', f.agent_pct)) from public.office_staff s'),
+    ('public.office_room()', '''ok'', x.ok, ''boss'', x.boss)', '''ok'', x.ok, ''boss'', x.boss, ''me'', p.id = uid,
+        ''pct'', case when uid in (o.owner_id, p.id) and not x.boss then coalesce(x.pct, o.agent_pct) end, ''own_pct'', case when uid = o.owner_id then x.pct end, ''show_phone'', case when p.id = uid then x.show_phone end,
+        ''sales'', (select count(*) from public.sales z where z.team_office_id = oid and z.member_id = p.id and z.status = ''approved'' and z.deal = ''sale'' and coalesce(z.decided_at, z.created_at) > now() - interval ''12 months''),
+        ''month'', (select count(*) from public.sales z where z.team_office_id = oid and z.member_id = p.id and z.status = ''approved'' and z.deal = ''sale'' and coalesce(z.decided_at, z.created_at) >= date_trunc(''month'', now())),
+        ''clients'', (select count(*) from public.office_needs z where z.office_id = oid and z.agent_id = p.id and z.stage not in (''won'', ''lost'')),
+        ''earned'', case when uid in (o.owner_id, p.id) then (select coalesce(sum(w.amount), 0) from public.wallet_entries w join public.sales z on z.id = w.sale_id where z.office_id = oid and w.member_id = p.id and w.kind in (''agent'', ''office'')) end)'),
+    ('public.office_room()', 'select o.owner_id id, true ok, true boss union all select member_id, accepted, false from', 'select o.owner_id id, true ok, true boss, null::numeric pct, false show_phone union all select member_id, accepted, false, pct, show_phone from'),
+    ('public.office_room()', '''mine'', o.owner_id = uid,', '''mine'', o.owner_id = uid, ''agent_pct'', case when o.owner_id = uid then o.agent_pct end,'),
+    ('public.office_room()', '''slots'', a.slots)', '''slots'', a.slots, ''sale'', a.sale_id is not null)'),
+    ('public.office_save_need(jsonb)', 'if k is not null then delete', 'n.agent_id := nullif(p->>''agent_id'', '''')::uuid;
+  if n.agent_id is not null and private.office_of(n.agent_id) is distinct from oid then raise exception ''bad_value''; end if;
+  if k is not null then delete')
+  ) t(f, a, b) loop
+    select pg_get_functiondef(r.f::regprocedure) into d;
+    if position(r.b in d) = 0 then e := replace(d, r.a, r.b); if e = d then raise exception 'not patched: % / %', r.f, r.a; end if; execute e; end if;
+  end loop; end $x$;
+-- the office's page through the link of one of its agents: the agent's name, and the agent's phone only if the agent allowed it
+create or replace function public.office_page_agent(p_code text, p_agent text) returns jsonb language sql stable security definer set search_path to '' as $f$
+  select jsonb_build_object('name', trim(m.full_name || ' ' || coalesce(m.last_name, '')), 'phone', case when s.show_phone then m.phone end)
+  from public.offices o join public.profiles b on b.id = o.owner_id join public.office_staff s on s.office_id = o.id and s.accepted join public.profiles m on m.id = s.member_id
+  where o.status = 'approved' and private.office_paid(o.id) is not null and b.code = private.real_code(p_code) and m.code = private.real_code(p_agent) $f$;
+revoke all on function private.sales_team(), private.sales_room_month(), private.office_staff_gone(), public.office_set_agent(uuid, numeric), public.office_show_phone(boolean), public.office_page_agent(text, text) from public, anon, authenticated;
+grant execute on function public.office_set_agent(uuid, numeric), public.office_show_phone(boolean) to authenticated;
+grant execute on function public.office_page_agent(text, text) to anon, authenticated;
+-- the shown end of the room counts the months that follow the present one
+do $x$ declare d text; e text; begin
+  select pg_get_functiondef('public.office_room()'::regprocedure) into d;
+  e := replace(d, '''room_until'', nullif(private.office_paid(oid), ''infinity'')', '''room_until'', case when private.office_paid(oid) < ''infinity'' then greatest(private.office_paid(oid), (select max(z.ends_at) from public.office_ads z where z.office_id = oid and z.status = ''approved'' and z.plan <> ''single'')) end');
+  if e = d and position('z.plan <> ''single''' in d) = 0 then raise exception 'not patched'; end if; execute e; end $x$;
+-- when a sale is undone its month goes away and the months after it move forward, so that a paid room never has a gap
+do $x$ declare d text; e text; begin
+  select pg_get_functiondef('private.sales_room_month()'::regprocedure) into d;
+  e := replace(d, 'else update public.office_ads set status = ''rejected'', decided_at = now() where sale_id = new.id and status = ''approved''; end if;',
+  'else
+    update public.office_ads set status = ''rejected'', decided_at = now() where sale_id = new.id and status = ''approved'' returning greatest(starts_at, now()), ends_at into f, e;
+    if f < e then update public.office_ads set starts_at = starts_at - (e - f), ends_at = ends_at - (e - f) where office_id = oid and status = ''approved'' and plan = ''room'' and starts_at >= e; end if;
+  end if;');
+  if e = d and position('f < e' in d) = 0 then raise exception 'not patched'; end if; execute e; end $x$;
+-- a month that is moved forward stays a whole month
+do $x$ declare d text; e text; begin
+  select pg_get_functiondef('private.sales_room_month()'::regprocedure) into d;
+  e := replace(d, 'ends_at = ends_at - (e - f) where', 'ends_at = greatest(ends_at - (e - f), starts_at - (e - f) + case when period = ''year'' then interval ''1 year'' else interval ''1 month'' end) where');
+  if e = d and position('interval ''1 year''' in d) = 0 then raise exception 'not patched'; end if; execute e; end $x$;
