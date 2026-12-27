@@ -1,7 +1,7 @@
 /* Project owners (developers): what their page (dev.html) and the app owner's list (devs.js) share.
    Projects, floors and units are read exactly as the projects app reads them (rasl/index.html, bldPlans / bldFloor). */
 (function () {
-  var SEED = [{ id: 'mxbeverly01', name: 'بێڤەرلی هیلز · Beverly Hills', ext: 'bh3d/project.json' }];
+  var SEED = [{ id: 'mxbeverly01', name: 'بێڤەرلی هیلز · Beverly Hills', ext: 'bh3d/project.json' }, { id: 'manhattan', name: 'مانهاتن تاوەرز · Manhattan Towers', manh: true }];
   var split = function (s) { return String(s || '').split(/[,،]/).map(function (x) { return x.trim(); }).filter(Boolean); };
   function plans(p) {
     return String(p.bld && p.bld.plan || '').split(/\n/).map(function (l) {
@@ -29,6 +29,8 @@
     // one project with its towers: [{tw, rows:[{f, units:[{k,n,a}]}]}]; tower "V" holds the villas
     project: async function (sb, id) {
       var r = await sb.from('rasl_docs').select('id,data').eq('col', 'projects').eq('id', id).maybeSingle(); if (r.error) throw r.error;
+      if (id === 'manhattan') { var g = await sb.from('rasl_docs').select('data').eq('col', 'settings').eq('id', 'main').maybeSingle(), tc = (g.data && g.data.data && g.data.data.towers) || {}, cl = {}; Object.keys(tc).forEach(function (t) { if (/^(hold|soon|out)$/.test(tc[t].st)) cl[t] = 1; }); }
+      if (id === 'manhattan') return { id: id, name: SEED[1].name, closed: cl, towers: [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (t) { var rows = []; for (var f = 22; f > 0; f--) { var u = []; for (var i = 1; i <= (t === 3 ? 10 : 9); i++) u.push({ k: f + '-' + i, n: i, a: 0 }); rows.push({ f: f, units: u }); } return { tw: 'M' + t, rows: rows }; }) };
       var p = r.data ? r.data.data : SEED.filter(function (s) { return s.id === id; })[0]; if (!p) return null;
       if (p.ext && /^[\w/.-]+\.json$/.test(p.ext)) { var j = await fetch('../rasl/' + p.ext); if (!j.ok) throw new Error('network'); p = Object.assign({}, await j.json(), p); }
       var o = { id: id, name: p.name, towers: [] };
@@ -37,8 +39,8 @@
       return o;
     },
     states: async function (sb, id) {
-      var r = await sb.from('rasl_docs').select('id,data').eq('col', 'units').like('id', id.replace(/_/g, '') + '\\_%'); if (r.error) throw r.error;
-      var o = {}; (r.data || []).forEach(function (d) { o[d.id.slice(id.length + 1)] = (d.data && d.data.m) || {}; }); return o;
+      var mh = id === 'manhattan', r = await sb.from('rasl_docs').select('id,data').eq('col', 'units').like('id', mh ? 'M_' : id.replace(/_/g, '') + '\\_%'); if (r.error) throw r.error;
+      var o = {}; (r.data || []).forEach(function (d) { o[mh ? d.id : d.id.slice(id.length + 1)] = (d.data && d.data.m) || {}; }); return o;
     }
   };
 })();

@@ -18,12 +18,25 @@
   function err(e) { var o = box && $('#dv-e'); if (o) { o.textContent = (e && e.kurd) || 'نەکرا. ئینتەرنێت ببینە و دووبارە هەوڵ بدەرەوە.'; o.scrollIntoView({ block: 'nearest' }); } }
   var nm = function (id) { return (st.names.filter(function (p) { return p.id === id; })[0] || {}).name || id; }, dev = function (id) { return st.devs.filter(function (d) { return d.uid === id; })[0] || { name: '—' }; }, mine = function (u) { return st.links.filter(function (l) { return l.uid === u; }).map(function (l) { return l.pid; }); };
   var unitTx = function (r) { return nm(r.pid) + ' · ' + (r.tower === 'V' ? 'ڤێلا ' : 'تاوەری ' + r.tower + ' · ') + r.keys.map(function (k) { var m = r.tower !== 'V' && k.match(/^(\d+)-(\d+)$/); return m ? 'نهۆم ' + m[1] + ' ژمارە ' + m[2] : k; }).join('، '); };
+  // each project's reservation money and time, and the link its owner opens
+  async function rules() {
+    page('حجز و لینکی پڕۆژەکان', '<p class="m">چاوەڕێ بکە…</p>', true);
+    try {
+      var r = await Promise.all([D.names(sb), sb.from('reserve_rules').select('*').then(ok)]); st.names = r[0]; st.links = st.links || []; st.devs = st.devs || [];
+      page('حجز و لینکی پڕۆژەکان', '<div class="c"><p>بۆ هەر پڕۆژەیەک بڕی پارەی حجز و ماوەکەی دیاری بکە. کڕیار پێش حجزکردن هەردووکی دەبینێت.</p><p class="m">لینکەکە بۆ خاوەن پڕۆژەکە بنێرە: دەبینێت کام یەکە فرۆشراوە، حجزە یان بەردەستە. ناو و ژمارەی کڕیار و ئەندامەکان نابینێت.</p></div>' +
+        r[0].map(function (p) { var x = r[1].filter(function (q) { return q.pid === p.id; })[0] || { amount: 1000, hours: 24 }; return '<div class="c" data-p="' + esc(p.id) + '"><h3>' + esc(p.name) + '</h3><div class="row" style="flex-wrap:nowrap;align-items:end"><label class="f" style="flex:1;min-width:0">پارەی حجز ($)<input data-am dir="ltr" inputmode="numeric" value="' + (+x.amount) + '"></label><label class="f" style="flex:1;min-width:0">ماوە (کاتژمێر)<input data-hr dir="ltr" inputmode="numeric" value="' + (+x.hours) + '"></label></div><div class="row"><button class="p" data-v="rsave">پاشەکەوت</button><button data-v="rlink">لینکی خاوەن پڕۆژە</button></div><div data-lk></div></div>'; }).join(''), true);
+    } catch (e) { err(e); }
+  }
+  function linkBox(c, t) {
+    var u = LINK + '?k=' + t, n = nm(c.dataset.p), tx = 'سڵاو،\nلێرە دەبینیت کام یەکەی «' + n + '» فرۆشراوە، حجزە یان بەردەستە:\n' + u; c._tx = u;
+    c.querySelector('[data-lk]').innerHTML = '<div style="display:grid;gap:8px"><pre dir="ltr" style="font-size:12px">' + esc(u) + '</pre><div class="row"><a class="b p" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(tx) + '">ناردن بە واتسئاپ</a><button data-v="rcopy">کۆپی</button><a class="b" target="_blank" rel="noopener" href="' + esc(u) + '">بینین</a><button class="r" data-v="rnew">لینکی نوێ</button></div></div>';
+  }
   async function show() {
     page('خاوەن پڕۆژەکان', '<p class="m">چاوەڕێ بکە…</p>');
     try {
       var r = await Promise.all([sb.from('project_devs').select('*').order('created_at').then(ok), sb.from('project_dev_links').select('uid,pid').then(ok), sb.from('dev_requests').select('*').eq('status', 'pending').order('created_at').then(ok), sb.from('dev_log').select('*').order('at', { ascending: false }).limit(20).then(ok), D.names(sb)]);
       st = { devs: r[0], links: r[1], reqs: r[2], log: r[3], names: r[4] };
-      page('خاوەن پڕۆژەکان', '<button class="p" data-v="new">+ هەژمار بۆ خاوەن پڕۆژە</button>' +
+      page('خاوەن پڕۆژەکان', '<button class="p" data-v="rules">📌 حجز و لینکی پڕۆژەکان</button><button data-v="new">+ هەژمار بۆ خاوەن پڕۆژە</button>' +
         (st.reqs.length ? '<div class="c"><h3>چاوەڕێی ڕەزامەندی تۆ (' + st.reqs.length + ')</h3>' + st.reqs.map(function (q) { return '<div class="c"><p><b>' + esc(dev(q.uid).name) + '</b></p><p>' + (q.kind === 'open' ? esc(unitTx(q)) + '<br><b>دەیەوێت بیکات بە: ' + (q.info === 'res' ? 'حجز' : 'بەردەست بۆ فرۆشتن') + '</b>' : 'پڕۆژە یان موڵکی نوێ:<br>' + esc(q.info)) + '</p><div class="row"><button class="p" data-v="yes" data-id="' + esc(q.id) + '">ڕازیم</button><button class="r" data-v="no" data-id="' + esc(q.id) + '">نەخێر</button></div></div>'; }).join('') + '</div>' : '') +
         (st.devs.length ? '' : '<div class="c"><p>هێشتا هیچ خاوەن پڕۆژەیەک هەژماری نییە.</p></div>') + st.devs.map(function (d) { return '<div class="c"><h3>' + esc(d.name) + (d.blocked ? ' <span class="r">(ڕاگیراو)</span>' : '') + '</h3><p class="m">' + (d.company ? esc(d.company) + ' · ' : '') + '<bdi dir="ltr">+' + esc(d.phone) + '</bdi></p><p>' + (mine(d.uid).map(function (p) { return esc(nm(p)); }).join('، ') || 'هیچ پڕۆژەیەک') + '</p><div class="row"><button data-v="pids" data-id="' + esc(d.uid) + '">پڕۆژەکانی</button><button data-v="pw" data-id="' + esc(d.uid) + '">وشەی نهێنی نوێ</button><button class="' + (d.blocked ? '' : 'r') + '" data-v="block" data-id="' + esc(d.uid) + '">' + (d.blocked ? 'کردنەوە' : 'ڕاگرتن') + '</button></div></div>'; }).join('') +
         (st.log.length ? '<div class="c"><h3>دوایین گۆڕانکارییەکان</h3>' + st.log.map(function (l) { return '<p class="m">' + esc(new Date(l.at).toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' })) + ' · ' + esc(dev(l.uid).name) + ' · ' + esc(unitTx(l)) + ' ← <b>' + ST[l.state] + '</b></p>'; }).join('') + '</div>' : ''));
@@ -50,6 +63,14 @@
       else if (k === 'block') { ok(await sb.rpc('dev_manage', { p_uid: id, p_pids: null, p_blocked: !dev(id).blocked })); await show(); }
       else if (k === 'pw') { if (b.dataset.sure) creds(dev(id).name, await fn({ action: 'password', uid: id })); else { b.dataset.sure = 1; b.textContent = 'دڵنیایت؟ کۆنەکە کار ناکات'; } }
       else if (k === 'yes' || k === 'no') { ok(await sb.rpc('dev_decide', { p_id: id, p_ok: k === 'yes', p_note: '' })); await show(); }
+      else if (k === 'rules') return rules();
+      else if (k[0] === 'r' && k !== 'r') {
+        var c = b.closest('[data-p]'), pid = c.dataset.p, nu = function (q) { return Number(c.querySelector(q).value.replace(/[^0-9.]/g, '')) || 0; };
+        if (k === 'rsave') { var am = nu('[data-am]'), hr = Math.round(nu('[data-hr]')); if (!(am > 0 && am <= 1e6) || !(hr >= 1 && hr <= 720)) throw { kurd: 'پارە دەبێت لە 0 زیاتر بێت، و ماوە لە 1 تا 720 کاتژمێر.' }; ok(await sb.rpc('set_reserve_rule', { p_pid: pid, p_amount: am, p_hours: hr })); if (window.RReserve) window.RReserve.clear(); b.textContent = 'پاشەکەوت کرا ✓'; }
+        else if (k === 'rlink') linkBox(c, ok(await sb.rpc('project_link', { p_pid: pid, p_new: false })));
+        else if (k === 'rnew') { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'دڵنیایت؟ لینکە کۆنەکە کار ناکات'; } else linkBox(c, ok(await sb.rpc('project_link', { p_pid: pid, p_new: true }))); }
+        else if (k === 'rcopy') { await navigator.clipboard.writeText(c._tx); b.textContent = 'کۆپی کرا ✓'; }
+      }
       else if (k === 'copy') { await navigator.clipboard.writeText(st.tx); b.textContent = 'کۆپی کرا ✓'; }
     } catch (x) { err(x); }
     b.disabled = false;

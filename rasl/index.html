@@ -1769,7 +1769,7 @@ document.addEventListener('click',async e=>{const cl=e.target.closest('[data-cla
   openM(`<h3>شێرکردن</h3><p class="small mut">ئەم لینکە بنێرە. بە هەر وێبگەڕێک دەکرێتەوە و پێویستی بە کلاود نییە.</p><input readonly value="${esc(url)}" style="direction:ltr" onclick="this.select()"><div class="row"><button class="btn gold" type="button" id="sh-cp">کۆپیکردن</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(text+' '+url)}">واتسئەپ</a><a class="btn" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}">تێلێگرام</a><button class="btn" type="button" data-close>داخستن</button></div>`);
   $('#sh-cp').onclick=()=>copy(url,'لینکەکە کۆپی کرا.')},true);
 /* ---------- auto-update: everyone who opens the website link gets the newest version without doing anything ---------- */
-const APPV='146';
+const APPV='147';
 (()=>{if(!HOSTED)return;let busy=false;
   const idle=()=>!document.querySelector('.modal.on,#modal.on,.ra-ov,#pf2')&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   const check=async()=>{if(busy||document.hidden)return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.v&&String(j.v)!==APPV){
@@ -2083,7 +2083,7 @@ const pMinTx=p=>{const m=pMin(p);return m?pfmt(m.v,p)+(m.per?' / m²':''):''};
 const pUsd=p=>{const m=pMin(p);if(!m)return null;const a=m.per?Math.min(...(p.types||[]).map(t=>+t.area||1e9)):1;return m.v*(a<1e9?a:1)/(p.cur==='IQD'?1310:1)};/* for sorting only */
 const buyTab=p=>p.villas||(p.bld&&bldTowers(p).length)||t3dExt(p)?'bld':'price';
 /* team sale: inside Rasl Estate Global it opens the sale sheet; on the public page it opens the same place in Global, where the member signs in */
-const sellable=st=>st==='av'||st==='res';
+const sellable=st=>st==='av';
 const teamBtn=st=>sellable(st)?'<button class="btn gold" data-act="team">👥 لە ڕێگەی تیم</button>':'';
 function teamSale(o){if(document.documentElement.classList.contains('shell')){try{parent.postMessage({type:'rasl-team-sale',title:o.title,amount:o.amount||0,cur:o.cur==='IQD'?'IQD':'USD',project:o.project,unit:o.unit||'',needUnit:!!o.needUnit},location.origin)}catch(_){}return}
   const pj=o.project==='manhattan'?MANH:S.projects.find(x=>x.id===o.project)||{};

@@ -97,7 +97,7 @@
     clearInterval(wait); try { sessionStorage.removeItem('rasl_open'); } catch (e) { } open(h);
     // the unit chosen on the public page: its sale form opens ready, with the name and price
     var pre = null; try { pre = JSON.parse(sessionStorage.getItem('rasl_sale') || 'null'); sessionStorage.removeItem('rasl_sale'); } catch (e) { }
-    if (pre && pre.title && pre.h === h && Date.now() - pre.ts < 36e5) setTimeout(function () { sale({ title: String(pre.title).slice(0, 160), amount: +pre.amount || 0, cur: pre.cur, needUnit: !!pre.needUnit }); }, 900);
+    if (pre && pre.title && pre.h === h && Date.now() - pre.ts < 36e5) setTimeout(function () { sale({ title: String(pre.title).slice(0, 160), amount: +pre.amount || 0, cur: pre.cur, needUnit: !!pre.needUnit, project: /^p-/.test(h) ? h.slice(2) : /^(manhattan|M\d-)/.test(h) ? 'manhattan' : '' }); }, 900);
   }, 500);
 
   // ---------- Rasl project ads: open the project here instead of a new tab ----------
@@ -116,8 +116,15 @@
     if (e.origin !== location.origin) return; var d = e.data || {}; if (d.type === 'rasl-team-sale') { if (guest()) { try { sessionStorage.setItem('rasl_open', 'p-' + d.project); sessionStorage.setItem('rasl_sale', JSON.stringify({ title: d.title, amount: d.amount || 0, cur: d.cur, needUnit: !!d.needUnit, h: 'p-' + d.project, ts: Date.now() })); } catch (x) { } var f = function () { location.hash = '#Register'; }; shut(); if (window.RBack && window.RBack.closeAll) window.RBack.closeAll(f); else { close(); f(); } return; } sale(d); }
   });
   window.raslSale = sale; // the home screen's «فرۆشتن» button uses the same sheet
+  // the unit's number: sent by the projects app, or the last part of the title ("Project · A-10-03")
+  function unitOf(d) { if (d.unit) return String(d.unit); var p = String(d.title || '').split(' · '), l = p[p.length - 1].trim(); return !d.needUnit && p.length > 1 && /^[A-Za-z]*\d*(-\d{1,3}){1,2}[A-Za-z]?$/.test(l) ? l : ''; }
+  function terms() {
+    var el = document.getElementById('rb_rv'), c = client(); if (!el) return; el.hidden = sheet._deal !== 'reserve'; if (el.hidden || !c) return;
+    el.textContent = 'چاوەڕێ بکە…'; sheet._rule = null; var pid = sheet._pid;
+    window.RReserve.rule(c, pid || 'none').then(function (r) { if (sheet._pid !== pid || !document.getElementById('rb_rv')) return; sheet._rule = r; el.innerHTML = window.RReserve.terms(r); var p = document.getElementById('rb_p'); if (sheet._deal === 'reserve') { p.value = fmt(r.amount); p.readOnly = true; } }, function () { el.textContent = 'مەرجەکانی حجز نەهاتن. ئینتەرنێت ببینە و دووبارە «حجز» دابگرە.'; });
+  }
   function sale(d) {
-    var iqd = d.cur === 'IQD';
+    var iqd = d.cur === 'IQD'; sheet._pid = String(d.project || '').replace(/[^A-Za-z0-9-]/g, ''); sheet._unit = unitOf(d);
     if (!document.body.contains(sheet)) document.body.appendChild(sheet);
     sheet.innerHTML = '<div class="p" role="dialog" aria-label="فرۆشتن لە ڕێگەی تیم"><div class="rb-hd">' + (window.RBackButton ? window.RBackButton('data-s="x"') : '<button type="button" class="rb-back" data-s="x" aria-label="گەڕانەوە">› گەڕانەوە</button>') + '<b>فرۆشتن لە ڕێگەی تیم</b></div><small>فرۆشتنەکە بە ناوی تۆوە تۆمار دەبێت. دوای پەسەندکردنی خاوەن، کۆمیشن بۆ تۆ و تیمەکەت دابەش دەبێت.</small>' +
       '<label for="rb_t">شوقە</label><input id="rb_t" value="' + String(d.title || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;') + '">' +
@@ -126,6 +133,7 @@
       '<label for="rb_a">بڕی فرۆشتن بە دۆلار</label><input id="rb_a" inputmode="numeric" value="' + (iqd ? amt(d.amount / 1500) : amt(d.amount)) + '">' +
       '<div class="pts" id="rb_pts"></div>' +
       '<label>جۆری مامەڵە</label><div class="ch" id="rb_d"><button type="button" class="on" data-d="sale">🏷 فرۆشتن</button><button type="button" data-d="reserve">📌 حجز</button></div>' +
+      '<div id="rb_rv" hidden style="margin:10px 0"></div>' +
       '<label>شێوازی پارەدان</label><div class="ch" id="rb_pm"><button type="button" class="on" data-pm="cash">💵 کاش</button><button type="button" data-pm="bank">🏦 بانک</button><button type="button" data-pm="wallet">👛 جزدان</button><button type="button" data-pm="card">💳 کارت</button></div><div class="pi" id="rb_pi" hidden></div>' +
       '<div id="rb_refw" hidden><label for="rb_ref">ژمارەی گواستنەوە / وەسڵ</label><input id="rb_ref" dir="ltr" autocomplete="off" placeholder="#"></div>' +
       '<label for="rb_p" id="rb_pl">بڕی پارەی دراو بە دۆلار</label><input id="rb_p" inputmode="numeric" value="' + (iqd ? amt(d.amount / 1500) : amt(d.amount)) + '"><small id="rb_ph">بێ پارەدان تۆمار ناکرێت. کۆمیشن دوای پەسەندکردنی خاوەن (وەرگرتنی پارەکە) دابەش دەبێت.</small>' +
@@ -166,7 +174,7 @@
       if (ch.hasAttribute('data-d')) {
         sheet._deal = ch.getAttribute('data-d'); var pi = document.getElementById('rb_p');
         document.getElementById('rb_pl').textContent = sheet._deal === 'reserve' ? 'بڕی پێشەکی (عەربوون) بە دۆلار' : 'بڕی پارەی دراو بە دۆلار';
-        if (sheet._deal === 'reserve') pi.value = ''; else pi.value = document.getElementById('rb_a').value;
+        pi.readOnly = false; if (sheet._deal === 'reserve') pi.value = ''; else pi.value = document.getElementById('rb_a').value; terms();
       } else { sheet._pm = ch.getAttribute('data-pm'); payInfo(); }
       return;
     }
@@ -181,10 +189,14 @@
     var m = document.getElementById('rb_m'); m.className = 'm';
     var title = document.getElementById('rb_t').value.trim(), amount = Number(String(document.getElementById('rb_a').value).replace(/[^0-9.]/g, '')) || 0, buyer = document.getElementById('rb_b').value.trim().toUpperCase();
     var un = document.getElementById('rb_u');
-    if (un) { if (!un.value.trim()) { m.textContent = 'ژمارەی شوقە یان ڤێلاکە بنووسە.'; un.focus(); return; } title += ' · ' + un.value.trim().toUpperCase(); }
+    if (un) sheet._unit = un.value.trim(); if (un) { if (!un.value.trim()) { m.textContent = 'ژمارەی شوقە یان ڤێلاکە بنووسە.'; un.focus(); return; } title += ' · ' + un.value.trim().toUpperCase(); }
     if (!title || amount <= 0) { m.textContent = 'ناوی شوقە و بڕ بنووسە.'; return; }
     if (!buyer) { m.textContent = 'کۆدی ئەندامی کڕیار بنووسە.'; return; }
     var paid = Number(String(document.getElementById('rb_p').value).replace(/[^0-9.]/g, '')) || 0, pm = sheet._pm || 'cash', ref = (document.getElementById('rb_ref') || {}).value || '';
+    var rv = sheet._deal === 'reserve';
+    if (rv && !sheet._rule) { m.textContent = 'مەرجەکانی حجز هێشتا نەهاتوون. دووبارە «حجز» دابگرە.'; terms(); return; }
+    if (rv && !(sheet.querySelector('[data-rv-ok]') || {}).checked) { m.textContent = window.RReserve.T('need'); return; }
+    if (rv && !sheet._unit) { m.textContent = window.RReserve.T('unit'); return; }
     if (paid <= 0) { m.textContent = sheet._deal === 'reserve' ? 'حجز بێ پارەی پێشەکی قبوڵ ناکرێت. بڕی پێشەکی بنووسە.' : 'بڕی پارەی دراو بنووسە. بێ پارەدان فرۆشتن تۆمار ناکرێت.'; return; }
     if (paid > amount) { m.textContent = 'پارەی دراو لە نرخی شوقەکە زیاترە.'; return; }
     if (pm !== 'cash' && ref.trim().length < 3) { m.textContent = 'ژمارەی گواستنەوە یان وەسڵ بنووسە.'; return; }
@@ -195,11 +207,11 @@
     var uid = s.data.session.user.id;
     var dup = await c.from('sales').select('id').eq('member_id', uid).eq('title', title).in('status', ['pending', 'approved']).limit(1);
     if (dup.data && dup.data.length) { m.innerHTML = 'ئەم شوقەیە پێشتر تۆمار کراوە. <a href="#Sales" data-go="1" style="color:#173F63;font-weight:700;text-decoration:underline">بینینی فرۆشتنەکان ›</a>'; return; }
-    var r = await c.from('sales').insert({ title: title, amount: amount, buyer_code: buyer, deal: sheet._deal || 'sale', pay_method: pm, pay_ref: pm === 'cash' ? null : ref.trim().slice(0, 120), deposit: paid, pay_way: (sheet._deal === 'sale' && paid < amount) ? 'installment' : 'cash' }).select('id').single();
-    if (r.error) { b.disabled = false; var x = String(r.error.message || ''); m.textContent = /buyer_code_bad/.test(x) ? 'ئەم کۆدە هی هیچ ئەندامێک نییە. نموونە: IBO-05' : /frozen/.test(x) ? 'هەژمارەکەت ڕاگیراوە.' : /payment_required|deposit_required|deposit_payment_required/.test(x) ? 'بێ پارەدان تۆمار ناکرێت.' : /pay_ref_required/.test(x) ? 'ژمارەی گواستنەوە یان وەسڵ بنووسە.' : /deposit_too_big/.test(x) ? 'پارەی دراو لە نرخەکە زیاترە.' : 'تۆمار نەکرا: ' + x.slice(0, 120); return; }
+    var r = await c.from('sales').insert({ title: title, amount: amount, pid: sheet._pid || null, unit: (sheet._unit || '').slice(0, 60), terms_ok: rv, buyer_code: buyer, deal: sheet._deal || 'sale', pay_method: pm, pay_ref: pm === 'cash' ? null : ref.trim().slice(0, 120), deposit: paid, pay_way: (sheet._deal === 'sale' && paid < amount) ? 'installment' : 'cash' }).select('id').single();
+    if (r.error) { b.disabled = false; var x = String(r.error.message || ''); m.textContent = window.RReserve.err(x) ? window.RReserve.err(x) : /buyer_code_bad/.test(x) ? 'ئەم کۆدە هی هیچ ئەندامێک نییە. نموونە: IBO-05' : /frozen/.test(x) ? 'هەژمارەکەت ڕاگیراوە.' : /payment_required|deposit_required|deposit_payment_required/.test(x) ? 'بێ پارەدان تۆمار ناکرێت.' : /pay_ref_required/.test(x) ? 'ژمارەی گواستنەوە یان وەسڵ بنووسە.' : /deposit_too_big/.test(x) ? 'پارەی دراو لە نرخەکە زیاترە.' : 'تۆمار نەکرا: ' + x.slice(0, 120); return; }
     var sid = r.data && r.data.id, bnote = '';
     if (bd && sid) { m.textContent = 'زانیاری کڕیار پاشەکەوت دەکرێت…'; try { await window.RBuyer.save(sid, bd); } catch (be) { bnote = '<br><span style="color:#B54708">⚠ فرۆشتنەکە تۆمار کرا، بەڵام زانیاری کڕیار نا (' + window.RBuyer.esc(window.RBuyer.errText(be)) + '). لە «فرۆشتنەکان» زیادی بکە.</span>'; } }
-    m.className = 'm ok'; m.innerHTML = '✓ تۆمار کرا. کاتێک خاوەن پارەکە وەردەگرێت و پەسەندی دەکات، کۆمیشن بۆ تیم دابەش دەبێت.' + bnote + '<br><a href="#Sales" data-go="1" style="color:#173F63;font-weight:700;text-decoration:underline">بینینی فرۆشتنەکان ›</a>' + (sid && window.RBuyer ? ' · <a href="#" data-bx-ct="' + sid + '" style="color:#173F63;font-weight:700;text-decoration:underline">📄 گرێبەست ›</a>' : '');
+    m.className = 'm ok'; m.innerHTML = (rv ? '✓ ' + window.RReserve.T('sent') : '✓ تۆمار کرا. کاتێک خاوەن پارەکە وەردەگرێت و پەسەندی دەکات، کۆمیشن بۆ تیم دابەش دەبێت.') + bnote + '<br><a href="#Sales" data-go="1" style="color:#173F63;font-weight:700;text-decoration:underline">بینینی فرۆشتنەکان ›</a>' + (sid && window.RBuyer ? ' · <a href="#" data-bx-ct="' + sid + '" style="color:#173F63;font-weight:700;text-decoration:underline">📄 گرێبەست ›</a>' : '');
     if (sheet._buyer) { var bxe = sheet.querySelector('[data-bx-form]'); if (bxe) bxe.hidden = true; }
   });
 })();
