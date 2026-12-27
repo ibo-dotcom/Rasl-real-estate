@@ -37,3 +37,6 @@ body:not(.site) #raslBack{display:none!important}
 
 @media(max-height:480px){#sheet{width:350px;left:auto;right:8px;bottom:8px;max-height:calc(100vh - 16px);border-radius:16px;overflow:hidden}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.tg.u{padding:0 6px 2px;border-radius:8px;box-shadow:0 1px 5px #0006}.tg.u b{display:block;margin:0 -6px;background:#9c2f3f;color:#fff;border-radius:8px 8px 0 0;font-size:13px;line-height:1.45}.tg.u small{line-height:1.3!important;font-size:10px!important;font-weight:600!important}
+.gr{display:grid;gap:8px}.gr>div{border:1px solid var(--l);border-radius:14px;background:#2d2520;padding:10px 12px;display:grid;grid-template-columns:58px 1fr;align-items:center;gap:2px 8px}.gr b{font-size:21px;color:var(--gd)}.gr .ar{display:flex;gap:6px;flex-wrap:wrap}.gr i{font-style:normal;background:#3a2f28;border-radius:9px;padding:3px 10px;font-size:15px;font-weight:600}.gr small{grid-column:2;color:var(--mu);font-size:12.5px}

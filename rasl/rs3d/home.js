@@ -43,10 +43,12 @@ function glassMesh(us) { const G = new T.Group(), X = new Mix(), Y = new Mix(); 
   const f = X.mesh(), g = Y.mesh(glassM); f.name = 'frame'; g.renderOrder = 6; g.name = 'glass'; G.add(f, g); return G; }
 /* whole floor: textured plate, low walls, clickable flats */
 export function floorPlan(D, key, colorOf, cb) {
-  const G = new T.Group(), P = D[key], base = conv(P.o), b = buf(); cap(base, .005, b); const pl = new T.Mesh(toGeo(b), new T.MeshStandardMaterial({ roughness: .85, color: 0x9d958a })); pl.receiveShadow = true; G.add(pl, floors(P.u));
+  const G = new T.Group(), P = D[key], base = conv(P.o), b = buf(); cap(base, .005, b); const pl = new T.Mesh(toGeo(b), new T.MeshStandardMaterial({ roughness: .9, color: 0x222226 })); pl.receiveShadow = true; G.add(pl, floors(P.u));
   const e = buf(); ring(base, -.35, .02, e); cap(base, -.35, e, null, true); G.add(new T.Mesh(toGeo(e), new T.MeshStandardMaterial({ color: 0xf2eee6, side: T.DoubleSide })));
   const w = wallMesh([...P.w, ...P.u.flatMap(u => u.w)]); w.scale.y = .42; w.castShadow = true; G.add(w); const X = new Mix(); for (const u of P.u) for (const r of u.r) for (let q = 1; q < r.length; q++) { const a = [m(r[q - 1][0]), m(r[q - 1][1])], c = [m(r[q][0]), m(r[q][1])], l = Math.hypot(c[0] - a[0], c[1] - a[1]); X.box((a[0] + c[0]) / 2, 0, (a[1] + c[1]) / 2, l + .04, .55, .1, '#f2eee6', -Math.atan2(c[1] - a[1], c[0] - a[0])); } G.add(X.mesh());
-  G.userData.pick = P.u.map((u, i) => { const o = buf(); cap(conv(u.p), .06, o); const q = new T.Mesh(toGeo(o), new T.MeshBasicMaterial({ color: colorOf(i), transparent: true, opacity: .42, depthWrite: false })); q.renderOrder = 3; q.userData.i = i; G.add(q); return q; }); return G;
+  // the tower's letter over the lifts, as on the printed plan
+  { const t = key[1], lt = tex(256, 256, x => { x.clearRect(0, 0, 256, 256); x.fillStyle = '#fff'; x.font = '700 250px Arial,sans-serif'; x.textAlign = 'center'; x.fillText(t, 128, 218); }, false), bg = new T.Mesh(new T.BoxGeometry(6.6, .05, 9.7), new T.MeshBasicMaterial({ color: 0x222226 })), le = new T.Mesh(new T.PlaneGeometry(7.4, 7.4), new T.MeshBasicMaterial({ map: lt, transparent: true })); const lx = (33.6 - 24) * (t == 'A' ? -1 : 1), lz = 16.35 - 24; bg.position.set(lx, 1.28, lz); le.rotation.x = -Math.PI / 2; le.position.set(lx, 1.33, lz); G.add(bg, le); }
+  G.userData.pick = P.u.map((u, i) => { const o = buf(); cap(conv(u.p), .06, o); const q = new T.Mesh(toGeo(o), new T.MeshBasicMaterial({ color: colorOf(i), transparent: true, opacity: .84, depthWrite: false })); q.renderOrder = 3; q.userData.i = i; G.add(q); return q; }); return G;
 }
 export const centre = (D, key, i) => { const p = D[key].u[i].p; let A = 0, x = 0, y = 0; p.forEach((a, k) => { const b = p[(k + 1) % p.length], c = a[0] * b[1] - b[0] * a[1]; A += c; x += (a[0] + b[0]) * c; y += (a[1] + b[1]) * c; }); return [m(x / 3 / A), m(y / 3 / A)]; };
 /* one apartment with walls, glass, furniture and ceiling */
