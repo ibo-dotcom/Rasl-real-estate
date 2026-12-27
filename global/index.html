@@ -404,7 +404,7 @@ body.has-hb{--adh:calc(100dvh - 134px - env(safe-area-inset-top) - env(safe-area
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="dev-data.js?v=2"></script><script src="reserve.js?v=4"></script><script src="activate.js?v=1"></script>
-<script src="terms.js?v=3"></script>
+<script src="terms.js?v=3"></script><script src="rules.js?v=1"></script>
 <script src="../rasl/plan-ui.js?v=2"></script>
 <script>
 (function(){
@@ -417,7 +417,7 @@ function put(k,v){try{window.localStorage.setItem(k,v);}catch(e){}}
 if(!get('reg_ku_v1')){if(!get('reg_lang')||get('reg_lang')==='en')put('reg_lang','ku');put('reg_ku_v1','1');}try{var lq=new URLSearchParams(location.search).get('lang');if(LANGS.indexOf(lq)>=0)put('reg_lang',lq);}catch(e){}var l0=get('reg_lang');if(LANGS.indexOf(l0)>=0)st.lang=l0;
 try{var p0=JSON.parse(get('reg_plan'));if(p0&&p0.ranks&&p0.levels)st.plan=p0;}catch(e){}
 var app=document.getElementById('app');
-var BUILD='1798920008';
+var BUILD='1798920009';
 (function(){if(!/^https?:$/.test(location.protocol)||/claude/.test(location.hostname))return;try{var base=location.origin+location.pathname;fetch(base+'?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var m=t.match(/var BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;var k='reg_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}location.replace(base+'?u='+m[1]+location.hash);}).catch(function(){});}catch(e){}})();
 try{var refq=new URLSearchParams(location.search).get('ref'),rslq=new URLSearchParams(location.search).get('rasl');if(rslq&&/^[A-Za-z0-9-]{1,60}$/.test(rslq))sessionStorage.setItem('rasl_open',rslq);if(refq){put('reg_ref',refq.toUpperCase().slice(0,60));history.replaceState(null,'',location.pathname+(location.hash||'#Register'));}}catch(e){}
 var SB=null,me=null,team=[],ads=[],listings=[],pf={blob:null,url:''},adBlobs=[],lBlobs=[],FONT="Inter, 'Noto Sans Arabic', system-ui, sans-serif";
@@ -432,9 +432,10 @@ function mainLoginText(){var m=st.mainLogin;return m?({ku:'ئەمە هەژمار
 async function loadMe(){
 me=null;team=[];if(!SB)return;
 try{
-var s=await SB.auth.getSession();var u=s.data&&s.data.session&&s.data.session.user;if(!u)return;
+var s=await SB.auth.getSession();var u=s.data&&s.data.session&&s.data.session.user;if(!u){RRules.init(SB,null,false);return;}
 var r=await SB.from('profiles').select('*').eq('id',u.id).maybeSingle();me=r.data||null;
 st.mainLogin=null;if(!r.error&&(!me||me.merged_into)){me=null;var ml=await SB.rpc('my_main_login');st.mainLogin=ml.data&&ml.data.code?ml.data:null;if(!st.mainLogin)return;}
+RRules.init(SB,me?me.id:u.id,!!me&&me.role==='owner');
 await loadStats();
 await loadAds();await loadListings();await loadCfg();await loadSold();
 var a=await SB.from('plan_ranks').select('*').order('position'),b=await SB.from('plan_levels').select('*').order('level');
@@ -605,6 +606,7 @@ var steps=Array.isArray(l.pay_steps)?l.pay_steps:[];if(steps.length)h+='<div sty
 if(l.details)h+='<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3D5166; white-space: pre-wrap">'+esc(l.details)+'</p>';
 if(l.notes)h+='<div style="padding: 12px; border-radius: 10px; background: rgba(23,63,99,.08); border: 1px solid rgba(23,63,99,.35); font-size: 13px; line-height: 1.6; white-space: pre-wrap"><b style="display: block; margin-bottom: 4px">📝 '+esc(T('pj_notes'))+'</b>'+esc(l.notes)+'</div>';
 var pms=PM.filter(function(p){return p.listing_id===l.id;});if(pms.length&&see)h+='<div style="display: flex; flex-direction: column; gap: 6px"><b style="font-size: 13px">🤝 '+esc(T('pj_partners'))+'</b>'+pms.map(function(p){return '<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 13px; padding: 8px 10px; border-radius: 8px; background: #F5F8FB"><span>'+esc(p.name||'')+'</span><span style="color: #173F63">'+esc(T('pm_'+p.role))+'</span></div>';}).join('')+'</div>';
+if(l.active!==false&&!(me&&me.role==='owner'))h+=RRules.button('listing',l.id,l.title);
 if(edit){var miss=projMissing(l);h+=miss.length?'<div style="padding: 12px; border-radius: 10px; background: rgba(229,72,77,.08); border: 1px solid rgba(229,72,77,.5); display: flex; flex-direction: column; gap: 6px"><b style="font-size: 13px">⚠ '+esc(T('rq_title'))+'</b>'+miss.map(function(k){return '<span style="font-size: 13px">• '+esc(T(k))+'</span>';}).join('')+'</div>':'<div style="padding: 10px 12px; border-radius: 8px; background: rgba(63,163,107,.12); border: 1px solid rgba(63,163,107,.5); font-size: 13px">✅ '+esc(T('rq_ok'))+'</div>';}
 var btn='height: 46px; border-radius: 13px; display: flex; align-items: center; justify-content: center; gap: 6px; font: 600 13px '+FONT+'; text-decoration: none; cursor: pointer';
 var mine2=feed.filter(function(f){return f.listing_id===l.id;}).slice(0,6);if(mine2.length)h+='<div style="display: flex; flex-direction: column; gap: 6px"><b style="font-size: 13px">'+esc(T('fd_title'))+'</b>'+mine2.map(function(f){return '<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 12px; padding: 8px 10px; border-radius: 8px; background: #F5F8FB"><span><b dir="ltr">'+esc(f.unit_code)+'</b> · '+esc(T(f.deal==='sale'?'u_sold':'u_reserved'))+(f.pay_way==='installment'?' · '+esc(T('pay_installment')):'')+'</span><span style="color: #718096">'+esc(rel(f.created_at))+'</span></div>';}).join('')+'</div>';
@@ -918,6 +920,7 @@ if(l.plot)h+='<div style="font-size: 13px; color: #718096">'+esc(T('l_plot_short
 if(l.lat!=null&&l.lng!=null)h+='<button data-act="mapListing" data-id="'+esc(l.id)+'" style="height: 50px; border-radius: 10px; border: 1px solid #173F63; background: transparent; color: #173F63; font: 600 15px '+FONT+'; cursor: pointer">'+esc(T('m_show'))+'</button>';
 if(l.details)h+='<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3D5166; white-space: pre-wrap; overflow-wrap: anywhere">'+esc(l.details)+'</p>';
 if(me){var ub=unitsBoard(l);h+=ub;if(!ub||!(uData[l.id]&&uData[l.id].list.length))h+=dealPanel(l);}
+if(l.active!==false&&!(me&&me.role==='owner'))h+=RRules.button('listing',l.id,l.title);
 if(st.uid)h+=unitSheet(l);
 return h;
 }
@@ -940,7 +943,7 @@ if(!me)return needLogin();
 var card='padding: 16px; background: #FFFFFF; border: 1px solid #DFE7EF; border-radius: 10px; display: flex; flex-direction: column; gap: 12px';
 var h='';
 if(me.role==='owner'){h+='<span style="'+LAB+'">'+esc(T('s_waiting'))+'</span><div style="'+card+'; gap: 0; padding: 0 16px">'+(pendingSales.some(function(s){return s.deal!=='reserve';})?pendingSales.filter(function(s){return s.deal!=='reserve';}).map(function(s){return saleRow(s,true);}).join('').replace('border-top: 1px solid #EAF1F7','border-top: 0'):'<div style="padding: 16px 0; text-align: center; font-size: 14px; color: #3D5166">'+esc(T('s_nowait'))+'</div>')+'</div>';}
-if(me.role==='owner')h+='<div data-ra="desk"></div><div id="rvDesk" style="display: grid; gap: 12px">'+RReserve.desk(pendingSales.filter(function(s){return s.deal==='reserve';}).concat(st.reserved||[]),function(id){var nm=stats.filter(function(x){return x.id===id;})[0];return nm?who(nm):'';})+'</div>';
+if(me.role==='owner')h+='<div data-rr="desk"></div><div data-ra="desk"></div><div id="rvDesk" style="display: grid; gap: 12px">'+RReserve.desk(pendingSales.filter(function(s){return s.deal==='reserve';}).concat(st.reserved||[]),function(id){var nm=stats.filter(function(x){return x.id===id;})[0];return nm?who(nm):'';})+'</div>';
 h+='<div style="'+card+'; border-color: #173F63"><span style="'+LAB+'">'+esc(T('s_new'))+'</span>'+(shownL().length?'<div style="display: flex; flex-direction: column; gap: 8px"><label for="s_listing" style="'+LAB+'">'+esc(T('s_project'))+'</label><select id="s_listing" style="'+INP+'"><option value="">'+esc(T('s_other'))+'</option>'+shownL().map(function(l){return '<option value="'+esc(l.id)+'"'+(st.sellId===l.id?' selected':'')+'>'+esc(l.title)+(l.price?' · '+esc(l.price):'')+'</option>';}).join('')+'</select></div>':'')+field('s_title','s_what',st.sellId?((listings.filter(function(l){return l.id===st.sellId;})[0]||{}).title||''):'')+buyerField('s_buyer')+field('s_amount','s_amount',st.sellId?String(((listings.filter(function(l){return l.id===st.sellId;})[0]||{}).price||'').replace(/[^0-9.]/g,'')):'','type="text" inputmode="decimal" dir="ltr" placeholder="$"')+'<div id="s_prev" style="font-size: 13px; line-height: 1.6; color: #3D5166"></div>'+'<span style="font-size: 12px; line-height: 1.45; color: #718096">'+esc(T('s_rule'))+'</span><div id="msg" role="status" style="min-height: 18px; font-size: 13px; line-height: 1.4; color: #B42318; text-align: center"></div><button data-act="recordSale" style="height: 54px; border-radius: 10px; border: 0; background: #173F63; color: #FFFFFF; font: 600 15px '+FONT+'; cursor: pointer">'+esc(T('s_send'))+'</button></div>';
 h+='<span style="'+LAB+'">'+esc(T('s_mine'))+'</span><div style="'+card+'; gap: 0; padding: 0 16px">'+(mySales.length?mySales.map(function(s){return saleRow(s,false);}).join('').replace('border-top: 1px solid #EAF1F7','border-top: 0'):'<div style="padding: 16px 0; text-align: center; font-size: 14px; color: #3D5166">'+esc(T('s_none'))+'</div>')+'</div>';
 return h;
@@ -1265,7 +1268,7 @@ function teamName(){var b=(typeof ofs==='function'&&ofs().brand)||null,n=b?b.nam
 function teamCount(){return team.length+' '+({ku:'ئەندام',ar:'عضو',tr:'üye',en:'members'}[st.lang]||'members');}
 // Home: two small buttons under the three ad rows, so the ads keep the whole first screen
 function homeBtns(){if(!me)return '';if(typeof loadOffice==='function')loadOffice(false);
-var t=team.length||me.role==='owner'?'<a href="#Network" class="hb-b">'+icoIn('👥')+'<b>'+esc(teamName())+'</b><i dir="ltr">'+team.length+'</i></a>':'',p=me.role==='owner'?(window.RTerms?window.RTerms.pill(SB):''):'';
+var t=team.length||me.role==='owner'?'<a href="#Network" class="hb-b">'+icoIn('👥')+'<b>'+esc(teamName())+'</b><i dir="ltr">'+team.length+'</i></a>':'',p=me.role==='owner'?(window.RTerms?window.RTerms.pill(SB):'')+'<span data-rr="pill"></span>':'';
 return t||p?'<div class="hb">'+t+p+'</div>':'';}
 // Team page: the names first, a tap opens the member
 function teamNames(){if(!me)return '';
@@ -1357,8 +1360,8 @@ var need=await SB.rpc('needs_owner');if(need.error)throw need.error;
 var own='';
 if(need.data===true){own=code.toUpperCase();if(!own){msg(T('m_owncode_need'));return;}if(!OWNRE.test(own)){msg(T('m_owncode_bad'));return;}code='';}
 if(need.data!==true){if(!code){msg(T('m_code_need'));return;}var c=await codeInfo(code);if(!c)throw new Error('code');if(c.none){msg(T('m_code_bad'));return;}if(c.inactive){msg(T('m_inactive'));return;}if(c.full){msg(T('m_full').replace('{n}',c.max));return;}}
-var r=await SB.auth.signUp({email:email,password:pass,options:{emailRedirectTo:LIVE+'/',data:{sponsor_code:code,own_code:own,full_name:name,phone:val('phone'),country:val('country')}}});
-if(r.error){var se=String(r.error.message||'');msg(/database error/i.test(se)?T('m_full_or_bad'):se);return;}
+var r=await SB.auth.signUp({email:email,password:pass,options:{emailRedirectTo:LIVE+'/',data:{sponsor_code:code,own_code:own,full_name:name,phone:val('phone'),country:val('country'),terms:RRules.ver,lang:st.lang}}});
+if(r.error){var se=String(r.error.message||'');if(/terms_required/.test(se)){msg(mt5('must'));return;}msg(/database error/i.test(se)?T('m_full_or_bad'):se);return;}
 put('reg_email',email);
 if(r.data&&r.data.session){await loadMe();location.hash='#Main';}
 else if(r.data&&r.data.user&&r.data.user.identities&&r.data.user.identities.length===0){st.loginMsg='m_exists';location.hash='#Login';}
@@ -2309,7 +2312,7 @@ function kindSheet(){var k=st.kindView,K={sale:'k11',rent:'k12',offplan:'k13',in
  return h+'</div></div>';}
 
 // ---- Auto-update: every phone moves to the newest version by itself ----
-var APP_VER='20270101190000';
+var APP_VER='20270101200000';
 (function(){if(APP_VER.indexOf('__')===0)return;var busy=false,shown=false;
  function busyNow(){var a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||!!document.querySelector('.tm-sheet');}
  function go(v){try{var k='rasl_upd_'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
@@ -2730,7 +2733,7 @@ h+='<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
 return h;}
 // Page that opens from the QR code / link (shown over whatever screen the app starts on)
 function introHtml(){return '<div class="mc-intro"><b>'+esc(mt5('co_t'))+'</b><p>'+esc(mt5('co_1'))+'</p><p>'+esc(mt5('co_2'))+'</p><p>'+esc(mt5('co_3'))+'</p><p>'+esc(mt5('co_4'))+'</p></div>';}
-function rulesHtml(id){return '<div class="mc-rules"><b>'+esc(mt5('rules'))+'</b><ul><li>'+esc(mt5('r1'))+'</li><li>'+esc(mt5('r2'))+'</li><li>'+esc(mt5('r3'))+'</li><li>'+esc(mt5('r4'))+'</li></ul><label class="mc-tog"><input type="checkbox" id="'+id+'"><span>'+esc(mt5('agree'))+'</span></label></div>';}
+function rulesHtml(id){return '<div class="mc-rules"><b>'+esc(mt5('rules'))+'</b><ul><li>'+esc(mt5('r1'))+'</li><li>'+esc(mt5('r2'))+'</li><li>'+esc(mt5('r3'))+'</li><li>'+esc(mt5('r4'))+'</li></ul><button type="button" class="crm-b" data-rr="terms" data-notr style="min-height: 46px; margin-bottom: 8px">'+RRules.T('read')+'</button><label class="mc-tog"><input type="checkbox" id="'+id+'"><span>'+RRules.T('tick')+'</span></label></div>';}
 async function openCardView(code){var ov=document.getElementById('cardView');if(!ov){ov=document.createElement('div');ov.id='cardView';ov.className='cv';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');document.body.appendChild(ov);}
 ov.innerHTML='<div class="cv-in"><p class="mi-t">'+esc(T('m_wait'))+'</p></div>';
 var tries=0;while(typeof SB==='undefined'||!SB){if(++tries>40)break;await new Promise(function(r){setTimeout(r,250);});}
