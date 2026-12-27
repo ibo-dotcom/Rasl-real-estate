@@ -1,5 +1,5 @@
 <!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><pre id="o">start
-</pre><script src="pm.js?v=2"></script><script src="door.js?v=5"></script><script>
+</pre><script src="pm.js?v=2"></script><script src="door.js?v=6"></script><script>
 const o=document.getElementById('o'),say=(...a)=>o.textContent+=a.map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' ')+'\n';
-(async()=>{for(const q of[{cc:'IQ',city:'Sulaymaniyah',street:'205-61',num:''},{cc:'IQ',city:'سلێمانی',street:'110-14',num:'5'},{cc:'IQ',city:'هەولێر',street:'گوڵان',num:''},{cc:'IQ',city:'هەولێر',street:'هیچ نییە',num:'5'},{cc:'IQ',city:'دهۆک',street:'',num:''},{cc:'SE',city:'Göteborg',street:'Södra vägen',num:'10'},{cc:'TR',city:'Istanbul',street:'İstiklal Caddesi',num:'100'},{cc:'IT',city:'Roma',street:'Via del Corso',num:'20'}])try{const t=performance.now(),r=await DOOR.find(q,'ckb');say(q,'=>',r,Math.round(performance.now()-t)+'ms')}catch(e){say(q,'ERR',String(e))}
+(async()=>{for(const q of[{cc:'IQ',city:'هەولێر',street:'گوڵان',num:''},{cc:'IQ',city:'سلێمانی',street:'سالم',num:'5'},{cc:'IQ',city:'Erbil',street:'Gulan',num:'12'}])try{const t=performance.now(),r=await DOOR.find(q,'ckb');say(q,'=>',r,Math.round(performance.now()-t)+'ms')}catch(e){say(q,'ERR',String(e))}
 say('AT',await DOOR.at(35.5617,45.4329));say('END')})()</script>
