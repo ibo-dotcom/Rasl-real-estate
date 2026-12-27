@@ -422,6 +422,6 @@ if(!window.maplibregl)fail();else try{
 <script src="intro.js?v=2"></script>
 <script src="ways.js?v=3"></script>
 <script src="back.js"></script>
-
+</body>
 </html>
-<script>if(/tap=1/.test(location.search))setTimeout(()=>{const p=new maplibregl.Point(180,300);_map.fire('click',{point:p,lngLat:_map.unproject(p),originalEvent:new MouseEvent('click')})},22000);if(/form=1/.test(location.search))setTimeout(()=>{document.querySelector('[data-dr]').click();setTimeout(()=>{const f=document.querySelector('#dr');f.cc.value='DE';f.city.value='Berlin';f.street.value='Friedrichstraße';f.num.value='43';f.requestSubmit()},800)},9000)</script>
+<script>addEventListener('error',e=>document.title+=' ERR '+e.message);addEventListener('unhandledrejection',e=>document.title+=' REJ '+e.reason);if(/tap=1/.test(location.search))setTimeout(()=>{const p=new maplibregl.Point(180,300),o={};try{for(const l of['num','vnum','b2','vb2','b3','vb3','b3w','vb3w','b3r','vb3r','pt','cl','poi-c'])o[l]=_map.getLayer(l)?_map.queryRenderedFeatures(p,{layers:[l]}).length:'-';o.all=_map.queryRenderedFeatures({layers:['vb3w']}).length;o.ll=_map.unproject(p);o.src=_map.querySourceFeatures('ovb',{sourceLayer:'building'}).length}catch(e){o.e=String(e)}document.title=JSON.stringify(o);_map.fire('click',{point:p,lngLat:_map.unproject(p),originalEvent:new MouseEvent('click')})},30000)</script>
