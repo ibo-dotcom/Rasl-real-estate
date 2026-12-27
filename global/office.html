@@ -39,7 +39,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:start;
 <main id="m"></main>
 <dialog id="dg"></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="rules.js?v=1"></script>
+<script src="rules.js?v=2"></script>
 <script>
 (function(){'use strict';
 var LI={en:0,ku:1,ar:2,tr:3},code='ku';try{code=localStorage.getItem('reg_lang')||'ku';}catch(e){}try{var lq=new URLSearchParams(location.search).get('lang');if(LI[lq]!=null){code=lq;localStorage.setItem('reg_lang',lq);}}catch(e){}if(LI[code]==null)code='ku';var li=LI[code]==null?1:LI[code];

@@ -8,6 +8,7 @@
   var BX={daf00f18f853d9d50419ebdacc915f05:'pdf','ec50be953b6aba78329dbba67b43931e':'mp4','44eba170d44d62d9ff5b39ded1675698':'mp4'};
   function fixU(u){if(typeof u!=='string'||u.indexOf('/_blob/')<0)return u;return u.replace(/(^|["'(\s])\/_blob\/(u\/[^"')\s]+|[0-9a-f]{32})/g,function(m,pre,id){return pre+(id.indexOf('u/')===0?SB_URL+'/storage/v1/object/public/rasl/'+id:'blob/'+id+'.'+(BX[id]||'jpg'))})}
   window.raslFixBlob=fixU;
+  window.raslClient=function(){return loadSB().then(function(c){return{c:c,id:session?session.user.id:null}})};
   window.raslRpc=function(n){return loadSB().then(function(c){return c.rpc(n)}).then(function(r){if(r.error)throw r.error;return r.data})};
   function fixEl(el){if(!el||el.nodeType!==1)return;['src','href','poster'].forEach(function(a){var v=el.getAttribute(a);if(v&&v.indexOf('/_blob/')>=0)el.setAttribute(a,fixU(v))});var st=el.getAttribute('style');if(st&&st.indexOf('/_blob/')>=0)el.setAttribute('style',fixU(st))}
   function fixTree(r){fixEl(r);if(r.querySelectorAll)r.querySelectorAll('[src*="/_blob/"],[href*="/_blob/"],[poster*="/_blob/"],[style*="/_blob/"]').forEach(fixEl)}
@@ -57,7 +58,7 @@
       '<div id="ra-cb"><label>کۆدی گەڕاندنەوە</label><input id="ra-c" dir="ltr" autocomplete="off" autocapitalize="characters" placeholder="ABCD-EF23"></div>'+
       pwField('ra-w','وشەی نهێنی','current-password')+'<div id="ra-w2b">'+pwField('ra-w2','دووبارەکردنەوەی وشەی نهێنی','new-password')+'</div>'+
       '<div class="ra-e" id="ra-e"></div><button class="ra-go" type="submit" id="ra-go"></button></form>'+
-      '<button type="button" class="ra-l" id="ra-fpb"></button><button class="ra-x" type="button" id="ra-x">داخستن</button>');
+      '<button type="button" class="ra-l" id="ra-fpb"></button><button type="button" class="ra-l" data-rr="terms">'+(window.RRules?RRules.T('join'):'')+'</button><button class="ra-x" type="button" id="ra-x">داخستن</button>');
     var $=function(i){return ov.querySelector('#'+i)},E=function(t){$('ra-e').textContent=t};
     $('ra-x').onclick=function(){ov.remove()};
     function setM(m){mode=m;var fp=m==='fp';$('ra-cb').hidden=!fp;$('ra-w2b').hidden=!fp;
