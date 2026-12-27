@@ -324,7 +324,7 @@ html,body{overflow-x:hidden}
 .adposter.p3 .adfoot{inset:auto 6px 6px 6px;flex-direction:column;align-items:flex-start;gap:4px}.adposter.p3 .adinfo{font-size:9px;padding:2px 6px;max-width:100%}
 .adposter.p2 .adtag b{font-size:11px}.adposter.p2 .adinfo{font-size:10px}
 @media (min-width:900px){body.home-wide .adtag b{font-size:14px}body.home-wide .adlogo{width:28px;height:28px}body.home-wide .adinfo{font-size:13px}}
-</style><style>.adtag,.adinfo{background:transparent!important;box-shadow:none!important;padding:0!important}
+</style><style>.adgrp{position:relative;display:grid;min-width:0;overflow:hidden}.adgrp>.adg{grid-area:1/1;min-width:0;opacity:0;transition:opacity .7s ease}.adgrp>.adg.on{opacity:1;z-index:1}.adgd{position:absolute;z-index:3;top:12px;inset-inline-end:10px;display:flex;gap:4px;pointer-events:none}.adgd i{width:5px;height:5px;border-radius:5px;background:rgba(255,255,255,.6);box-shadow:0 0 3px rgba(0,0,0,.4)}.adgd i.on{width:14px;background:#fff}.cz-dots.many .cz-dot{display:none}.cz-n{padding:3px 10px;border-radius:20px;background:rgba(16,43,70,.62);color:#fff;font:600 12px Inter,system-ui,sans-serif}@media(prefers-reduced-motion:reduce){.adgrp>.adg{transition:none}}</style><style>.adtag,.adinfo{background:transparent!important;box-shadow:none!important;padding:0!important}
 .adtag b,.adinfo,.adinfo b,.adinfo span{color:#FFFFFF!important;text-shadow:0 1px 2px rgba(0,0,0,.6),0 0 6px rgba(0,0,0,.35)}
 .adtag b{font-size:10.5px!important;font-weight:600}.adinfo{font-size:10px!important}.adinfo i{background:rgba(255,255,255,.8)!important}
 .adlogo{width:18px!important;height:18px!important;box-shadow:0 1px 2px rgba(0,0,0,.35)}.adlogo-t{font-size:9px!important}
@@ -417,7 +417,7 @@ function put(k,v){try{window.localStorage.setItem(k,v);}catch(e){}}
 if(!get('reg_ku_v1')){if(!get('reg_lang')||get('reg_lang')==='en')put('reg_lang','ku');put('reg_ku_v1','1');}try{var lq=new URLSearchParams(location.search).get('lang');if(LANGS.indexOf(lq)>=0)put('reg_lang',lq);}catch(e){}var l0=get('reg_lang');if(LANGS.indexOf(l0)>=0)st.lang=l0;
 try{var p0=JSON.parse(get('reg_plan'));if(p0&&p0.ranks&&p0.levels)st.plan=p0;}catch(e){}
 var app=document.getElementById('app');
-var BUILD='1798920010';
+var BUILD='1798920011';
 (function(){if(!/^https?:$/.test(location.protocol)||/claude/.test(location.hostname))return;try{var base=location.origin+location.pathname;fetch(base+'?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var m=t.match(/var BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;var k='reg_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}location.replace(base+'?u='+m[1]+location.hash);}).catch(function(){});}catch(e){}})();
 try{var refq=new URLSearchParams(location.search).get('ref'),rslq=new URLSearchParams(location.search).get('rasl');if(rslq&&/^[A-Za-z0-9-]{1,60}$/.test(rslq))sessionStorage.setItem('rasl_open',rslq);if(refq){put('reg_ref',refq.toUpperCase().slice(0,60));history.replaceState(null,'',location.pathname+(location.hash||'#Register'));}}catch(e){}
 var SB=null,me=null,team=[],ads=[],listings=[],pf={blob:null,url:''},adBlobs=[],lBlobs=[],FONT="Inter, 'Noto Sans Arabic', system-ui, sans-serif";
@@ -1156,9 +1156,9 @@ h+='<div style="'+card+'; border-color: #173F63"><span style="'+LAB+'">'+esc(T('
 h+='<div style="'+card+'; border-color: #173F63"><span style="'+LAB+'">'+esc(T('ac_newmeet'))+'</span>'+field('mt_title','ac_title','')+field('mt_when','ac_when','','type="datetime-local" dir="ltr"')+field('mt_place','a_place','')+field('mt_url','ac_online','','type="url" dir="ltr" placeholder="https://zoom.us/… / meet.google.com/…"')+'<div style="display: flex; flex-direction: column; gap: 8px"><label for="mt_desc" style="'+LAB+'">'+esc(T('ac_desc'))+'</label><textarea id="mt_desc" rows="3" maxlength="2000" style="'+INP+'; height: auto; padding: 12px 16px; line-height: 1.5; resize: vertical"></textarea></div><label id="mtPick" style="position: relative; min-height: 64px; border-radius: 10px; border: 1px dashed #173F63; color: #173F63; font: 600 14px '+FONT+'; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 12px; cursor: pointer; background: #F5F8FB center / cover no-repeat"><span>'+esc(T('ac_mpic'))+'</span><input id="mtFile" type="file" accept="image/*" style="position: absolute; width: 1px; height: 1px; opacity: 0"></label><div id="msg2" role="status" style="min-height: 18px; font-size: 13px; color: #B42318; text-align: center"></div><button data-act="addMeet" style="height: 52px; border-radius: 10px; border: 0; background: #173F63; color: #FFFFFF; font: 600 15px '+FONT+'; cursor: pointer">'+esc(T('ac_addmeet'))+'</button></div>';}
 return h;}
 function carousel(id,slides){if(!slides.length)return '';if(slides.length===1)return '<div class="cz"><div class="cz-track"><div class="cz-slide">'+slides[0]+'</div></div></div>';
-return '<div class="cz"><div class="cz-track" data-cz="'+id+'">'+slides.map(function(s){return '<div class="cz-slide">'+s+'</div>';}).join('')+'</div><div class="cz-dots" data-for="'+id+'">'+slides.map(function(s,i){return '<button data-act="czGo" data-id="'+id+'" data-i="'+i+'" class="cz-dot'+(((st.cz||{})[id]||0)===i?' on':'')+'" aria-label="'+(i+1)+'"></button>';}).join('')+'</div></div>';}
+return '<div class="cz"><div class="cz-track" data-cz="'+id+'">'+slides.map(function(s){return '<div class="cz-slide">'+s+'</div>';}).join('')+'</div><div class="cz-dots'+(slides.length>10?' many':'')+'" data-for="'+id+'">'+(slides.length>10?'<span class="cz-n" dir="ltr">'+(((st.cz||{})[id]||0)+1)+' / '+slides.length+'</span>':'')+slides.map(function(s,i){return '<button data-act="czGo" data-id="'+id+'" data-i="'+i+'" class="cz-dot'+(((st.cz||{})[id]||0)===i?' on':'')+'" aria-label="'+(i+1)+'"></button>';}).join('')+'</div></div>';}
 function czSet(track,i,smooth){var w=track.clientWidth;if(!w)return;track.scrollTo({left:i*w,behavior:smooth?'smooth':'auto'});}
-function czDots(track){var id=track.getAttribute('data-cz'),i=Math.round(track.scrollLeft/Math.max(1,track.clientWidth));st.cz=st.cz||{};st.cz[id]=i;var d=app.querySelector('.cz-dots[data-for="'+id+'"]');if(d)Array.prototype.forEach.call(d.children,function(b,k){b.classList.toggle('on',k===i);});}
+function czDots(track){var id=track.getAttribute('data-cz'),i=Math.round(track.scrollLeft/Math.max(1,track.clientWidth));st.cz=st.cz||{};st.cz[id]=i;var d=app.querySelector('.cz-dots[data-for="'+id+'"]');if(d){var cn=d.querySelector('.cz-n');if(cn)cn.textContent=(i+1)+' / '+track.children.length;Array.prototype.forEach.call(d.querySelectorAll('.cz-dot'),function(b,k){b.classList.toggle('on',k===i);});}}
 function bigCard(l){var n=(l.images||[]).length;return '<a href="#Listing" data-act="openListing" data-id="'+esc(l.id)+'" style="display: flex; flex-direction: column; text-decoration: none; color: #172B3A; background: #FFFFFF; border: 1px solid #DFE7EF; border-radius: 10px; overflow: hidden"><div style="position: relative; height: 128px; background: #EAF1F7">'+lPic((l.images||[])[0],'position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover')+(l.featured?'<span style="position: absolute; top: 12px; inset-inline-start: 12px; padding: 5px 10px; border-radius: 10px; background: #F5F8FB; color: #173F63; font-size: 10px; font-weight: 600; letter-spacing: 0.12em">'+esc(T('k15'))+'</span>':'')+(l.tour_url?'<span style="position: absolute; top: 12px; inset-inline-end: 12px; padding: 5px 10px; border-radius: 10px; background: rgba(16,43,70,0.75); color: #172B3A; font-size: 11px; font-weight: 700">3D</span>':'')+(n>1?'<span dir="ltr" style="position: absolute; bottom: 10px; inset-inline-end: 12px; padding: 4px 9px; border-radius: 8px; background: rgba(16,43,70,0.75); color: #172B3A; font-size: 11px; font-weight: 600">'+n+' 📷</span>':'')+'</div><div style="padding: 10px 14px 12px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px"><div style="min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="font-family: \'Cormorant Garamond\', \'Noto Sans Arabic\', Georgia, serif; font-size: 20px; font-weight: 600; line-height: 1.05; overflow-wrap: anywhere">'+esc(l.title)+'</span><span style="font-size: 12px; color: #718096">'+esc([l.place,l.units_total>0?T('l_left').replace('{n}',unitsLeft(l)).replace('{t}',l.units_total):''].filter(Boolean).join(' · '))+'</span></div>'+(l.price?'<span dir="ltr" style="flex-shrink: 0; font-size: 16px; font-weight: 600; color: #173F63">'+esc(l.price)+'</span>':'')+'</div></a>';}
 // Cities: every place that has projects, with a picture from one of them; a tap shows that city's projects.
 function citiesHtml(){var g={},order=[];shownL().forEach(function(l){var name=String(l.place||'').trim();if(!name)return;var k=foldKey(name);if(!g[k]){g[k]={name:name,n:0,img:''};order.push(k);}g[k].n++;if(!g[k].img&&(l.images||[])[0])g[k].img=l.images[0];});
@@ -2312,7 +2312,7 @@ function kindSheet(){var k=st.kindView,K={sale:'k11',rent:'k12',offplan:'k13',in
  return h+'</div></div>';}
 
 // ---- Auto-update: every phone moves to the newest version by itself ----
-var APP_VER='20270101210000';
+var APP_VER='20270101220000';
 (function(){if(APP_VER.indexOf('__')===0)return;var busy=false,shown=false;
  function busyNow(){var a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||!!document.querySelector('.tm-sheet');}
  function go(v){try{var k='rasl_upd_'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
@@ -2769,7 +2769,7 @@ function adEnded(a){return a&&a.ends_at&&new Date(a.ends_at).getTime()<=Date.now
 function adVisible(a,slot){if(adEnded(a))return false;if(me&&me.role==='owner')return true;return !adProblem(a,slot);}
 function adDaysLeft(a){if(!a||!a.ends_at)return '';var d=Math.ceil((new Date(a.ends_at).getTime()-Date.now())/864e5);return d<=0?mt6('ended'):d===1?mt6('today'):mt6('left').replace('{n}',d);}
 function adCtl(a,slot){if(!canAds())return '';var left=adDaysLeft(a);
-return '<div class="adctl'+(slot==='top'?' big':'')+'" data-stop="1"><button data-act="adAddAsk" data-k="'+slot+'" aria-label="'+esc(mt6('add'))+'" title="'+esc(mt6('add'))+'">'+mIco('plus')+'</button>'+(a?'<button data-act="adRemove" data-id="'+esc(a.post?'':a.id)+'" data-post="'+esc(a.post||'')+'" aria-label="'+esc(mt6('del'))+'" title="'+esc(mt6('del'))+'">'+mIco('x')+'</button>':'')+(left?'<span>'+esc(left)+'</span>':'')+'</div>';}
+return '<div class="adctl'+(slot==='top'?' big':'')+'" data-stop="1"><button data-act="adAddAsk" data-k="'+slot+'" aria-label="'+esc(mt6('add'))+'" title="'+esc(mt6('add'))+'">'+mIco('plus')+'</button>'+(a&&!/^rasl:/.test(a.link_url||'')?'<button data-act="adRemove" data-id="'+esc(a.post?'':a.id)+'" data-post="'+esc(a.post||'')+'" aria-label="'+esc(mt6('del'))+'" title="'+esc(mt6('del'))+'">'+mIco('x')+'</button>':'')+(left?'<span>'+esc(left)+'</span>':'')+'</div>';}
 function adCard(a,w){return '<div class="adbig">'+adMedia(a)+'<div style="position: absolute; inset: auto 0 0 0; padding: 48px 16px 16px; background: linear-gradient(to top, rgba(16,43,70,0.92), rgba(16,43,70,0)); display: flex; align-items: flex-end; justify-content: space-between; gap: 12px"><div style="min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-family: \'Cormorant Garamond\', \'Noto Sans Arabic\', Georgia, serif; font-size: 28px; font-weight: 600; line-height: 1.05; color: #FFFFFF">'+esc(a.title)+'</span>'+(a.place?'<span style="font-size: 13px; color: rgba(255,255,255,.85)">'+esc(a.place)+'</span>':'')+'</div>'+(a.price?'<span dir="ltr" style="flex-shrink: 0; font-size: 18px; font-weight: 700; color: #FFFFFF">'+esc(a.price)+'</span>':'')+'</div></div>';}
 function adsHtml(){loadPub();var list=topAds();
 if(!list.length)return canAds()?slotPh('top',1):'';
@@ -2867,10 +2867,24 @@ function propCard(l){var a={listing_id:l.id,title:l.title,place:l.place,price:l.
 function adsHtml(){loadPub();var list=topAds();
 if(!list.length)return canAds()?slotPh('top',1):'';
 return '<div class="adedge top">'+carousel('ads',list.map(function(a){return '<div '+(a.listing_id?'data-act="projOpen" data-id="'+esc(a.listing_id)+'" ':'')+'style="position: relative; cursor: '+(a.listing_id?'pointer':'default')+'">'+adCard(a,'100%',adCtl(a,'top'))+'</div>';}))+'</div>';}
-function slotGrid(slot,n){n=slot==='mid'?2:slot==='bottom'?3:1;var items=ads.filter(function(a){return a.slot===slot;}).concat(postAds(slot)).filter(function(a){return adVisible(a,slot);}),mgr=canAds();
-if(!items.length)return mgr?slotPh(slot,1):'';
-var pages=[];for(var i=0;i<items.length;i+=n)pages.push(items.slice(i,i+n));var page=function(p){return '<div class="adrow" style="grid-template-columns: repeat('+n+', minmax(0, 1fr))">'+p.map(function(a){return poster(a,n);}).join('')+(p.length<n?'<div></div>'.repeat(n-p.length):'')+'</div>';};
+// Every project has one place in a row: its pictures change inside it. Places nobody has booked show projects of the app, others every day.
+function adKey(a){return a.listing_id||foldKey(String(a.title||a.id));}
+function adGroups(items){var g=[],by={};items.forEach(function(a){var k=adKey(a);if(!by[k]){by[k]=[];g.push(by[k]);}by[k].push(a);});return g;}
+function adTurn(n){return Math.floor(Date.now()/4500)%n;}
+function adGroup(g,n){if(g.length===1)return poster(g[0],n);var on=adTurn(g.length);return '<div class="adgrp" data-n="'+g.length+'">'+g.map(function(a,i){return '<div class="adg'+(i===on?' on':'')+'"'+(i===on?'':' inert')+'>'+poster(a,n)+'</div>';}).join('')+'<span class="adgd" aria-hidden="true">'+g.map(function(a,i){return '<i'+(i===on?' class="on"':'')+'></i>';}).join('')+'</span></div>';}
+function slotAds(slot){return ads.filter(function(a){return a.slot===slot;}).concat(postAds(slot)).filter(function(a){return adVisible(a,slot);});}
+var ADW={};['tower','towers','tawars','hills','city','villas','twin','park','تاوەرز','تاوەرس','تاوەر','هیلز','هیڵز','ڤێلاز','شاری'].forEach(function(x){ADW[foldKey(x).slice(0,5)]=1;});
+// the first letters of a name's words, to know the same project in two spellings
+function adWords(a){return String(a.title||'').split(/[\s·+|,،-]+/).map(function(x){return foldKey(x).slice(0,5);}).filter(function(x){return x.length>3&&!ADW[x];});}
+function houseAds(slot,need){var bk={};slotAds('mid').concat(slotAds('bottom')).forEach(function(a){adWords(a).forEach(function(x){bk[x]=1;});});
+var L=ads.filter(function(a){return /^rasl:/.test(a.link_url||'')&&!adWords(a).some(function(x){return bk[x];});});if(!L.length)return [];
+var c=function(sl,n){var k=adGroups(slotAds(sl)).length;return k?(n-k%n)%n:0;},from=Math.floor(Date.now()/864e5)*3+(slot==='bottom'?c('mid',2):0),out=[];for(var i=0;i<Math.min(need,L.length);i++){var a=L[(from+i)%L.length];out.push(Object.assign({},a,{slot:slot}));}return out;}
+function slotGrid(slot,n){n=slot==='mid'?2:slot==='bottom'?3:1;var g=adGroups(slotAds(slot)),mgr=canAds();
+if(!g.length)return mgr?slotPh(slot,1):'';
+if(g.length%n)g=g.concat(houseAds(slot,n-g.length%n).map(function(a){return [a];}));
+var pages=[];for(var i=0;i<g.length;i+=n)pages.push(g.slice(i,i+n));var page=function(p){return '<div class="adrow" style="grid-template-columns: repeat('+n+', minmax(0, 1fr))">'+p.map(function(x){return adGroup(x,n);}).join('')+(p.length<n?'<div></div>'.repeat(n-p.length):'')+'</div>';};
 return '<div class="adedge">'+(pages.length>1?carousel('slot'+slot,pages.map(page)):page(pages[0]))+'</div>';}
+setInterval(function(){if(document.hidden||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;[].forEach.call(app.querySelectorAll('.adgrp'),function(e){if(e.contains(document.activeElement)||e.matches(':hover'))return;var on=adTurn(+e.getAttribute('data-n'));[].forEach.call(e.querySelectorAll('.adg'),function(x,i){x.classList.toggle('on',i===on);x.inert=i!==on;});[].forEach.call(e.querySelectorAll('.adgd i'),function(x,i){x.classList.toggle('on',i===on);});});},900);
 // Every running ad is shown to everyone the same way; a project link only adds the project button.
 function adVisible(a,slot){return !adEnded(a);}
 
@@ -3172,6 +3186,6 @@ loadMe().then(function(){if(isRec&&me){location.hash='#Profile';setTimeout(funct
 <script src="vault.js?v=3"></script>
 <script src="countries.js?v=1"></script>
 <script src="devs.js?v=4"></script>
-<script src="rasl-bridge.js?v=25"></script>
+<script src="rasl-bridge.js?v=26"></script>
 </body>
 </html>
