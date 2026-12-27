@@ -1,13 +1,13 @@
 import * as T from 'three';
 import { OrbitControls } from '../sc3d/vendor/OrbitControls.js';
 import { city, PLACES } from './city.js?v=2';
-import { towers, TX, TZ, FH, fy, Y0, NF } from './towers.js?v=2';
+import { towers, DOOR, TX, TZ, FH, fy, Y0, NF } from './towers.js?v=3';
 import { PL } from './plan.js?v=2';
 import { floorPlan, flat, centre, m, H } from './home.js?v=3';
 import { inPoly } from '../tl3d/geo.js';
 import { PID, WA, unit, count, HUE, GROUPS } from './data.js?v=3';
 const ROT = 0, LL = 'ABC'.split('');
-import { L } from './text.js?v=3';
+import { L } from './text.js?v=4';
 const $ = s => document.querySelector(s), Q = new URLSearchParams(location.search), EMBED = Q.has('embed') || window.parent !== window; if (EMBED) document.body.classList.add('embed');
 let lang = Q.get('lang') || (() => { try { return localStorage.getItem('rs_l'); } catch (e) { } })() || 'ku'; if (!L[lang]) lang = 'ku'; let X = L[lang];
 const n = v => Math.round(v).toLocaleString('en-US'), bd = s => `<bdi>${s}</bdi>`, usd = v => bd(n(v) + '$'), two = v => String(v).padStart(2, '0');
@@ -116,10 +116,10 @@ function siteP() {
 function ui() {
   X = L[lang]; const D = document.documentElement; D.lang = { ku: 'ckb', ar: 'ar', en: 'en' }[lang]; D.dir = lang == 'en' ? 'ltr' : 'rtl'; const f = S.f, t = S.t;
   $('#ttl').innerHTML = `${X.ttl}<small>${t ? `${X.towers} ${bd(t)}${S.mode != 'tower' ? ` · ${X.fl} ${bd(S.f)}` : ''}` : X.sub}</small>`; $('#back').hidden = S.mode == 'site'; $('#back').setAttribute('aria-label', X.back);
-  $('#tools').innerHTML = S.mode == 'in' ? `<button data-a="gyro" aria-pressed="${!!look.gon}" aria-label="${X.gy}">${I.gy}</button><button data-a="vr" aria-label="VR">${I.vr}</button>` : '';
+  $('#tools').innerHTML = S.mode == 'tower' ? `<button data-a="door" aria-label="${X.door} R${t}"><svg viewBox="0 0 24 24"><path d="M4 21V4h16v17M2 21h20M8 21V9h8v12M12 9v12"/></svg><b>R${t}</b></button>` : S.mode == 'in' ? `<button data-a="gyro" aria-pressed="${!!look.gon}" aria-label="${X.gy}">${I.gy}</button><button data-a="vr" aria-label="VR">${I.vr}</button>` : '';
   const chip = (k, on, i, l) => `<button data-a="${k}" aria-pressed="${on}">${i}${l}</button>`, opts = `<div class="opt">${chip('night', S.night, S.night ? I.moon : I.sun, S.night ? X.nig : X.day)}${S.mode != 'in' ? chip('sat', S.sat, I.sat, X.sat) : ''}${/site|tower|in/.test(S.mode) ? chip('lab', S.lab, I.lab, X.lab) : ''}</div>${S.mode == 'site' && !EMBED ? `<div class="opt">${['ku', 'ar', 'en'].map(k => chip('lang:' + k, k == lang, '', { ku: 'کوردی', ar: 'العربية', en: 'English' }[k])).join('')}</div>` : ''}`;
   let h = ''; if (S.mode == 'site') h = siteP();
-  if (S.mode == 'tower') h = `<div class="tw t3">${LL.map(k => `<button data-a="tower:${k}" aria-pressed="${k == t}" style="min-height:48px"><b>${k}</b></button>`).join('')}</div><div class="fl"><output><bdi>${S.f}</bdi></output><input type="range" id="fr" min="1" max="${NF}" value="${S.f}" dir="ltr" aria-label="${X.fl}"></div><p>${bd(count())} ${X.flat} ${X.perfl}</p><button class="b o" data-a="floor">${X.see} ${bd(S.f)}</button><p class="mu" style="margin-top:8px">${X.hnote}</p>`;
+  if (S.mode == 'tower') h = `<div class="tw t3">${LL.map(k => `<button data-a="tower:${k}" aria-pressed="${k == t}" style="min-height:48px"><b>${k}</b></button>`).join('')}</div><div class="fl"><output><bdi>${S.f}</bdi></output><input type="range" id="fr" min="1" max="${NF}" value="${S.f}" dir="ltr" aria-label="${X.fl}"></div><p>${bd(count())} ${X.flat} ${X.perfl}</p><div class="row"><button class="b o" data-a="floor">${X.see} ${bd(S.f)}</button><button class="b" data-a="door">${X.door} ${bd('R' + t)}</button></div><p class="mu" style="margin-top:8px">${X.hnote}</p>`;
   if (S.mode == 'floor') { h = `<h2>${X.fl} ${bd(S.f)}</h2><div class="us">`; for (let i = 0; i < count(); i++) { const u = unit(t, f, i), s = st(u.code); h += `<button data-a="unit:${i}"><i style="background:${colOf(u)}">${u.n}</i><span>${bd(tyN(u.ty))}<small>${areaS(u)}</small></span><span class="p">${s == 'ok' || s == 'q' ? rentS(u) : X.st[s]}</span></button>`; } h += `</div>`; }
   if (S.mode == 'unit' || S.mode == 'in') { const u = unit(t, f, S.u), s = st(u.code);
     h = `<h2>${X.apt} ${bd(u.code)} · ${bd(tyN(u.ty))} <span class="st ${s}">${X.st[s]}</span></h2><div class="pr">${X.rent}: ${rentS(u)}</div><p class="mu">${areaS(u)} · ${X.floorh}: ${X.about} ${bd(Math.round(fy(f)) + ' m')} · ${X.view}: ${X.vw[S.u + 1]}</p><button class="b g" data-a="buy">${X.buy}</button><p class="mu" style="margin-top:8px">${X.rnote}</p>`; }
@@ -136,7 +136,7 @@ function ui() {
 const step = k => { S.f = Math.max(1, Math.min(NF, S.f + k)); if (S.mode == 'floor') set('floor'); else { markFloor(); ui(); } };
 const back = () => ({ tower: () => set('site'), floor: () => set('tower', { f: low() }), unit: () => set('floor'), in: () => set('unit') })[S.mode]?.();
 const act = {
-  menu: () => { S.min = !S.min; ui(); lens(); }, tab: v => { S.tab = v; ui(); }, tower: v => set('tower', { t: v }), floor: () => set('floor'), unit: v => set('unit', { u: +v }), 'f-': () => step(-1), 'f+': () => step(1), walk: () => set('in', { room: null }), room: v => { if (S.mode != 'in') set('in', { room: v }); else { enter(v, true); ui(); } },
+  menu: () => { S.min = !S.min; ui(); lens(); }, tab: v => { S.tab = v; ui(); }, tower: v => set('tower', { t: v }), floor: () => set('floor'), unit: v => set('unit', { u: +v }), 'f-': () => step(-1), 'f+': () => step(1), door: () => { const c = DOOR[S.t]; ring.visible = false; S.min = true; oc.minDistance = 5; go(V(c + 2.5, 4.6, wide() ? -42 : -50), V(c, 4.4, -20)); ui(); hint(`${X.door} R${S.t}`); }, walk: () => set('in', { room: null }), room: v => { if (S.mode != 'in') set('in', { room: v }); else { enter(v, true); ui(); } },
   night: () => { S.night = !S.night; light(); ui(); }, lab: () => { S.lab = !S.lab; ui(); }, sat: () => sat(!S.sat), gyro, vr, vrout: vrOut, vrnext: () => { const l = UG.userData.u.s, i = l.findIndex(a => a[0] == S.room); enter(l[(i + 1) % l.length][0], true); }, lang: v => { lang = v; try { localStorage.setItem('rs_l', v); } catch (e) { } ui(); lens(); },
   place: v => { const p = PLACES.find(a => a[0] == v), t = V(p[1], 5, p[2]), d = Math.hypot(p[1], p[2]), k = V(-p[1] / d, 0, -p[2] / d); S.lab = true; if (small()) S.min = true; go(V(p[1] + k.x * 210, 120, p[2] + k.z * 210), t); ui(); }, ph: v => { const b = $('#lbx'); b.innerHTML = `<img alt="Rasan Towers" src="../rs/${v}.webp?v=1"><button data-a="lbx" aria-label="${X.back}">✕</button>`; b.hidden = false; }, lbx: () => { $('#lbx').hidden = true; },
   buy: () => { const u = unit(S.t, S.f, S.u); open(wa(`${X.msg}: ${u.code} · ${tyN(u.ty)} · ${u.a} m²`), '_blank', 'noopener'); } };
