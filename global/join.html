@@ -101,6 +101,6 @@ details{border:1px solid #DFE7EF;border-radius:12px;background:#fff;padding:0 14
   m.addEventListener('submit', send);
   m.addEventListener('click', function (e) { var b = e.target.closest('[data-l]'); if (b && !busy) { L = b.dataset.l; form(); m.querySelector('[data-l=' + L + ']').focus(); } if (e.target.id === 'eye') { var p = $('pass'), s = p.type === 'password'; p.type = s ? 'text' : 'password'; e.target.textContent = W[L][s ? 'hide' : 'show']; } });
   form();
-  if (sb && ref) sb.rpc('check_code_v3', { p_code: ref }).then(function (r) { if (r.error) return; var x = Array.isArray(r.data) ? r.data[0] : r.data; who = !x || !x.active ? { none: true } : x.max_direct > 0 && x.direct >= x.max_direct ? { full: true } : { name: ref === 'IBO-01' ? 'Ibrahim' : x.full_name || ref }; sponsor(); }, function () { });
+  if (sb && ref) sb.rpc('check_code_v3', { p_code: ref }).then(function (r) { if (r.error) return; var x = Array.isArray(r.data) ? r.data[0] : r.data; who = !x || !x.active ? { none: true } : x.max_direct > 0 && x.direct >= x.max_direct ? { full: true } : { name: ref === 'IBO-01' ? 'Ibrahim Mohammedamin Ibrahim' : x.full_name || ref }; sponsor(); }, function () { });
 })();
 </script></body></html>
