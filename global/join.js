@@ -1,0 +1,73 @@
+/* Joining at once: the account is open the moment the form is sent (edge function `join`), with no confirmation e-mail.
+   In its place the member gets a recovery code, shown once, to set a new password when the old one is forgotten. */
+(function () {
+  'use strict';
+  var IX = { en: 0, ku: 1, ar: 2, tr: 3 };
+  function lang() { try { var l = localStorage.getItem('reg_lang'); return IX[l] == null ? 'ku' : l; } catch (e) { return 'ku'; } }
+  var W = {
+    hi: ['Welcome! You are a member now.', 'بەخێربێیت! ئێستا ئەندامیت.', 'أهلاً بك! أصبحت عضواً الآن.', 'Hoş geldin! Artık üyesin.'],
+    mine: ['Your member code', 'کۆدی ئەندامیی تۆ', 'رمز عضويتك', 'Üye kodun'],
+    rc: ['Your recovery code', 'کۆدی گەڕاندنەوەی تۆ', 'رمز الاستعادة الخاص بك', 'Kurtarma kodun'],
+    why: ['Keep it in a safe place. If you forget your password, only this code opens your account. It is shown once. Give it to nobody.', 'لە شوێنێکی پارێزراو هەڵیبگرە. ئەگەر وشەی نهێنیت لەبیر چوو، بەم کۆدە دەگەڕێیتەوە. تەنها یەک جار پیشان دەدرێت. بە کەسی مەدە.', 'احفظه في مكان آمن. إذا نسيت كلمة المرور فستعود إلى حسابك بهذا الرمز. يظهر مرة واحدة فقط. لا تعطه لأحد.', 'Güvenli bir yerde sakla. Şifreni unutursan hesabına bu kodla dönersin. Yalnızca bir kez gösterilir. Kimseye verme.'],
+    mail: ['You sign in with this email:', 'بەم ئیمەیڵە دەچیتە ژوورەوە:', 'تدخل بهذا البريد:', 'Bu e-posta ile giriş yaparsın:'],
+    copy: ['Copy the code', 'کۆدەکە کۆپی بکە', 'انسخ الرمز', 'Kodu kopyala'], copied: ['Copied', 'کۆپی کرا', 'تم النسخ', 'Kopyalandı'],
+    go: ['I have saved it, continue', 'هەڵمگرت، بەردەوام بە', 'حفظته، تابع', 'Kaydettim, devam et'],
+    ft: ['New password', 'وشەی نهێنیی نوێ', 'كلمة مرور جديدة', 'Yeni şifre'],
+    fd: ['Write the recovery code you got when you joined and choose a new password.', 'ئەو کۆدی گەڕاندنەوەیە بنووسە کە لە کاتی بەشداریکردن وەرتگرت، و وشەیەکی نهێنیی نوێ هەڵبژێرە.', 'اكتب رمز الاستعادة الذي حصلت عليه عند التسجيل واختر كلمة مرور جديدة.', 'Katılırken aldığın kurtarma kodunu yaz ve yeni bir şifre seç.'],
+    id: ['Email or phone number', 'ئیمەیڵ یان ژمارەی مۆبایل', 'البريد أو رقم الهاتف', 'E-posta veya telefon'], pw: ['New password (8 or more)', 'وشەی نهێنیی نوێ (8 پیت یان زیاتر)', 'كلمة المرور الجديدة (8 أو أكثر)', 'Yeni şifre (8 veya daha fazla)'],
+    save: ['Save the new password', 'وشەی نوێ پاشەکەوت بکە', 'احفظ كلمة المرور الجديدة', 'Yeni şifreyi kaydet'], close: ['Close', 'داخستن', 'إغلاق', 'Kapat'],
+    nocode: ['I have no code: send a link to my email', 'کۆدم نییە: لینک بۆ ئیمەیڵەکەم بنێرە', 'ليس لدي رمز: أرسل رابطاً إلى بريدي', 'Kodum yok: e-postama bağlantı gönder'],
+    ask: ['If that does not work either, ask the person who invited you or Rasl.', 'ئەگەر ئەوەش کاری نەکرد، داوا لەو کەسە بکە کە بانگی کردیت یان لە ڕاسڵ.', 'إن لم ينجح ذلك أيضاً فاسأل من دعاك أو راسل.', 'O da olmazsa seni davet edene veya Rasl\'a sor.'],
+    saved: ['Your password is new. Sign in with it now.', 'وشەی نهێنیت نوێ کرایەوە.', 'تم تجديد كلمة المرور.', 'Şifren yenilendi.'],
+    wait: ['Please wait…', 'تکایە چاوەڕێ بکە…', 'يرجى الانتظار…', 'Lütfen bekle…'],
+    get: ['Get a new recovery code', 'کۆدێکی نوێی گەڕاندنەوە وەربگرە', 'احصل على رمز استعادة جديد', 'Yeni kurtarma kodu al'],
+    e_name: ['Write your full name.', 'ناوی تەواوت بنووسە.', 'اكتب اسمك الكامل.', 'Adını soyadını yaz.'], e_phone: ['Write your phone number.', 'ژمارەی مۆبایلت بنووسە.', 'اكتب رقم هاتفك.', 'Telefon numaranı yaz.'],
+    e_email: ['This email is not written correctly.', 'ئیمەیڵەکە بە دروستی نەنووسراوە.', 'البريد غير مكتوب بشكل صحيح.', 'E-posta doğru yazılmamış.'], e_password: ['The password needs 8 letters or more.', 'وشەی نهێنی دەبێت 8 پیت یان زیاتر بێت.', 'كلمة المرور 8 أحرف أو أكثر.', 'Şifre en az 8 karakter olmalı.'],
+    e_busy: ['Too many tries. Wait a little and try again.', 'هەوڵدان زۆر بوو. کەمێک چاوەڕێ بکە و دووبارە هەوڵ بدەوە.', 'محاولات كثيرة. انتظر قليلاً ثم أعد المحاولة.', 'Çok fazla deneme. Biraz bekleyip tekrar dene.'],
+    e_bad_code: ['The email or the code is not right.', 'ئیمەیڵەکە یان کۆدەکە ڕاست نییە.', 'البريد أو الرمز غير صحيح.', 'E-posta veya kod doğru değil.'],
+    e_failed: ['It did not work. Check the internet and try again.', 'نەکرا. ئینتەرنێت بپشکنە و دووبارە هەوڵ بدەوە.', 'لم ينجح. تحقق من الإنترنت وحاول مجدداً.', 'Olmadı. İnterneti kontrol edip tekrar dene.']
+  };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  function t(k) { return W[k][IX[lang()]]; }
+  function T(k) { return esc(t(k)); }
+  function err(k) { return W['e_' + k] ? t('e_' + k) : t('e_failed'); }
+  async function call(SB, name, body) {
+    try { var r = await SB.functions.invoke(name, { body: body }); if (r.error) { var j = null; try { j = await r.error.context.json(); } catch (x) { } return { error: (j && j.error) || 'failed' }; } return r.data || { error: 'failed' }; } catch (e) { return { error: 'failed' }; }
+  }
+  var F = "font-family: Inter, 'Noto Sans Arabic', system-ui, sans-serif", BT = 'width: 100%; min-height: 52px; border-radius: 10px; font: 600 15px Inter, \'Noto Sans Arabic\', system-ui, sans-serif; cursor: pointer; ', INP = 'width: 100%; height: 52px; box-sizing: border-box; padding: 0 14px; border: 1px solid #DFE7EF; border-radius: 10px; background: #fff; color: #172B3A; font: 400 16px Inter, \'Noto Sans Arabic\', system-ui, sans-serif';
+  function sheet(html, name) {
+    var o = document.createElement('div'), l = lang(), was = document.activeElement; o.id = 'rjSheet'; o.dir = l === 'en' || l === 'tr' ? 'ltr' : 'rtl';
+    o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', name);
+    o.style.cssText = 'position: fixed; inset: 0; z-index: 100001; background: rgba(16,43,70,.55); display: flex; align-items: flex-end; justify-content: center; ' + F;
+    o.innerHTML = '<div style="width: 100%; max-width: 480px; max-height: 94vh; overflow-y: auto; box-sizing: border-box; background: #F5F8FB; color: #172B3A; border-radius: 18px 18px 0 0; padding: 22px 20px calc(env(safe-area-inset-bottom) + 22px); display: flex; flex-direction: column; gap: 14px">' + html + '</div>';
+    var x = document.getElementById('rjSheet'); if (x) x.remove(); document.body.appendChild(o);
+    o.addEventListener('keydown', function (e) { if (e.key !== 'Tab') return; var a = o.querySelectorAll('button,input'), f = a[0], z = a[a.length - 1]; if (e.shiftKey && document.activeElement === f) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); f.focus(); } });
+    o.shut = function () { o.remove(); if (was && was.isConnected) was.focus(); }; return o;
+  }
+  // d: { recovery, code, email, title } ; resolves when the member has saved the code
+  function showCode(d) {
+    return new Promise(function (ok) {
+      var box = function (k, v, big) { return '<div style="padding: 14px; background: #fff; border: 1px solid ' + (big ? '#173F63' : '#DFE7EF') + '; border-radius: 12px; text-align: center"><div style="font-size: 13px; color: #5A6B7D">' + T(k) + '</div><div dir="ltr" style="margin-top: 4px; font: 700 ' + (big ? '28px' : '18px') + ' ui-monospace, Menlo, monospace; letter-spacing: .08em; color: #102B46; user-select: all">' + esc(v) + '</div></div>'; };
+      var o = sheet('<h2 style="margin: 0; font-size: 22px; line-height: 1.4">' + esc(d.title || t('hi')) + '</h2>' + (d.code ? box('mine', d.code) : '') + (d.email ? '<div style="font-size: 14px; line-height: 1.6">' + T('mail') + ' <b dir="ltr" style="overflow-wrap: anywhere">' + esc(d.email) + '</b></div>' : '') + box('rc', d.recovery, true) + '<p style="margin: 0; font-size: 14px; line-height: 1.7; color: #3D5166">' + T('why') + '</p><button type="button" data-rj="copy" style="' + BT + 'border: 1px solid #173F63; background: #fff; color: #173F63">' + T('copy') + '</button><button type="button" data-rj="go" style="' + BT + 'border: 0; background: #173F63; color: #fff">' + T('go') + '</button>', t('rc'));
+      var c = o.querySelector('[data-rj=copy]'); c.focus();
+      c.onclick = function () { var done = function () { c.textContent = t('copied') + ' ✓'; }; try { navigator.clipboard.writeText('Rasl Estate Global\n' + (d.email ? d.email + '\n' : '') + d.recovery).then(done, function () { }); } catch (e) { } };
+      o.querySelector('[data-rj=go]').onclick = function () { o.shut(); ok(); };
+    });
+  }
+  // o: { SB, id, toLogin(text to email), sendLink(email), done(email, password) }
+  function forgot(c) {
+    var lab = function (id, k, a, v) { return '<div style="display: flex; flex-direction: column; gap: 6px"><label for="' + id + '" style="font-size: 13px; font-weight: 600; color: #3D5166">' + T(k) + '</label><input id="' + id + '" dir="ltr" ' + a + ' value="' + esc(v || '') + '" style="' + INP + '"></div>'; };
+    var o = sheet('<h2 style="margin: 0; font-size: 22px">' + T('ft') + '</h2><p style="margin: 0; font-size: 14px; line-height: 1.7; color: #3D5166">' + T('fd') + '</p>' + lab('rj_id', 'id', 'type="text" autocomplete="username" autocapitalize="none"', c.id) + lab('rj_rc', 'rc', 'type="text" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX"') + lab('rj_pw', 'pw', 'type="password" autocomplete="new-password"') + '<div data-rj="msg" role="status" style="min-height: 20px; font-size: 14px; line-height: 1.6; color: #B42318; text-align: center"></div><button type="button" data-rj="save" style="' + BT + 'border: 0; background: #173F63; color: #fff">' + T('save') + '</button><button type="button" data-rj="link" style="' + BT + 'border: 1px solid #DFE7EF; background: #fff; color: #173F63">' + T('nocode') + '</button><p style="margin: 0; font-size: 13px; line-height: 1.6; color: #5A6B7D; text-align: center">' + T('ask') + '</p><button type="button" data-rj="x" style="' + BT + 'border: 0; background: transparent; color: #5A6B7D">' + T('close') + '</button>', t('ft'));
+    var q = function (s) { return o.querySelector(s); }, say = function (x, good) { var m = q('[data-rj=msg]'); m.textContent = x; m.style.color = good ? '#173F63' : '#B42318'; };
+    q(c.id ? '#rj_rc' : '#rj_id').focus(); q('[data-rj=x]').onclick = o.shut; o.onkeydown = function (e) { if (e.key === 'Escape') o.shut(); };
+    q('[data-rj=link]').onclick = async function () { var em = c.toLogin(q('#rj_id').value); if (!/@/.test(em) || /@m\.rasl\.app$/.test(em)) { say(t('e_email')); return; } say(t('wait'), true); var r = await c.sendLink(em); say(r.text, r.ok); };
+    q('[data-rj=save]').onclick = async function () {
+      var b = this, em = c.toLogin(q('#rj_id').value), rc = q('#rj_rc').value.trim(), pw = q('#rj_pw').value;
+      if (!/@/.test(em)) { say(t('e_email')); return; } if (!rc) { say(t('e_bad_code')); return; } if (pw.length < 8) { say(t('e_password')); return; }
+      b.disabled = true; say(t('wait'), true); var r = await call(c.SB, 'join', { action: 'recover', email: em, recovery: rc, password: pw }); b.disabled = false;
+      if (!r.ok) { say(err(r.error)); return; }
+      o.shut(); if (r.recovery) await showCode({ title: t('saved'), recovery: r.recovery }); c.done(em, pw);
+    };
+  }
+  window.RJoin = { t: t, err: err, call: call, showCode: showCode, forgot: forgot };
+})();
