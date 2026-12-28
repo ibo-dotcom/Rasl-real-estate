@@ -39,3 +39,6 @@ body:not(.site) #raslBack{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 .pt small{display:block;color:var(--mu);font-size:12px}.pt td,.pt th{padding:7px 3px}.pi{display:block;width:100%;border:0;padding:0;border-radius:12px;overflow:hidden;margin-top:12px;background:#dfe2c2}.pi img{display:block;width:100%}
+
+.dv button{position:relative;aspect-ratio:9/14}.dv i{position:absolute;inset:0;margin:auto;width:40px;height:40px;border-radius:50%;background:#14231bcc;border:1px solid #fff8}.dv i:after{content:"";position:absolute;left:15px;top:11px;border:8px solid transparent;border-left:12px solid #fff;border-right:0}.dv span{position:absolute;inset:auto 0 0;padding:16px 6px 5px;font-size:11.5px;line-height:1.35;color:#fff;background:linear-gradient(transparent,#000c)}
+#lbx iframe{border:0;width:min(100vw,50vh);height:84vh;background:#000}#lbx a{position:absolute;bottom:calc(10px + var(--sb));color:#fff;font-size:14px;padding:12px}

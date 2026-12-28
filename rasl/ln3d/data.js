@@ -37,3 +37,5 @@ export const ROOMS = {
   B2: 'en 5.07,li 40.95,ki 14.22,ma 20.86,dr 4.92,ma 27.37,ma 19.10,bt 6.70,bt 8.20,bt 4.55,bt 3.65,la 1.15,md 9.80,wc 3.50,co 16.20,ba 37.16–57.95',
   B3: 'en 8.26,li 50.07,ki 13.30,ma 30.04,dr 6.60,ma 22.16,ma 15.65,bt 6.92,bt 5.05,bt 7.77,bt 4.15,la 1.63,md 9.55,wc 3.80,co 16.80,ba 38.90–58.05',
   B4: 'en 8.26,li 50.07,ki 13.30,ma 30.04,dr 6.60,ma 22.16,ma 15.65,bt 6.92,bt 5.05,bt 7.77,bt 4.15,la 1.63,md 9.55,wc 3.80,co 16.80,ba 38.90–58.05' };
+// drone videos of the site, November 2026: still, Google Drive id, caption (text.js dc)
+export const DRONE = [[6, '17V46Jzyoiv3ilp57o5I24V-kEEesjN65', 2], [5, '1Tb6LqbLq7PDUOm8ZcSbM4FmHgUlquSH8', 2], [13, '1NRPcA3X1UDKrjiWKsRBVnITOj-_QD-ho', 3], [7, '1fstnNqJCrWGT7Pb9MrjAv4HRlVeengDE', 3], [12, '1fh9kQJJW-CNNjHKBTt4plEhpWvTdewgB', 6], [10, '1RhXtSemHLB9LI7Ugyeps5ChuQ3_CCA1X', 5], [8, '1T-ip3owgM0gcVu_vgWOemZeV6QUvD-2m', 4], [9, '1XF9dH1h7pUKwX_Y8hrszK8Wv3h_Et9F4', 1], [11, '16gvaFJ6tqgT_IW67Jk3OftCkrfWb_Fwu', 4], [4, '1uWJlGWcMksk77-ToDn2mRR5m7bBfjPSS', 1], [3, '1DFM_b6m0umXUwY4bbvc979R_mTf2W2FN', 1], [2, '10tDTOOCg73ZCaEo0SJxnQdlGCULL0Kc0', 1], [1, '1hkD4OB2AzNtDyJhcaFj4u8c_kM_LDcDh', 0]];
