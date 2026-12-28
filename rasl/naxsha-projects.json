@@ -44,6 +44,15 @@
   "lo": 44.022915,
   "u": "https://ibo-dotcom.github.io/Rasl-real-estate/rasl/#p-mxerbilhills1"
  },
+ "32c713ca-aa1e-40b2-8ba2-47b9f5bc4530": {
+  "k": "ئەلور ڕێزیدێنس · Allure Residence",
+  "note": "$160,000 · ئەڤجیلار، ئیستانبوڵ",
+  "t": "a",
+  "s": "c",
+  "la": 40.981503,
+  "lo": 28.728163,
+  "u": "https://ibo-dotcom.github.io/Rasl-real-estate/rasl/#p-mxallure01"
+ },
  "33a8e613-a699-4334-8cdd-1c0f39bfb106": {
   "k": "لاڤێندەر سکایلاین تاوەرز · Lavender Skyline Towers",
   "note": "$58,480 · هەولێر",
@@ -106,6 +115,24 @@
   "la": 36.2325,
   "lo": 44.0085,
   "u": "https://ibo-dotcom.github.io/Rasl-real-estate/rasl/#p-mxawbjiqjh5dv"
+ },
+ "6dd25814-050c-4045-b827-8f11df463c93": {
+  "k": "ڕێفێرانس بەیلیکدوزو · Referans Beylikdüzü",
+  "note": "$435,500 · بەیلیکدوزو، ئیستانبوڵ",
+  "t": "a",
+  "s": "r",
+  "la": 40.983122,
+  "lo": 28.663751,
+  "u": "https://ibo-dotcom.github.io/Rasl-real-estate/rasl/#p-mxreferans01"
+ },
+ "7c06d64f-1854-4e43-ba55-eb0e9d975ffb": {
+  "k": "سێ لا ڤی کراون · CE LA VI CROWN",
+  "note": "$195,000 · زەیتین بورنو، ئیستانبوڵ",
+  "t": "a",
+  "s": "c",
+  "la": 40.992551,
+  "lo": 28.911547,
+  "u": "https://ibo-dotcom.github.io/Rasl-real-estate/rasl/#p-mxcelavi01"
  },
  "862c9810-99cc-425c-a1e1-d5140b3a481d": {
   "k": "سولی کۆڕنیش · Suli Corniche",
