@@ -1,7 +1,7 @@
 /* The country box on the sign-up and profile pages becomes a list of every country, in the app's language.
    The value saved stays the English name, as before ("Iraq"). */
 (function () {
-  var CC = 'IQ TR IR SY AE SA KW QA BH OM JO LB EG YE PS LY TN DZ MA SD MR SO DJ KM AF PK IN BD LK NP BT MV CN JP KR KP TW HK MO MN VN TH MY SG ID PH KH LA MM BN TL KZ UZ TM KG TJ AZ AM GE RU UA BY MD GB IE DE FR NL BE LU CH AT IT ES PT SE NO DK FI IS PL CZ SK HU RO BG GR CY MT SI HR BA RS ME MK AL XK EE LV LT MC SM VA LI AD US CA MX GT BZ SV HN NI CR PA CU DO HT JM TT BB BS LC VC GD AG DM KN PR CO VE EC PE BO CL AR UY PY BR GY SR AU NZ FJ PG SB VU WS TO KI TV NR PW FM MH ZA NG GH KE ET ER TZ UG RW BI CD CG CM GA GQ CF TD NE ML BF SN GM GN GW SL LR CI TG BJ CV ST AO ZM ZW MW MZ MG MU SC NA BW LS SZ SS'.split(' ');
+  var CC = window.RCountries; // the list is in cross.js
   function names(l) { try { return new Intl.DisplayNames([l], { type: 'region' }); } catch (e) { return null; } }
   var en = names('en');
   function lang() { var l = document.documentElement.lang || ''; try { l = localStorage.getItem('reg_lang') || l; } catch (e) { } return { ku: 'ckb', ar: 'ar', tr: 'tr' }[l] || 'en'; }
