@@ -1,7 +1,7 @@
 // Rasan Towers A, B, C with the shop floor, the two gardens and the road side, after the sales model and the satellite picture. Storey heights are approximate.
 import * as T from 'three';
 import { Mix, M, ring, cap, buf, toGeo, tex, rnd, col, strip } from '../tl3d/geo.js';
-import { OUT, UN, BAL, IN, GZ, FD } from './plan.js?v=2';
+import { OUT, UN, BAL, IN, GZ, FD } from './plan.js?v=3';
 export const TX = { A: -66, B: -1, C: 63 }, TZ = 6, FH = 3.5, Y0 = 6.4, NF = 20;
 export const fy = f => Y0 + (f - 1) * FH, TOP = fy(NF + 1);
 // middle of each tower's entrance on the side of 150 Meter Street

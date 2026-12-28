@@ -1,11 +1,11 @@
 import * as T from 'three';
 import { OrbitControls } from '../sc3d/vendor/OrbitControls.js';
 import { city, PLACES } from './city.js?v=2';
-import { towers, DOOR, NH, TX, TZ, FH, fy, Y0, NF } from './towers.js?v=7';
-import { PL } from './plan.js?v=2';
-import { floorPlan, flat, centre, m, H } from './home.js?v=3';
+import { towers, DOOR, NH, TX, TZ, FH, fy, Y0, NF } from './towers.js?v=8';
+import { PL } from './plan.js?v=3';
+import { floorPlan, flat, centre, m, H } from './home.js?v=4';
 import { inPoly } from '../tl3d/geo.js';
-import { PID, WA, unit, count, HUE, GROUPS, RENT } from './data.js?v=4';
+import { PID, WA, unit, count, HUE, GROUPS, RENT } from './data.js?v=5';
 const ROT = 0, LL = 'ABC'.split('');
 import { L } from './text.js?v=5';
 const $ = s => document.querySelector(s), Q = new URLSearchParams(location.search), EMBED = Q.has('embed') || window.parent !== window; if (EMBED) document.body.classList.add('embed');

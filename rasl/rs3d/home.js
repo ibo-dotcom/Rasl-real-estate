@@ -28,6 +28,7 @@ function put(X, it) {
   else if (k == 'tv') { f.b(0, 0, -.2, 2.3, 2.6, .025, C.oak2); for (let q = -8; q <= 8; q++) f.b(q * .135, 0, -.18, .035, 2.6, .03, C.wal); f.b(0, .18, 0, 1.7, .32, .36, C.wal); f.b(0, .78, -.08, 1.45, .82, .05, '#101113'); f.b(0, .8, -.05, 1.4, .77, .012, '#1d242c'); }
   else if (k == 'basin') { f.b(0, .3, -.02, .95, .5, .46, C.oak); f.s(0, .8, 0, .98, .12, .5, C.white, .03); f.b(0, .925, .02, .5, .004, .3, '#d5d8d8'); f.c(0, .92, -.17, .014, .2, C.gold); f.b(0, 1.15, -.24, .9, .95, .03, '#bfd0d6'); }
   else if (k == 'door') { f.b(0, 0, 0, .94, 2.95, .1, C.wal); f.b(0, .02, .02, .82, 2.1, .08, C.oak2); f.b(.32, 1, .07, .03, .22, .03, C.gold); }
+  else if (k == 'leaf') { const c = Math.cos(a), s = Math.sin(a), g = (d, y, w, q, t, l) => X.box(x + c * d, y, z + s * d, w, q, t, l, -a); g(.42, .02, .82, 2.12, .045, C.oak2); for (const y of [.25, 1.2]) g(.42, y, .56, .72, .055, C.oak); g(.75, 1, .1, .03, .12, C.gold); }
   else if (k == 'wc') { f.s(0, .05, .06, .38, .36, .56, C.white, .1); f.s(0, .4, .06, .39, .04, .54, C.white, .015); f.s(0, .4, -.25, .4, .4, .16, C.white, .04); }
   else if (k == 'shower') { X.cyl(x, 0, z, .05, .012, C.steel); X.cyl(x, 2.1, z, .14, .02, C.steel); X.cyl(x, 2.12, z, .012, H - 2.12, C.steel); }
   else if (k == 'plant') { const s = 1 + ((px * 7 + py) % 5) * .07; X.cyl(x, 0, z, .17 * s, .36 * s, C.stone, .23 * s); X.add(LEAF, M(x, .15, z, 1.15 * s, 1.15 * s, 1.15 * s, px), '#5c8043'); X.add(LEAF, M(x, .3, z, .8 * s, 1.1 * s, .8 * s, py), '#749a53'); }

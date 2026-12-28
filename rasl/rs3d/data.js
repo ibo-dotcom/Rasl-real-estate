@@ -1,5 +1,5 @@
 // Flats come from the printed brochure (numbers of storeys 9-20; the same places on 1-8 with the numbers corrected by hand on the sheet).
-import { UN } from './plan.js?v=2';
+import { UN } from './plan.js?v=3';
 export const PID = 'mxrasan01', WA = '9647501500505', NF = 20;
 // usual monthly rent in dollars by printed area, as the owner gave it on 27 December 2026: e = empty, f = furnished; [from] or [from, to]. An area left out says "ask".
 // There is no fixed list: the storey, the side, the furniture and the finish change it. Flats are also for sale, price on request.
