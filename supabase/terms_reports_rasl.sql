@@ -4,7 +4,7 @@ declare m jsonb; c timestamptz;
 begin
   select raw_user_meta_data, created_at into m, c from auth.users where id = new.id;
   if m->>'terms' = private.terms_version() then
-    insert into public.terms_accepts(member_id, version, lang, how) values (new.id, m->>'terms', case when m->>'lang' in ('ku', 'ar', 'en', 'tr') then m->>'lang' else 'ku' end, 'signup') on conflict do nothing;
+    insert into public.terms_accepts(member_id, version, lang, how) values (new.id, m->>'terms', case when m->>'lang' in ('ku', 'ar', 'en', 'tr', 'de', 'fa', 'fr', 'nl', 'sv', 'nb', 'da', 'fi', 'es', 'it', 'pt', 'ru', 'zh', 'hi', 'ur') then m->>'lang' else 'ku' end, 'signup') on conflict do nothing;
   -- an account of the projects app (app = rasl) is asked right after its first login, before it can join a team
   elsif new.role <> 'owner' and c > now() - interval '1 minute' and m->>'contact_email' is null and coalesce(m->>'app', '') <> 'rasl' then raise exception 'terms_required'; end if;
   return null;
@@ -27,7 +27,7 @@ declare t timestamptz; me uuid := (select auth.uid());
 begin
   if p_version is distinct from private.terms_version() then raise exception 'old_version'; end if;
   if me is null or not exists (select 1 from auth.users where id = me) then raise exception 'login'; end if;
-  insert into public.terms_accepts(member_id, version, lang) values (me, p_version, case when p_lang in ('ku', 'ar', 'en', 'tr') then p_lang else 'ku' end) on conflict do nothing;
+  insert into public.terms_accepts(member_id, version, lang) values (me, p_version, case when p_lang in ('ku', 'ar', 'en', 'tr', 'de', 'fa', 'fr', 'nl', 'sv', 'nb', 'da', 'fi', 'es', 'it', 'pt', 'ru', 'zh', 'hi', 'ur') then p_lang else 'ku' end) on conflict do nothing;
   select accepted_at into t from public.terms_accepts where member_id = me and version = p_version; return t;
 end $f$;
 drop function public.report_add(text, uuid, text, text, text, text);
