@@ -1,6 +1,6 @@
 /* The company bar of Nashville House: name and both numbers; on a phone the numbers open from one button. Follows the page's language. */
 (() => {
-  const $ = s => document.querySelector(s), bar = $('#nhbar'), m = $('#nhm'), btn = bar.querySelector('.ca'), NUM = [['0750 150 0505', '9647501500505'], ['0750 730 3010', '9647507303010']];
+  const $ = s => document.querySelector(s), bar = $('#nhbar'), m = $('#nhm'), btn = bar.querySelector('.ca'), NUM = [['0750 150 0505', '9647501500505']];
   const TX = {
     ckb: ['ناشڤیل هاوس', 'کۆمپانیای عقارات · ڕەسەن تاوەرز', 'پەیوەندی', 'پەیوەندی تەلەفۆنی', 'سڵاو ناشڤیل هاوس، زانیاریم دەوێت لەسەر شوقەکانی ڕەسەن تاوەرز.'],
     ar: ['ناشفيل هاوس', 'شركة عقارات · رسن تاورز', 'اتصل بنا', 'اتصال هاتفي', 'مرحباً ناشفيل هاوس، أريد معلومات عن شقق رسن تاورز.'],
