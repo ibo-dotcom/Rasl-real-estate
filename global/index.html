@@ -404,7 +404,7 @@ body.has-hb{--adh:calc(100dvh - 134px - env(safe-area-inset-top) - env(safe-area
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="dev-data.js?v=2"></script><script src="reserve.js?v=4"></script><script src="activate.js?v=1"></script>
-<script src="terms.js?v=3"></script><script src="rules.js?v=2"></script><script src="join.js?v=1"></script>
+<script src="terms.js?v=3"></script><script src="rules.js?v=2"></script><script src="join.js?v=2"></script>
 <script src="../rasl/plan-ui.js?v=2"></script>
 <script>
 (function(){
@@ -417,7 +417,7 @@ function put(k,v){try{window.localStorage.setItem(k,v);}catch(e){}}
 if(!get('reg_ku_v1')){if(!get('reg_lang')||get('reg_lang')==='en')put('reg_lang','ku');put('reg_ku_v1','1');}try{var lq=new URLSearchParams(location.search).get('lang');if(LANGS.indexOf(lq)>=0)put('reg_lang',lq);}catch(e){}var l0=get('reg_lang');if(LANGS.indexOf(l0)>=0)st.lang=l0;
 try{var p0=JSON.parse(get('reg_plan'));if(p0&&p0.ranks&&p0.levels)st.plan=p0;}catch(e){}
 var app=document.getElementById('app');
-var BUILD='1798920014';
+var BUILD='1798920015';
 (function(){if(!/^https?:$/.test(location.protocol)||/claude/.test(location.hostname))return;try{var base=location.origin+location.pathname;fetch(base+'?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var m=t.match(/var BUILD='(\d+)'/);if(!m||m[1]===BUILD)return;var k='reg_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}location.replace(base+'?u='+m[1]+location.hash);}).catch(function(){});}catch(e){}})();
 try{var refq=new URLSearchParams(location.search).get('ref'),rslq=new URLSearchParams(location.search).get('rasl');if(rslq&&/^[A-Za-z0-9-]{1,60}$/.test(rslq))sessionStorage.setItem('rasl_open',rslq);if(refq){put('reg_ref',refq.toUpperCase().slice(0,60));history.replaceState(null,'',location.pathname+(location.hash||'#Register'));}}catch(e){}
 var SB=null,me=null,team=[],ads=[],listings=[],pf={blob:null,url:''},adBlobs=[],lBlobs=[],FONT="Inter, 'Noto Sans Arabic', system-ui, sans-serif";
@@ -1347,12 +1347,28 @@ else if(ownerState==='off'&&location.origin!==LIVE){p.textContent=T('w_off')+' '
 }
 var ownerMode=false,OWNRE=/^[A-Z0-9][A-Z0-9-]{1,14}[A-Z0-9]$/;
 async function initRegister(){ownerMode=false;if(!SB){showSponsor(T('m_offline'),false);return;}try{var r=await SB.rpc('needs_owner');if(r.error){if(route()==='Register')showSponsor(T('m_offline'),false);return;}if(r.data===true&&route()==='Register'){ownerMode=true;var l=$('codelabel'),c=$('code');if(l)l.textContent=T('owncode');if(c){c.placeholder='RASL-1';c.style.textTransform='uppercase';}showSponsor(T('m_owncode'),true);}}catch(e){if(route()==='Register')showSponsor(T('m_offline'),false);}}
+// Google gave a signed proof of who this is: go in, connect an existing account, or finish the form with the sponsor code.
+async function googleGo(cred){if(!SB||st.joining)return;st.joining=true;msg(T('m_wait'),true);
+try{var r=await RJoin.call(SB,'join',{action:'google',credential:cred}),s=r.session;
+if(r.error==='new'){st.joining=false;st.gcred={credential:cred,email:r.email,name:r.name||''};if(route()==='Register')googleForm();else location.hash='#Register';return;}
+if(r.error==='link'){msg('');s=await RJoin.linkSheet(SB,cred,r.email);if(!s)return;}
+else if(!r.ok){msg(RJoin.err(r.error));return;}
+var g=await SB.auth.setSession(s);if(g.error){msg(T('m_offline'));return;}
+await loadMe();if(!me&&st.mainLogin){if(route()==='Login')msg(mainLoginText());else location.hash='#Login';return;}location.hash='#Main';setTimeout(function(){window.scrollTo(0,0);},60);
+}catch(e){msg(T('m_offline'));}finally{st.joining=false;}}
+function googleForm(){var G=st.gcred,em=$('email');if(!G||!em||$('gNote'))return;var b=$('rjGoogle');if(b)b.remove();
+['email','pass','pass2'].forEach(function(k){var l=document.querySelector('label[for='+k+']');if(l)l.parentNode.style.display='none';});
+if($('name')&&!$('name').value)$('name').value=G.name;
+var d=document.createElement('div');d.id='gNote';d.style.cssText='padding: 14px 16px; border: 1px solid #DFE7EF; border-radius: 10px; background: #FFFFFF; font-size: 14px; line-height: 1.6; color: #172B3A';
+d.innerHTML=esc(RJoin.t('g_with'))+' <b dir="ltr" style="overflow-wrap: anywhere">'+esc(G.email)+'</b><button data-act="googleOff" style="display: block; min-height: 44px; padding: 0; border: 0; background: none; color: #173F63; font: 600 13px '+FONT+'; text-decoration: underline; cursor: pointer">'+esc(RJoin.t('g_no'))+'</button>';
+var l0=$('codelabel');l0.parentNode.parentNode.insertBefore(d,l0.parentNode);msg(RJoin.t('g_new'),true);}
 var actions={
 signup:async function(){
 if(!SB){msg(T('m_offline'));return;}
-var code=val('code'),name=val('name'),email=val('email'),pass=$('pass')?$('pass').value:'';
-if(!name||!email||pass.length<8){msg(T('m_fields'));return;}
-if(pass!==($('pass2')?$('pass2').value:'')){msg(T('m_pass2'));return;}
+var code=val('code'),name=val('name'),email=val('email'),pass=$('pass')?$('pass').value:'',G=st.gcred;
+if(G)email=G.email;
+if(!name||!email||(!G&&pass.length<8)){msg(T('m_fields'));return;}
+if(!G&&pass!==($('pass2')?$('pass2').value:'')){msg(T('m_pass2'));return;}
 if($('reg_ok')&&!$('reg_ok').checked){msg(mt5('must'));return;}
 msg(T('m_wait'),true);
 try{
@@ -1364,16 +1380,18 @@ if(own){var o1=await SB.auth.signUp({email:email,password:pass,options:{emailRed
 email=email.replace(/\s+/g,'').toLowerCase();
 if(val('phone').replace(/[^0-9٠-٩۰-۹]/g,'').length<7){msg(RJoin.t('e_phone'));if($('phone'))$('phone').focus();return;}
 if(st.joining)return;st.joining=true;var r;
-try{r=await RJoin.call(SB,'join',{action:'signup',email:email,password:pass,full_name:name,phone:val('phone'),country:val('country'),sponsor_code:code,terms:RRules.ver,lang:st.lang});}finally{st.joining=false;}
-if(!r.ok){if(r.error==='exists'){put('reg_email',email);st.loginMsg='m_exists';location.hash='#Login';return;}
+try{r=await RJoin.call(SB,'join',{action:G?'google':'signup',credential:G?G.credential:undefined,email:email,password:G?undefined:pass,full_name:name,phone:val('phone'),country:val('country'),sponsor_code:code,terms:RRules.ver,lang:st.lang});}finally{st.joining=false;}
+if(!r.ok){if(G&&r.error==='google'){st.gcred=null;render();msg(RJoin.err('google'));return;}if(r.error==='exists'){put('reg_email',email);st.loginMsg='m_exists';location.hash='#Login';return;}
 msg(r.error==='sponsor'?T('m_code_bad'):r.error==='sponsor_inactive'?T('m_inactive'):r.error==='sponsor_full'?T('m_full').replace('{n}',10):r.error==='terms'?mt5('must'):RJoin.err(r.error));return;}
 put('reg_email',email);msg('');
 if(r.recovery)await RJoin.showCode({code:r.code,recovery:r.recovery,email:email});
-var lg=await SB.auth.signInWithPassword({email:email,password:pass});
+st.gcred=null;
+var lg=G?(r.session?await SB.auth.setSession(r.session):{error:1}):await SB.auth.signInWithPassword({email:email,password:pass});
 if(lg.error){location.hash='#Login';return;}
 await loadMe();location.hash='#Main';setTimeout(function(){window.scrollTo(0,0);},60);
 }catch(e){msg(T('m_offline'));}
 },
+googleOff:function(){st.gcred=null;render();},
 forgotPw:async function(){
 if(!SB){msg(T('m_offline'));return;}
 RJoin.forgot({SB:SB,id:val('email'),toLogin:loginId,
@@ -1883,7 +1901,8 @@ app.innerHTML=h;
 keepAfter(app,_keep,r);
 if(r==='Search'&&!MAP.failed)setTimeout(initMap,0);
 app.querySelectorAll('.cz-track[data-cz]').forEach(function(t){var i=(st.cz||{})[t.getAttribute('data-cz')]||0;if(i>=t.children.length)i=0;czSet(t,i,false);});document.documentElement.lang=st.lang;
-if(r==='Register')initRegister();
+if(r==='Register'){initRegister();if(st.gcred)googleForm();else if($('codelabel'))RJoin.google($('codelabel').parentNode,googleGo);}
+if(r==='Login'&&document.querySelector('label[for=email]'))RJoin.google(document.querySelector('label[for=email]').parentNode,googleGo);
 if(r==='Welcome')welcomeState();
 if(r==='Login'){var em=$('email'),last=get('reg_email');if(em){em.type='text';em.autocomplete='username';em.setAttribute('autocapitalize','none');em.dir='ltr';var el0=document.querySelector('label[for=email]');if(el0)el0.textContent={ku:'ئیمەیڵ یان ژمارەی مۆبایل',ar:'البريد أو رقم الهاتف',tr:'E-POSTA VEYA TELEFON',en:'EMAIL OR PHONE NUMBER'}[st.lang]||el0.textContent;}if(!me&&st.mainLogin)msg(mainLoginText());if(em&&last&&!em.value)em.value=last;if(st.loginMsg){msg(T(st.loginMsg),true);st.loginMsg='';}}
 if(r==='Register'){regIntro();var cf=$('code'),ref=get('reg_ref');if(cf&&ref&&!cf.value){cf.value=ref;checkCodeSoon(ref);}}
@@ -2318,7 +2337,7 @@ function kindSheet(){var k=st.kindView,K={sale:'k11',rent:'k12',offplan:'k13',in
  return h+'</div></div>';}
 
 // ---- Auto-update: every phone moves to the newest version by itself ----
-var APP_VER='20270101250000';
+var APP_VER='20270101260000';
 (function(){if(APP_VER.indexOf('__')===0)return;var busy=false,shown=false;
  function busyNow(){var a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||!!document.querySelector('.tm-sheet');}
  function go(v){try{var k='rasl_upd_'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}

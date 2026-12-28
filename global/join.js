@@ -21,6 +21,12 @@
     saved: ['Your password is new. Sign in with it now.', 'وشەی نهێنیت نوێ کرایەوە.', 'تم تجديد كلمة المرور.', 'Şifren yenilendi.'],
     wait: ['Please wait…', 'تکایە چاوەڕێ بکە…', 'يرجى الانتظار…', 'Lütfen bekle…'],
     get: ['Get a new recovery code', 'کۆدێکی نوێی گەڕاندنەوە وەربگرە', 'احصل على رمز استعادة جديد', 'Yeni kurtarma kodu al'],
+    g_or: ['or', 'یان', 'أو', 'veya'],
+    g_with: ['Joining with Google:', 'بە Google بەشدار دەبیت:', 'الانضمام عبر Google:', 'Google ile katılıyorsun:'], g_no: ['Use an email and password instead', 'بە ئیمەیڵ و وشەی نهێنی بەشدار بە', 'استخدم البريد وكلمة المرور', 'E-posta ve şifre kullan'],
+    g_new: ['Google knows you. Now write your sponsor code and phone number.', 'Google ناسیتییەوە. ئێستا کۆدی سپۆنسەر و ژمارەی مۆبایلت بنووسە.', 'تعرّف عليك Google. الآن اكتب رمز الراعي ورقم هاتفك.', 'Google seni tanıdı. Şimdi sponsor kodunu ve telefon numaranı yaz.'],
+    g_lt: ['Connect Google to your account', 'Google ببەستەوە بە هەژمارەکەتەوە', 'اربط Google بحسابك', 'Google\'ı hesabına bağla'], g_ld: ['This email already has an account. Write its password once; after that Google alone is enough.', 'ئەم ئیمەیڵە پێشتر هەژماری هەیە. تەنها یەک جار وشەی نهێنییەکەی بنووسە، دواتر Google بەسە.', 'لهذا البريد حساب. اكتب كلمة مروره مرة واحدة، وبعدها يكفي Google.', 'Bu e-postanın hesabı var. Şifresini bir kez yaz; sonra Google yeter.'],
+    g_lp: ['Password', 'وشەی نهێنی', 'كلمة المرور', 'Şifre'], g_lb: ['Connect and enter', 'ببەستەوە و بچۆ ژوورەوە', 'اربط وادخل', 'Bağla ve gir'],
+    e_google: ['Google did not confirm you. Press the Google button again.', 'Google پشتڕاستی نەکردەوە. دووبارە پەنجە لە دوگمەی Google بدە.', 'لم يؤكد Google هويتك. اضغط زر Google مرة أخرى.', 'Google onaylamadı. Google düğmesine tekrar bas.'], e_bad_pass: ['The password is not right.', 'وشەی نهێنییەکە ڕاست نییە.', 'كلمة المرور غير صحيحة.', 'Şifre doğru değil.'],
     e_name: ['Write your full name.', 'ناوی تەواوت بنووسە.', 'اكتب اسمك الكامل.', 'Adını soyadını yaz.'], e_phone: ['Write your phone number.', 'ژمارەی مۆبایلت بنووسە.', 'اكتب رقم هاتفك.', 'Telefon numaranı yaz.'],
     e_email: ['This email is not written correctly.', 'ئیمەیڵەکە بە دروستی نەنووسراوە.', 'البريد غير مكتوب بشكل صحيح.', 'E-posta doğru yazılmamış.'], e_password: ['The password needs 8 letters or more.', 'وشەی نهێنی دەبێت 8 پیت یان زیاتر بێت.', 'كلمة المرور 8 أحرف أو أكثر.', 'Şifre en az 8 karakter olmalı.'],
     e_busy: ['Too many tries. Wait a little and try again.', 'هەوڵدان زۆر بوو. کەمێک چاوەڕێ بکە و دووبارە هەوڵ بدەوە.', 'محاولات كثيرة. انتظر قليلاً ثم أعد المحاولة.', 'Çok fazla deneme. Biraz bekleyip tekrar dene.'],
@@ -32,7 +38,7 @@
   function T(k) { return esc(t(k)); }
   function err(k) { return W['e_' + k] ? t('e_' + k) : t('e_failed'); }
   async function call(SB, name, body) {
-    try { var r = await SB.functions.invoke(name, { body: body }); if (r.error) { var j = null; try { j = await r.error.context.json(); } catch (x) { } return { error: (j && j.error) || 'failed' }; } return r.data || { error: 'failed' }; } catch (e) { return { error: 'failed' }; }
+    try { var r = await SB.functions.invoke(name, { body: body }); if (r.error) { var j = null; try { j = await r.error.context.json(); } catch (x) { } return j && j.error ? j : { error: 'failed' }; } return r.data || { error: 'failed' }; } catch (e) { return { error: 'failed' }; }
   }
   var F = "font-family: Inter, 'Noto Sans Arabic', system-ui, sans-serif", BT = 'width: 100%; min-height: 52px; border-radius: 10px; font: 600 15px Inter, \'Noto Sans Arabic\', system-ui, sans-serif; cursor: pointer; ', INP = 'width: 100%; height: 52px; box-sizing: border-box; padding: 0 14px; border: 1px solid #DFE7EF; border-radius: 10px; background: #fff; color: #172B3A; font: 400 16px Inter, \'Noto Sans Arabic\', system-ui, sans-serif';
   function sheet(html, name) {
@@ -69,5 +75,31 @@
       o.shut(); if (r.recovery) await showCode({ title: t('saved'), recovery: r.recovery }); c.done(em, pw);
     };
   }
-  window.RJoin = { t: t, err: err, call: call, showCode: showCode, forgot: forgot };
+  // "Continue with Google": the public client id of the site; while it is empty the button is not shown.
+  var GID = '', gLoad = null, gCb = null;
+  function gsi() {
+    return gLoad || (gLoad = new Promise(function (ok, no) {
+      var s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.onerror = function () { gLoad = null; s.remove(); no(); };
+      s.onload = function () { try { window.google.accounts.id.initialize({ client_id: api.gid(), callback: function (r) { if (r && r.credential && gCb) gCb(r.credential); }, auto_select: false }); ok(); } catch (e) { gLoad = null; no(e); } }; document.head.appendChild(s);
+    }));
+  }
+  // puts the button in front of `before`; nothing appears when Google cannot be reached
+  function google(before, cb) {
+    if (!api.gid() || !before || document.getElementById('rjGoogle')) return; gCb = cb;
+    var d = document.createElement('div'); d.id = 'rjGoogle'; d.hidden = true; d.style.cssText = 'flex-shrink: 0'; before.parentNode.insertBefore(d, before);
+    gsi().then(function () {
+      if (!d.isConnected) return; d.hidden = false; var w = Math.max(200, Math.min(400, d.parentNode.clientWidth - 40));
+      d.innerHTML = '<div data-g style="min-height: 44px; display: flex; justify-content: center; color-scheme: light"></div><div style="margin-top: 12px; display: flex; align-items: center; gap: 12px; font-size: 13px; color: #5A6B7D"><i style="flex: 1; height: 1px; background: #DFE7EF"></i>' + T('g_or') + '<i style="flex: 1; height: 1px; background: #DFE7EF"></i></div>';
+      window.google.accounts.id.renderButton(d.firstChild, { type: 'standard', theme: 'outline', size: 'large', shape: 'rectangular', text: 'continue_with', logo_alignment: 'center', width: w, locale: lang() === 'ku' ? 'en' : lang() });
+    }, function () { d.remove(); });
+  }
+  // the account exists already: its password, once ; gives the session or null
+  function linkSheet(SB, cred, email) {
+    return new Promise(function (ok) {
+      var o = sheet('<h2 style="margin: 0; font-size: 22px; line-height: 1.4">' + T('g_lt') + '</h2><p style="margin: 0; font-size: 14px; line-height: 1.7; color: #3D5166">' + T('g_ld') + '</p><b dir="ltr" style="overflow-wrap: anywhere; text-align: center">' + esc(email) + '</b><div style="display: flex; flex-direction: column; gap: 6px"><label for="rj_lp" style="font-size: 13px; font-weight: 600; color: #3D5166">' + T('g_lp') + '</label><input id="rj_lp" dir="ltr" type="password" autocomplete="current-password" style="' + INP + '"></div><div data-rj="msg" role="status" style="min-height: 20px; font-size: 14px; color: #B42318; text-align: center"></div><button type="button" data-rj="go" style="' + BT + 'border: 0; background: #173F63; color: #fff">' + T('g_lb') + '</button><button type="button" data-rj="x" style="' + BT + 'border: 0; background: transparent; color: #5A6B7D">' + T('close') + '</button>', t('g_lt'));
+      var q = function (s) { return o.querySelector(s); }, m = q('[data-rj=msg]'); q('#rj_lp').focus(); q('[data-rj=x]').onclick = function () { o.shut(); ok(null); };
+      q('[data-rj=go]').onclick = async function () { var b = this, pw = q('#rj_lp').value; if (!pw) { m.textContent = t('e_bad_pass'); return; } b.disabled = true; m.textContent = t('wait'); var r = await call(SB, 'join', { action: 'google', credential: cred, password: pw }); b.disabled = false; if (r.ok) { o.shut(); ok(r.session); } else m.textContent = err(r.error); };
+    });
+  }
+  var api = window.RJoin = { gid: function () { return window.RASL_GID || GID; }, google: google, linkSheet: linkSheet, t: t, err: err, call: call, showCode: showCode, forgot: forgot };
 })();
