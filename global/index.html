@@ -406,7 +406,7 @@ body.has-hb{--adh:calc(100dvh - 134px - env(safe-area-inset-top) - env(safe-area
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="dev-data.js?v=2"></script><script src="reserve.js?v=5"></script><script src="activate.js?v=2"></script>
-<script src="terms.js?v=3"></script><script src="plaw.js?v=1"></script><script src="rules.js?v=3"></script><script src="join.js?v=4"></script><script src="passkey.js?v=2"></script><script src="cross.js?v=3"></script>
+<script src="terms.js?v=3"></script><script src="plaw.js?v=1"></script><script src="rules.js?v=3"></script><script src="join.js?v=4"></script><script src="passkey.js?v=2"></script><script src="cross.js?v=3"></script><script src="../rasl/fx.js?v=1"></script><script src="money.js?v=1"></script>
 <script src="../rasl/plan-ui.js?v=4"></script>
 <script>
 (function(){
@@ -1524,7 +1524,7 @@ homeType:function(a){var k=a.getAttribute('data-k');st.homeType=st.homeType===k?
 homeCond:function(a){var k=a.getAttribute('data-k');st.homeCond=st.homeCond===k?'':k;render();},
 homeReset:function(){st.homeKind='';st.homeC='';st.homeQ='';st.homeType='';st.homeCond='';st.hf=null;st.hsort='best';render();},
 menuOpen:function(){st.menu=true;st.crossSeen=false;render();if(window.RVault&&me)window.RVault.check(SB,me,function(){if(st.menu)render();});if(window.RCross&&me)window.RCross.check(SB,function(){if(st.menu&&!st.crossSeen){st.crossSeen=true;render();}});},
-crossOpen:function(){window.RCross.open(SB,me);},crossTax:function(){window.RCross.open(SB,me,'d');},homeCountry:function(a){st.homeC=a.getAttribute('data-k');render();},
+crossOpen:function(){window.RCross.open(SB,me);},moneyOpen:function(){render();window.RMoney.open(SB,me);},crossTax:function(){window.RCross.open(SB,me,'d');},homeCountry:function(a){st.homeC=a.getAttribute('data-k');render();},
 lawyerOpen:function(){window.RLawyer.open(SB,st.lang);},vaultOpen:function(){window.RVault.open(SB,me,stats);if(!(stats||[]).length)loadStats();},tnAll:function(){st.tnAll=true;render();},devsOpen:function(){window.RDevs.open(SB);},vaultGuest:function(){window.RVault.guest(SB,me);},
 notesOpen:function(){notesOpen();},
 linkSave:async function(a){var id=a.getAttribute('data-id'),u=val('pl_url'),m=$('plmsg');if(u&&!/^https:\/\//i.test(u)){if(m)m.textContent=mt15('bad');return;}a.disabled=true;try{var r=await SB.rpc('set_project_link',{p_listing:id,p_url:u});if(r.error)throw r.error;listings.forEach(function(x){if(x.id===id)x.site_url=u||null;});render();}catch(e){a.disabled=false;if(m)m.textContent=errText(e);}},
@@ -2137,7 +2137,7 @@ function menuSheet(){var own=me&&me.role==='owner';
  if(me)h+='<a href="#Profile" class="mrow" style="padding: 10px 6px"><span style="width: 40px; height: 40px; border-radius: 50%; overflow: hidden; border: 1px solid #DFE7EF; flex-shrink: 0; display: grid; place-items: center">'+face(me.avatar_url)+'</span><span style="display: flex; flex-direction: column; min-width: 0"><b style="font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">'+esc(who(me))+'</b><span dir="ltr" style="font-size: 12px; color: #718096; text-align: start">'+esc(me.code||'')+'</span></span></a>';
  h+=(me?'<div style="padding: 4px 0 8px">'+homeStats()+'</div>':'')+grp('mn_props',row('🏠',esc(T('nav_home')),'href="#Main"')+row('🏢',esc(T('browse')),'data-act="browse"')+row('🗺',esc(T('h_map')),'href="#Search"')+(me?row('tag',esc(T('of_title')),ma('offOpen')):'')+(me?row('📢',esc(T('pub_title')),ma('pubOpen')):'')+(agentProjects().length?row('🏢',esc(T('ag_title')),ma('agentOpen')):''));
  if(me)h+=grp('mn_account',row('👤',esc(T('p_title')),'href="#Profile"')+row('💳',esc(T('k3')),'href="#Wallet"')+row('crown',esc(T('ld_title')),ma('leadOpen'))+row('👥',esc(T('nav_team')),'href="#Network"')+(own?row('👤',esc(T('am_title')),ma('amOpen')):'')+row('📊',st.lang==='ku'?'پەیوەندیی کڕیاران':st.lang==='de'?'CRM':'CRM','href="#Dashboard"')+row('🎓',esc(T('ac_short')),'href="#Learn"'));
- h+=grp('mn_tools',row('🏢',esc(T('tour_btn')),'href="tour.html"')+row('📷','Studio 360° · 3D · VR','href="studio.html"')+row('🎵',esc(T('mu_title')),ma('musicOpen'))+row('globe',esc(T('h_lang')),'data-act="cycle"'));
+ h+=grp('mn_tools',row('🏢',esc(T('tour_btn')),'href="tour.html"')+row('📷','Studio 360° · 3D · VR','href="studio.html"')+row('🎵',esc(T('mu_title')),ma('musicOpen'))+(window.RMoney?row('💵',esc(RMoney.title()),ma('moneyOpen')):'')+row('globe',esc(T('h_lang')),'data-act="cycle"'));
  if(me)h+=grp('mn_company',row('💵',esc(T('pm_short')),ma('payOpen'))+row('🤲',esc(T('ch_short')),ma('charityOpen'))+(own?row('🏛',esc(T('tx_short')),ma('govOpen'))+row('🧾',esc(T('acc_title')),'href="#Accounts"'):''));
  h+=me?'<button data-act="menuAct" data-a="signout" class="mrow" style="color: #B42318; margin-top: 4px; border-top: 1px solid #DFE7EF; padding-top: 14px">'+icoIn('logout')+'<span>'+esc(T('mn_signout'))+'</span></button>':'<a href="#Login" class="crm-b gold" style="min-height: 48px; display: flex; align-items: center; justify-content: center; text-decoration: none">'+esc(T('signin'))+'</a>';
  return h+'</nav></div>';}
@@ -2363,7 +2363,7 @@ function kindSheet(){var k=st.kindView,K={sale:'k11',rent:'k12',offplan:'k13',in
  return h+'</div></div>';}
 
 // ---- Auto-update: every phone moves to the newest version by itself ----
-var APP_VER='20270101380000';
+var APP_VER='20270101390000';
 (function(){if(APP_VER.indexOf('__')===0)return;var busy=false,shown=false;
  function busyNow(){var a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||!!document.querySelector('.tm-sheet');}
  function go(v){try{var k='rasl_upd_'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
@@ -2894,7 +2894,7 @@ function menuSheet(){var own=me&&me.role==='owner';
  if(me&&!own&&window.RVault&&window.RVault.n)h+=grp('تایبەت',row('shield','ڕێگای تایبەتی پێدراو',ma('vaultGuest')));
 if(me&&(own||canAds()))h+=grp(mt7('manage'),(own?row('shield',esc(mt13('sec')),ma('secOpen')):'')+row('📢',esc(T('a_manage')),'href="#Ads"')+(own?row('🏢',esc(T('l_manage')),'href="#Listings"')+row('🧾',esc(T('acc_title')),'href="#Accounts"')+row('🏛',esc(T('tx_short')),ma('govOpen')):''));
  if(me)h+=grp(T('mn_company'),row('💵',esc(T('pm_short')),ma('payOpen'))+row('🤲',esc(T('ch_short')),ma('charityOpen')));
- h+=grp(T('mn_tools'),row('🏢',esc(T('tour_btn')),'href="tour.html"')+row('📷','Studio 360° · 3D · VR','href="studio.html"')+row('🎵',esc(T('mu_title')),ma('musicOpen'))+row('globe',esc(T('h_lang')),'data-act="cycle"'));
+ h+=grp(T('mn_tools'),row('🏢',esc(T('tour_btn')),'href="tour.html"')+row('📷','Studio 360° · 3D · VR','href="studio.html"')+row('🎵',esc(T('mu_title')),ma('musicOpen'))+(window.RMoney?row('💵',esc(RMoney.title()),ma('moneyOpen')):'')+row('globe',esc(T('h_lang')),'data-act="cycle"'));
  h+=me?'<button data-act="menuAct" data-a="signout" class="mrow" style="color: #B42318; margin-top: 4px; border-top: 1px solid #DFE7EF; padding-top: 14px">'+icoIn('logout')+'<span>'+esc(T('mn_signout'))+'</span></button>':'<a href="#Login" class="crm-b gold" style="min-height: 48px; display: flex; align-items: center; justify-content: center; text-decoration: none">'+esc(T('signin'))+'</a>';
  return h+'</nav></div>';}
 
@@ -3255,6 +3255,6 @@ loadMe().then(function(){st.booted=true;if(!me&&!location.hash&&get('reg_visit')
 <script src="countries.js?v=3"></script>
 <script src="devs.js?v=7"></script>
 <script src="de-sheets.js?v=2"></script>
-<script src="rasl-bridge.js?v=30"></script>
+<script src="rasl-bridge.js?v=31"></script>
 </body>
 </html>

@@ -116,7 +116,7 @@
   function amt(n) { return n > 0 ? fmt(n) : ''; }
   function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
   window.addEventListener('message', function (e) {
-    if (e.origin !== location.origin) return; var d = e.data || {}; if (d.type === 'rasl-team-sale') { if (guest()) { try { sessionStorage.setItem('rasl_open', 'p-' + d.project); sessionStorage.setItem('rasl_sale', JSON.stringify({ title: d.title, amount: d.amount || 0, cur: d.cur, needUnit: !!d.needUnit, h: 'p-' + d.project, ts: Date.now() })); } catch (x) { } var f = function () { location.hash = '#Register'; }; shut(); if (window.RBack && window.RBack.closeAll) window.RBack.closeAll(f); else { close(); f(); } return; } sale(d); }
+    if (e.origin !== location.origin) return; var d = e.data || {}; if (d.type === 'rasl-money') { if (window.RMoney) window.RMoney.open(client(), typeof me === 'undefined' ? null : me); return; } if (d.type === 'rasl-team-sale') { if (guest()) { try { sessionStorage.setItem('rasl_open', 'p-' + d.project); sessionStorage.setItem('rasl_sale', JSON.stringify({ title: d.title, amount: d.amount || 0, cur: d.cur, needUnit: !!d.needUnit, h: 'p-' + d.project, ts: Date.now() })); } catch (x) { } var f = function () { location.hash = '#Register'; }; shut(); if (window.RBack && window.RBack.closeAll) window.RBack.closeAll(f); else { close(); f(); } return; } sale(d); }
   });
   window.raslSale = sale; // the home screen's «فرۆشتن» button uses the same sheet
   // the unit's number: sent by the projects app, or the last part of the title ("Project · A-10-03")
