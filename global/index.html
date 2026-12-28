@@ -406,7 +406,7 @@ body.has-hb{--adh:calc(100dvh - 134px - env(safe-area-inset-top) - env(safe-area
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="dev-data.js?v=2"></script><script src="reserve.js?v=5"></script><script src="activate.js?v=2"></script>
-<script src="terms.js?v=3"></script><script src="rules.js?v=3"></script><script src="join.js?v=4"></script><script src="passkey.js?v=1"></script><script src="cross.js?v=3"></script>
+<script src="terms.js?v=3"></script><script src="plaw.js?v=1"></script><script src="rules.js?v=3"></script><script src="join.js?v=4"></script><script src="passkey.js?v=1"></script><script src="cross.js?v=3"></script>
 <script src="../rasl/plan-ui.js?v=4"></script>
 <script>
 (function(){
@@ -455,7 +455,7 @@ async function raslAds(){var r=await SB.from('rasl_docs').select('id,data').eq('
 // Buy and sell on the home screen: every project of the Rasl app, with its lowest price and what is in it.
 function raslFrom(d){var iq=d.cur==='IQD',tx=function(n){return iq?Math.round(n).toLocaleString('en-US')+' IQD':'$'+Math.round(n).toLocaleString('en-US');},low=function(a){a=a.map(Number).filter(function(x){return x>0;});return a.length?Math.min.apply(null,a):0;};
 var v=Number(d.priceFrom||0)||low((d.types||[]).map(function(t){return t.cash||t.inst||0;}));if(v>0)return tx(v);v=low(((d.villas||{}).list||[]).map(function(x){return x.ppm||0;}));return v?tx(v)+' / m²':'';}
-function raslList(rows){return [{id:'manhattan',name:'مانهاتن تاوەرز · Manhattan Towers',city:'هەولێر · ڕێگای 120 مەتری',price:'$85,500',cur:'USD',area:'95 - 213.13',img:'../rasl/img/hero.jpg',ts:Infinity}].concat(rows.filter(function(x){return x.data&&x.data.name;}).map(function(x){var d=x.data;return {id:x.id,name:d.name,city:d.city||'',price:raslFrom(d),cur:d.cur||'USD',area:String(d.area||'').replace(/\s*m²/,''),img:raslImg(d),ts:Number(d.ts||0)};}).sort(function(a,b){return b.ts-a.ts;}));}
+function raslList(rows){return [{id:'manhattan',name:'مانهاتن تاوەرز · Manhattan Towers',city:'هەولێر · ڕێگای 120 مەتری',price:'$85,500',cur:'USD',area:'95 - 213.13',img:'../rasl/img/hero.jpg',ts:Infinity}].concat(rows.filter(function(x){return x.data&&x.data.name;}).map(function(x){var d=x.data;return {id:x.id,name:d.name,city:d.city||'',country:d.country||'IQ',price:raslFrom(d),cur:d.cur||'USD',area:String(d.area||'').replace(/\s*m²/,''),img:raslImg(d),ts:Number(d.ts||0)};}).sort(function(a,b){return b.ts-a.ts;}));}
 // Photos are made small on the phone before they are sent, so they load fast for everyone.
 function shownL(){return listings.filter(function(l){return l.active!==false;});}
 async function loadListings(){if(!SB)return;try{var q=function(c){return SB.from('listings').select(c).order('featured',{ascending:false}).order('created_at',{ascending:false});};var r=await q('*');
@@ -580,7 +580,7 @@ var pct=rcPct(l);
 var media=(l.images||[]).map(function(u){return {u:u,v:false};}).concat((l.videos||[]).map(function(u){return {u:u,v:true};}));
 var fact=function(k,v,gold){return '<div style="padding: 10px; border-radius: 8px; background: #F5F8FB; border: 1px solid #EAF1F7; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 11px; color: #718096">'+esc(T(k))+'</span><b dir="ltr" style="font-size: 15px; text-align: start; color: '+(gold?'#173F63':'#172B3A')+'; overflow-wrap: anywhere">'+v+'</b></div>';};
 var lock='<span style="font-size: 12px; color: #718096">🔒 '+esc(T('pj_lock').replace('{r}',rankName(l.vis_rank)))+'</span>';
-var h='<div class="tm-sheet" data-act="projClose"><div class="tm-panel pj-panel" role="dialog" aria-modal="true" data-stop="1" style="max-height: 92vh; gap: 12px"><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><div style="min-width: 0"><b style="font-size: 19px; display: block">'+esc(l.title)+'</b><span style="font-size: 12px; color: #718096">'+icoIn('📍')+' '+esc(l.place||'')+(l.plot?' · '+esc(l.plot):'')+' · '+ptIcon(l.ptype)+' '+esc(T('pt_'+(l.ptype||'project')))+' · '+esc(T((l.cond||'new')==='used'?'pc_used':'pc_new'))+'</span></div><button data-act="projClose" aria-label="'+esc(T('close'))+'" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; border: 1px solid #DFE7EF; background: transparent; color: #172B3A; font-size: 20px; cursor: pointer">×</button></div>';
+var h='<div class="tm-sheet" data-act="projClose"><div class="tm-panel pj-panel" role="dialog" aria-modal="true" data-stop="1" style="max-height: 92vh; gap: 12px"><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><div style="min-width: 0"><b style="font-size: 19px; display: block">'+esc(l.title)+'</b><span style="font-size: 12px; color: #718096">'+RPlaw.chip(l.country)+' · '+icoIn('📍')+' '+esc(l.place||'')+(l.plot?' · '+esc(l.plot):'')+' · '+ptIcon(l.ptype)+' '+esc(T('pt_'+(l.ptype||'project')))+' · '+esc(T((l.cond||'new')==='used'?'pc_used':'pc_new'))+'</span></div><button data-act="projClose" aria-label="'+esc(T('close'))+'" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; border: 1px solid #DFE7EF; background: transparent; color: #172B3A; font-size: 20px; cursor: pointer">×</button></div>';
 if(st.pedit)return h+projEditor(l)+'</div></div>';h+=linkCard(l,edit)+showcaseCard(l);if(edit)h+=logoRow(l);h+=modelCard(l,edit)+catalogCard(l,edit);
 var all=liveProjects(),ix=all.indexOf(l),nb='width: 38px; height: 38px; border-radius: 50%; border: 1px solid #DFE7EF; background: #FFFFFF; color: #173F63; font-size: 18px; cursor: pointer; flex-shrink: 0';
 var q=foldKey(st.pq||''),hits=q?all.filter(function(x){return foldKey([x.title,x.place,x.plot].join(' ')).indexOf(q)>=0;}).slice(0,12):[];
@@ -591,7 +591,7 @@ var dir=l.lat!=null&&l.lng!=null?'https://www.google.com/maps/dir/?api=1&destina
 var po=projOwner(l);if(po)h+='<div style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 8px; background: #FFFFFF; border: 1px solid #DFE7EF; font-size: 13px"><span>👤</span><span style="color: #718096">'+esc(T('pm_owner'))+':</span><b>'+esc(po)+'</b></div>';
 h+='<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">'+fact('pj_paymode',l.pay_mode?esc(T('pay_'+l.pay_mode)):'—')+fact('pj_price',pmin&&pmax&&pmin!==pmax?money(pmin)+' – '+money(pmax):(base?money(base):esc(l.price||'—')),true)+fact('pj_left',left!=null?left+' / '+total:'—')+fact('pj_blds',blds!=null?num(blds):'—')+fact('pj_sold',num(sold));
 h+=see?fact('pj_comm',num(pct)+'%'+(base?' · '+money(base*pct/100):''),true)+fact('pj_pts',base?'≈ '+num(Math.floor(base/1000)):'—'):'';
-h+='</div>';if(!see)h+=lock;
+h+='</div>';if(!see)h+=lock;h+=RPlaw.card(l.country);
 if(total){var sp=Math.min(100,Math.round(100*sold/total));h+='<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 12px; color: #718096"><span>'+esc(T('pj_progress'))+'</span><b dir="ltr" style="color: #173F63">'+sp+'%</b></div><div style="height: 8px; border-radius: 4px; background: #F5F8FB; overflow: hidden"><div style="height: 100%; width: '+sp+'%; background: linear-gradient(90deg, #173F63, #E5484D)"></div></div></div>';}
 if(see&&base)h+='<div style="padding: 12px; border-radius: 10px; background: #F5F8FB; border: 1px solid #DFE7EF; display: flex; flex-direction: column; gap: 4px"><b style="font-size: 13px; margin-bottom: 4px">'+icoIn('📊')+' '+esc(T('pj_plan'))+' <span dir="ltr" style="color: #718096; font-weight: 400">('+money(base)+')</span></b>'+earnLines(base,pct)+'</div>';
 var cc=st.calc||{},bud=cc.b||0;
@@ -927,6 +927,7 @@ if(l.tour_url){var ev=tourEmbed(l.tour_url);h+='<div style="display: flex; flex-
 if(l.plot)h+='<div style="font-size: 13px; color: #718096">'+esc(T('l_plot_short'))+': <b dir="ltr" style="color: #172B3A">'+esc(l.plot)+'</b></div>';
 if(l.lat!=null&&l.lng!=null)h+='<button data-act="mapListing" data-id="'+esc(l.id)+'" style="height: 50px; border-radius: 10px; border: 1px solid #173F63; background: transparent; color: #173F63; font: 600 15px '+FONT+'; cursor: pointer">'+esc(T('m_show'))+'</button>';
 if(l.details)h+='<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3D5166; white-space: pre-wrap; overflow-wrap: anywhere">'+esc(l.details)+'</p>';
+h+=RPlaw.card(l.country);
 if(me){var ub=unitsBoard(l);h+=ub;if(!ub||!(uData[l.id]&&uData[l.id].list.length))h+=dealPanel(l);}
 if(l.active!==false&&!(me&&me.role==='owner'))h+=RRules.button('listing',l.id,l.title);
 if(st.uid)h+=unitSheet(l);
@@ -2097,7 +2098,7 @@ function propCard(l){var n=(soldMap[l.id]?Number(soldMap[l.id].sold||0):0),left=
  +(l.price?'<span dir="ltr" style="font-size: 16px; font-weight: 700; color: #102B46; text-align: start; overflow-wrap: anywhere">'+esc(l.price)+'</span>':'')
  +'<b style="font-size: 14px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere">'+esc(l.title)+'</b>'
  +(l.place?'<span style="font-size: 12px; color: #718096; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden">'+esc(l.place)+'</span>':'')
- +'<span style="display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11px; color: #718096; margin-top: 2px"><span dir="ltr">'+esc(lRef(l))+'</span>'+(z?'<span dir="ltr">'+num(z[0])+(z[1]!==z[0]?'–'+num(z[1]):'')+' m²</span>':'')+(left!=null?'<span>'+esc(T('f_left').replace('{n}',left).replace('{t}',l.units_total))+'</span>':'')+'</span></div></a>';}
+ +'<span style="font-size: 12px; color: #3D5166">'+RPlaw.chip(l.country)+'</span><span style="display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11px; color: #718096; margin-top: 2px"><span dir="ltr">'+esc(lRef(l))+'</span>'+(z?'<span dir="ltr">'+num(z[0])+(z[1]!==z[0]?'–'+num(z[1]):'')+' m²</span>':'')+(left!=null?'<span>'+esc(T('f_left').replace('{n}',left).replace('{t}',l.units_total))+'</span>':'')+'</span></div></a>';}
 function bestHtml(){var owner=me&&me.role==='owner';
  if(!shownL().length)return owner?'<a href="#Listings" style="min-height: 120px; border-radius: 8px; border: 1px dashed #173F63; color: #173F63; font-size: 15px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 20px">+ '+esc(T('l_first'))+'</a>':'';
  needSizes();var shown=homeResults(),f=hf(),hk=st.homeKind||'',cnt=hfCount(),s=st.hsort||'best';
@@ -2358,7 +2359,7 @@ function kindSheet(){var k=st.kindView,K={sale:'k11',rent:'k12',offplan:'k13',in
  return h+'</div></div>';}
 
 // ---- Auto-update: every phone moves to the newest version by itself ----
-var APP_VER='20270101350000';
+var APP_VER='20270101360000';
 (function(){if(APP_VER.indexOf('__')===0)return;var busy=false,shown=false;
  function busyNow(){var a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||!!document.querySelector('.tm-sheet');}
  function go(v){try{var k='rasl_upd_'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
@@ -2857,10 +2858,10 @@ function bsT(k){var D={t:['Buy and sell','کڕین و فرۆشتن','البيع 
 // Countries as chips, only when the homes on show are in more than one country.
 function countryChips(){var g={};shownL().forEach(function(l){g[l.country||'IQ']=1;});var L=Object.keys(g).sort();if(L.length<2||!window.RCross){st.homeC='';return '';}
  return '<div style="display: flex; gap: 8px; overflow-x: auto; padding: 2px 0">'+[''].concat(L).map(function(c){return '<button data-act="homeCountry" data-k="'+c+'" aria-pressed="'+((st.homeC||'')===c)+'" class="hchip'+((st.homeC||'')===c?' on':'')+'" style="flex-shrink: 0">'+(c?window.RCross.flag(c)+' '+esc(window.RCross.name(c)):esc(window.RCross.T('all')))+'</button>';}).join('')+'</div>';}
-function buyStrip(){if(st.homeC&&st.homeC!=='IQ')return '';var f=typeof hf==='function'?hf():{};if(!RP.length||f.min||f.max||f.smin||f.smax||st.homeType||st.homeCond==='used'||(st.homeKind&&st.homeKind!=='sale'))return '';
- var q=foldKey(st.homeQ||''),c=foldKey(f.city||''),L=RP.filter(function(p){var k=foldKey(p.name+' '+p.city);return (!q||k.indexOf(q)>=0)&&(!c||k.indexOf(c)>=0);});if(!L.length)return '';
+function buyStrip(){var f=typeof hf==='function'?hf():{};if(!RP.length||f.min||f.max||f.smin||f.smax||st.homeType||st.homeCond==='used'||(st.homeKind&&st.homeKind!=='sale'))return '';
+ var q=foldKey(st.homeQ||''),c=foldKey(f.city||''),L=RP.filter(function(p){var k=foldKey(p.name+' '+p.city);return (!st.homeC||(p.country||'IQ')===st.homeC)&&(!q||k.indexOf(q)>=0)&&(!c||k.indexOf(c)>=0);});if(!L.length)return '';
  return '<section class="bs"><div class="bs-h"><b>'+esc(bsT('t'))+' <span dir="ltr">'+L.length+'</span></b><div><button data-act="raslTab" data-k="market">'+esc(bsT('mk'))+'</button><a href="#Sales">'+esc(bsT('my'))+'</a></div></div><div class="bs-g">'+L.map(function(p){
-  return '<article class="bs-c"><button data-act="raslGo" data-id="'+esc(p.id)+'" class="bs-m"><span class="bs-i">'+(p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy">':'')+'</span><b>'+esc(p.name)+'</b><small>'+esc(p.city)+'</small><span class="bs-p">'+(p.price?'<small>'+esc(bsT('from'))+'</small> <strong dir="ltr">'+esc(p.price)+'</strong>':'<strong>'+esc(bsT('ask'))+'</strong>')+'</span>'+(p.area?'<small dir="ltr" class="bs-a">'+esc(p.area)+' m²</small>':'')+'</button><div class="bs-b"><button data-act="raslGo" data-id="'+esc(p.id)+'" class="on">'+esc(bsT('buy'))+'</button><button data-act="raslSell" data-id="'+esc(p.id)+'">'+esc(bsT('sell'))+'</button></div></article>';}).join('')+'</div></section>';}
+  return '<article class="bs-c"><button data-act="raslGo" data-id="'+esc(p.id)+'" class="bs-m"><span class="bs-i">'+(p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy">':'')+'</span><b>'+esc(p.name)+'</b><small>'+esc(p.city)+'</small><small>'+RPlaw.chip(p.country)+'</small><span class="bs-p">'+(p.price?'<small>'+esc(bsT('from'))+'</small> <strong dir="ltr">'+esc(p.price)+'</strong>':'<strong>'+esc(bsT('ask'))+'</strong>')+'</span>'+(p.area?'<small dir="ltr" class="bs-a">'+esc(p.area)+' m²</small>':'')+'</button><div class="bs-b"><button data-act="raslGo" data-id="'+esc(p.id)+'" class="on">'+esc(bsT('buy'))+'</button><button data-act="raslSell" data-id="'+esc(p.id)+'">'+esc(bsT('sell'))+'</button></div></article>';}).join('')+'</div></section>';}
 function bestFull2(){var cc=countryChips();return cc+bestFull3();}
 function bestFull3(){var owner=me&&me.role==='owner';needSizes();var shown=homeResults();
  // a project the strip already shows is not repeated as a second card below it
