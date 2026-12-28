@@ -664,7 +664,7 @@ svg text{font-family:Vazirmatn,Tahoma,sans-serif}
 <div class="modal lb" id="lb"><img id="lbimg" alt=""></div>
 <div class="toast" id="toast"></div>
 
-<script src="host-shim.js?v=149"></script><script src="fx.js?v=1"></script><script src="../global/rules.js?v=3"></script><script src="../global/plaw.js?v=1"></script><script src="place.js?v=126"></script><script src="ways.js?v=5"></script><script src="plan-ui.js?v=4"></script>
+<script src="host-shim.js?v=149"></script><script src="fx.js?v=1"></script><script src="../global/rules.js?v=4"></script><script src="../global/plaw.js?v=1"></script><script src="place.js?v=126"></script><script src="ways.js?v=5"></script><script src="plan-ui.js?v=4"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script>
@@ -1786,7 +1786,7 @@ document.addEventListener('click',async e=>{const cl=e.target.closest('[data-cla
   openM(`<h3>شێرکردن</h3><p class="small mut">ئەم لینکە بنێرە. بە هەر وێبگەڕێک دەکرێتەوە و پێویستی بە کلاود نییە.</p><input readonly value="${esc(url)}" style="direction:ltr" onclick="this.select()"><div class="row"><button class="btn gold" type="button" id="sh-cp">کۆپیکردن</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(text+' '+url)}">واتسئەپ</a><a class="btn" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}">تێلێگرام</a><button class="btn" type="button" data-close>داخستن</button></div>`);
   $('#sh-cp').onclick=()=>copy(url,'لینکەکە کۆپی کرا.')},true);
 /* ---------- auto-update: everyone who opens the website link gets the newest version without doing anything ---------- */
-const APPV='159';
+const APPV='160';
 /* terms of use and reports (../global/rules.js): inside the Global app the terms are asked by Global itself */
 const repBtn=(id,name)=>HOSTED&&window.RRules&&!isAdmin?`<div class="wrap" data-notr style="padding:8px 16px 20px">${RRules.button('project',id,name)}</div>`:'';
 (()=>{if(!HOSTED||!window.RRules||!window.raslClient)return;raslClient().then(x=>RRules.init(x.c,x.id,false,document.documentElement.classList.contains('shell')),()=>{})})();

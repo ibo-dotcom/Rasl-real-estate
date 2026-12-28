@@ -92,22 +92,22 @@
     var t = e.target.closest && e.target.closest('[data-rr="report"],[data-rr="terms"],[data-rv]'); if (!t) { if (ov && e.target === ov && ov.dataset.shut) close(); return; }
     e.preventDefault(); e.stopPropagation(); if (t.dataset.rr === 'report') return form(t); if (t.dataset.rr === 'terms') return terms();
     var k = t.dataset.rv, box = t.closest('[data-rid]') || ov, m = box && box.querySelector('.rr-e'), r; if (k === 'close') return close(); if (m) m.textContent = '';
-    if (k === 'out') { t.disabled = true; try { await sb.auth.signOut(); } catch (x) { } location.replace('index.html'); return; }
+    if (k === 'out') { t.disabled = true; try { await sb.auth.signOut({ scope: 'local' }); } catch (x) { } location.replace('index.html'); return; }
     if (k === 'accept') {
       if (!ov.querySelector('#rr-ok').checked) { m.textContent = W.must[IX[lang()]]; return; } t.disabled = true;
-      r = await sb.rpc('accept_terms', { p_version: VER, p_lang: lang() }).catch(function (x) { return { error: x }; });
+      r = await Promise.resolve(sb.rpc('accept_terms', { p_version: VER, p_lang: lang() })).catch(function (x) { return { error: x }; });
       if (r.error) { if (/old_version/.test(r.error.message)) { location.reload(); return; } t.disabled = false; m.textContent = W.e[IX[lang()]]; return; } return close(true);
     }
     if (k === 'send') {
       var c = ov.querySelector('[name=rr-r]:checked'), v = function (i) { var x = ov.querySelector(i); return x ? x.value.trim() : ''; }, L = IX[lang()], p = v('#rr-p').replace(/[٠-٩۰-۹]/g, function (d) { var n = d.charCodeAt(0); return n - (n < 0x6f0 ? 0x660 : 0x6f0); });
       if (!c) { m.textContent = W.e_r[L]; return; } if (c.value === 'other' && v('#rr-n').length < 5) { m.textContent = W.e_n[L]; return; } if (!uid && p.replace(/\D/g, '').length < 7) { m.textContent = W.e_p[L]; return; }
-      t.disabled = true; r = await sb.rpc('report_add', { p_kind: now.kind, p_id: now.id, p_reason: c.value, p_note: v('#rr-n'), p_name: v('#rr-w'), p_phone: p }).catch(function (x) { return { error: x }; });
+      t.disabled = true; r = await Promise.resolve(sb.rpc('report_add', { p_kind: now.kind, p_id: now.id, p_reason: c.value, p_note: v('#rr-n'), p_name: v('#rr-w'), p_phone: p })).catch(function (x) { return { error: x }; });
       if (r.error) { t.disabled = false; var s = String(r.error.message || ''), M = { already: 'e_a', too_many: 'e_m', phone_required: 'e_p', note_required: 'e_n', not_found: 'e_g' }, g = 'e'; for (var q in M) if (s.indexOf(q) >= 0) g = M[q]; m.textContent = W[g][L]; return; }
       ov.querySelector('.rr-b').innerHTML = '<p role="status">✓ ' + T('done') + '</p>'; ov.querySelector('.rr-f').remove(); if (own) load(true); return;
     }
     if (k === 'hide' || k === 'keep') {
       if (k === 'hide' && !t.dataset.sure) { t.dataset.sure = 1; t.textContent = W.d_sure[IX[lang()]]; return; }
-      t.disabled = true; r = await sb.rpc('report_decide', { p_id: box.dataset.rid, p_hide: k === 'hide', p_note: box.querySelector('input').value.trim() }).catch(function (x) { return { error: x }; });
+      t.disabled = true; r = await Promise.resolve(sb.rpc('report_decide', { p_id: box.dataset.rid, p_hide: k === 'hide', p_note: box.querySelector('input').value.trim() })).catch(function (x) { return { error: x }; });
       if (r.error) { t.disabled = false; m.textContent = W.e[IX[lang()]]; return; } document.activeElement && document.activeElement.blur(); load(true);
     }
   }, true);

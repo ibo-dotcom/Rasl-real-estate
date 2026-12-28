@@ -83,21 +83,21 @@
     if (b.dataset.rak) { S.k = b.dataset.rak; S.open = true; S.msg = ''; return paint('me'); }
     if (b.hasAttribute('data-ras')) {
       S.open = true; if (S.k !== 'cash' && S.ref.trim().length < 3) { S.msg = T('e_ref'); return paint('me'); }
-      b.disabled = true; var r = await sb.rpc('ask_activation', { p_months: S.m, p_method: S.k, p_ref: S.k === 'cash' ? '' : S.ref }).catch(function (x) { return { error: x }; });
+      b.disabled = true; var r = await Promise.resolve(sb.rpc('ask_activation', { p_months: S.m, p_method: S.k, p_ref: S.k === 'cash' ? '' : S.ref })).catch(function (x) { return { error: x }; });
       S.msg = r.error && !/act_pending/.test(r.error.message) ? T('e') : ''; if (!S.msg) { S.ref = ''; S.open = false; } paint('me'); return load('me', true);
     }
     var box = b.closest('[data-rid]'), m;
     if (box) {
       var ok = b.dataset.rad === '1', c = box.querySelector('[data-rar]').value.trim(); m = box.querySelector('.e');
       if (ok && c.length < 3) { m.textContent = T('o_rec_e'); return; }
-      b.disabled = true; var q = await sb.rpc('decide_activation', { p_id: box.dataset.rid, p_ok: ok, p_ref: c, p_note: '' }).catch(function (x) { return { error: x }; });
+      b.disabled = true; var q = await Promise.resolve(sb.rpc('decide_activation', { p_id: box.dataset.rid, p_ok: ok, p_ref: c, p_note: '' })).catch(function (x) { return { error: x }; });
       if (q.error) { b.disabled = false; m.textContent = /code_used/.test(q.error.message) ? T('o_used') : T('e'); return; } return load('desk', true);
     }
     if (b.hasAttribute('data-rasave')) {
       var st = b.closest('[data-raset]'), v = function (k) { var x = st.querySelector('[data-rav=' + k + ']').value.trim(); return x === '' ? NaN : Number(x); }; m = st.querySelector('.e'); m.className = 'e';
       var a = { p_trial: v('trial'), p_days: v('days'), p3: v('p3'), p6: v('p6'), p12: v('p12') };
       if (Object.keys(a).some(function (k) { return !(a[k] >= 0) || a[k] > 1000; }) || a.p_trial % 1 || a.p_days % 1 || a.p_trial > 365 || a.p_days < 1 || a.p_days > 730) { m.textContent = T('bad'); return; }
-      b.disabled = true; var z = await sb.rpc('set_activation_rules', a).catch(function (x) { return { error: x }; }); b.disabled = false; m.textContent = z.error ? T('e') : T('saved'); if (!z.error) { m.className = 'e ok'; D.desk.prices = { 3: a.p3, 6: a.p6, 12: a.p12 }; D.desk.trial = a.p_trial; D.desk.days = a.p_days; }
+      b.disabled = true; var z = await Promise.resolve(sb.rpc('set_activation_rules', a)).catch(function (x) { return { error: x }; }); b.disabled = false; m.textContent = z.error ? T('e') : T('saved'); if (!z.error) { m.className = 'e ok'; D.desk.prices = { 3: a.p3, 6: a.p6, 12: a.p12 }; D.desk.trial = a.p_trial; D.desk.days = a.p_days; }
     }
   }, true);
   window.RActive = { init: function (c, f, id, own) { var nw = id !== uid; sb = c; info = f; uid = id; if (nw) { at = {}; D = { me: null, desk: null }; } scan(); load('me', nw); if (own) load('desk', nw); }, err: err, T: T, kyc: function () { return D.me && !D.me.owner ? D.me.kyc : 'approved'; } };

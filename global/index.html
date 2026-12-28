@@ -405,8 +405,8 @@ body.has-hb{--adh:calc(100dvh - 134px - env(safe-area-inset-top) - env(safe-area
 <body>
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="dev-data.js?v=2"></script><script src="reserve.js?v=5"></script><script src="activate.js?v=2"></script>
-<script src="terms.js?v=3"></script><script src="plaw.js?v=1"></script><script src="rules.js?v=3"></script><script src="join.js?v=5"></script><script src="passkey.js?v=2"></script><script src="cross.js?v=3"></script><script src="../rasl/fx.js?v=1"></script><script src="money.js?v=2"></script>
+<script src="dev-data.js?v=2"></script><script src="reserve.js?v=5"></script><script src="activate.js?v=3"></script>
+<script src="terms.js?v=3"></script><script src="plaw.js?v=1"></script><script src="rules.js?v=4"></script><script src="join.js?v=5"></script><script src="passkey.js?v=2"></script><script src="cross.js?v=3"></script><script src="../rasl/fx.js?v=1"></script><script src="money.js?v=2"></script>
 <script src="../rasl/plan-ui.js?v=4"></script>
 <script>
 (function(){
@@ -2367,7 +2367,7 @@ function kindSheet(){var k=st.kindView,K={sale:'k11',rent:'k12',offplan:'k13',in
  return h+'</div></div>';}
 
 // ---- Auto-update: every phone moves to the newest version by itself ----
-var APP_VER='20270101420000';
+var APP_VER='20270101430000';
 (function(){if(APP_VER.indexOf('__')===0)return;var busy=false,shown=false;
  function busyNow(){var a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||!!document.querySelector('.tm-sheet');}
  function go(v){try{var k='rasl_upd_'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
