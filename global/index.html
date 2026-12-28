@@ -405,7 +405,7 @@ body.has-hb{--adh:calc(100dvh - 134px - env(safe-area-inset-top) - env(safe-area
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="dev-data.js?v=2"></script><script src="reserve.js?v=5"></script><script src="activate.js?v=2"></script>
-<script src="terms.js?v=3"></script><script src="rules.js?v=3"></script><script src="join.js?v=4"></script><script src="cross.js?v=3"></script>
+<script src="terms.js?v=3"></script><script src="rules.js?v=3"></script><script src="join.js?v=4"></script><script src="passkey.js?v=1"></script><script src="cross.js?v=3"></script>
 <script src="../rasl/plan-ui.js?v=4"></script>
 <script>
 (function(){
@@ -1405,7 +1405,12 @@ signin:async function(){
 if(!SB){msg(T('m_offline'));return;}
 var email=loginId(val('email')),pass=$('pass')?$('pass').value:'';if(!email||!pass){msg(T('m_login'));return;}
 msg(T('m_wait'),true);
-try{var r=await SB.auth.signInWithPassword({email:email,password:pass});if(r.error){var em=String(r.error.message||'').toLowerCase();msg(T(em.indexOf('confirm')>=0?'m_unconfirmed':em.indexOf('invalid')>=0?'m_badlogin':'m_offline'));return;}put('reg_email',val('email')||email);await loadMe();if(!me&&st.mainLogin){msg(mainLoginText());return;}location.hash='#Main';}catch(e){msg(T('m_offline'));}
+try{var r=await SB.auth.signInWithPassword({email:email,password:pass});if(r.error){var em=String(r.error.message||'').toLowerCase();msg(T(em.indexOf('confirm')>=0?'m_unconfirmed':em.indexOf('invalid')>=0?'m_badlogin':'m_offline'));return;}put('reg_email',val('email')||email);await loadMe();if(!me&&st.mainLogin){msg(mainLoginText());return;}location.hash='#Main';passAsk();}catch(e){msg(T('m_offline'));}
+},
+passLogin:async function(a){
+if(!SB){msg(T('m_offline'));return;}
+if(a&&a.disabled)return;if(a)a.disabled=true;msg(RPass.t('wait',st.lang),true);
+try{var e=await RPass.login(SB);if(e){msg(RPass.t(e,st.lang));return;}await loadMe();if(!me){msg(st.mainLogin?mainLoginText():T('m_offline'));return;}_bioOk=true;location.hash='#Main';}catch(x){msg(T('m_offline'));}finally{if(a)a.disabled=false;}
 },
 signout:async function(){try{if(SB)await SB.auth.signOut();}catch(e){}me=null;team=[];location.hash='#Welcome';render();},
 changePass:async function(a){
@@ -1905,6 +1910,7 @@ if(r==='Search'&&!MAP.failed)setTimeout(initMap,0);
 app.querySelectorAll('.cz-track[data-cz]').forEach(function(t){var i=(st.cz||{})[t.getAttribute('data-cz')]||0;if(i>=t.children.length)i=0;czSet(t,i,false);});document.documentElement.lang=st.lang;
 if(r==='Register'){initRegister();if(st.gcred)googleForm();else if($('codelabel'))RJoin.google($('codelabel').parentNode,googleGo);}
 if(r==='Login'&&document.querySelector('label[for=email]'))RJoin.google(document.querySelector('label[for=email]').parentNode,googleGo);
+if(r==='Login')passBtn();
 if(r==='Welcome')welcomeState();
 if(r==='Login'){var em=$('email'),last=get('reg_email');if(em){em.type='text';em.autocomplete='username';em.setAttribute('autocapitalize','none');em.dir='ltr';var el0=document.querySelector('label[for=email]');if(el0)el0.textContent={ku:'ئیمەیڵ یان ژمارەی مۆبایل',ar:'البريد أو رقم الهاتف',tr:'E-POSTA VEYA TELEFON',en:'EMAIL OR PHONE NUMBER',de:'E-MAIL ODER TELEFONNUMMER'}[st.lang]||el0.textContent;}if(!me&&st.mainLogin)msg(mainLoginText());if(em&&last&&!em.value)em.value=last;if(st.loginMsg){msg(T(st.loginMsg),true);st.loginMsg='';}}
 if(r==='Register'){regIntro();var cf=$('code'),ref=get('reg_ref');if(cf&&ref&&!cf.value){cf.value=ref;checkCodeSoon(ref);}}
@@ -2339,7 +2345,7 @@ function kindSheet(){var k=st.kindView,K={sale:'k11',rent:'k12',offplan:'k13',in
  return h+'</div></div>';}
 
 // ---- Auto-update: every phone moves to the newest version by itself ----
-var APP_VER='20270101310000';
+var APP_VER='20270101320000';
 (function(){if(APP_VER.indexOf('__')===0)return;var busy=false,shown=false;
  function busyNow(){var a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||!!document.querySelector('.tm-sheet');}
  function go(v){try{var k='rasl_upd_'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
@@ -2866,7 +2872,7 @@ function menuSheet(){var own=me&&me.role==='owner';
  if(own)h+='<div class="mgrp"><span class="mgrp-t">'+esc(mt7('manage'))+'</span><div class="mtiles">'+tile('🏢','خاوەن پڕۆژەکان',ma('devsOpen'))+tile('shield','شوێنی تایبەت',ma('vaultOpen'))+tile('🏛',esc(window.RLawyer?RLawyer.title(st.lang):'Lawyer'),ma('lawyerOpen'))+tile('🎓','ڕاهێنانی تیم','href="guide/team.html"')+tile('🎓','ڕاهێنانی ڕاسڵ','href="guide/rasl.html"')+'</div>'+(window.RTerms?window.RTerms.strip(SB):'')+'</div>';
  if(me)h+='<div class="mgrp"><span class="mgrp-t">'+esc(mt7('dash'))+'</span>'+homeStats()+'<div class="mtiles">'+tile('🏢',esc(T('browse')),'data-act="browse"')+tile('🗺',esc(T('h_map')),'data-act="browse" data-open="world"')+tile('🏠',esc(st.lang==='ku'?'شوێنی کڕین':st.lang==='de'?'Kaufen':'Buy'),ma('statGo',' data-k="proj"'))+tile('🏷',esc(st.lang==='ku'?'شوێنی فرۆشتن':st.lang==='de'?'Verkaufen':'Sell'),'href="#Sales"')+tile('💳',esc(T('k3')),'href="#Wallet"')+tile('👥',esc(T('nav_team')),'href="#Network"')+tile('📊',st.lang==='ku'?'پەیوەندیی کڕیاران':st.lang==='de'?'CRM':'CRM','href="#Dashboard"')+tile('🎓',esc(T('ac_short')),'href="#Learn"')+tile('tag',esc(T('of_short')),ma('offOpen'))+tile('crown',esc(T('ld_short')),ma('leadOpen'))+tile('👤',esc(mt7('card')),'href="#Network" data-go="card"')+tile('📢',esc(T('pub_title')),ma('pubOpen'))+'</div></div>';
  h+=grp(T('mn_props')?T('mn_props'):'',(me&&window.RCross?row('globe',esc(window.RCross.T('t'))+(window.RCross.n?' <b style="margin-inline-start: 6px; background: #B42318; color: #FFFFFF; border-radius: 9px; padding: 0 7px; font-size: 12px">'+window.RCross.n+'</b>':''),ma('crossOpen')):'')+row('sliders',esc(T('f_btn')),ma('filtOpen'))+(agentProjects().length?row('🏢',esc(T('ag_title')),ma('agentOpen')):''));
- if(me)h+=grp(T('mn_account'),(own?row('👤',esc(T('am_title')),ma('amOpen')):'')+row('shield',esc(mt13('bio')),ma('bioOpen')));
+ if(me)h+=grp(T('mn_account'),(own?row('👤',esc(T('am_title')),ma('amOpen')):'')+row('shield',esc(RPass.t('t',st.lang))+' · Face ID',ma('bioOpen')));
  if(me&&!own&&window.RVault&&window.RVault.n)h+=grp('تایبەت',row('shield','ڕێگای تایبەتی پێدراو',ma('vaultGuest')));
 if(me&&(own||canAds()))h+=grp(mt7('manage'),(own?row('shield',esc(mt13('sec')),ma('secOpen')):'')+row('📢',esc(T('a_manage')),'href="#Ads"')+(own?row('🏢',esc(T('l_manage')),'href="#Listings"')+row('🧾',esc(T('acc_title')),'href="#Accounts"')+row('🏛',esc(T('tx_short')),ma('govOpen')):''));
  if(me)h+=grp(T('mn_company'),row('💵',esc(T('pm_short')),ma('payOpen'))+row('🤲',esc(T('ch_short')),ma('charityOpen')));
@@ -3137,7 +3143,7 @@ function bioId(){try{return localStorage.getItem('rasl_bio')||'';}catch(e){retur
 function b64u(buf){return btoa(String.fromCharCode.apply(null,new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 function unb64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
 async function bioCan(){try{return !!(window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable());}catch(e){return false;}}
-async function bioEnable(){if(!(await bioCan())){alert(mt13('bio_no'));return false;}try{var c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Rasl Real Estate Global',id:location.hostname},user:{id:new TextEncoder().encode(me.id),name:me.code||'member',displayName:who(me)},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'preferred'},timeout:60000}});
+async function bioEnable(){if(!(await bioCan())){alert(mt13('bio_no'));return false;}if(RPass.id()){try{localStorage.setItem('rasl_bio',RPass.id());return true;}catch(e){return false;}}try{var c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Rasl Real Estate Global',id:location.hostname},user:{id:new TextEncoder().encode('lock:'+me.id),name:me.code||'member',displayName:who(me)},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'preferred'},timeout:60000}});
  localStorage.setItem('rasl_bio',b64u(c.rawId));return true;}catch(e){alert(mt13('bio_no'));return false;}}
 async function bioCheck(){var id=bioId();if(!id)return true;try{await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:unb64u(id)}],userVerification:'required',rpId:location.hostname,timeout:60000}});return true;}catch(e){return false;}}
 var _bioOk=false,_hiddenAt=0;
@@ -3145,8 +3151,13 @@ function bioLock(){if(!me||!bioId()||_bioOk)return;var o=ovEl('bioView');o.inner
 o.onclick=async function(e){var b=e.target.closest('[data-sx]');if(!b)return;if(b.getAttribute('data-sx')==='out'){try{localStorage.removeItem('rasl_bio');}catch(x){}o.remove();actions.signout();return;}
  if(await bioCheck()){_bioOk=true;o.remove();}else{var m=document.getElementById('biomsg');if(m)m.textContent=mt13('lock_fail');}};}
 document.addEventListener('visibilitychange',function(){if(document.hidden)_hiddenAt=Date.now();else if(_hiddenAt&&Date.now()-_hiddenAt>180000){_bioOk=false;bioLock();}});
-function bioSheet(){var o=ovEl('bioSet'),on=!!bioId();o.innerHTML='<div class="secbox"><span class="secic">'+mIco('shield')+'</span><b>'+esc(mt13('bio'))+'</b><p>'+esc(mt13('bio_d'))+'</p>'+(on?'<span class="ochip ok">'+esc(mt13('bio_is'))+'</span>':'')+'<button data-sx="tog" class="crm-b '+(on?'':'gold')+'" style="height: 46px">'+esc(on?mt13('bio_off'):mt13('bio_on'))+'</button><button data-sx="close" class="hlink" style="min-height: 44px">'+esc(mt13('close'))+'</button></div>';
-o.onclick=async function(e){var b=e.target.closest('[data-sx]');if(!b)return;if(b.getAttribute('data-sx')==='close'){o.remove();return;}if(bioId()){try{localStorage.removeItem('rasl_bio');}catch(x){}}else{if(await bioEnable())_bioOk=true;}bioSheet();};}
+function passBtn(){var b=document.querySelector('[data-act=signin]');if(!b||document.getElementById('passGo'))return;
+b.insertAdjacentHTML('afterend','<button type="button" id="passGo" data-act="passLogin" style="min-height: 54px; padding: 8px 14px; border-radius: 10px; border: 1px solid #173F63; background: #FFFFFF; color: #173F63; font: 600 15px Inter, \'Noto Sans Arabic\', system-ui, sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; flex-shrink: 0"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M8.500 9v1.500M15.500 9v1.500M12 9v4h-1M8.500 15.500c1.900 1.700 5.100 1.700 7 0"/></svg><span>'+esc(RPass.t('btn',st.lang))+'</span></button>');}
+// after a sign-in with the password: offer it once on each phone
+async function passAsk(){if(!me||RPass.isOn()||RPass.asked()||!(await bioCan()))return;RPass.setAsked();setTimeout(function(){if(me)bioSheet();},900);}
+function passBox(){var on=RPass.isOn(),l=st.lang;return '<b>'+esc(RPass.t('t',l))+'</b><p>'+esc(RPass.t('d',l))+'</p>'+(on?'<span class="ochip ok">'+esc(RPass.t('is',l))+'</span>':'')+'<p id="passmsg" class="secr" role="status"></p><button data-sx="'+(on?'pkoff':'pkon')+'" class="crm-b '+(on?'':'gold')+'" style="min-height: 50px">'+esc(RPass.t(on?'off':'on',l))+'</button><hr style="width: 100%; border: 0; border-top: 1px solid #DFE7EF; margin: 4px 0">';}
+function bioSheet(){var o=ovEl('bioSet'),on=!!bioId();o.innerHTML='<div class="secbox"><span class="secic">'+mIco('shield')+'</span>'+passBox()+'<b>'+esc(mt13('bio'))+'</b><p>'+esc(mt13('bio_d'))+'</p>'+(on?'<span class="ochip ok">'+esc(mt13('bio_is'))+'</span>':'')+'<button data-sx="tog" class="crm-b" style="height: 46px">'+esc(on?mt13('bio_off'):mt13('bio_on'))+'</button><button data-sx="close" class="hlink" style="min-height: 44px">'+esc(mt13('close'))+'</button></div>';
+o.onclick=async function(e){var b=e.target.closest('[data-sx]');if(!b)return;var pk=b.getAttribute('data-sx');if(pk==='close'){o.remove();return;}if(pk==='pkon'||pk==='pkoff'){b.disabled=true;var pm=document.getElementById('passmsg');pm.textContent=RPass.t('wait',st.lang);var pe=await (pk==='pkon'?RPass.turnOn(SB):RPass.turnOff(SB));if(pe){pm.textContent=RPass.t(pe,st.lang);b.disabled=false;}else if(o.isConnected)bioSheet();return;}if(bioId()){try{localStorage.removeItem('rasl_bio');}catch(x){}}else{if(await bioEnable())_bioOk=true;}bioSheet();};}
 setInterval(function(){if(me){frozenCheck();bioLock();}},1500);
 
 // Going back from anything opened in the side menu returns to the menu, one step at a time:
