@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Project · Rasl Estate Global</title>
-<link rel="icon" href="icon-192.png?v=4"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
+<title>Project · Rasl Real Estate Global</title>
+<link rel="icon" href="icon-192.png?v=5"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
 <meta name="theme-color" content="#0B1C2E">
 <style>
 :root{--bg:#0B1C2E;--panel:rgba(11,28,46,.92);--line:rgba(255,255,255,.14);--tx:#FFFFFF;--mut:rgba(255,255,255,.7);--acc:#2F8FD0;--free:#2E9E62;--res:#E39A2F;--sold:#D9483B}
@@ -73,7 +73,7 @@ function navOn(){[].forEach.call($('nav').children,function(b){b.classList.toggl
 function show(k){TAB=k;navOn();$('panel').classList.remove('hide');draw()}
 async function load(){if(!SB||!/^[0-9a-f-]{36}$/i.test(LID)){fail(t('none'));return}
  try{var r=await SB.rpc('project_showcase',{p_listing:LID});P=r.data}catch(e){P=null}if(!P){fail(t('none'));return}
- U=P.units||[];document.title=P.title+' · Rasl Estate Global';
+ U=P.units||[];document.title=P.title+' · Rasl Real Estate Global';
  $('brand').innerHTML=(P.logo_url?'<img src="'+esc(P.logo_url)+'" alt="">':'<span class="mono">'+esc(String(P.title||'R').charAt(0).toUpperCase())+'</span>')+'<span style="min-width:0"><b>'+esc(P.title)+'</b><small>'+esc(P.place||'')+'</small></span>';
  try{var s=(await SB.auth.getSession()).data.session;if(s){ME=s.user;var pr=await SB.from('units').select('id,price,price_inst').eq('listing_id',LID);(pr.data||[]).forEach(function(x){PRICES[x.id]=x});
   var me=await SB.from('profiles').select('role').eq('id',ME.id).maybeSingle();var pm=await SB.from('project_members').select('member_id').eq('listing_id',LID).eq('member_id',ME.id);EDIT=(me.data&&me.data.role==='owner')||((pm.data||[]).length>0)}}catch(e){}

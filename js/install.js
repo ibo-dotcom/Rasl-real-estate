@@ -1,4 +1,4 @@
-/* Rasl Estate — put the app on the phone or computer screen.
+/* Rasl Real Estate Global — put the app on the phone or computer screen.
    A strip on the start screen installs it where the browser allows, and otherwise shows the two taps that do it. */
 (function (RE) {
   const t = (s, v) => RE.t(s, v), esc = s => RE.esc(s);
@@ -19,7 +19,7 @@
     const ua = navigator.userAgent || '', ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
     const list = ios ? [t('Open this page in Safari.'), t('Press the Share button (the square with an arrow).'), t('Choose “Add to Home Screen”, then “Add”.')]
       : android ? [t('Press the ⋮ menu at the top of Chrome.'), t('Choose “Add to Home screen” or “Install app”.'), t('Press “Install”.')]
-      : [t('In Chrome or Edge, press the install icon at the end of the address bar.'), t('Or open the browser menu and choose “Install Rasl Estate”.')];
+      : [t('In Chrome or Edge, press the install icon at the end of the address bar.'), t('Or open the browser menu and choose “Install Rasl Real Estate Global”.')];
     const url = location.origin + location.pathname;
     RE.modal(`${RE.dlgHead(t('Put Rasl on your screen'))}<div class="dlg-b"><div class="install-head"><span class="logo">${RE.logo()}</span><p class="sel">${esc(url)}</p></div>
       <ol class="install-steps">${list.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>

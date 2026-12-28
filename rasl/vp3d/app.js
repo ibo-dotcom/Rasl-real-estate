@@ -1,6 +1,6 @@
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nf=n=>Math.round(n).toLocaleString('en-US'),usd=n=>`<span class="n">$${nf(n)}</span>`,N=n=>`<span class="n">${n}</span>`;
-// opened inside Rasl Estate Global (?embed=1): Rasl keeps sale status, buying and team bonus
+// opened inside Rasl Real Estate Global (?embed=1): Rasl keeps sale status, buying and team bonus
 const EMBED=/[?&]embed=1/.test(location.search)&&parent!==self,p2=n=>String(n).padStart(2,'0');
 // inside Rasl the pictures are its uploaded assets; on its own the page reads its own files
 const U=p=>self.VPA?.[p]||p;

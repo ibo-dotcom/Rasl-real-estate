@@ -1,4 +1,4 @@
-/* Rasl Estate — views: dashboard, leads, property, map */
+/* Rasl Real Estate Global — views: dashboard, leads, property, map */
 (function (RE) {
   const t = (s, v) => RE.t(s, v), esc = s => RE.esc(s), L = (g, k) => RE.label(g, k);
   const V = RE.views = {};

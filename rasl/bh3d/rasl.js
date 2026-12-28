@@ -1,4 +1,4 @@
-/* Inside the Rasl Estate Global app this page is a window of the app: a villa's request opens the app's own sheet,
+/* Inside the Rasl Real Estate Global app this page is a window of the app: a villa's request opens the app's own sheet,
    reserved and sold villas come from the app, and the app's menu opens a view directly (#a5, #in-D, #out-E, #prices ...). */
 (()=>{
   const EMBED=/[?&]embed=1/.test(location.search)&&parent!==window,send=(type,code)=>parent.postMessage({type,code},location.origin);

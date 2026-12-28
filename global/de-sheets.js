@@ -129,5 +129,5 @@
     [].forEach.call(r.querySelectorAll('#rbs .p,#bxs .p'), function (e) { e.style.direction = 'ltr'; }); if (r.matches('#rbs .p,#bxs .p')) r.style.direction = 'ltr'; }
   new MutationObserver(function (ms) { if (de()) ms.forEach(function (m) { if (m.type === 'characterData') text(m.target); else [].forEach.call(m.addedNodes, walk); }); }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
   // names and descriptions of the projects (../rasl/de-data.js) turn German on every page of the app
-  if (de()) { walk(document.body || document.documentElement); var ds = document.createElement('script'); ds.src = '../rasl/de-data.js?v=1'; ds.onload = function () { walk(document.body || document.documentElement); }; document.head.appendChild(ds); }
+  if (de()) { walk(document.body || document.documentElement); var ds = document.createElement('script'); ds.src = '../rasl/de-data.js?v=2'; ds.onload = function () { walk(document.body || document.documentElement); }; document.head.appendChild(ds); }
 })();

@@ -1,4 +1,4 @@
-/* Rasl Estate — languages. English is the source text; each row is [English, Arabic, Kurdish (Sorani)]. */
+/* Rasl Real Estate Global — languages. English is the source text; each row is [English, Arabic, Kurdish (Sorani)]. */
 window.RE = window.RE || {};
 (function (RE) {
   const ROWS = [
@@ -22,7 +22,7 @@ window.RE = window.RE || {};
     ['Create your ID to share listings and bring other offices into your network.', 'أنشئ معرّفك لمشاركة العروض وضمّ مكاتب أخرى إلى شبكتك.', 'ناسنامەکەت دروست بکە بۆ هاوبەشکردنی موڵکەکان و هێنانی نووسینگەی تر بۆ تۆڕەکەت.'],
     ['Show and share', 'عرض ومشاركة', 'پیشاندان و هاوبەشکردن'], ['Your ID', 'معرّفك', 'ناسنامەکەت'], ['Your ID is {c}', 'معرّفك هو {c}', 'ناسنامەکەت {c} ـە'], ['ID copied', 'تم نسخ المعرّف', 'ناسنامە کۆپی کرا'],
     ['Anyone who joins with this ID is counted under Join & Charity.', 'كل من ينضم بهذا المعرّف يُحتسب في صفحة الانضمام والخير.', 'هەر کەسێک بەم ناسنامەیە بەشداری بکات لە بەشی بەشداری و خێرخوازی دەژمێردرێت.'],
-    ['Send on WhatsApp', 'إرسال عبر واتساب', 'ناردن بە واتسئاپ'], ['Join {o} on Rasl Estate with my ID {c}', 'انضم إلى {o} على Rasl Estate بمعرّفي {c}', 'بە ناسنامەکەم {c} لە Rasl Estate پەیوەندی بە {o} بکە'],
+    ['Send on WhatsApp', 'إرسال عبر واتساب', 'ناردن بە واتسئاپ'], ['Join {o} on Rasl Real Estate Global with my ID {c}', 'انضم إلى {o} على Rasl Real Estate Global بمعرّفي {c}', 'بە ناسنامەکەم {c} لە Rasl Real Estate Global پەیوەندی بە {o} بکە'],
     // dashboard
     ['Active leads', 'العملاء النشطون', 'کڕیارە چالاکەکان'], ['{n} new in the last 30 days', '{n} جديد خلال آخر 30 يوماً', '{n} نوێ لە ماوەی 30 ڕۆژی ڕابردوو'], ['Open pipeline', 'قيمة الطلبات المفتوحة', 'بەهای داواکارییە کراوەکان'],
     ['buyer budgets, {n} leads', 'ميزانيات المشترين، {n} عميل', 'بودجەی کڕیاران، {n} کڕیار'], ['Deals closed', 'الصفقات المنجزة', 'مامەڵە تەواوبووەکان'], ['this year, {m} in sales', 'هذا العام، مبيعات {m}', 'ئەمساڵ، فرۆشتن {m}'],
@@ -121,7 +121,7 @@ window.RE = window.RE || {};
     ['This browser refused to save. Save a backup from Office so nothing is lost.', 'رفض المتصفح الحفظ. احفظ نسخة احتياطية من صفحة المكتب حتى لا تفقد شيئاً.', 'وێبگەڕەکە پاشەکەوتی نەکرد. لە بەشی نووسینگە پاشەکەوتێک هەڵبگرە تا هیچ شتێک لەدەست نەچێت.'],
     ['Remove every sample record? Records you added yourself stay.', 'حذف كل البيانات التجريبية؟ السجلات التي أضفتها بنفسك تبقى.', 'هەموو تۆمارە نموونەکان لاببرێن؟ ئەو تۆمارانەی خۆت زیادت کردوون دەمێننەوە.'], ['Samples removed', 'تم حذف البيانات التجريبية', 'نموونەکان لابران'], ['Sample records loaded', 'تم تحميل البيانات التجريبية', 'تۆماری نموونە هێنرا'],
     ['Erase every record and setting in this browser? Save a backup first if you may need them.', 'مسح كل السجلات والإعدادات في هذا المتصفح؟ احفظ نسخة احتياطية أولاً إن كنت قد تحتاجها.', 'هەموو تۆمار و ڕێکخستنەکانی ئەم وێبگەڕە بسڕدرێنەوە؟ ئەگەر پێویستت پێیان دەبێت سەرەتا پاشەکەوتێک هەڵبگرە.'],
-    ['Everything erased', 'تم مسح كل شيء', 'هەموو شتێک سڕایەوە'], ['Office details saved', 'تم حفظ بيانات المكتب', 'زانیاریی نووسینگە پاشەکەوت کرا'], ['That file is not a Rasl Estate backup.', 'هذا الملف ليس نسخة احتياطية من Rasl Estate.', 'ئەم فایلە پاشەکەوتی Rasl Estate نییە.'],
+    ['Everything erased', 'تم مسح كل شيء', 'هەموو شتێک سڕایەوە'], ['Office details saved', 'تم حفظ بيانات المكتب', 'زانیاریی نووسینگە پاشەکەوت کرا'], ['That file is not a Rasl Real Estate Global backup.', 'هذا الملف ليس نسخة احتياطية من Rasl Real Estate Global.', 'ئەم فایلە پاشەکەوتی Rasl Real Estate Global نییە.'],
     ['Replace everything here with the backup from {f}?', 'استبدال كل شيء هنا بالنسخة الاحتياطية من {f}؟', 'هەموو شتێکی ئێرە بە پاشەکەوتی {f} بگۆڕدرێت؟'], ['Restore', 'استعادة', 'گەڕاندنەوە'], ['Backup restored', 'تمت استعادة النسخة الاحتياطية', 'پاشەکەوت گەڕێندرایەوە'],
     // appointments
     ['New appointment', 'موعد جديد', 'چاوپێکەوتنی نوێ'], ['What', 'الموضوع', 'چی'], ['Visit with a client', 'زيارة مع عميل', 'سەردان لەگەڵ کڕیار'], ['Where', 'المكان', 'شوێن'], ['Remove this appointment?', 'إزالة هذا الموعد؟', 'ئەم چاوپێکەوتنە لاببرێت؟'],
@@ -143,7 +143,7 @@ window.RE = window.RE || {};
     ['Erase every record in {o} for the whole team? Save a backup first if you may need them.', 'مسح كل سجلات {o} لكامل الفريق؟ احفظ نسخة احتياطية أولاً إن كنت قد تحتاجها.', 'هەموو تۆمارەکانی {o} بۆ هەموو تیم بسڕدرێنەوە؟ ئەگەر پێویستت پێیان دەبێت سەرەتا پاشەکەوتێک هەڵبگرە.'],
     ['Sign out? The office records are removed from this device and stay safe in the database.', 'تسجيل الخروج؟ ستُزال سجلات المكتب من هذا الجهاز وتبقى محفوظة في قاعدة البيانات.', 'بچیتە دەرەوە؟ تۆمارەکانی نووسینگە لەم ئامێرە لادەبرێن و لە داتابەیسدا پارێزراو دەمێننەوە.'],
     ['Signed out', 'تم تسجيل الخروج', 'چوویتە دەرەوە'], ['Team code copied', 'تم نسخ رمز الفريق', 'کۆدی تیم کۆپی کرا'],
-    ['Join {o} on Rasl Estate. Open {u} and use team code {c}', 'انضم إلى {o} على Rasl Estate. افتح {u} واستخدم رمز الفريق {c}', 'پەیوەندی بە {o} بکە لە Rasl Estate. {u} بکەرەوە و کۆدی تیم {c} بەکاربهێنە'],
+    ['Join {o} on Rasl Real Estate Global. Open {u} and use team code {c}', 'انضم إلى {o} على Rasl Real Estate Global. افتح {u} واستخدم رمز الفريق {c}', 'پەیوەندی بە {o} بکە لە Rasl Real Estate Global. {u} بکەرەوە و کۆدی تیم {c} بەکاربهێنە'],
     ['{o} is ready. Share the team code with your agents.', '{o} جاهز. شارك رمز الفريق مع وكلائك.', '{o} ئامادەیە. کۆدی تیم لەگەڵ بریکارەکانت هاوبەش بکە.'], ['You joined {o}', 'انضممت إلى {o}', 'پەیوەندیت کرد بە {o}'],
     ['Joining replaces the records on this device with the office records. Save a backup first if you need them.', 'الانضمام يستبدل سجلات هذا الجهاز بسجلات المكتب. احفظ نسخة احتياطية أولاً إن كنت تحتاجها.', 'پەیوەندیکردن تۆمارەکانی ئەم ئامێرە بە تۆمارەکانی نووسینگە دەگۆڕێت. ئەگەر پێویستت پێیانە سەرەتا پاشەکەوتێک هەڵبگرە.'],
     ['That email and password do not match an account.', 'البريد الإلكتروني وكلمة المرور لا يطابقان أي حساب.', 'ئەم ئیمەیڵ و وشەی نهێنییە لەگەڵ هیچ هەژمارێک ناگونجێن.'],
@@ -384,7 +384,7 @@ window.RE = window.RE || {};
     ['Choose “Add to Home screen” or “Install app”.', 'اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».', '«Add to Home screen» یان «Install app» هەڵبژێرە.'],
     ['Press “Install”.', 'اضغط «تثبيت».', 'پەنجە بە «Install» دا بنێ.'],
     ['In Chrome or Edge, press the install icon at the end of the address bar.', 'في Chrome أو Edge، اضغط على أيقونة التثبيت في نهاية شريط العنوان.', 'لە Chrome یان Edge، پەنجە بە ئایکۆنی دامەزراندن لە کۆتایی شریتی ناونیشاندا بنێ.'],
-    ['Or open the browser menu and choose “Install Rasl Estate”.', 'أو افتح قائمة المتصفح واختر «تثبيت Rasl Estate».', 'یان لیستی وێبگەڕەکە بکەوە و «Install Rasl Estate» هەڵبژێرە.']
+    ['Or open the browser menu and choose “Install Rasl Real Estate Global”.', 'أو افتح قائمة المتصفح واختر «تثبيت Rasl Real Estate Global».', 'یان لیستی وێبگەڕەکە بکەوە و «Install Rasl Real Estate Global» هەڵبژێرە.']
   ];
   const D = { ar: {}, ku: {} };
   ROWS.forEach(r => { D.ar[r[0]] = r[1]; D.ku[r[0]] = r[2]; });

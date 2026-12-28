@@ -53,10 +53,10 @@
 
   // ---------------- status (CRM) ----------------
   const ST = { available: ['بەردەستە', '#2e9b5f'], reserved: ['حجزکراوە', '#e0a526'], sold: ['فرۆشراوە', '#c4473a'], na: ['بۆ فرۆشتن نییە', '#8a8478'] };
-  // inside Rasl Estate Global: statuses come from Rasl's sales records and a flat opens Rasl's own unit card
+  // inside Rasl Real Estate Global: statuses come from Rasl's sales records and a flat opens Rasl's own unit card
   const RASL = !!window.SIRAJ_RASL;
   const pad2 = n => String(n).padStart(2, '0');
-  // picture paths: the copy inside Rasl Estate Global maps names to its own files
+  // picture paths: the copy inside Rasl Real Estate Global maps names to its own files
   const IMG = n => (window.SJ_IMG && window.SJ_IMG[n]) || ('img/' + n);
   const raslCode = (t, f, s) => t + '-' + pad2(f) + '-' + pad2(s);
   const status = {};          // uid -> available|reserved|sold

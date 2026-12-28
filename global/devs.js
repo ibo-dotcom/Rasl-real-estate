@@ -50,7 +50,7 @@
     var c = ''; try { c = (await e.context.json()).error; } catch (x) { } throw { kurd: ERR[c] };
   }
   function creds(name, d) {
-    var tx = 'سڵاو ' + name + '،\nئەمە هەژماری تۆیە لە Rasl Estate Global بۆ بەڕێوەبردنی یەکەکانی پڕۆژەکەت.\n\nلینک: ' + LINK + '\nژمارە: +' + d.phone + '\nوشەی نهێنی: ' + d.password + '\n\nدوای چوونەژوورەوە وشەی نهێنییەکە بگۆڕە و بە کەسی مەدە.'; st.tx = tx;
+    var tx = 'سڵاو ' + name + '،\nئەمە هەژماری تۆیە لە Rasl Real Estate Global بۆ بەڕێوەبردنی یەکەکانی پڕۆژەکەت.\n\nلینک: ' + LINK + '\nژمارە: +' + d.phone + '\nوشەی نهێنی: ' + d.password + '\n\nدوای چوونەژوورەوە وشەی نهێنییەکە بگۆڕە و بە کەسی مەدە.'; st.tx = tx;
     page('هەژمار ئامادەیە ✓', '<div class="c"><p>ئەم نامەیە بۆ <b>' + esc(name) + '</b> بنێرە. وشەی نهێنییەکە دووبارە پیشان نادرێتەوە.</p><pre>' + esc(tx) + '</pre><a class="b p" target="_blank" rel="noopener" href="https://wa.me/' + esc(d.phone) + '?text=' + encodeURIComponent(tx) + '">ناردن بە واتسئاپ</a><button data-v="copy">کۆپی نامە</button></div>', true);
   }
   async function click(e) {

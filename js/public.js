@@ -1,4 +1,4 @@
-/* Rasl Estate — public project page. Opened from a project or ad link; shows photos, video, VR and prices,
+/* Rasl Real Estate Global — public project page. Opened from a project or ad link; shows photos, video, VR and prices,
    and lets a visitor register interest, which arrives in the office CRM as a new lead. */
 (function () {
   const RE = window.RE;
@@ -32,7 +32,7 @@
     document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
     if (!data) return;
     const p = data.project, ph = p.photos || [];
-    document.title = p.name + ' · ' + (data.office || 'Rasl Estate');
+    document.title = p.name + ' · ' + (data.office || 'Rasl Real Estate Global');
     const price = p.priceFrom ? (p.priceTo && p.priceTo > p.priceFrom ? t('From {a} to {b}', { a: bdi('$' + short(p.priceFrom)), b: bdi('$' + short(p.priceTo)) }) : t('From {a}', { a: bdi('$' + num(p.priceFrom)) })) : '';
     const area = p.areaFrom ? bdi(`${num(p.areaFrom)}${p.areaTo && p.areaTo > p.areaFrom ? '–' + num(p.areaTo) : ''} m²`) : '';
     const left = p.status === 'soldout' ? t('Sold out') : p.unitsTotal ? t('{a} of {b} units left', { a: bdi(num(p.unitsAvailable)), b: bdi(num(p.unitsTotal)) }) : '';
@@ -40,7 +40,7 @@
     const wa = (p.phone || '').replace(/[^\d]/g, '');
     const waHref = wa ? `https://wa.me/${wa}?text=${encodeURIComponent(t('Hello, I would like details about {p}.', { p: p.name }))}` : '';
     el.innerHTML = `
-      <header class="pub-top"><div class="row"><span class="logo">${logo()}</span><b>${esc(data.office || 'Rasl Estate')}</b></div>
+      <header class="pub-top"><div class="row"><span class="logo">${logo()}</span><b>${esc(data.office || 'Rasl Real Estate Global')}</b></div>
         <select id="pub-lang" aria-label="${t('Language')}"><option value="en"${lang === 'en' ? ' selected' : ''}>English</option><option value="ar"${lang === 'ar' ? ' selected' : ''}>العربية</option><option value="ku"${lang === 'ku' ? ' selected' : ''}>کوردی</option></select></header>
       <section class="pub-hero">
         <div class="pub-gallery ${ph.length > 1 ? 'multi' : ''}">${ph.length ? ph.slice(0, 5).map((s, i) => `<img src="${s}" alt="${esc(p.name)} ${i + 1}"${i ? ' loading="lazy"' : ''}>`).join('') : `<div class="pub-noimg">${esc(p.name)}</div>`}</div>
@@ -61,7 +61,7 @@
           <div class="fld wide"><label for="i-note">${t('Anything we should know')}</label><textarea id="i-note" name="note" rows="2" placeholder="${t('For example: 4 bedrooms, ground floor, budget')}"></textarea></div>
           <div class="fld wide"><p class="ferr" id="i-err" hidden></p><button class="btn" type="submit">${t('Send')}</button></div>
         </form></section>
-      <footer class="pub-foot">${esc(data.office || 'Rasl Estate')}</footer>`;
+      <footer class="pub-foot">${esc(data.office || 'Rasl Real Estate Global')}</footer>`;
     document.getElementById('pub-lang').onchange = e => { lang = e.target.value; RE.state.settings.lang = lang; render(); };
     document.getElementById('lead').onsubmit = submit;
   }

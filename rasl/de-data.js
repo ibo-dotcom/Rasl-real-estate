@@ -796,7 +796,8 @@
 "بینینی ##":"In ## ansehen",
 "ڕووبەری زەوی":"Grundstücksfläche",
 "هەموو # ڤێلاکە بە ## ببینە، لە ڤێلایەک بدە بۆ پلان، نرخ، چوونە ژوورەوە و کڕین":"Sieh dir alle # Villen in ## an, tippe auf eine Villa für Plan, Preis, Rundgang und Kauf",
-"بەردەست نییە":"nicht verfügbar"};
+"بەردەست نییە":"nicht verfügbar",
+"پەیوەندی بە سێرڤەرەوە نەکرا. ئینتەرنێتەکەت بپشکنە و پەڕەکە نوێ بکەرەوە.":"Keine Verbindung zum Server. Prüfe dein Internet und lade die Seite neu."};
 for(var q in T)if(/\.$/.test(q)&&!T[q.slice(0,-1)])T[q.slice(0,-1)]=T[q].replace(/\.$/,'');
 var AR=/[\u0600-\u06ff]/,RX=/[A-Za-z]+|\d[\d,.]*\d|\d/g,is=function(x){return/^[A-Z]$|^\d/.test(x)};
 function seg(s){var v=[],k=s.trim().replace(/\s+/g,' ').replace(RX,function(x){if(!is(x))return x;v.push(x);return'#'}),t=Object.prototype.hasOwnProperty.call(T,k)&&T[k];if(!t){var d=s.trim().match(/^تاوەری (\d): ([^:،]+)(?:، تاوەری (\d): ([^:،]+))?$/);if(d){var R={'باشوور':'Süden','باکوور':'Norden','ڕۆژهەڵات':'Osten','ڕۆژئاوا':'Westen','باشووری ڕۆژهەڵات':'Südosten','باشووری ڕۆژئاوا':'Südwesten','باکووری ڕۆژهەڵات':'Nordosten','باکووری ڕۆژئاوا':'Nordwesten'},f=function(x){return x.split(' / ').map(function(y){return R[y.trim()]||y}).join(' / ')};return'Turm '+d[1]+': '+f(d[2])+(d[3]?', Turm '+d[3]+': '+f(d[4]):'')}return null}var i=0;return t.replace(/#/g,function(){return v[i++]})}

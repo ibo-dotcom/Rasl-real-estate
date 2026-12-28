@@ -5,7 +5,7 @@ import { towers, TX, TZ, FH, fy, dup, ROT } from './towers.js';
 import { floorPlan, flat, centre, m, H } from './home.js';
 import { inPoly } from './geo.js';
 import { PID, WA, unit, count, HUE, ROOMS, PRICES } from './data.js';
-import { L } from './text.js?v=3';
+import { L } from './text.js?v=4';
 const $ = s => document.querySelector(s), Q = new URLSearchParams(location.search), EMBED = Q.has('embed') || window.parent !== window; if (EMBED) document.body.classList.add('embed');
 let lang = Q.get('lang') || (() => { try { return localStorage.getItem('tl_l'); } catch (e) { } })() || 'ku'; if (!L[lang]) lang = 'ku'; let X = L[lang];
 const n = v => Math.round(v).toLocaleString('en-US'), bd = s => `<bdi>${s}</bdi>`, usd = v => bd(n(v) + '$'), two = v => String(v).padStart(2, '0');

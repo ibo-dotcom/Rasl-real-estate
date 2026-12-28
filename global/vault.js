@@ -56,7 +56,7 @@
     for (var i = 0; i < all.length; i++) if (all[i].status !== 'verified') ok(await sb.auth.mfa.unenroll({ factorId: all[i].id }));
     var v = all.filter(function (x) { return x.status === 'verified'; })[0];
     if (v) { st.fid = v.id; return page('شوێنی تایبەت', '<div class="c"><p>کۆدی ئێستای ئەپی کۆدەکەت بنووسە.</p>' + CODE + '<button class="p" data-v="pin">تەواو</button></div>'); }
-    var d = ok(await sb.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Rasl Estate', issuer: 'Rasl Estate Global' })); st.fid = d.id;
+    var d = ok(await sb.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Rasl Real Estate Global', issuer: 'Rasl Real Estate Global' })); st.fid = d.id;
 st.key = d.totp.secret;
     page('دانانی کۆد', '<div class="c"><h3>1. شوێنێک لە Passwords دروست بکە</h3><ol><li>ئەپی Passwords بکەرەوە، <b dir="ltr">+</b> و <b dir="ltr">New Password</b> دابگرە.</li><li>ناو: <b dir="ltr">Rasl</b>، ‏<bdi>User Name</bdi>: <b dir="ltr">ibo</b>، ‏<bdi>Website</bdi>: <b dir="ltr">ibo-dotcom.github.io</b>، دوایی <b dir="ltr">Save</b>.</li></ol></div>' +
       '<div class="c"><h3>2. کلیلەکە کۆپی بکە</h3><button class="p" data-v="copy">کۆپی کلیل</button><p class="m">کلیلەکە شاراوەیە، بۆ پاراستنت. بە کەس مەدە.</p><ol><li>لە Passwords: ‏<b dir="ltr">Rasl</b>، دوایی <b dir="ltr">Edit</b>، دوایی <b dir="ltr">Set Up Code</b>.</li><li><b dir="ltr">Paste</b> بکە و <b dir="ltr">Use Setup Key</b> دابگرە.</li></ol><a class="b" href="' + esc(d.totp.uri) + '">یان ڕاستەوخۆ بیکەرەوە لە Passwords</a></div>' +

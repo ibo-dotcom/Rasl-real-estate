@@ -1,4 +1,4 @@
-/* Rasl Estate — data layer: state, persistence, selectors, sample data */
+/* Rasl Real Estate Global — data layer: state, persistence, selectors, sample data */
 window.RE = window.RE || {};
 (function (RE) {
   const KEY = 'rasl-estate-v1';
@@ -27,7 +27,7 @@ window.RE = window.RE || {};
   function blank() {
     const s = {
       v: 1,
-      settings: { office: 'Rasl Estate', me: '', phone: '', currency: 'USD', goal: 100000, commissionPct: 2, charityPct: 5, lang: 'en', theme: 'light', themeV: 3, agentCode: '' },
+      settings: { office: 'Rasl Real Estate Global', me: '', phone: '', currency: 'USD', goal: 100000, commissionPct: 2, charityPct: 5, lang: 'en', theme: 'light', themeV: 3, agentCode: '' },
       seeded: false
     };
     COLLS.forEach(c => { s[c] = []; });
@@ -45,6 +45,7 @@ window.RE = window.RE || {};
     } else {
       const b = blank();
       s.settings = Object.assign(b.settings, s.settings);
+      if (s.settings.office === 'Rasl Estate') s.settings.office = b.settings.office = 'Rasl Real Estate Global'; // the old name
       COLLS.forEach(c => { if (!Array.isArray(s[c])) s[c] = []; });
       RE.state = s;
       if (!s.projectsSeeded && !s.projects.length && COLLS.some(c => s[c].some(x => x.sample))) { RE.seedProjects(); RE.persist(); }

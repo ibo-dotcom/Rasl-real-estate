@@ -1,4 +1,4 @@
-/* Rasl Estate — office database (Supabase): sign-in, offices, two-way sync and live updates.
+/* Rasl Real Estate Global — office database (Supabase): sign-in, offices, two-way sync and live updates.
    The browser keeps a full copy in localStorage, so the app opens instantly and keeps working offline;
    changes are pushed as a diff against what the server last confirmed. */
 (function (RE) {

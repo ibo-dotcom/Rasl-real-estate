@@ -1,4 +1,4 @@
-/* Rasl Estate — the project file (one place for a project's media, sales, ads, team and plan) and the business plan */
+/* Rasl Real Estate Global — the project file (one place for a project's media, sales, ads, team and plan) and the business plan */
 (function (RE) {
   const t = (s, v) => RE.t(s, v), esc = s => RE.esc(s), L = (g, k) => RE.label(g, k);
   const V = RE.views;

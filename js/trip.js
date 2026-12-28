@@ -1,4 +1,4 @@
-/* Rasl Estate — where I am, and the way to a place.
+/* Rasl Real Estate Global — where I am, and the way to a place.
    The map opens on the person's own position, shows it as a blue dot, and for any place asked for
    draws the road there with its distance and driving time. */
 (function (RE) {

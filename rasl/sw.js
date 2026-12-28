@@ -1,9 +1,9 @@
-/* Rasl Estate Global: keeps the app opening fast and with a weak or missing connection.
+/* Rasl Real Estate Global: keeps the app opening fast and with a weak or missing connection.
    Pages and code: newest from the network first, the saved copy when there is no connection.
    Pictures: saved copy first. Accounts, prices from the database, videos and map tiles are never stored. */
-const V='rasl-2',PAGES=V+'-pages',PICS=V+'-pics',LIBS=V+'-libs',MAXP=260;
+const V='rasl-3',PAGES=V+'-pages',PICS=V+'-pics',LIBS=V+'-libs',MAXP=260;
 const LIB=/^https:\/\/(cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
-const START=['./','img/icon-192.png?v=7','img/globe-live.webp','img/rasl-mark.png'];
+const START=['./','img/icon-192.png?v=8','img/globe-live.webp','img/rasl-mark.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(PAGES).then(c=>Promise.all(START.map(u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok&&c.put(u,r)).catch(()=>{})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('rasl-')&&!n.startsWith(V+'-')).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 const keep=async(name,key,res)=>{try{if(res.status===200&&res.type!=='opaque'){const c=await caches.open(name);await c.put(key,res)}}catch(e){}};

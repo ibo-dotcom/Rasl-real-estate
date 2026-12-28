@@ -1,4 +1,4 @@
-/* Rasl Estate — residential projects: home showcase, project list and the full-screen display for an office TV */
+/* Rasl Real Estate Global — residential projects: home showcase, project list and the full-screen display for an office TV */
 (function (RE) {
   const t = (s, v) => RE.t(s, v), esc = s => RE.esc(s), L = (g, k) => RE.label(g, k);
   const V = RE.views;

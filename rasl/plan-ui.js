@@ -1,4 +1,4 @@
-/* The one commission plan as the member sees it: used by both Rasl and Rasl Estate Global.
+/* The one commission plan as the member sees it: used by both Rasl and Rasl Real Estate Global.
    P is what commission_plan() returns: tax, taxBase, company, buyer, sponsor, seller, first, levels[], ranks[{n,pv,p,s,legs,lr}], diamond, point, days, trial */
 (function(){
 'use strict';

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0D2136">
-<title>Rasl Estate Global · فێرکاری</title>
+<title>Rasl Real Estate Global · فێرکاری</title>
 <style>
 :root{--bg:#0D2136;--card:#102B46;--line:#2A4A6B;--ink:#FFFFFF;--mute:#A9BACB;--gold:#FFFFFF;--gold2:#C9D6E3}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -72,7 +72,7 @@ body.rec #ctl{display:none}
 <body>
 <div id="stage"><div id="frame">
   <div id="phoneWrap"><div id="phone"><div id="shot"><img id="img" alt=""></div><div id="ring"></div><div id="tap"></div></div></div>
-  <div id="txt"><div class="brand"><i>R</i>RASL ESTATE GLOBAL</div><div id="chT"></div><div id="cap"></div><div id="dots"></div></div>
+  <div id="txt"><div class="brand"><i>R</i>RASL REAL ESTATE GLOBAL</div><div id="chT"></div><div id="cap"></div><div id="dots"></div></div>
   <div id="card"><div class="logo">R</div><div class="n" id="cN"></div><h1 id="cH"></h1><p id="cP"></p></div>
   <div id="bar"></div>
 </div></div>
@@ -106,9 +106,9 @@ function start(cid){seq=[];var list=cid?CH.filter(function(c){return c.id===cid}
 function show(){clearTimeout(timer);var it=seq[pos];if(!it)return;
  var card=$('card');
  if(it.card){card.classList.add('on');$('ring').classList.remove('on');
-   if(it.card==='intro'){$('cN').textContent='RASL ESTATE GLOBAL';$('cH').textContent=u('intro');$('cP').textContent=u('introP')}
+   if(it.card==='intro'){$('cN').textContent='RASL REAL ESTATE GLOBAL';$('cH').textContent=u('intro');$('cP').textContent=u('introP')}
    else if(it.card==='ch'){$('cN').textContent=u('part')+' '+(it.i+1)+' '+u('of')+' '+CH.length;$('cH').textContent=it.c[LANG];$('cP').textContent=ST.filter(function(s){return s.ch===it.c.id}).length+' '+u('steps')}
-   else{$('cN').textContent=it.card==='endch'?u('end')+' · '+it.c[LANG]:'RASL ESTATE GLOBAL';$('cH').textContent=it.card==='endch'?'✓':u('endAll');$('cP').textContent=''}
+   else{$('cN').textContent=it.card==='endch'?u('end')+' · '+it.c[LANG]:'RASL REAL ESTATE GLOBAL';$('cH').textContent=it.card==='endch'?'✓':u('endAll');$('cP').textContent=''}
    dur=it.card==='ch'?3200:3000;}
  else{card.classList.remove('on');var s=it.s;$('chT').textContent=it.c[LANG]+' · '+(it.k+1)+'/'+it.n;
    var cap=$('cap');cap.classList.remove('in');void cap.offsetWidth;cap.textContent=s[LANG]||s.en;cap.classList.add('in');

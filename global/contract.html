@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#102B46">
-<title>گرێبەست · Rasl Estate Global</title>
+<title>گرێبەست · Rasl Real Estate Global</title>
 <link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
 <style>
@@ -147,18 +147,18 @@ button{font:inherit}
     arts.push(['کۆتایی', 'ئەم گرێبەستە لە ' + n + ' مادە پێکدێت و لە دوو دانەدا ڕێکخراوە؛ هەر لایەنێک دانەیەکی وەردەگرێت.']);
 
     var blank = '<span style="color:#B42318">— پڕ نەکراوەتەوە —</span>';
-    var h = '<article class="doc" id="doc"><div class="hd"><div class="brand"><img src="icon-192.png" alt=""><div><b>' + esc(d.party_a || 'Rasl Estate Global') + '</b><span>Rasl Estate Global</span></div></div><div style="text-align:left;font-size:12.5px;color:#333;font-family:Inter,sans-serif">' + L(d.contract_no || '') + '</div></div>';
+    var h = '<article class="doc" id="doc"><div class="hd"><div class="brand"><img src="icon-192.png" alt=""><div><b>' + esc(d.party_a || 'Rasl Real Estate Global') + '</b><span>Rasl Real Estate Global</span></div></div><div style="text-align:left;font-size:12.5px;color:#333;font-family:Inter,sans-serif">' + L(d.contract_no || '') + '</div></div>';
     h += '<h1>' + (sale ? 'گرێبەستی فرۆشتنی یەکەی نیشتەجێبوون' : 'گرێبەستی حجزکردنی یەکەی نیشتەجێبوون') + '</h1>';
     h += '<div class="meta"><span>ژمارە: ' + L(d.contract_no || '—') + '</span><span>بەروار: ' + L(d.sale_date || '') + '</span><span>شوێن: ' + esc(place) + '</span></div>';
     h += '<div>ئەم گرێبەستە لە نێوان ئەم دوو لایەنەی خوارەوە ڕێکخرا:</div>';
-    h += '<div class="parties"><div class="party"><b class="h">لایەنی یەکەم (فرۆشیار)</b>' + esc(d.party_a || 'Rasl Estate Global') +
+    h += '<div class="parties"><div class="party"><b class="h">لایەنی یەکەم (فرۆشیار)</b>' + esc(d.party_a || 'Rasl Real Estate Global') +
       (s.name ? '<br>نوێنەر: ' + esc(s.name) + (s.code ? ' · ' + L(s.code) : '') : '') + (s.phone ? '<br>مۆبایل: ' + L(s.phone) : '') + '</div>';
     h += '<div class="party"><b class="h">لایەنی دووەم (کڕیار)</b>' + (b.name ? esc(b.name) : blank) +
       '<br>' + esc(RB.docLabel(b.doc_type)) + ': ' + (b.doc_number ? L(b.doc_number) : blank) +
       (b.birth_date ? '<br>لەدایکبوون: ' + L(b.birth_date) : '') + (b.address ? '<br>ناونیشان: ' + esc(b.address) : '') +
       (b.phone ? '<br>مۆبایل: ' + L(b.phone) : '') + (b.code ? '<br>کۆدی ئەندام: ' + L(b.code) : '') + '</div></div>';
     arts.forEach(function (a, i) { h += '<div class="art"><b>مادەی ' + (i + 1) + ' – ' + a[0] + ':</b> ' + a[1] + '</div>'; });
-    h += '<div class="sig"><div><b>لایەنی یەکەم</b><br>' + esc(d.party_a || 'Rasl Estate Global') + (R.company_sig ? '<img src="' + esc(R.company_sig) + '" alt="واژۆ">' + esc(R.company_signer) + '<br>' + L(when(R.company_signed_at)) : '<div class="empty"></div>ناو و واژۆ') + '</div>';
+    h += '<div class="sig"><div><b>لایەنی یەکەم</b><br>' + esc(d.party_a || 'Rasl Real Estate Global') + (R.company_sig ? '<img src="' + esc(R.company_sig) + '" alt="واژۆ">' + esc(R.company_signer) + '<br>' + L(when(R.company_signed_at)) : '<div class="empty"></div>ناو و واژۆ') + '</div>';
     h += '<div><b>لایەنی دووەم</b><br>' + esc(b.name || '') + (R.buyer_sig ? '<img src="' + esc(R.buyer_sig) + '" alt="واژۆ">' + esc(R.buyer_signed_name) + '<br>' + L(when(R.buyer_signed_at)) : '<div class="empty"></div>ناو و واژۆ') + '</div></div>';
     if (R.status === 'signed') {
       h += '<div class="foot">✍ بە شێوەی ئەلیکترۆنی واژۆ کراوە: ' + esc(R.buyer_signed_name) + ' · ' + L(when(R.buyer_signed_at)) + ' (کاتی هەولێر)' +

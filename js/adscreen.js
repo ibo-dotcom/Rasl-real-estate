@@ -1,4 +1,4 @@
-/* Rasl Estate — the ad screen. Plays each featured project's photos and videos in turn, at the top of the home
+/* Rasl Real Estate Global — the ad screen. Plays each featured project's photos and videos in turn, at the top of the home
    screen and full-screen on an office TV. Videos play to the end, photos stay six seconds. */
 (function (RE) {
   const t = (s, v) => RE.t(s, v), esc = s => RE.esc(s), L = (g, k) => RE.label(g, k);
@@ -130,7 +130,7 @@
     const txt = el.querySelector('.k-txt'), st = RE.state.settings;
     kp = RE.AdPlayer({ items, start: start || 0, caption: false, kiosk: true, onChange: p => {
       const wa = RE.waLink(p), phone = (p.phone || st.phone || '').trim();
-      txt.innerHTML = `<div class="k-brand">${RE.logo()}<span>${esc(st.office || 'Rasl Estate')}</span></div>
+      txt.innerHTML = `<div class="k-brand">${RE.logo()}<span>${esc(st.office || 'Rasl Real Estate Global')}</span></div>
         <span class="eyebrow">${esc(L('pstatus', p.status))} · ${esc(L('ptype', p.ptype))} · ${esc([p.district, p.city].filter(Boolean).join(', '))}</span>
         <h2>${esc(p.name)}</h2>${p.developer ? `<p class="k-dev">${t('By {d}', { d: esc(p.developer) })}</p>` : ''}
         ${RE.projStats(p)}${p.payment ? `<p class="pay">${esc(p.payment)}</p>` : ''}

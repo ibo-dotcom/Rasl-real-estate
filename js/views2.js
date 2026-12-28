@@ -1,4 +1,4 @@
-/* Rasl Estate — views: rewards, join & charity, team, market, ads, reports, office */
+/* Rasl Real Estate Global — views: rewards, join & charity, team, market, ads, reports, office */
 (function (RE) {
   const t = (s, v) => RE.t(s, v), esc = s => RE.esc(s), L = (g, k) => RE.label(g, k);
   const V = RE.views;
@@ -166,7 +166,7 @@
       return `<section class="panel"><header class="ph"><div><h2>${t('Set up your office')}</h2>${who}</div><button class="btn ghost small" data-act="signOut">${RE.icon('logout')}${t('Sign out')}</button></header>
         ${err}<div class="grid tight">
           <form id="cloudCreate" class="span6 choice"><h3>${t('Create an office')}</h3><p class="sub">${t('For the owner or manager. You get a team code to give your agents.')}</p>
-            <div class="fld"><label for="c-oname">${t('Office name')}</label><input id="c-oname" name="oname" value="${esc(st.office && st.office !== 'Rasl Estate' ? st.office : '')}" placeholder="Rasl Estate"></div>
+            <div class="fld"><label for="c-oname">${t('Office name')}</label><input id="c-oname" name="oname" value="${esc(st.office && st.office !== 'Rasl Real Estate Global' ? st.office : '')}" placeholder="Rasl Real Estate Global"></div>
             ${n ? `<label class="check"><input type="checkbox" id="c-bring" name="bring" checked> ${t('Bring the {n} records on this device', { n })}</label>` : ''}
             <button class="btn" type="submit">${t('Create office')}</button></form>
           <form id="cloudJoin" class="span6 choice"><h3>${t('Join an office')}</h3><p class="sub">${t('For agents. Ask the office owner for the team code.')}</p>

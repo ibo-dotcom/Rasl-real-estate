@@ -1,9 +1,9 @@
 /* One app: the Rasl projects app (projects, 3D, 360°, floors, units, payment plans, contracts, market)
-   runs inside Rasl Estate Global, with the same login, the same top ads and the team sales system. */
+   runs inside Rasl Real Estate Global, with the same login, the same top ads and the team sales system. */
 (function () {
   'use strict';
   var SB_URL = 'https://wmdegnafpgzhnpplnxqo.supabase.co', SB_KEY = 'sb_publishable_dxpf26f9ouYPLBDryIahKQ_53ZWlSIa';
-  var RASL = '../rasl/index.html?shell=1&v=154';
+  var RASL = '../rasl/index.html?shell=1&v=155';
   try { if (!localStorage.getItem('nh-lang')) localStorage.setItem('nh-lang', 'ku'); } catch (e) { }
   var sb = null; function client() { if (!sb && window.supabase) { try { sb = window.supabase.createClient(SB_URL, SB_KEY); } catch (e) { } } return sb; }
   function lang() { try { var l = (document.documentElement.lang || '').slice(0, 2); var s = JSON.parse(localStorage.getItem('rasl_st') || 'null'); return l || (s && s.lang) || 'ku'; } catch (e) { return 'ku'; } }
@@ -25,7 +25,7 @@
   // ---------- the projects screen ----------
   var box = document.createElement('div'); box.id = 'rbx'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Projects');
   var TABS = [['projects', 'پڕۆژەکان'], ['world', 'نەخشەی جیهان'], ['map', 'ڕێگا'], ['market', 'بازاڕ · کڕین و فرۆشتن'], ['accounts', 'گرێبەست و حیسابات'], ['contact', 'پەیوەندی']];
-  box.innerHTML = '<div class="rb-top"><button type="button" data-rb="home" class="rb-lg" aria-label="Rasl Estate Global"><img src="logo-mark.png" alt="" width="38" height="38"></button><button type="button" data-rb="x" aria-label="گەڕانەوە" class="rb-x"><svg width="18" height="18" viewBox="0 0 22 22" aria-hidden="true"><path d="M8 4l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>گەڕانەوە</button><div class="rb-tabs">' + TABS.map(function (x) { return '<button type="button" data-rb="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div></div>';
+  box.innerHTML = '<div class="rb-top"><button type="button" data-rb="home" class="rb-lg" aria-label="Rasl Real Estate Global"><img src="logo-mark.png" alt="" width="38" height="38"></button><button type="button" data-rb="x" aria-label="گەڕانەوە" class="rb-x"><svg width="18" height="18" viewBox="0 0 22 22" aria-hidden="true"><path d="M8 4l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>گەڕانەوە</button><div class="rb-tabs">' + TABS.map(function (x) { return '<button type="button" data-rb="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div></div>';
   var frame = null, pushed = false;
   // German chosen in the app is German in the projects too; leaving German there goes back to the app's language
   function sameLang() { try { var a = localStorage.getItem('reg_lang') || 'ku', n = localStorage.getItem('nh-lang'); if ((a === 'de') === (n === 'de')) return; n = a === 'tr' ? 'en' : a; localStorage.setItem('nh-lang', n); if (frame && frame.contentWindow && frame.contentWindow.setLang) frame.contentWindow.setLang(n); } catch (e) { } }

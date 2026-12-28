@@ -307,7 +307,7 @@ Open it from the **📘 Full training** card at the top of the Academy page, or 
 - Opening the link signs them in (recovery session); the app detects `type=recovery` in the URL, goes to the profile, and prompts them to set a new password with the existing change-password form (`auth.updateUser`). Nobody — not even the owner — can read an existing password; it can only be reset.
 - Note: reliable delivery of the reset email needs Supabase Auth email (custom SMTP) and the app URL in the allowed redirect URLs.
 
-## Design system — navy & white (Rasl Estate Global)
+## Design system — navy & white (Rasl Real Estate Global)
 
 The whole app was restyled without changing any feature, route, database call or business rule.
 
@@ -315,7 +315,7 @@ The whole app was restyled without changing any feature, route, database call or
 - **Shapes:** smaller corner radii (no pill-shaped cards), soft navy shadows instead of heavy black ones.
 - **Icons:** emoji in the circle row, header, section titles and payment methods replaced by one consistent line-icon set (`ICO`, `icoIn`).
 - **Glass:** only where it helps — the bottom navigation, the sheet backdrop and the language button on the welcome screen use a light blur with thin borders.
-- **Welcome screen:** the "HERO PHOTO" placeholder is replaced by a navy brand panel with an architectural skyline; brand name is now **RASL ESTATE GLOBAL**.
+- **Welcome screen:** the "HERO PHOTO" placeholder is replaced by a navy brand panel with an architectural skyline; brand name is now **RASL REAL ESTATE GLOBAL**.
 - **Map:** light "Positron" map style, navy price markers with white borders, white info panels.
 - **Interaction:** smooth colour/border transitions, navy focus ring for keyboard users, white input fields with navy focus, and reduced motion when the phone asks for it.
 - **Other pages:** the 3D towers, home tour, studio and training guide keep their dark immersive scenes but now use navy surfaces and white accents instead of gold.
@@ -338,7 +338,7 @@ The whole app was restyled without changing any feature, route, database call or
 - Each deploy stamps a version into `index.html` (`APP_VER`) and writes the same value to `global/version.json`.
 - The app checks `version.json` (never cached) when it opens, whenever it comes back from the background, and every 5 minutes. If the server has a newer version it reloads itself with a fresh copy, staying on the same screen. If the member is typing or has a panel open, it shows a small "A new version is ready — Update" bar instead of interrupting. A reload is tried only once per version, so it can never loop.
 - Deploy: `VER=$(date -u +%Y%m%d%H%M%S); sed "s/__APP_VER__/$VER/" reg/index.html > global/index.html; printf '{"v":"%s"}\n' "$VER" > global/version.json`.
-- Home-screen app name and colours updated to Rasl Estate Global (navy / white).
+- Home-screen app name and colours updated to Rasl Real Estate Global (navy / white).
 
 ### Owner adds members directly
 

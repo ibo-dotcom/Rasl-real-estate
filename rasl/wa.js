@@ -1,5 +1,5 @@
 /* A WhatsApp button for the 3D pages that only had the developers' own numbers.
-   The message names the project, the tower / floor / apartment on screen and the page, so the buyer reaches Rasl Estate directly.
+   The message names the project, the tower / floor / apartment on screen and the page, so the buyer reaches Rasl Real Estate Global directly.
    Inside the Rasl app the app's own contact buttons are used, so there it stays away. */
 (() => {
   if (window.top !== window.self) return;

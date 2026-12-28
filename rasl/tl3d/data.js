@@ -1,4 +1,4 @@
-// Facts from the catalogue (areas, types, rooms) and the prices given by Rasl Estate, 24 Dec 2026.
+// Facts from the catalogue (areas, types, rooms) and the prices given by Rasl Real Estate Global, 24 Dec 2026.
 export const PID = 'mxtulip01', WA = '9647501500505';
 const cd = t6 => ['2+1', '1+1A', '1+1A', '2+1', '1+1B', t6, '2+1', '1+1A', '1+1A', '2+1', '1+1B', '1+1B'];
 const TY = { A: ['4+1A', '4+1A', '3+1', '4+1A', '4+1A', '4+1B'], B: ['4+1A', '4+1A', '4+1B', '4+1A', '4+1A', '4+1B'], C: cd('1+1B'), D: cd('ST') };

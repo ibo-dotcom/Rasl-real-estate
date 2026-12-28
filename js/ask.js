@@ -1,4 +1,4 @@
-/* Rasl Estate — ask by typing or by voice.
+/* Rasl Real Estate Global — ask by typing or by voice.
    One box understands: a plot number (jumps to it on the map), a country, city or coordinates,
    a section name ("ads", "تیم"), "new …" to open a form, or any name to look up in the records. */
 (function (RE) {

@@ -5,7 +5,7 @@
 <title>شاری لاڤێندەر</title>
 <link rel="icon" href="../img/icon-192.png?v=7"><link rel="apple-touch-icon" href="../img/icon-180.png?v=7"><link rel="manifest" href="../manifest.webmanifest?v=5"><meta name="theme-color" content="#131c2e">
 <meta name="description" content="شاری لاڤێندەر. بە 3D سەیری بکە: تاوەر، نهۆم و ناوەوە. نرخ و زانیاری بە واتسئاپ: 0750 150 0505">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Rasl Estate"><meta property="og:url" content="https://ibo-dotcom.github.io/Rasl-real-estate/rasl/lc3d/"><meta property="og:title" content="شاری لاڤێندەر | Rasl Estate"><meta property="og:description" content="بە 3D سەیری بکە: تاوەر، نهۆم و ناوەوە. نرخ و زانیاری بە واتسئاپ: 0750 150 0505"><meta property="og:image" content="https://ibo-dotcom.github.io/Rasl-real-estate/rasl/og/lc3d.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Rasl Real Estate Global"><meta property="og:url" content="https://ibo-dotcom.github.io/Rasl-real-estate/rasl/lc3d/"><meta property="og:title" content="شاری لاڤێندەر | Rasl Real Estate Global"><meta property="og:description" content="بە 3D سەیری بکە: تاوەر، نهۆم و ناوەوە. نرخ و زانیاری بە واتسئاپ: 0750 150 0505"><meta property="og:image" content="https://ibo-dotcom.github.io/Rasl-real-estate/rasl/og/lc3d.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Interactive 3D model of Lavender City in Erbil, in Kurdish. Type a villa, tower or flat number to fly to it, open it floor by floor, see its numbered plan, room areas, design styles and instalments, take a guided or VR tour, match homes to a customer and keep a small CRM. Similar to a real-estate digital twin or virtual tour.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&family=Playfair+Display:wght@500&display=swap">
@@ -1057,7 +1057,7 @@ async function xrRun(s){const g=eng.g;await g.makeXRCompatible();const layer=new
 /* ---------- saved data ---------- */
 const units=new Map,leads=new Map;let DB=null,canEdit=true,hosted=!!window.claude?.use,saveMsg='';
 const local={load(){try{const d=JSON.parse(localStorage.getItem('lavender-crm')||'{}');for(const k in d.units||{})units.set(k,d.units[k]);for(const k in d.leads||{})leads.set(k,d.leads[k])}catch(e){}},save(){try{localStorage.setItem('lavender-crm',JSON.stringify({units:Object.fromEntries(units),leads:Object.fromEntries(leads)}));return true}catch(e){return false}}};
-/* inside the Rasl Estate Global app: status and requests belong to the app, so this page only shows them and hands a villa over */
+/* inside the Rasl Real Estate Global app: status and requests belong to the app, so this page only shows them and hands a villa over */
 const CATALOG=false;const EMBED=/[?&]embed=1/.test(location.search)&&parent!==window,toApp=(type,code)=>parent.postMessage({type,code},location.origin);
 if(EMBED)addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||e.data?.type!=='rasl-st')return;units.clear();for(const[k,v]of Object.entries(e.data.villas||{}))if(byId.has(k))units.set(k,{st:v=='held'?'res':'sold'});dirty=true;if(S.sel)unitBox()});
 const askBtn=k=>btn('نرخ، دۆخ و داواکاری','pri',()=>toApp('rasl-villa',k),'i-send');
@@ -1220,6 +1220,6 @@ boot().then(()=>{panel();modeUI();store();const h0=location.hash.slice(1),b=unit
 </script>
 
 <script src="../back.js"></script>
-<script src="../ways.js?v=4" data-page data-pid="mxlavcity01" data-name="شاری لاڤێندەر"></script>
+<script src="../ways.js?v=5" data-page data-pid="mxlavcity01" data-name="شاری لاڤێندەر"></script>
 </body>
 </html>

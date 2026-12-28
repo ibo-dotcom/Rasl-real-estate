@@ -1,4 +1,4 @@
-/* Rasl Estate — routing, actions, forms */
+/* Rasl Real Estate Global — routing, actions, forms */
 (function (RE) {
   const t = (s, v) => RE.t(s, v), esc = s => RE.esc(s), L = (g, k) => RE.label(g, k);
   const ROUTES = ['home', 'projects', 'project', 'plan', 'dashboard', 'leads', 'property', 'map', 'rewards', 'join', 'team', 'market', 'ads', 'reports', 'office'];
@@ -32,7 +32,7 @@
     const st = S().settings, due = RE.dueLeads().length;
     document.documentElement.lang = st.lang === 'ku' ? 'ckb' : st.lang;
     document.documentElement.dir = RE.dir();
-    document.title = st.office || 'Rasl Estate';
+    document.title = st.office || 'Rasl Real Estate Global';
     const link = (r, cls) => `<a href="#${r}" class="${cls || ''}${ui.route === r ? ' on' : ''}" ${ui.route === r ? 'aria-current="page"' : ''}>${RE.icon(r)}<span>${t(TITLES[r])}</span>${r === 'leads' && due ? `<i class="badge">${due}</i>` : ''}</a>`;
     const cur = groupOf(ui.route);
     document.getElementById('side-nav').innerHTML = link('home') + GROUPS.map(g => {
@@ -40,7 +40,7 @@
       return `<div class="nav-group${open ? ' open' : ''}${cur === g ? ' has-on' : ''}"><button class="nav-folder" data-act="toggleGroup" data-g="${g.id}" aria-expanded="${open}">${RE.icon(open ? 'folderOpen' : 'folder')}<span>${t(g.name)}</span>${n && !open ? `<i class="badge">${n}</i>` : ''}<em class="count">${g.routes.length}</em></button>
         <div class="nav-items"${open ? '' : ' hidden'}>${g.routes.map(r => link(r)).join('')}</div></div>`;
     }).join('');
-    document.getElementById('brand-name').textContent = st.office || 'Rasl Estate';
+    document.getElementById('brand-name').textContent = st.office || 'Rasl Real Estate Global';
     document.querySelector('.wordmark small').textContent = t('Real estate office');
     document.querySelectorAll('.logo').forEach(el => { if (!el.firstChild) el.innerHTML = RE.logo(); });
     document.getElementById('tabbar').innerHTML = `<a href="#home" class="${ui.route === 'home' ? 'on' : ''}">${RE.icon('home')}<span>${t('Home')}</span></a>` + GROUPS.map(g => `<button data-act="groupSheet" data-g="${g.id}" class="${cur === g ? 'on' : ''}">${RE.icon('folder')}<span>${t(g.name)}</span>${g.routes.indexOf('leads') >= 0 && due ? `<i class="badge">${due}</i>` : ''}</button>`).join('');
@@ -286,7 +286,7 @@
   });
 
   function shareCode() {
-    const st = S().settings, text = t('Join {o} on Rasl Estate with my ID {c}', { o: st.office, c: st.agentCode });
+    const st = S().settings, text = t('Join {o} on Rasl Real Estate Global with my ID {c}', { o: st.office, c: st.agentCode });
     RE.modal(`${RE.dlgHead(t('Your ID'))}<div class="dlg-b center"><p class="eyebrow">${esc(st.office)}${st.me ? ' · ' + esc(st.me) : ''}</p><p class="bigcode sel">${esc(st.agentCode)}</p><p class="sub">${t('Anyone who joins with this ID is counted under Join & Charity.')}</p></div>
       <footer class="dlg-f wrap"><button class="btn ghost" data-act="copyCode">${RE.icon('copy')}${t('Copy')}</button><span class="grow"></span><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text)}">${RE.icon('chat')}${t('Send on WhatsApp')}</a></footer>`);
   }
@@ -381,7 +381,7 @@
     signOut: () => RE.confirm(t('Sign out? The office records are removed from this device and stay safe in the database.'), t('Sign out'), async () => { await RE.cloud.signOut(); RE.toast(t('Signed out')); }),
     copyTeamCode: () => RE.copy(RE.cloud.office.code, t('Team code copied')),
     shareTeamCode: () => {
-      const o = RE.cloud.office, text = t('Join {o} on Rasl Estate. Open {u} and use team code {c}', { o: o.name, u: location.origin + location.pathname, c: o.code });
+      const o = RE.cloud.office, text = t('Join {o} on Rasl Real Estate Global. Open {u} and use team code {c}', { o: o.name, u: location.origin + location.pathname, c: o.code });
       RE.modal(`${RE.dlgHead(t('Team code'))}<div class="dlg-b center"><p class="eyebrow">${esc(o.name)}</p><p class="bigcode sel">${esc(o.code)}</p><p class="sub">${t('Teammates sign in, choose Join an office and enter this code.')}</p></div>
         <footer class="dlg-f wrap"><button class="btn ghost" data-act="copyTeamCode">${RE.icon('copy')}${t('Copy')}</button><span class="grow"></span><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text)}">${RE.icon('chat')}${t('Send on WhatsApp')}</a></footer>`);
     },
@@ -455,7 +455,7 @@
     fr.onload = () => {
       let data = null;
       try { data = JSON.parse(fr.result); } catch (e) { data = null; }
-      if (!data || !data.settings || !Array.isArray(data.leads) || !Array.isArray(data.properties)) { RE.toast(t('That file is not a Rasl Estate backup.')); return; }
+      if (!data || !data.settings || !Array.isArray(data.leads) || !Array.isArray(data.properties)) { RE.toast(t('That file is not a Rasl Real Estate Global backup.')); return; }
       RE.confirm(t('Replace everything here with the backup from {f}?', { f: file.name }), t('Restore'), () => {
         const b = RE.blank(); data.settings = Object.assign(b.settings, data.settings);
         RE.COLLS.forEach(c => { if (!Array.isArray(data[c])) data[c] = []; });
