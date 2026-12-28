@@ -1427,7 +1427,11 @@ var p1=$('pw_new')?$('pw_new').value:'',p2=$('pw_again')?$('pw_again').value:'';
 if(p1.length<8){out(T('pw_short'));return;}
 if(p1!==p2){out(T('m_pass2'));return;}
 a.disabled=true;out(T('m_wait'),true);
-try{var r=await SB.auth.updateUser({password:p1});if(r.error)throw r.error;$('pw_new').value='';$('pw_again').value='';out(T('pw_done'),true);}catch(e){var em=String(e&&e.message||'').toLowerCase();out(em.indexOf('session')>=0||em.indexOf('token')>=0||em.indexOf('expired')>=0?T('pw_nosess'):T('p_err'));}
+/* an account with the 6-digit code of the private place (vault.js) may change its password only after that code: ask for it here */
+var li={en:0,ku:1,ar:2,tr:3,de:4}[get('reg_lang')||'ku'];if(li==null)li=0;var CT={ask:['One more step: open your authenticator app, find Rasl, and type its 6-digit code here. Then press the button again.','یەک هەنگاوی تر: ئەپی کۆدەکان (Authenticator یان Passwords) بکەرەوە، Rasl بدۆزەرەوە و کۆدە 6 ژمارەییەکەی لێرە بنووسە. پاشان دووبارە دوگمەکە دابگرە.','خطوة أخيرة: افتح تطبيق الرموز (Authenticator أو Passwords)، ابحث عن Rasl واكتب رمزه المكون من 6 أرقام هنا، ثم اضغط الزر مرة أخرى.','Bir adım daha: doğrulama uygulamanızı açın, Rasl\'ı bulun ve 6 haneli kodunu buraya yazın. Sonra düğmeye tekrar basın.','Noch ein Schritt: Öffne deine Authenticator-App, suche Rasl und gib den 6-stelligen Code hier ein. Drücke dann noch einmal den Knopf.'],bad:['That code is not right. Wait for the next code and try again.','ئەم کۆدە ڕاست نییە. چاوەڕێی کۆدی دواتر بکە و دووبارە هەوڵ بدەرەوە.','هذا الرمز غير صحيح. انتظر الرمز التالي وحاول مرة أخرى.','Bu kod doğru değil. Sonraki kodu bekleyip tekrar deneyin.','Dieser Code stimmt nicht. Warte auf den nächsten und versuche es noch einmal.'],l:['6-digit code','کۆدی 6 ژمارەیی','الرمز من 6 أرقام','6 haneli kod','6-stelliger Code']};
+var ce=$('pw_code');if(ce){var cv=ce.value.replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632;}).replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-1776;}).replace(/\D/g,'');if(cv.length!==6){out(CT.ask[li]);a.disabled=false;ce.focus();return;}
+try{var lf=await SB.auth.mfa.listFactors(),fa=((lf.data&&lf.data.totp)||[]).filter(function(x){return x.status==='verified';})[0];if(fa){var mv=await SB.auth.mfa.challengeAndVerify({factorId:fa.id,code:cv});if(mv.error)throw mv.error;}}catch(e){out(CT.bad[li]);a.disabled=false;ce.value='';ce.focus();return;}}
+try{var r=await SB.auth.updateUser({password:p1});if(r.error)throw r.error;$('pw_new').value='';$('pw_again').value='';if($('pw_code'))$('pw_code').parentNode.remove();out(T('pw_done'),true);}catch(e){if((e&&e.code==='insufficient_aal')||/aal2/i.test(String(e&&e.message||''))){if(!$('pw_code')){var cw=document.createElement('div');cw.style.cssText='display: flex; flex-direction: column; gap: 8px';cw.innerHTML='<label for="pw_code" style="font-size: 14px; font-weight: 600; color: #102B46">'+esc(CT.l[li])+'</label><input id="pw_code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr" style="height: 52px; border: 1px solid #C9D6E2; border-radius: 10px; background: #fff; color: #172B3A; font-size: 22px; letter-spacing: 6px; text-align: center; width: 100%; box-sizing: border-box">';$('pwmsg').parentNode.insertBefore(cw,$('pwmsg'));}out(CT.ask[li]);a.disabled=false;$('pw_code').focus();return;}var em=String(e&&e.message||'').toLowerCase();out(em.indexOf('session')>=0||em.indexOf('token')>=0||em.indexOf('expired')>=0?T('pw_nosess'):T('p_err'));}
 a.disabled=false;
 },
 saveProfile:async function(a){
@@ -2359,7 +2363,7 @@ function kindSheet(){var k=st.kindView,K={sale:'k11',rent:'k12',offplan:'k13',in
  return h+'</div></div>';}
 
 // ---- Auto-update: every phone moves to the newest version by itself ----
-var APP_VER='20270101370000';
+var APP_VER='20270101380000';
 (function(){if(APP_VER.indexOf('__')===0)return;var busy=false,shown=false;
  function busyNow(){var a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||!!document.querySelector('.tm-sheet');}
  function go(v){try{var k='rasl_upd_'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
