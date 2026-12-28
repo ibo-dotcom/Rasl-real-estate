@@ -8,10 +8,11 @@
   var X = {
     ku: { t: 'چۆن دەیکڕیت؟', d: 'ڕاستەوخۆ', ds: 'بێ کۆد، بە واتسئاپ لەگەڵ Rasl Estate', m: 'لە ڕێگەی تیم', ms: 'بە کۆد. کۆمیشن و خاڵ بۆ تیم دابەش دەبێت', p: 'هەر 1,000$ = 1 خاڵ', u: 'ئەم یەکەیە', pt: 'خاڵ', i: 'ئەندامم · بەردەوام بە', n: 'ئەندام نیت؟ بە کۆدی سپۆنسەرەکەت بەشدار بە', c: 'کۆدی سپۆنسەر', j: 'بەشداربوون بە کۆد', e: 'کۆدی سپۆنسەرەکەت بنووسە. نموونە: IBO-05', f: 'خاڵ و کۆمیشن دوای وەرگرتنی پارە و پەسەندکردنی خاوەن تۆمار دەبن.', x: 'داخستن' },
     ar: { t: 'كيف تريد الشراء؟', d: 'مباشرة', ds: 'بدون رمز، عبر واتساب مع Rasl Estate', m: 'عن طريق الفريق', ms: 'برمز. تتوزع العمولة والنقاط على الفريق', p: 'كل 1,000$ = نقطة واحدة', u: 'هذه الوحدة', pt: 'نقطة', i: 'أنا عضو · متابعة', n: 'لست عضواً؟ انضم برمز راعيك', c: 'رمز الراعي', j: 'الانضمام بالرمز', e: 'اكتب رمز الراعي. مثال: IBO-05', f: 'تُسجَّل النقاط والعمولة بعد استلام الدفعة وموافقة المالك.', x: 'إغلاق' },
-    en: { t: 'How would you like to buy?', d: 'Directly', ds: 'No code, on WhatsApp with Rasl Estate', m: 'Through the team', ms: 'With a code. Commission and points are shared in the team', p: 'Every $1,000 = 1 point', u: 'This unit', pt: 'points', i: 'I am a member · Continue', n: "Not a member? Join with your sponsor's code", c: 'Sponsor code', j: 'Join with the code', e: "Enter your sponsor's code. Example: IBO-05", f: 'Points and commission count once the payment is received and the owner approves.', x: 'Close' }
+    en: { t: 'How would you like to buy?', d: 'Directly', ds: 'No code, on WhatsApp with Rasl Estate', m: 'Through the team', ms: 'With a code. Commission and points are shared in the team', p: 'Every $1,000 = 1 point', u: 'This unit', pt: 'points', i: 'I am a member · Continue', n: "Not a member? Join with your sponsor's code", c: 'Sponsor code', j: 'Join with the code', e: "Enter your sponsor's code. Example: IBO-05", f: 'Points and commission count once the payment is received and the owner approves.', x: 'Close' },
+    de: { t: 'Wie möchtest du kaufen?', d: 'Direkt', ds: 'Ohne Code, über WhatsApp mit Rasl Estate', m: 'Über das Team', ms: 'Mit Code. Provision und Punkte werden im Team geteilt', p: 'Je 1.000 $ = 1 Punkt', u: 'Diese Einheit', pt: 'Punkte', i: 'Ich bin Mitglied · Weiter', n: 'Noch kein Mitglied? Tritt mit dem Code deines Sponsors bei', c: 'Sponsorcode', j: 'Mit dem Code beitreten', e: 'Gib den Code deines Sponsors ein. Beispiel: IBO-05', f: 'Punkte und Provision zählen, sobald die Zahlung eingegangen ist und der Inhaber bestätigt.', x: 'Schließen' }
   };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function lang() { var l = String(window.LANG || document.documentElement.lang || 'ckb').toLowerCase(); return l.indexOf('ar') === 0 ? 'ar' : l.indexOf('en') === 0 ? 'en' : 'ku'; }
+  function lang() { try { if (localStorage.getItem('nh-lang') === 'de') return 'de'; } catch (e) { } var l = String(window.LANG || document.documentElement.lang || 'ckb').toLowerCase(); return l.indexOf('ar') === 0 ? 'ar' : l.indexOf('en') === 0 ? 'en' : 'ku'; }
   window.raslPoints = function (amount, cur) { var usd = cur === 'IQD' ? amount / RATE : amount; return Math.round(usd / 10) / 100; };
   var el, back;
   function css() {
@@ -29,7 +30,7 @@
     o = o || {}; close(); css(); back = document.activeElement;
     var t = X[lang()], pts = o.amount > 0 ? window.raslPoints(o.amount, o.cur) : 0, hash = o.hash || (PID ? 'p-' + PID : 'projects'), code = '';
     try { code = localStorage.getItem('nh_ref') || ''; } catch (e) { }
-    el = document.createElement('div'); el.id = 'rw'; el.dir = lang() === 'en' ? 'ltr' : 'rtl'; el.setAttribute('translate', 'no'); el.dataset.noI18n = '1';
+    el = document.createElement('div'); el.id = 'rw'; el.dir = /^(en|de)$/.test(lang()) ? 'ltr' : 'rtl'; el.setAttribute('translate', 'no'); el.dataset.noI18n = '1';
     el.innerHTML = '<div class="p" role="dialog" aria-modal="true" aria-label="' + t.t + '"><div class="h"><h3>' + t.t + '</h3><button type="button" class="x" aria-label="' + t.x + '">✕</button></div>' + (o.title || NAME ? '<p class="s">' + esc(o.title || NAME) + '</p>' : '') +
       '<a class="o g" href="' + esc(o.wa || WA) + '" target="_blank" rel="noopener"><b>🤝 ' + t.d + '</b><span>' + t.ds + '</span></a>' +
       '<div class="tm"><b>👥 ' + t.m + '</b><small>' + t.ms + '</small><span class="pt">' + (pts ? t.u + ': <bdi>' + pts.toLocaleString('en-US') + '</bdi> ' + t.pt + ' · ' : '') + t.p + '</span>' +
@@ -53,7 +54,7 @@
   }, true);
   // pages without a WhatsApp button of their own get one small buy button (data-buy = where it sits)
   if (ME && ME.dataset.buy && window.parent === window) {
-    var B = document.createElement('button'); B.type = 'button'; B.id = 'rw-buy'; B.textContent = { ku: '🛒 کڕین', ar: '🛒 شراء', en: '🛒 Buy' }[lang()];
+    var B = document.createElement('button'); B.type = 'button'; B.id = 'rw-buy'; B.textContent = { ku: '🛒 کڕین', ar: '🛒 شراء', en: '🛒 Buy', de: '🛒 Kaufen' }[lang()];
     B.style.cssText = 'position:fixed;z-index:900;min-height:46px;padding:0 18px;border:0;border-radius:23px;background:#1e7a4c;color:#fff;font:700 16px/1 inherit;font-family:inherit;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;' + ME.dataset.buy;
     B.onclick = function () { window.raslWays({}); }; document.body.appendChild(B);
   }

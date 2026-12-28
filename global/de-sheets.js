@@ -1,0 +1,133 @@
+/* German for the sale and buyer sheets (rasl-bridge.js, buyer.js), which are written in Kurdish only.
+   Text nodes and labels are replaced by their exact text; names and numbers never match and stay as they are. */
+(function () {
+  'use strict';
+  function de() { try { return localStorage.getItem('reg_lang') === 'de'; } catch (e) { return false; } }
+  var M = {
+"⭐ خاڵ :":"⭐ Punkte:",
+"گەڕانەوە":"Zurück",
+"› گەڕانەوە":"‹ Zurück",
+"داخستن":"Schließen",
+"چاوەڕێ بکە…":"Bitte warten …",
+"نەخشەی جیهان":"Weltkarte",
+"ڕێگا":"Route",
+"بازاڕ · کڕین و فرۆشتن":"Markt · Kaufen und Verkaufen",
+"گرێبەست و حیسابات":"Verträge und Abrechnung",
+"پەیوەندی":"Kontakt",
+"پڕۆژەکان":"Projekte",
+"مەرجەکانی حجز نەهاتن. ئینتەرنێت ببینە و دووبارە «حجز» دابگرە.":"Die Reservierungsbedingungen wurden nicht geladen. Prüfe das Internet und tippe noch einmal auf „Reservieren“.",
+"فرۆشتن لە ڕێگەی تیم":"Verkauf über das Team",
+"فرۆشتنەکە بە ناوی تۆوە تۆمار دەبێت. دوای پەسەندکردنی خاوەن، کۆمیشن بۆ تۆ و تیمەکەت دابەش دەبێت.":"Der Verkauf wird auf deinen Namen eingetragen. Nach der Bestätigung durch den Inhaber wird die Provision auf dich und dein Team verteilt.",
+"شوقە":"Wohnung",
+"ژمارەی شوقە / ڤێلا":"Nummer der Wohnung / Villa",
+"نرخ بە دینار":"Preis in Dinar",
+"نرخی 1 دۆلار بە دینار (دەستکاری بکە)":"1 Dollar in Dinar (anpassen)",
+"بڕی فرۆشتن بە دۆلار":"Verkaufsbetrag in Dollar",
+"جۆری مامەڵە":"Art des Geschäfts",
+"🏷 فرۆشتن":"🏷 Verkauf",
+"📌 حجز":"📌 Reservierung",
+"شێوازی پارەدان":"Zahlungsart",
+"💵 کاش":"💵 Bar",
+"🏦 بانک":"🏦 Bank",
+"👛 جزدان":"👛 Wallet",
+"💳 کارت":"💳 Karte",
+"ژمارەی گواستنەوە / وەسڵ":"Überweisungs- / Belegnummer",
+"بڕی پارەی دراو بە دۆلار":"Gezahlter Betrag in Dollar",
+"بڕی پێشەکی (عەربوون) بە دۆلار":"Reservierungsgeld in Dollar",
+"بێ پارەدان تۆمار ناکرێت. کۆمیشن دوای پەسەندکردنی خاوەن (وەرگرتنی پارەکە) دابەش دەبێت.":"Ohne Zahlung kein Eintrag. Die Provision wird verteilt, wenn der Inhaber den Geldeingang bestätigt.",
+"کۆدی ئەندامی کڕیار":"Mitgliedscode des Käufers",
+"تۆمارکردن":"Eintragen",
+"⭐ خاڵ:":"⭐ Punkte:",
+"· هەر $1,000 = 1 خاڵ":"· je 1.000 $ = 1 Punkt",
+"کڕیارەکە کۆدی نییە؟ با سەرەتا بە کۆدی تۆ":"Der Käufer hat keinen Code? Er soll zuerst mit deinem Code",
+"بەشدار بێت.":"beitreten.",
+"ناردنی لینک ›":"Link senden ›",
+"پارەکە بە دەست بدە بە ئۆفیسی کۆمپانیا و وەسڵ وەربگرە.":"Gib das Geld im Büro der Firma ab und lass dir eine Quittung geben.",
+"زانیاری ئەم شێوازە هێشتا لە ڕێکخستنەکان دانەنراوە.":"Für diese Zahlungsart sind noch keine Angaben eingetragen.",
+"ژمارەی شوقە یان ڤێلاکە بنووسە.":"Gib die Nummer der Wohnung oder Villa ein.",
+"ناوی شوقە و بڕ بنووسە.":"Gib die Wohnung und den Betrag ein.",
+"کۆدی ئەندامی کڕیار بنووسە.":"Gib den Mitgliedscode des Käufers ein.",
+"مەرجەکانی حجز هێشتا نەهاتوون. دووبارە «حجز» دابگرە.":"Die Reservierungsbedingungen sind noch nicht geladen. Tippe noch einmal auf „Reservieren“.",
+"حجز بێ پارەی پێشەکی قبوڵ ناکرێت. بڕی پێشەکی بنووسە.":"Ohne Reservierungsgeld keine Reservierung. Gib den Betrag ein.",
+"بڕی پارەی دراو بنووسە. بێ پارەدان فرۆشتن تۆمار ناکرێت.":"Gib den gezahlten Betrag ein. Ohne Zahlung wird kein Verkauf eingetragen.",
+"پارەی دراو لە نرخی شوقەکە زیاترە.":"Der gezahlte Betrag ist höher als der Preis.",
+"پارەی دراو لە نرخەکە زیاترە.":"Der gezahlte Betrag ist höher als der Preis.",
+"ژمارەی گواستنەوە یان وەسڵ بنووسە.":"Gib die Überweisungs- oder Belegnummer ein.",
+"پەیوەندی نییە، دووبارە هەوڵ بدەوە.":"Keine Verbindung. Versuch es noch einmal.",
+"سەرەتا بچۆ ژوورەوە.":"Melde dich zuerst an.",
+"ئەم شوقەیە پێشتر تۆمار کراوە.":"Diese Wohnung ist schon eingetragen.",
+"بینینی فرۆشتنەکان ›":"Verkäufe ansehen ›",
+"ئەم کۆدە هی هیچ ئەندامێک نییە. نموونە: IBO-05":"Diesen Code hat kein Mitglied. Beispiel: IBO-05",
+"هەژمارەکەت ڕاگیراوە.":"Dein Konto ist gesperrt.",
+"بێ پارەدان تۆمار ناکرێت.":"Ohne Zahlung kein Eintrag.",
+"زانیاری کڕیار پاشەکەوت دەکرێت…":"Die Angaben des Käufers werden gespeichert …",
+"✓ تۆمار کرا. کاتێک خاوەن پارەکە وەردەگرێت و پەسەندی دەکات، کۆمیشن بۆ تیم دابەش دەبێت.":"✓ Eingetragen. Wenn der Inhaber das Geld erhält und bestätigt, wird die Provision auf das Team verteilt.",
+"📄 گرێبەست ›":"📄 Vertrag ›",
+"🪪 زانیاری کڕیار":"🪪 Angaben zum Käufer",
+"زانیاری کڕیار":"Angaben zum Käufer",
+"✏️ زانیاری کڕیار":"✏️ Angaben zum Käufer",
+"＋ زانیاری کڕیار":"＋ Angaben zum Käufer",
+"🪪 کڕیار":"🪪 Käufer",
+"📄 گرێبەست":"📄 Vertrag",
+"✏️ دەستکاری":"✏️ Bearbeiten",
+"⚠ زانیاری کڕیار نییە":"⚠ Angaben zum Käufer fehlen",
+"بۆ گرێبەست پێویستە. تەنها تۆ و خاوەنی کۆمپانیا دەیبینن.":"Für den Vertrag nötig. Nur du und der Inhaber der Firma sehen sie.",
+"ناوی تەواوی کڕیار (وەک ناو بەڵگەنامە)":"Vollständiger Name des Käufers (wie im Dokument)",
+"مۆبایلی کڕیار":"Handy des Käufers",
+"جۆری بەڵگەنامە":"Art des Dokuments",
+"🪪 کارتی نیشتمانی":"🪪 Personalausweis",
+"🛂 پاسپۆرت":"🛂 Reisepass",
+"کارتی نیشتمانی":"Personalausweis",
+"پاسپۆرت":"Reisepass",
+"بەڵگەنامە":"Dokument",
+"ژمارەی کارتی نیشتمانی":"Nummer des Personalausweises",
+"ژمارەی پاسپۆرت":"Nummer des Reisepasses",
+"ناونیشان (بە ئارەزوو)":"Adresse (freiwillig)",
+"وێنەکان":"Fotos",
+"ڕووی پێشەوە":"Vorderseite",
+"ڕووی پشتەوە":"Rückseite",
+"ڕووخسار":"Gesicht",
+"پاسپۆرت: لاپەڕەی وێنەکە بەسە. کارتی نیشتمانی: پێشەوە و پشتەوە. ڕووخسار: وێنەیەکی ڕوون بە ڕووناکی باش.":"Reisepass: Die Fotoseite genügt. Personalausweis: Vorder- und Rückseite. Gesicht: ein klares Foto bei gutem Licht.",
+"پاسپۆرت: لاپەڕەی وێنەکە بەسە. کارتی نیشتمانی: پێشەوە و پشتەوە. ڕووخسار: وێنەیەکی ڕوون بە ڕووناکی باش. ئەگەر وێنەی نوێ دانەنێیت، وێنەکانی پێشوو دەمێننەوە.":"Reisepass: Die Fotoseite genügt. Personalausweis: Vorder- und Rückseite. Gesicht: ein klares Foto bei gutem Licht. Ohne neue Fotos bleiben die bisherigen.",
+"ناوی تەواوی کڕیار بنووسە.":"Gib den vollständigen Namen des Käufers ein.",
+"ژمارەی کارتی نیشتمانی یان پاسپۆرت بنووسە.":"Gib die Nummer des Personalausweises oder Reisepasses ein.",
+"گرێبەستەکە واژۆ کراوە؛ تەنها خاوەن دەتوانێت بیگۆڕێت.":"Der Vertrag ist unterschrieben; nur der Inhaber kann ihn ändern.",
+"ڕێگەت پێ نەدراوە.":"Dafür hast du keine Berechtigung.",
+"ئەم کڕیارە هێشتا ناسنامەی نەناردووە. زانیارییەکان بنووسە.":"Dieser Käufer hat seine Identität noch nicht gesendet. Gib die Angaben ein.",
+"ئینتەرنێت نییە، دووبارە هەوڵ بدەوە.":"Kein Internet. Versuch es noch einmal.",
+"ئەم وێنەیە نەکرایەوە. وێنەیەکی تر هەڵبژێرە.":"Dieses Foto ließ sich nicht öffnen. Wähle ein anderes.",
+"هیچ ئەندامێک ئەم کۆدەی نییە.":"Kein Mitglied hat diesen Code.",
+"✓ ناسنامەی پەسەندکراوە":"✓ Identität bestätigt",
+"⏳ ناسنامەی چاوەڕێی پشکنینە":"⏳ Identität wird geprüft",
+"ناسنامەکەی پەسەند نەکرا":"Identität nicht akzeptiert",
+"هێشتا ناسنامەی نەناردووە":"Noch keine Identität gesendet",
+"ناسنامەکەی خۆی بەکاربهێنە (پێویست بە نووسین ناکات)":"Seine eigene Identität benutzen (keine Eingabe nötig)",
+"ناوی تەواوی کڕیار بنووسە (وەک ناو بەڵگەنامە).":"Gib den vollständigen Namen des Käufers ein (wie im Dokument).",
+"ژمارەی مۆبایلی کڕیار دروست نییە.":"Die Handynummer des Käufers ist nicht richtig.",
+"فرۆشیار نووسیویەتی":"Vom Verkäufer eingetragen",
+"ناو":"Name",
+"مۆبایل":"Handy",
+"ناونیشان":"Adresse",
+"کۆدی ئەندام":"Mitgliedscode",
+"ژمارە و وێنەکانی ناسنامەی ئەندام تەنها بۆ خاوەنی کۆمپانیا دەردەکەون.":"Nummer und Fotos der Identität eines Mitglieds sieht nur der Inhaber der Firma.",
+"پاشەکەوتکردن":"Speichern",
+"✓ پاشەکەوت کرا.":"✓ Gespeichert.",
+"گرێبەست":"Vertrag"
+};
+  // sentences that end in a value: [Kurdish start, German start]
+  var P = [['بانک: ', 'Bank: '], ['ناوی خاوەن: ', 'Kontoinhaber: '], ['ژمارەی حساب: ', 'Kontonummer: '], ['نەکرا: ', 'Nicht möglich: '], ['تۆمار نەکرا: ', 'Nicht eingetragen: ']];
+  var AR = /[\u0600-\u06ff]/;
+  // the app draws emoji as icons, so a label can arrive without its emoji
+  Object.keys(M).forEach(function (k) { var i = k.search(AR), t = i > 0 && !/[\w\u0600-\u06ff]/.test(k.slice(0, i)) && k.slice(i); if (t && !M[t]) M[t] = M[k].replace(/^[^A-Za-zÄÖÜäöü(]+/, ''); });
+  var BOX = '#rbx,#rbs,#bxs,.bx,.bx-sale';
+  function tr(s) { if (!s || !AR.test(s)) return null; var d = window.deData && window.deData(s); if (d != null) return d; var k = s.trim().replace(/\s+/g, ' '), v = M[k]; if (!v) P.some(function (p) { if (k.indexOf(p[0].trim()) === 0) { v = p[1] + k.slice(p[0].trim().length).trim(); return true; } }); return v ? s.match(/^\s*/)[0] + v + s.match(/\s*$/)[0] : null; }
+  // these sheets are laid out right to left; German reads the other way, arrows included
+  if (de()) { var st = document.createElement('style'); st.textContent = '#rbs .p,#bxs .p,.bx{direction:ltr!important}#rbx .rb-x svg,#rbs .rb-back svg,#bxs .rb-back svg{transform:scaleX(-1)}'; document.head.appendChild(st); }
+  function text(n) { var p = n.parentElement, v; if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return; v = p.closest(BOX) ? tr(n.nodeValue) : window.deData ? window.deData(n.nodeValue) : null; if (v != null) n.nodeValue = v; }
+  function walk(r) { if (r.nodeType === 3) return text(r); if (r.nodeType !== 1) return; var w = document.createTreeWalker(r, 4), n; while ((n = w.nextNode())) text(n);
+    var b = r.closest(BOX) ? [r] : []; if (r.matches(BOX)) { r.dir = 'ltr'; r.style.direction = 'ltr'; } [].forEach.call(r.querySelectorAll('[aria-label],[placeholder],[title]'), function (e) { if (e.closest(BOX)) b.push(e); }); b.forEach(function (e) { ['aria-label', 'placeholder', 'title'].forEach(function (a) { var v = tr(e.getAttribute(a)); if (v != null) e.setAttribute(a, v); }); });
+    [].forEach.call(r.querySelectorAll('#rbs .p,#bxs .p'), function (e) { e.style.direction = 'ltr'; }); if (r.matches('#rbs .p,#bxs .p')) r.style.direction = 'ltr'; }
+  new MutationObserver(function (ms) { if (de()) ms.forEach(function (m) { if (m.type === 'characterData') text(m.target); else [].forEach.call(m.addedNodes, walk); }); }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+  // names and descriptions of the projects (../rasl/de-data.js) turn German on every page of the app
+  if (de()) { walk(document.body || document.documentElement); var ds = document.createElement('script'); ds.src = '../rasl/de-data.js?v=1'; ds.onload = function () { walk(document.body || document.documentElement); }; document.head.appendChild(ds); }
+})();

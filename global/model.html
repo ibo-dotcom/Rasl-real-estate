@@ -36,8 +36,8 @@ var Q=new URLSearchParams(location.search),L=Q.get('lang');try{L=L||localStorage
 var TX={en:['Back','View in your space (AR)','Stop turning','Turn','Share','Drag to turn · pinch to zoom · two fingers to move','No 3D model was found for this link.','Link copied'],
 ku:['گەڕانەوە','لە شوێنی خۆت ببینە (AR)','ڕاگرتنی سوڕانەوە','سوڕانەوە','ناردن','بە پەنجە بیسوڕێنە · بە دوو پەنجە گەورە و بچووکی بکە','هیچ مۆدێلێکی 3D بۆ ئەم لینکە نەدۆزرایەوە.','لینک کۆپی کرا'],
 ar:['رجوع','شاهد في مكانك (AR)','إيقاف الدوران','دوران','مشاركة','اسحب للتدوير · قرّب بإصبعين','لم يُعثر على نموذج ثلاثي الأبعاد لهذا الرابط.','تم نسخ الرابط'],
-tr:['Geri','Kendi alanında gör (AR)','Dönmeyi durdur','Döndür','Paylaş','Döndürmek için sürükle · yakınlaştırmak için iki parmak','Bu bağlantı için 3D model bulunamadı.','Bağlantı kopyalandı']};
-var t=TX[L]||TX.en;document.documentElement.lang=L;document.documentElement.dir=(L==='en'||L==='tr')?'ltr':'rtl';
+tr:['Geri','Kendi alanında gör (AR)','Dönmeyi durdur','Döndür','Paylaş','Döndürmek için sürükle · yakınlaştırmak için iki parmak','Bu bağlantı için 3D model bulunamadı.','Bağlantı kopyalandı'],de:['Zurück','In deinem Raum ansehen (AR)','Drehen anhalten','Drehen','Teilen','Ziehen zum Drehen · zwei Finger zum Zoomen und Bewegen','Für diesen Link wurde kein 3D-Modell gefunden.','Link kopiert']};
+var t=TX[L]||TX.en;document.documentElement.lang=L;document.documentElement.dir=(L!=='ku'&&L!=='ar')?'ltr':'rtl';
 var $=function(i){return document.getElementById(i)};
 var src=Q.get('src')||'',n=(Q.get('n')||'').slice(0,80);
 $('ttl').textContent=n;$('tBack').textContent=t[0];$('rot').textContent=t[2];$('share').textContent=t[4];$('hint').textContent=t[5];

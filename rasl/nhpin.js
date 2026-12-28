@@ -15,12 +15,13 @@
   const TX = {
     ku: ['ناشڤیل هاوس', 'هەڵبژاردەی باش', 'بیبینە', 'سڵاو، لە نەخشەی ڕەسەن تاوەرزەوە نامە دەنێرم.'],
     ar: ['ناشفيل هاوس', 'خيار جيد', 'شاهد المكتب', 'مرحباً، أراسلكم من خريطة رسن تاورز.'],
-    en: ['Nashville House', 'A good choice', 'See the office', 'Hello, I am writing from the Rasan Towers map.'] };
+    en: ['Nashville House', 'A good choice', 'See the office', 'Hello, I am writing from the Rasan Towers map.'],
+    de: ['Nashville House', 'Eine gute Wahl', 'Büro ansehen', 'Hallo, ich schreibe von der Karte der Rasan Towers.'] };
   window.NHPin = ({ lang = 'ku', base = '', see } = {}) => {
     if (!document.getElementById('nhcss')) { const s = document.createElement('style'); s.id = 'nhcss'; s.textContent = css; document.head.append(s); }
     const el = document.createElement('div'), link = ([n, w], t) => `<a target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent(t)}">WhatsApp&nbsp; <bdi dir="ltr">${n}</bdi></a>`;
     el.className = 'nhp';
-    el.say = l => { const t = TX[l] || TX.ku; el.dir = l === 'en' ? 'ltr' : 'rtl';
+    el.say = l => { const t = TX[l] || TX.ku; el.dir = l === 'en' || l === 'de' ? 'ltr' : 'rtl';
       el.innerHTML = `<i class="rg"></i><svg class="ar" viewBox="0 0 26 32"><path d="M9 2h8v14h7L13 30 2 16h7z" fill="#0f86f5" stroke="#f2fcff" stroke-width="2.4" stroke-linejoin="round"/></svg><div class="bx"><button type="button" class="hd" aria-expanded="${el.classList.contains('open')}"><img alt="" src="${base}rs/nhm.webp?v=1"><span><b>${t[0]}</b><small><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M6.5 12.5l3.7 3.7 7.3-8" fill="none" stroke="#0a7cf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>${t[1]}</small></span></button><div class="pn"><img alt="Nashville House" src="${base}rs/nh2.webp?v=1">${see ? `<button type="button" class="se">${t[2]}</button>` : ''}${link(['0750 150 0505', '9647501500505'], t[3])}${link(['0750 730 3010', '9647507303010'], t[3])}</div></div>`; };
     el.say(lang);
     el.fit = x => { const w = el.querySelector('.bx').offsetWidth / 2 + 8, s = Math.max(0, w - x) - Math.max(0, x + w - innerWidth); el.style.setProperty('--sx', (Math.abs(s) < 170 ? s : 0) + 'px'); };

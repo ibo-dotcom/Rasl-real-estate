@@ -3,11 +3,11 @@
 (function () {
   'use strict';
   var SB_URL = 'https://wmdegnafpgzhnpplnxqo.supabase.co', SB_KEY = 'sb_publishable_dxpf26f9ouYPLBDryIahKQ_53ZWlSIa';
-  var RASL = '../rasl/index.html?shell=1&v=153';
+  var RASL = '../rasl/index.html?shell=1&v=154';
   try { if (!localStorage.getItem('nh-lang')) localStorage.setItem('nh-lang', 'ku'); } catch (e) { }
   var sb = null; function client() { if (!sb && window.supabase) { try { sb = window.supabase.createClient(SB_URL, SB_KEY); } catch (e) { } } return sb; }
   function lang() { try { var l = (document.documentElement.lang || '').slice(0, 2); var s = JSON.parse(localStorage.getItem('rasl_st') || 'null'); return l || (s && s.lang) || 'ku'; } catch (e) { return 'ku'; } }
-  var L = { proj: { ku: 'پڕۆژەکان', ckb: 'پڕۆژەکان', ar: 'المشاريع', en: 'Projects', tr: 'Projeler' } };
+  var L = { proj: { ku: 'پڕۆژەکان', ckb: 'پڕۆژەکان', ar: 'المشاريع', en: 'Projects', tr: 'Projeler',de:'Projekte' } };
   function t(k) { var o = L[k], l = lang(); return o[l] || o.ku; }
   var css = document.createElement('style');
   css.textContent = '#rbx{position:fixed;inset:0;z-index:9000;display:none;flex-direction:column;background:#F5F8FB}#rbx.on{display:flex}' +
@@ -27,7 +27,10 @@
   var TABS = [['projects', 'پڕۆژەکان'], ['world', 'نەخشەی جیهان'], ['map', 'ڕێگا'], ['market', 'بازاڕ · کڕین و فرۆشتن'], ['accounts', 'گرێبەست و حیسابات'], ['contact', 'پەیوەندی']];
   box.innerHTML = '<div class="rb-top"><button type="button" data-rb="home" class="rb-lg" aria-label="Rasl Estate Global"><img src="logo-mark.png" alt="" width="38" height="38"></button><button type="button" data-rb="x" aria-label="گەڕانەوە" class="rb-x"><svg width="18" height="18" viewBox="0 0 22 22" aria-hidden="true"><path d="M8 4l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>گەڕانەوە</button><div class="rb-tabs">' + TABS.map(function (x) { return '<button type="button" data-rb="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div></div>';
   var frame = null, pushed = false;
+  // German chosen in the app is German in the projects too; leaving German there goes back to the app's language
+  function sameLang() { try { var a = localStorage.getItem('reg_lang') || 'ku', n = localStorage.getItem('nh-lang'); if ((a === 'de') === (n === 'de')) return; n = a === 'tr' ? 'en' : a; localStorage.setItem('nh-lang', n); if (frame && frame.contentWindow && frame.contentWindow.setLang) frame.contentWindow.setLang(n); } catch (e) { } }
   function go(hash) {
+    sameLang();
     if (!frame) { frame = document.createElement('iframe'); frame.title = 'Rasl projects'; frame.allow = 'geolocation; web-share; fullscreen; xr-spatial-tracking; gyroscope; accelerometer; clipboard-write'; frame.src = RASL + '#' + hash; box.appendChild(frame); }
     else { try { var fl = frame.contentWindow.location; fl.replace(fl.href.split('#')[0] + '#' + hash); } catch (e) { frame.src = RASL + '#' + hash; } }
     [].forEach.call(box.querySelectorAll('[data-rb]'), function (b) { b.classList.toggle('on', b.getAttribute('data-rb') === hash); });

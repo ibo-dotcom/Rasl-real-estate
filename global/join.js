@@ -2,36 +2,36 @@
    In its place the member gets a recovery code, shown once, to set a new password when the old one is forgotten. */
 (function () {
   'use strict';
-  var IX = { en: 0, ku: 1, ar: 2, tr: 3 };
+  var IX = { en: 0, ku: 1, ar: 2, tr: 3 ,de:4};
   function lang() { try { var l = localStorage.getItem('reg_lang'); return IX[l] == null ? 'ku' : l; } catch (e) { return 'ku'; } }
   var W = {
-    hi: ['Welcome! You are a member now.', 'بەخێربێیت! ئێستا ئەندامیت.', 'أهلاً بك! أصبحت عضواً الآن.', 'Hoş geldin! Artık üyesin.'],
-    mine: ['Your member code', 'کۆدی ئەندامیی تۆ', 'رمز عضويتك', 'Üye kodun'],
-    rc: ['Your recovery code', 'کۆدی گەڕاندنەوەی تۆ', 'رمز الاستعادة الخاص بك', 'Kurtarma kodun'],
-    why: ['Keep it in a safe place. If you forget your password, only this code opens your account. It is shown once. Give it to nobody.', 'لە شوێنێکی پارێزراو هەڵیبگرە. ئەگەر وشەی نهێنیت لەبیر چوو، بەم کۆدە دەگەڕێیتەوە. تەنها یەک جار پیشان دەدرێت. بە کەسی مەدە.', 'احفظه في مكان آمن. إذا نسيت كلمة المرور فستعود إلى حسابك بهذا الرمز. يظهر مرة واحدة فقط. لا تعطه لأحد.', 'Güvenli bir yerde sakla. Şifreni unutursan hesabına bu kodla dönersin. Yalnızca bir kez gösterilir. Kimseye verme.'],
-    mail: ['You sign in with this email:', 'بەم ئیمەیڵە دەچیتە ژوورەوە:', 'تدخل بهذا البريد:', 'Bu e-posta ile giriş yaparsın:'],
-    copy: ['Copy the code', 'کۆدەکە کۆپی بکە', 'انسخ الرمز', 'Kodu kopyala'], copied: ['Copied', 'کۆپی کرا', 'تم النسخ', 'Kopyalandı'],
-    go: ['I have saved it, continue', 'هەڵمگرت، بەردەوام بە', 'حفظته، تابع', 'Kaydettim, devam et'],
-    ft: ['New password', 'وشەی نهێنیی نوێ', 'كلمة مرور جديدة', 'Yeni şifre'],
-    fd: ['Write the recovery code you got when you joined and choose a new password.', 'ئەو کۆدی گەڕاندنەوەیە بنووسە کە لە کاتی بەشداریکردن وەرتگرت، و وشەیەکی نهێنیی نوێ هەڵبژێرە.', 'اكتب رمز الاستعادة الذي حصلت عليه عند التسجيل واختر كلمة مرور جديدة.', 'Katılırken aldığın kurtarma kodunu yaz ve yeni bir şifre seç.'],
-    id: ['Email or phone number', 'ئیمەیڵ یان ژمارەی مۆبایل', 'البريد أو رقم الهاتف', 'E-posta veya telefon'], pw: ['New password (8 or more)', 'وشەی نهێنیی نوێ (8 پیت یان زیاتر)', 'كلمة المرور الجديدة (8 أو أكثر)', 'Yeni şifre (8 veya daha fazla)'],
-    save: ['Save the new password', 'وشەی نوێ پاشەکەوت بکە', 'احفظ كلمة المرور الجديدة', 'Yeni şifreyi kaydet'], close: ['Close', 'داخستن', 'إغلاق', 'Kapat'],
-    nocode: ['I have no code: send a link to my email', 'کۆدم نییە: لینک بۆ ئیمەیڵەکەم بنێرە', 'ليس لدي رمز: أرسل رابطاً إلى بريدي', 'Kodum yok: e-postama bağlantı gönder'],
-    ask: ['If that does not work either, ask the person who invited you or Rasl.', 'ئەگەر ئەوەش کاری نەکرد، داوا لەو کەسە بکە کە بانگی کردیت یان لە ڕاسڵ.', 'إن لم ينجح ذلك أيضاً فاسأل من دعاك أو راسل.', 'O da olmazsa seni davet edene veya Rasl\'a sor.'],
-    saved: ['Your password is new. Sign in with it now.', 'وشەی نهێنیت نوێ کرایەوە.', 'تم تجديد كلمة المرور.', 'Şifren yenilendi.'],
-    wait: ['Please wait…', 'تکایە چاوەڕێ بکە…', 'يرجى الانتظار…', 'Lütfen bekle…'],
-    get: ['Get a new recovery code', 'کۆدێکی نوێی گەڕاندنەوە وەربگرە', 'احصل على رمز استعادة جديد', 'Yeni kurtarma kodu al'],
-    g_or: ['or', 'یان', 'أو', 'veya'],
-    g_with: ['Joining with Google:', 'بە Google بەشدار دەبیت:', 'الانضمام عبر Google:', 'Google ile katılıyorsun:'], g_no: ['Use an email and password instead', 'بە ئیمەیڵ و وشەی نهێنی بەشدار بە', 'استخدم البريد وكلمة المرور', 'E-posta ve şifre kullan'],
-    g_new: ['Google knows you. Now write your sponsor code and phone number.', 'Google ناسیتییەوە. ئێستا کۆدی سپۆنسەر و ژمارەی مۆبایلت بنووسە.', 'تعرّف عليك Google. الآن اكتب رمز الراعي ورقم هاتفك.', 'Google seni tanıdı. Şimdi sponsor kodunu ve telefon numaranı yaz.'],
-    g_lt: ['Connect Google to your account', 'Google ببەستەوە بە هەژمارەکەتەوە', 'اربط Google بحسابك', 'Google\'ı hesabına bağla'], g_ld: ['This email already has an account. Write its password once; after that Google alone is enough.', 'ئەم ئیمەیڵە پێشتر هەژماری هەیە. تەنها یەک جار وشەی نهێنییەکەی بنووسە، دواتر Google بەسە.', 'لهذا البريد حساب. اكتب كلمة مروره مرة واحدة، وبعدها يكفي Google.', 'Bu e-postanın hesabı var. Şifresini bir kez yaz; sonra Google yeter.'],
-    g_lp: ['Password', 'وشەی نهێنی', 'كلمة المرور', 'Şifre'], g_lb: ['Connect and enter', 'ببەستەوە و بچۆ ژوورەوە', 'اربط وادخل', 'Bağla ve gir'],
-    e_google: ['Google did not confirm you. Press the Google button again.', 'Google پشتڕاستی نەکردەوە. دووبارە پەنجە لە دوگمەی Google بدە.', 'لم يؤكد Google هويتك. اضغط زر Google مرة أخرى.', 'Google onaylamadı. Google düğmesine tekrar bas.'], e_bad_pass: ['The password is not right.', 'وشەی نهێنییەکە ڕاست نییە.', 'كلمة المرور غير صحيحة.', 'Şifre doğru değil.'],
-    e_name: ['Write your full name.', 'ناوی تەواوت بنووسە.', 'اكتب اسمك الكامل.', 'Adını soyadını yaz.'], e_phone: ['Write your phone number.', 'ژمارەی مۆبایلت بنووسە.', 'اكتب رقم هاتفك.', 'Telefon numaranı yaz.'],
-    e_email: ['This email is not written correctly.', 'ئیمەیڵەکە بە دروستی نەنووسراوە.', 'البريد غير مكتوب بشكل صحيح.', 'E-posta doğru yazılmamış.'], e_password: ['The password needs 8 letters or more.', 'وشەی نهێنی دەبێت 8 پیت یان زیاتر بێت.', 'كلمة المرور 8 أحرف أو أكثر.', 'Şifre en az 8 karakter olmalı.'],
-    e_busy: ['Too many tries. Wait a little and try again.', 'هەوڵدان زۆر بوو. کەمێک چاوەڕێ بکە و دووبارە هەوڵ بدەوە.', 'محاولات كثيرة. انتظر قليلاً ثم أعد المحاولة.', 'Çok fazla deneme. Biraz bekleyip tekrar dene.'],
-    e_bad_code: ['The email or the code is not right.', 'ئیمەیڵەکە یان کۆدەکە ڕاست نییە.', 'البريد أو الرمز غير صحيح.', 'E-posta veya kod doğru değil.'],
-    e_failed: ['It did not work. Check the internet and try again.', 'نەکرا. ئینتەرنێت بپشکنە و دووبارە هەوڵ بدەوە.', 'لم ينجح. تحقق من الإنترنت وحاول مجدداً.', 'Olmadı. İnterneti kontrol edip tekrar dene.']
+    hi: ['Welcome! You are a member now.', 'بەخێربێیت! ئێستا ئەندامیت.', 'أهلاً بك! أصبحت عضواً الآن.', 'Hoş geldin! Artık üyesin.', 'Willkommen! Du bist jetzt Mitglied.'],
+    mine: ['Your member code', 'کۆدی ئەندامیی تۆ', 'رمز عضويتك', 'Üye kodun', 'Dein Mitgliedscode'],
+    rc: ['Your recovery code', 'کۆدی گەڕاندنەوەی تۆ', 'رمز الاستعادة الخاص بك', 'Kurtarma kodun', 'Dein Wiederherstellungscode'],
+    why: ['Keep it in a safe place. If you forget your password, only this code opens your account. It is shown once. Give it to nobody.', 'لە شوێنێکی پارێزراو هەڵیبگرە. ئەگەر وشەی نهێنیت لەبیر چوو، بەم کۆدە دەگەڕێیتەوە. تەنها یەک جار پیشان دەدرێت. بە کەسی مەدە.', 'احفظه في مكان آمن. إذا نسيت كلمة المرور فستعود إلى حسابك بهذا الرمز. يظهر مرة واحدة فقط. لا تعطه لأحد.', 'Güvenli bir yerde sakla. Şifreni unutursan hesabına bu kodla dönersin. Yalnızca bir kez gösterilir. Kimseye verme.', 'Bewahre ihn sicher auf. Wenn du dein Passwort vergisst, öffnet nur dieser Code dein Konto. Er wird einmal angezeigt. Gib ihn niemandem.'],
+    mail: ['You sign in with this email:', 'بەم ئیمەیڵە دەچیتە ژوورەوە:', 'تدخل بهذا البريد:', 'Bu e-posta ile giriş yaparsın:', 'Du meldest dich mit dieser E-Mail an:'],
+    copy: ['Copy the code', 'کۆدەکە کۆپی بکە', 'انسخ الرمز', 'Kodu kopyala', 'Code kopieren'], copied: ['Copied', 'کۆپی کرا', 'تم النسخ', 'Kopyalandı', 'Kopiert'],
+    go: ['I have saved it, continue', 'هەڵمگرت، بەردەوام بە', 'حفظته، تابع', 'Kaydettim, devam et', 'Gespeichert, weiter'],
+    ft: ['New password', 'وشەی نهێنیی نوێ', 'كلمة مرور جديدة', 'Yeni şifre', 'Neues Passwort'],
+    fd: ['Write the recovery code you got when you joined and choose a new password.', 'ئەو کۆدی گەڕاندنەوەیە بنووسە کە لە کاتی بەشداریکردن وەرتگرت، و وشەیەکی نهێنیی نوێ هەڵبژێرە.', 'اكتب رمز الاستعادة الذي حصلت عليه عند التسجيل واختر كلمة مرور جديدة.', 'Katılırken aldığın kurtarma kodunu yaz ve yeni bir şifre seç.', 'Gib den Wiederherstellungscode ein, den du beim Beitritt bekommen hast, und wähle ein neues Passwort.'],
+    id: ['Email or phone number', 'ئیمەیڵ یان ژمارەی مۆبایل', 'البريد أو رقم الهاتف', 'E-posta veya telefon', 'E-Mail oder Telefonnummer'], pw: ['New password (8 or more)', 'وشەی نهێنیی نوێ (8 پیت یان زیاتر)', 'كلمة المرور الجديدة (8 أو أكثر)', 'Yeni şifre (8 veya daha fazla)', 'Neues Passwort (mindestens 8 Zeichen)'],
+    save: ['Save the new password', 'وشەی نوێ پاشەکەوت بکە', 'احفظ كلمة المرور الجديدة', 'Yeni şifreyi kaydet', 'Neues Passwort speichern'], close: ['Close', 'داخستن', 'إغلاق', 'Kapat', 'Schließen'],
+    nocode: ['I have no code: send a link to my email', 'کۆدم نییە: لینک بۆ ئیمەیڵەکەم بنێرە', 'ليس لدي رمز: أرسل رابطاً إلى بريدي', 'Kodum yok: e-postama bağlantı gönder', 'Ich habe keinen Code: Link an meine E-Mail senden'],
+    ask: ['If that does not work either, ask the person who invited you or Rasl.', 'ئەگەر ئەوەش کاری نەکرد، داوا لەو کەسە بکە کە بانگی کردیت یان لە ڕاسڵ.', 'إن لم ينجح ذلك أيضاً فاسأل من دعاك أو راسل.', 'O da olmazsa seni davet edene veya Rasl\'a sor.', 'Wenn auch das nicht klappt, frag die Person, die dich eingeladen hat, oder Rasl.'],
+    saved: ['Your password is new. Sign in with it now.', 'وشەی نهێنیت نوێ کرایەوە.', 'تم تجديد كلمة المرور.', 'Şifren yenilendi.', 'Dein Passwort ist neu. Melde dich jetzt damit an.'],
+    wait: ['Please wait…', 'تکایە چاوەڕێ بکە…', 'يرجى الانتظار…', 'Lütfen bekle…', 'Bitte warten …'],
+    get: ['Get a new recovery code', 'کۆدێکی نوێی گەڕاندنەوە وەربگرە', 'احصل على رمز استعادة جديد', 'Yeni kurtarma kodu al', 'Neuen Wiederherstellungscode holen'],
+    g_or: ['or', 'یان', 'أو', 'veya', 'oder'],
+    g_with: ['Joining with Google:', 'بە Google بەشدار دەبیت:', 'الانضمام عبر Google:', 'Google ile katılıyorsun:', 'Beitritt mit Google:'], g_no: ['Use an email and password instead', 'بە ئیمەیڵ و وشەی نهێنی بەشدار بە', 'استخدم البريد وكلمة المرور', 'E-posta ve şifre kullan', 'Lieber E-Mail und Passwort benutzen'],
+    g_new: ['Google knows you. Now write your sponsor code and phone number.', 'Google ناسیتییەوە. ئێستا کۆدی سپۆنسەر و ژمارەی مۆبایلت بنووسە.', 'تعرّف عليك Google. الآن اكتب رمز الراعي ورقم هاتفك.', 'Google seni tanıdı. Şimdi sponsor kodunu ve telefon numaranı yaz.', 'Google kennt dich. Gib jetzt deinen Sponsorcode und deine Telefonnummer ein.'],
+    g_lt: ['Connect Google to your account', 'Google ببەستەوە بە هەژمارەکەتەوە', 'اربط Google بحسابك', 'Google\'ı hesabına bağla', 'Google mit deinem Konto verbinden'], g_ld: ['This email already has an account. Write its password once; after that Google alone is enough.', 'ئەم ئیمەیڵە پێشتر هەژماری هەیە. تەنها یەک جار وشەی نهێنییەکەی بنووسە، دواتر Google بەسە.', 'لهذا البريد حساب. اكتب كلمة مروره مرة واحدة، وبعدها يكفي Google.', 'Bu e-postanın hesabı var. Şifresini bir kez yaz; sonra Google yeter.', 'Mit dieser E-Mail gibt es schon ein Konto. Gib einmal das Passwort ein, danach genügt Google allein.'],
+    g_lp: ['Password', 'وشەی نهێنی', 'كلمة المرور', 'Şifre', 'Passwort'], g_lb: ['Connect and enter', 'ببەستەوە و بچۆ ژوورەوە', 'اربط وادخل', 'Bağla ve gir', 'Verbinden und öffnen'],
+    e_google: ['Google did not confirm you. Press the Google button again.', 'Google پشتڕاستی نەکردەوە. دووبارە پەنجە لە دوگمەی Google بدە.', 'لم يؤكد Google هويتك. اضغط زر Google مرة أخرى.', 'Google onaylamadı. Google düğmesine tekrar bas.', 'Google hat dich nicht bestätigt. Tippe noch einmal auf den Google-Knopf.'], e_bad_pass: ['The password is not right.', 'وشەی نهێنییەکە ڕاست نییە.', 'كلمة المرور غير صحيحة.', 'Şifre doğru değil.', 'Das Passwort stimmt nicht.'],
+    e_name: ['Write your full name.', 'ناوی تەواوت بنووسە.', 'اكتب اسمك الكامل.', 'Adını soyadını yaz.', 'Gib deinen vollständigen Namen ein.'], e_phone: ['Write your phone number.', 'ژمارەی مۆبایلت بنووسە.', 'اكتب رقم هاتفك.', 'Telefon numaranı yaz.', 'Gib deine Telefonnummer ein.'],
+    e_email: ['This email is not written correctly.', 'ئیمەیڵەکە بە دروستی نەنووسراوە.', 'البريد غير مكتوب بشكل صحيح.', 'E-posta doğru yazılmamış.', 'Diese E-Mail ist nicht richtig geschrieben.'], e_password: ['The password needs 8 letters or more.', 'وشەی نهێنی دەبێت 8 پیت یان زیاتر بێت.', 'كلمة المرور 8 أحرف أو أكثر.', 'Şifre en az 8 karakter olmalı.', 'Das Passwort braucht mindestens 8 Zeichen.'],
+    e_busy: ['Too many tries. Wait a little and try again.', 'هەوڵدان زۆر بوو. کەمێک چاوەڕێ بکە و دووبارە هەوڵ بدەوە.', 'محاولات كثيرة. انتظر قليلاً ثم أعد المحاولة.', 'Çok fazla deneme. Biraz bekleyip tekrar dene.', 'Zu viele Versuche. Warte etwas und versuch es noch einmal.'],
+    e_bad_code: ['The email or the code is not right.', 'ئیمەیڵەکە یان کۆدەکە ڕاست نییە.', 'البريد أو الرمز غير صحيح.', 'E-posta veya kod doğru değil.', 'Die E-Mail oder der Code stimmt nicht.'],
+    e_failed: ['It did not work. Check the internet and try again.', 'نەکرا. ئینتەرنێت بپشکنە و دووبارە هەوڵ بدەوە.', 'لم ينجح. تحقق من الإنترنت وحاول مجدداً.', 'Olmadı. İnterneti kontrol edip tekrar dene.', 'Das hat nicht geklappt. Prüfe die Internetverbindung und versuch es noch einmal.']
   };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   function t(k) { return W[k][IX[lang()]]; }
@@ -42,7 +42,7 @@
   }
   var F = "font-family: Inter, 'Noto Sans Arabic', system-ui, sans-serif", BT = 'width: 100%; min-height: 52px; border-radius: 10px; font: 600 15px Inter, \'Noto Sans Arabic\', system-ui, sans-serif; cursor: pointer; ', INP = 'width: 100%; height: 52px; box-sizing: border-box; padding: 0 14px; border: 1px solid #DFE7EF; border-radius: 10px; background: #fff; color: #172B3A; font: 400 16px Inter, \'Noto Sans Arabic\', system-ui, sans-serif';
   function sheet(html, name) {
-    var o = document.createElement('div'), l = lang(), was = document.activeElement; o.id = 'rjSheet'; o.dir = l === 'en' || l === 'tr' ? 'ltr' : 'rtl';
+    var o = document.createElement('div'), l = lang(), was = document.activeElement; o.id = 'rjSheet'; o.dir = l === 'ku' || l === 'ar' ? 'rtl' : 'ltr';
     o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', name);
     o.style.cssText = 'position: fixed; inset: 0; z-index: 100001; background: rgba(16,43,70,.55); display: flex; align-items: flex-end; justify-content: center; ' + F;
     o.innerHTML = '<div style="width: 100%; max-width: 480px; max-height: 94vh; overflow-y: auto; box-sizing: border-box; background: #F5F8FB; color: #172B3A; border-radius: 18px 18px 0 0; padding: 22px 20px calc(env(safe-area-inset-bottom) + 22px); display: flex; flex-direction: column; gap: 14px">' + html + '</div>';

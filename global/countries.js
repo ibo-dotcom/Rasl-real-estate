@@ -4,7 +4,7 @@
   var CC = window.RCountries; // the list is in cross.js
   function names(l) { try { return new Intl.DisplayNames([l], { type: 'region' }); } catch (e) { return null; } }
   var en = names('en');
-  function lang() { var l = document.documentElement.lang || ''; try { l = localStorage.getItem('reg_lang') || l; } catch (e) { } return { ku: 'ckb', ar: 'ar', tr: 'tr' }[l] || 'en'; }
+  function lang() { var l = document.documentElement.lang || ''; try { l = localStorage.getItem('reg_lang') || l; } catch (e) { } return { ku: 'ckb', ar: 'ar', tr: 'tr', de: 'de' }[l] || 'en'; }
   function make(el) {
     if (!el || el.tagName !== 'INPUT' || !en) return;
     var l = lang(), nm = names(l) || en; if (l === 'ckb' && nm.resolvedOptions().locale.indexOf('ckb') !== 0) nm = names('ar') || en; // phones without Kurdish names
