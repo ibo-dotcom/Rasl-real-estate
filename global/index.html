@@ -1421,7 +1421,10 @@ if(!SB){msg(T('m_offline'));return;}
 if(a&&a.disabled)return;if(a)a.disabled=true;msg(RPass.t('wait',st.lang),true);
 try{var e=await RPass.login(SB);if(e){msg(RPass.t(e,st.lang));return;}await loadMe();if(!me){msg(st.mainLogin?mainLoginText():T('m_offline'));return;}_bioOk=true;location.hash='#Main';}catch(x){msg(T('m_offline'));}finally{if(a)a.disabled=false;}
 },
-signout:async function(){try{if(SB)await SB.auth.signOut();}catch(e){}me=null;team=[];location.hash='#Welcome';render();},
+signout:async function(){
+/* this phone only: the same account stays open on the member's other phones. The owner is asked first, so that the account is not closed by mistake */
+if(me&&me.role==='owner'){var li={en:0,ku:1,ar:2,tr:3,de:4}[get('reg_lang')||'ku']||0;if(!confirm(['Sign out of the owner account on this phone? You need your password to come back in.','لە هەژماری خاوەن لەسەر ئەم مۆبایلە دەچیتە دەرەوە؟ بۆ گەڕانەوە وشەی نهێنیت پێویستە.','هل تريد الخروج من حساب المالك على هذا الهاتف؟ ستحتاج إلى كلمة المرور للعودة.','Bu telefonda sahip hesabından çıkılsın mı? Geri dönmek için şifreniz gerekir.','Auf diesem Handy vom Inhaberkonto abmelden? Zum Zurückkommen brauchst du dein Passwort.'][li]))return;}
+try{if(SB)await SB.auth.signOut({scope:'local'});}catch(e){}me=null;team=[];location.hash='#Welcome';render();},
 changePass:async function(a){
 var out=function(t,ok){var el=$('pwmsg');if(el){el.textContent=t;el.style.color=ok?'#173F63':'#B42318';}};
 var p1=$('pw_new')?$('pw_new').value:'',p2=$('pw_again')?$('pw_again').value:'';
@@ -2364,7 +2367,7 @@ function kindSheet(){var k=st.kindView,K={sale:'k11',rent:'k12',offplan:'k13',in
  return h+'</div></div>';}
 
 // ---- Auto-update: every phone moves to the newest version by itself ----
-var APP_VER='20270101410000';
+var APP_VER='20270101420000';
 (function(){if(APP_VER.indexOf('__')===0)return;var busy=false,shown=false;
  function busyNow(){var a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||!!document.querySelector('.tm-sheet');}
  function go(v){try{var k='rasl_upd_'+v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}
