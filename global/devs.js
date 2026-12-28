@@ -81,7 +81,7 @@
   var T = { ku: 'خاوەن پڕۆژەیت؟ لێرە بچۆ ژوورەوە', ar: 'مالك مشروع؟ سجّل الدخول هنا', en: 'Project owner? Sign in here', tr: 'Proje sahibi misiniz? Buradan girin',de:'Projekteigentümer? Hier anmelden' };
   function door() {
     var at = document.querySelector('#app a[href="#Register"]') || document.querySelector('a[href="#Register"]'); if (!at || document.getElementById('dv-door') || !/^#?(Welcome|Login)?$/.test(location.hash)) return;
-    var l = 'ku'; try { l = localStorage.getItem('reg_lang') || 'ku'; } catch (e) { } var a = document.createElement('a'); a.id = 'dv-door'; a.href = 'dev.html'; a.textContent = T[l] || T.ku; a.style.cssText = 'display:flex;align-items:center;justify-content:center;min-height:44px;color:#173F63;font-weight:600;font-size:14px;text-decoration:underline'; at.parentNode.appendChild(a);
+    var l = 'ku'; try { l = localStorage.getItem('reg_lang') || 'ku'; } catch (e) { } var a = document.createElement('a'); a.id = 'dv-door'; a.href = 'dev.html'; a.textContent = T[l] || T.ku; a.style.cssText = 'display:flex;align-items:center;justify-content:center;min-height:44px;color:#173F63;font-weight:600;font-size:14px;text-decoration:underline'; (at.closest('[data-door-row]') || at).parentNode.appendChild(a);
   }
   new MutationObserver(door).observe(document.body, { childList: true, subtree: true }); door();
 })();

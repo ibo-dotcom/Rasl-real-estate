@@ -56,7 +56,7 @@
     if (pushed && !fromPop) { pushed = false; try { history.back(); } catch (e) { } } pushed = false;
   }
   window.addEventListener('popstate', function () { if (!window.RBack && box.classList.contains('on')) close(true); });
-  box.addEventListener('click', function (e) { var b = e.target.closest('[data-rb]'); if (!b) return; var k = b.getAttribute('data-rb'); if (k === 'home') { if (window.RBack && window.RBack.clear) window.RBack.clear(); shut(); location.hash = guest() ? '#Welcome' : '#Main'; return; } if (k === 'x') { if (!stepBack()) close(); } else go(k); });
+  box.addEventListener('click', function (e) { var b = e.target.closest('[data-rb]'); if (!b) return; var k = b.getAttribute('data-rb'); if (k === 'home') { if (window.RBack && window.RBack.clear) window.RBack.clear(); shut(); location.hash = '#Main'; return; } if (k === 'x') { if (!stepBack()) close(); } else go(k); });
   window.openRasl = open;
   // the app's own bottom bar stays under the projects, so every part is one tap away
   function fit() {
