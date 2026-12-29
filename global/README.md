@@ -545,3 +545,8 @@ The whole app was restyled without changing any feature, route, database call or
 - Rasl projects page: new cards (price, area, rooms, buildings, floors, units free), search and price sorting, Buy / Sell on each card, on each project page and on each apartment type. Manhattan's apartments now have the team sale button as well.
 - On the public page (`rasl/`) Sell goes to `global/?rasl=p-ID` (or a Manhattan unit code), which opens the same place once the member is signed in.
 - The lowest price comes from `priceFrom`, else the cheapest listed type, else the lowest villa price per m².
+
+### Erbil land map (2026-12-29)
+- `rasl/zewi.html`, in both menus («زەوییەکانی هەولێر») and at `rasl/#lands`: proposed land-use zones, main roads, neighbourhoods with their sector numbers, and the CRM projects. Search by name or sector number, my location, directions.
+- It refreshes by itself: projects come from `rasl/naxsha-projects.json` (read again every five minutes); zones, roads and neighbourhoods from `rasl/zewi-data.json`, which `tools/zewi-data.py` renews on every publish and once a day (`.github/workflows/pages.yml`). If a source is down, the saved copy stays.
+- It shows no plot boundaries or title deeds. The zones come from a public ArcGIS layer that states no licence; to drop them, empty `Z` in `zewi-data.json` and the zones part of the script.

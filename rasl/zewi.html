@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>نەخشەی زەوییەکانی هەولێر</title>
+<meta name="description" content="نەخشەی زەوییەکانی هەولێر: گەڕەک، ژمارەی کەرت، جۆری زەوی و پڕۆژەکان.">
+<link rel="icon" href="img/icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light;--navy:#102b46;--line:#dfe7ef;--soft:#56677a;--acc:#c8102e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{color-scheme:light;background:#fff;color:#172b3a;font:16px/1.55 Vazirmatn,"Noto Sans Arabic",Tahoma,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+button,input{font:inherit;color:inherit}
+button,.b{min-height:44px;border:0;border-radius:8px;padding:4px 14px;background:#eaf1f7;color:var(--navy);font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{background:var(--navy);color:#fff;padding:10px 16px 12px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;position:relative;z-index:3}
+h1{font-size:22px;line-height:1.25;margin:0;font-weight:800}
+#q{width:100%;min-height:44px;border:0;border-radius:8px;padding:4px 14px;background:#fff;color:#172b3a}
+#hits{position:absolute;top:100%;inset-inline:16px;background:#fff;color:#172b3a;border-radius:0 0 8px 8px;box-shadow:0 10px 24px #0004;max-height:50vh;overflow:auto}
+#hits button{width:100%;justify-content:space-between;background:none;border-radius:0;border-bottom:1px solid var(--line);gap:12px}
+#hits small{color:var(--soft);font-weight:400;font-size:14px}#hits p{margin:0;padding:12px 14px}
+main{position:relative;overflow:hidden;background:#f6f4ef}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#zoom{position:absolute;left:12px;top:12px;display:grid;gap:6px}
+#zoom button{width:44px;padding:0;font-size:22px;background:#fff;box-shadow:0 1px 6px #0003}
+#card{position:absolute;right:12px;bottom:12px;width:min(360px,calc(100% - 24px));background:#fff;border-radius:10px;box-shadow:0 4px 20px #0004;padding:14px 16px}
+#card h2{margin:0 40px 2px 0;margin-inline:0 40px;font-size:19px;line-height:1.35;font-weight:800}
+#card p{margin:0 0 6px;color:var(--soft);font-size:15px}
+#card .r{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}#card .r .b{flex:1 1 130px}.main{background:var(--navy);color:#fff}
+#x{position:absolute;inset-inline-end:6px;top:6px;width:44px;background:none;font-size:20px}
+[hidden]{display:none!important}
+footer{border-top:1px solid var(--line);padding:8px 16px;font-size:14px;color:var(--soft)}
+#lay{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+#lay button{flex:none;font-size:14px;gap:8px;background:#fff;border:1px solid var(--line)}
+#lay button[aria-pressed=false]{opacity:.5;text-decoration:line-through}
+#lay i{width:16px;height:16px;border-radius:4px;border:1px solid #0003}
+@media(max-width:560px){header{grid-template-columns:minmax(0,1fr)}h1{font-size:19px}footer p{font-size:13px;line-height:1.45}}
+footer p{margin:0}
+.in h1{display:none}.in header{grid-template-columns:minmax(0,1fr);padding:8px 12px}
+</style>
+</head>
+<body>
+<header><h1 id="h1">نەخشەی زەوییەکانی هەولێر</h1><input id="q" type="search" autocomplete="off" placeholder="ناوی گەڕەک یان ژمارەی کەرت، وەک 228" aria-label="گەڕان"><div id="hits" hidden></div></header>
+<main><canvas id="c" tabindex="0" aria-label="نەخشەی هەولێر"></canvas>
+<div id="zoom"><button id="zi" aria-label="نزیککردنەوە">+</button><button id="zo" aria-label="دوورخستنەوە">−</button><button id="me" aria-label="شوێنی من"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div>
+<section id="card" aria-live="polite"><button id="x" aria-label="داخستن">×</button><h2 id="t">دەست لە هەر شوێنێک بدە</h2><p id="s">جۆری زەوییەکە و نزیکترین گەڕەک پیشان دەدرێت.</p><div class="r" id="r"></div></section></main>
+<footer><div id="lay"></div><p id="ft">ڕەنگەکان پلانی پێشنیارکراوی بەکارهێنانی زەوین (ArcGIS، 2023)، نەک تاپۆ. سنووری پارچەکان لێرە نییە؛ پێش کڕین لە شارەوانی و تاپۆ بپرسە. ڕێگا و گەڕەک: © بەشداربووانی OpenStreetMap.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i),c=$('c'),g=c.getContext('2d');
+const LG=['ckb','ar','en','de'],lg=Math.max(0,LG.indexOf(new URLSearchParams(location.search).get('lang'))),IN=window.parent!==window;
+const W0={ // Kurdish, Arabic, English, German
+h1:['نەخشەی زەوییەکانی هەولێر','خريطة أراضي أربيل','Erbil land map','Grundstückskarte Erbil'],
+ph:['ناوی گەڕەک یان ژمارەی کەرت، وەک 228','اسم الحي أو رقم القطاع، مثل 228','Neighbourhood or sector number, such as 228','Viertel oder Sektornummer, z. B. 228'],
+tap:['دەست لە هەر شوێنێک بدە','اضغط على أي مكان','Tap any place','Tippen Sie auf einen Ort'],
+tap2:['جۆری زەوییەکە و نزیکترین گەڕەک پیشان دەدرێت.','يظهر نوع الأرض وأقرب حي.','See the type of land and the nearest neighbourhood.','Sie sehen die Art des Landes und das nächste Viertel.'],
+out:['دەرەوەی ناوچەکانی پلانەکە','خارج مناطق المخطط','Outside the zones of the plan','Außerhalb der Zonen des Plans'],
+kind:['جۆری زەوی لە پلانەکەدا: ','نوع الأرض في المخطط: ','Land type in the plan: ','Landart im Plan: '],
+area:['ڕووبەری ناوچەکە: ','مساحة المنطقة: ','Zone area: ','Fläche der Zone: '],
+km2:['کم²','كم²','km²','km²'],km:['کم','كم','km','km'],
+near:['نزیکترین گەڕەک: ','أقرب حي: ','Nearest neighbourhood: ','Nächstes Viertel: '],
+sky:['وێنەی ئاسمان','صورة جوية','Satellite view','Satellitenbild'],
+way:['ڕێگا بۆ ئێرە','الطريق إلى هنا','Directions','Route'],
+pp:['لاپەڕەی پڕۆژە','صفحة المشروع','Project page','Projektseite'],src:['سەرچاوە','المصدر','Source','Quelle'],
+none:['نەدۆزرایەوە. ناوی گەڕەک یان ژمارەی کەرت بنووسە.','لا نتيجة. اكتب اسم الحي أو رقم القطاع.','Nothing found. Type a neighbourhood or a sector number.','Nichts gefunden. Geben Sie ein Viertel oder eine Sektornummer ein.'],
+err:['نەخشەکە بار نەبوو','لم تُحمّل الخريطة','The map did not load','Die Karte wurde nicht geladen'],
+err2:['ئینتەرنێتەکەت بپشکنە و لاپەڕەکە نوێ بکەرەوە.','تحقق من الإنترنت وأعد فتح الصفحة.','Check the connection and reload the page.','Prüfen Sie die Verbindung und laden Sie die Seite neu.'],
+me:['شوێنی من','موقعي','My location','Mein Standort'],
+nome:['شوێنەکەت نەدۆزرایەوە. لە ڕێکخستنی مۆبایل ڕێگە بە شوێن بدە.','لم يُحدد موقعك. اسمح بالموقع من إعدادات الهاتف.','Your location was not found. Allow location in the phone settings.','Ihr Standort wurde nicht gefunden. Erlauben Sie den Standort in den Einstellungen.'],
+v:['گوند','قرية','Village','Dorf'],n:['گەڕەک','حي','Neighbourhood','Viertel'],tw:['شارۆچکە','بلدة','Town','Kleinstadt'],ct:['شار','مدينة','City','Stadt'],pr:['پڕۆژە','مشروع','Project','Projekt'],given:['زەویی دابەشکراو','أراضٍ موزعة','Distributed plots','Verteilte Grundstücke'],
+res:['نیشتەجێبوون','سكني','Residential','Wohnen'],biz:['بازرگانی','تجاري','Business','Gewerbe'],ind:['پیشەسازی و لۆجستی','صناعة ولوجستيات','Industry and logistics','Industrie und Logistik'],grn:['سەوزایی','مساحات خضراء','Green areas','Grünflächen'],oth:['هیتر','أخرى','Other','Sonstiges'],prj:['پڕۆژەکان','المشاريع','Projects','Projekte'],
+ft:['ڕەنگەکان پلانی پێشنیارکراوی بەکارهێنانی زەوین (ArcGIS، 2023)، نەک تاپۆ. سنووری پارچەکان لێرە نییە؛ پێش کڕین لە شارەوانی و تاپۆ بپرسە. ڕێگا و گەڕەک: © بەشداربووانی OpenStreetMap.','الألوان هي المخطط المقترح لاستعمال الأراضي (ArcGIS، 2023) وليست سندات ملكية. حدود القطع غير موجودة هنا؛ اسأل البلدية والتسجيل العقاري قبل الشراء. الطرق والأحياء: © مساهمو OpenStreetMap.','Colours show the proposed land-use plan (ArcGIS, 2023), not title deeds. Plot boundaries are not shown; ask the municipality and the land registry before you buy. Roads and neighbourhoods: © OpenStreetMap contributors.','Die Farben zeigen den vorgeschlagenen Flächennutzungsplan (ArcGIS, 2023), kein Grundbuch. Grundstücksgrenzen sind nicht enthalten; fragen Sie vor dem Kauf die Gemeinde und das Grundbuchamt. Straßen und Viertel: © OpenStreetMap-Mitwirkende.']};
+const w=k=>W0[k][lg];
+document.documentElement.lang=LG[lg];document.documentElement.dir=lg>1?'ltr':'rtl';document.title=w('h1')+' · Rasl Real Estate Global';if(IN)document.body.className='in';
+$('h1').textContent=w('h1');$('q').placeholder=w('ph');$('t').textContent=w('tap');$('s').textContent=w('tap2');$('ft').textContent=w('ft');$('me').title=w('me');$('me').setAttribute('aria-label',w('me'));
+const zn=z=>{const t=T[z[1]]||T[''];return lg===0?t[0]:lg===2&&z[1]?z[1].replace('GreenBelt_1','Green Belt'):w(t[2])},pn=p=>(lg===1?p[2]:lg>1?p[1]:'')||p[0];
+const T={ // zone name in the source: [Kurdish, colour, group]
+'Primarily Residential Districts':['نیشتەجێبوون','#f3c969','res'],
+'Business Districts with Mixed Use':['بازرگانی و تێکەڵ','#e2725b','biz'],'Main City Centers':['سەنتەری سەرەکیی شار','#e2725b','biz'],'Large Satellite Centers':['سەنتەری لاوەکیی گەورە','#e2725b','biz'],'Specialist Districts':['ناوچەی تایبەتمەند','#e2725b','biz'],'ARAT New zone':['ناوچەی نوێی ARAT','#e2725b','biz'],
+'Heavy Industry':['پیشەسازیی قورس','#9a8fb8','ind'],'Petrochemicals and Potential Polluters':['پترۆکیمیایی و پیسکەر','#9a8fb8','ind'],'Agro-Industries':['پیشەسازیی کشتوکاڵی','#9a8fb8','ind'],'Logistic Area':['ناوچەی لۆجستی','#9a8fb8','ind'],'Logistics-Warehouses':['لۆجستی و کۆگا','#9a8fb8','ind'],'Airport Logistic Area':['لۆجستیی فڕۆکەخانە','#9a8fb8','ind'],
+'Green Belt':['پشتێنی سەوز','#a9cf9c','grn'],'GreenBelt_1':['پشتێنی سەوز','#a9cf9c','grn'],'Great Wadis National Park Boundary':['پارکی نیشتمانیی دۆڵەکان','#a9cf9c','grn'],'Major Landscape':['سەوزایی سەرەکی','#a9cf9c','grn'],'Water Park':['پارکی ئاو','#a9cf9c','grn'],
+'Airport and Aviation Uses':['فڕۆکەخانە','#b9c4cf','oth'],'Airport Forbidden Area':['ناوچەی قەدەغەی فڕۆکەخانە','#b9c4cf','oth'],'Strategic Park and Ride':['وەستانی ئۆتۆمبێل و گواستنەوە','#b9c4cf','oth'],'Long Term Reserve (Uses to be Determined Later)':['یەدەگی داهاتوو','#b9c4cf','oth'],'':['لە پلانەکەدا ناوی نییە','#b9c4cf','oth']};
+const L=[['res','#f3c969'],['biz','#e2725b'],['ind','#9a8fb8'],['grn','#a9cf9c'],['oth','#b9c4cf'],['prj','#c8102e']];
+const on={};L.forEach(l=>on[l[0]]=true);
+const K=Math.cos(36.19*Math.PI/180),NEWS=[
+['گەڕەکی تارین، کەسنەزان','4,150 پارچە زەوی، هەریەک 200 م² (8×25). دەکەوێتە ڕۆژهەڵاتی سەنتەری کەسنەزان. نیشانەکە لەسەر ناوەندی کەسنەزانە، نەک پارچەکان.','کەسنەزان','https://www.basnews.com/so/babat/912417']];
+let D={Z:[],R:[],P:[],J:[]},cx=44.01,cy=36.19,k=2600,W=1,H=1,sel=null,dpr=1,raf=0;
+const X=x=>(x-cx)*K*k+W/2,Y=y=>(cy-y)*k+H/2,ux=x=>(x-W/2)/K/k+cx,uy=y=>cy-(y-H/2)/k;
+const draw=()=>{if(!raf)raf=requestAnimationFrame(paint)};
+function paint(){raf=0;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#f6f4ef';g.fillRect(0,0,W,H);
+ for(const z of D.Z){const t=T[z[1]]||T[''];if(!on[t[2]])continue;g.beginPath();for(const p of z[3])for(const r of p){r.forEach((q,i)=>i?g.lineTo(X(q[0]),Y(q[1])):g.moveTo(X(q[0]),Y(q[1])));g.closePath()}
+  g.globalAlpha=sel&&sel.z===z?.95:.62;g.fillStyle=t[1];g.fill('evenodd');g.globalAlpha=1;g.strokeStyle=sel&&sel.z===z?'#102b46':'#fff';g.lineWidth=sel&&sel.z===z?2.5:1;g.stroke()}
+ g.lineJoin=g.lineCap='round';const s=Math.min(2.4,Math.max(.7,k/6000));
+ for(const pass of[0,1])for(const r of D.R){g.beginPath();r[1].forEach((q,i)=>i?g.lineTo(X(q[0]),Y(q[1])):g.moveTo(X(q[0]),Y(q[1])));g.strokeStyle=pass?'#fff':'#7d8b99';g.lineWidth=(r[0]*1.3+(pass?0:1.6))*s;g.stroke()}
+ const used=[],lab=(txt,x,y,f,col,must)=>{g.font=f+' Vazirmatn,Tahoma,sans-serif';const w=g.measureText(txt).width+8,h=20,b=[x-w/2,y-h/2,x+w/2,y+h/2];if(x<-60||y<-20||x>W+60||y>H+20)return;if(!must&&used.some(u=>b[0]<u[2]&&b[2]>u[0]&&b[1]<u[3]&&b[3]>u[1]))return;used.push(b);g.lineWidth=4;g.strokeStyle='#ffffffe6';g.strokeText(txt,x,y);g.fillStyle=col;g.fillText(txt,x,y)};
+ g.textAlign='center';g.textBaseline='middle';g.direction=lg>1?'ltr':'rtl';
+ if(on.prj)for(const j of D.J){const x=X(j[2]),y=Y(j[3]);g.beginPath();g.arc(x,y,6,0,7);g.fillStyle='#c8102e';g.fill();g.lineWidth=2;g.strokeStyle='#fff';g.stroke()}
+ if(sel){const x=X(sel.x),y=Y(sel.y);g.beginPath();g.moveTo(x,y-10);g.lineTo(x-8,y-24);g.arc(x,y-29,10,2.6,.54);g.closePath();g.fillStyle='#c8102e';g.fill();g.lineWidth=3;g.strokeStyle='#fff';g.stroke()}
+ for(const lv of[3,2,1,0]){if(lv===1&&k<5200||lv===0&&k<7000)continue;for(const p of D.P)if(p[3]===lv)lab(pn(p),X(p[4]),Y(p[5]),lv>2?'800 19px':lv>1?'600 15px':'600 13px',lv?'#102b46':'#56677a')}
+ if(on.prj&&k>9000)for(const j of D.J)lab(jn(j),X(j[2]),Y(j[3])-16,'600 13px','#a30d25')}
+const jn=j=>{const a=j[0].split(' · ');return lg>0&&a[1]?a[1]:a[0]};
+const size=()=>{const b=c.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=b.width;H=b.height;c.width=W*dpr;c.height=H*dpr;draw()};
+const inR=(r,x,y)=>{let o=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const a=r[i],b=r[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])o=!o}return o};
+const zone=(x,y)=>{let best=null;for(const z of D.Z){if(!on[(T[z[1]]||T[''])[2]])continue;if(z[3].some(p=>inR(p[0],x,y)&&!p.slice(1).some(h=>inR(h,x,y)))&&(!best||z[2]<best[2]))best=z}return best};
+const km=(x,y,a,b)=>Math.hypot((x-a)*K,y-b)*111.3;
+const link=(h,t,m)=>{const a=document.createElement('a');a.className='b'+(m?' main':'');a.href=h;a.target='_blank';a.rel='noopener';a.textContent=t;return a};
+function show(x,y,o={}){const z=zone(x,y);let n=null,d=1e9;for(const p of D.P){if(p[3]===3)continue;const e=km(x,y,p[4],p[5]);if(e<d)d=e,n=p}
+ sel={x,y,z};const zt=z?zn(z):'';$('t').textContent=o.t||zt||w('out');
+ const s=[];if(o.s)s.push(o.s);if(o.t&&zt)s.push(w('kind')+zt);if(!o.t&&z)s.push(w('area')+'\u2066'+z[2].toLocaleString('en')+'\u2069 '+w('km2'));if(!o.t&&n&&d<4)s.push(w('near')+pn(n)+' (\u2066'+d.toFixed(1)+'\u2069 '+w('km')+')');
+ $('s').textContent=s.join(' · ');const q=y.toFixed(6)+','+x.toFixed(6);$('r').replaceChildren(link('https://www.google.com/maps/search/?api=1&query='+q,'Google Maps',1),link('https://www.google.com/maps/@?api=1&map_action=map&basemap=satellite&zoom=17&center='+q,w('sky')),link('https://www.google.com/maps/dir/?api=1&destination='+q,w('way')));
+ if(o.u&&/^https:\/\//.test(o.u)){const a=link(o.u,o.ut),m=/#p-([\w-]+)$|#(manhattan)$/.exec(o.u);if(m&&IN)a.onclick=e=>{e.preventDefault();parent.postMessage({rasl:'open',id:m[1]||m[2]},location.origin)};$('r').append(a)};$('card').hidden=false;draw()}
+const go=(x,y,z,o)=>{cx=x;cy=y;k=Math.max(k,z);show(x,y,o)};
+const zoom=(f,x=W/2,y=H/2)=>{const a=ux(x),b=uy(y);k=Math.min(120000,Math.max(700,k*f));cx+=a-ux(x);cy+=b-uy(y);draw()};
+const pt=new Map();let moved=0,gap=0;const at=e=>{const b=c.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);pt.set(e.pointerId,at(e));if(pt.size===1)moved=0;gap=0};
+c.onpointermove=e=>{const o=pt.get(e.pointerId);if(!o)return;const n=at(e);pt.set(e.pointerId,n);if(pt.size===1){moved+=Math.hypot(n[0]-o[0],n[1]-o[1]);cx-=(n[0]-o[0])/K/k;cy+=(n[1]-o[1])/k;draw()}else{moved=99;const[a,b]=[...pt.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap)zoom(d/gap,(a[0]+b[0])/2,(a[1]+b[1])/2);gap=d}};
+c.onpointerup=e=>{const p=at(e);pt.delete(e.pointerId);gap=0;if(moved>8||pt.size)return;const j=on.prj&&D.J.find(j=>Math.hypot(X(j[2])-p[0],Y(j[3])-p[1])<16);if(j)show(j[2],j[3],{t:j[0],s:j[1],u:j[4],ut:w('pp')});else show(ux(p[0]),uy(p[1]))};
+c.onpointercancel=e=>{pt.delete(e.pointerId);gap=0};
+c.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0015),...at(e))},{passive:false});
+c.onkeydown=e=>{const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(m){cx+=m[0]*80/K/k;cy+=m[1]*80/k;draw();e.preventDefault()}else if(e.key==='+'||e.key==='=')zoom(1.5);else if(e.key==='-')zoom(1/1.5);else if(e.key==='Enter')show(cx,cy)};
+$('zi').onclick=()=>zoom(1.6);$('zo').onclick=()=>zoom(1/1.6);$('x').onclick=()=>{$('card').hidden=true;sel=null;draw()};
+L.forEach(l=>{const b=document.createElement('button'),i=document.createElement('i');i.style.background=l[1];b.append(i,w(l[0]));b.setAttribute('aria-pressed',true);b.onclick=()=>{on[l[0]]=!on[l[0]];b.setAttribute('aria-pressed',on[l[0]]);draw()};$('lay').append(b)});
+const nf=s=>String(s).toLowerCase().replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[ھهةە]/g,'ه').replace(/ڕ/g,'ر').replace(/ڵ/g,'ل').replace(/ێ/g,'ی').replace(/ۆ/g,'و').replace(/وو/g,'و').replace(/[\s\u200c\-]/g,'');
+let F=[];const find=()=>{const q=nf($('q').value),h=$('hits');if(!q){h.hidden=true;return}
+ const r=F.filter(f=>f.n.includes(q)).sort((a,b)=>a.n.indexOf(q)-b.n.indexOf(q)).slice(0,12);
+ h.replaceChildren(...r.map(f=>{const b=document.createElement('button'),s=document.createElement('small');s.textContent=f.k;b.append(f.t,s);b.onclick=()=>{h.hidden=true;$('q').value='';$('q').blur();go(f.x,f.y,f.z,f.o)};return b}));
+ if(!r.length){const p=document.createElement('p');p.textContent=w('none');h.append(p)}h.hidden=false};
+$('q').oninput=find;$('q').onkeydown=e=>{if(e.key==='Enter')$('hits').querySelector('button')?.click();if(e.key==='Escape')$('hits').hidden=true};
+const ro=new ResizeObserver(size);ro.observe(c);document.fonts?.ready.then(draw);
+const get=async u=>{const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;return r.text()};
+const index=()=>{const kd=[w('v'),w('n'),w('tw'),w('ct')];
+ F=[...NEWS.map(n=>{const p=D.P.find(p=>p[3]===2&&p[0]===n[2]);return p&&{t:n[0],k:w('given'),n:nf(n[0]),x:p[4],y:p[5],z:12000,o:{t:n[0],s:n[1],u:n[3],ut:w('src')}}}).filter(Boolean),
+ ...D.P.map(p=>({t:pn(p),k:kd[p[3]],n:nf(p[0]+' '+p[1]+' '+p[2]),x:p[4],y:p[5],z:p[3]>1?12000:26000,o:{t:pn(p),s:kd[p[3]]}})),
+ ...D.J.map(j=>({t:j[0],k:w('pr'),n:nf(j[0]),x:j[2],y:j[3],z:22000,o:{t:j[0],s:j[1],u:j[4],ut:w('pp')}}))]};
+/* new roads, zones and projects appear by themselves: read at opening, on coming back, and every five minutes */
+let was={},busy=false;const load=async()=>{if(busy)return;busy=true;try{
+ const a=await Promise.allSettled([get('zewi-data.json'),get('naxsha-projects.json')]);let ch=false;
+ if(a[0].value&&a[0].value!==was.a){const d=JSON.parse(a[0].value);d.Z.sort((p,q)=>q[2]-p[2]);D={...D,Z:d.Z,R:d.R,P:d.P};if(sel)sel.z=zone(sel.x,sel.y);was.a=a[0].value;ch=true}
+ if(a[1].value&&a[1].value!==was.b){D.J=Object.values(JSON.parse(a[1].value)).filter(v=>!v.hide&&v.k&&v.lo>43.6&&v.lo<44.4&&v.la>35.9&&v.la<36.5).map(v=>[v.k,v.note||'',v.lo,v.la,v.u||'']);was.b=a[1].value;ch=true}
+ if(ch){index();draw()}if(!was.a&&!sel){$('t').textContent=w('err');$('s').textContent=w('err2')}else if($('t').textContent===w('err')){$('t').textContent=w('tap');$('s').textContent=w('tap2')}
+}catch(e){}busy=false};
+$('me').onclick=()=>{const no=()=>{$('card').hidden=false;$('t').textContent=w('me');$('s').textContent=w('nome');$('r').replaceChildren()};if(!navigator.geolocation)return no();navigator.geolocation.getCurrentPosition(p=>go(p.coords.longitude,p.coords.latitude,22000,{t:w('me')}),no,{enableHighAccuracy:true,timeout:15000})};
+{const b=c.getBoundingClientRect();k=Math.max(1500,Math.min(b.width,b.height)/.24)}
+load();setInterval(()=>{if(!document.hidden)load()},5*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+}
+</script>
+</body></html>

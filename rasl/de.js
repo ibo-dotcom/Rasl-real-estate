@@ -1,5 +1,7 @@
 /* German for the projects app: English text of I18N/I18P -> German. Loaded only when German is chosen (setLang in index.html). */
 window.RASL_DE={
+"Erbil land map":"Grundstückskarte Erbil",
+"Neighbourhoods, sector numbers and land types on the map":"Viertel, Sektornummern und Landarten auf der Karte",
 "Installment":"Rate",
 "Add a project":"Projekt hinzufügen",
 "Towers and sales":"Türme und Verkauf",

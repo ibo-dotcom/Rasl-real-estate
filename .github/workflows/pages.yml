@@ -4,6 +4,8 @@ on:
   push:
     branches: [claude/awesome-goldberg-8ji8zs, claude/eager-ramanujan-1ewuff]
   workflow_dispatch:
+  schedule:
+    - cron: '17 1 * * *'   # once a day: new roads and neighbourhoods on the Erbil land map
 permissions:
   contents: read
   pages: write
@@ -19,6 +21,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Newest data for the Erbil land map (keeps the saved copy if a source is down)
+        run: test ! -f tools/zewi-data.py || python3 -I tools/zewi-data.py
+        continue-on-error: true
+        timeout-minutes: 6
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
