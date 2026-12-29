@@ -550,3 +550,8 @@ The whole app was restyled without changing any feature, route, database call or
 - `rasl/zewi.html`, in both menus («زەوییەکانی هەولێر») and at `rasl/#lands`: proposed land-use zones, main roads, neighbourhoods with their sector numbers, and the CRM projects. Search by name or sector number, my location, directions.
 - It refreshes by itself: projects come from `rasl/naxsha-projects.json` (read again every five minutes); zones, roads and neighbourhoods from `rasl/zewi-data.json`, which `tools/zewi-data.py` renews on every publish and once a day (`.github/workflows/pages.yml`). If a source is down, the saved copy stays.
 - It shows no plot boundaries or title deeds. The zones come from a public ArcGIS layer that states no licence; to drop them, empty `Z` in `zewi-data.json` and the zones part of the script.
+
+### Active countries (2026-12-29)
+- Menu → Management → «وڵاتە چالاکەکان» (`opens.js`): the owner turns a country on or off. Members and guests see the projects and ads of active countries only, in the member app, in `rasl/` and on the world map; the owner always sees all of them. Iraq / Kurdistan is the base and stays on. Members see the list of active countries in their menu.
+- Kept in `rasl_docs` (`settings` / `countries`, `{"live": ["IQ", ...]}`). No row means Iraq only. This hides projects on the screen; it is not enforced by the database, and a direct link to a project's own 3D page still opens.
+- Projects, prices, ads and countries are read again every two minutes and on coming back to the app, and redrawn only when something changed.

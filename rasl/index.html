@@ -748,10 +748,12 @@ async function setOffer(o,state){
   catch(e){toast('پاشەکەوت نەکرا.')}
 }
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+/* open countries (../global/opens.js): members and guests see the projects of open countries only, the owner sees all */
+let OPEN=new Set(['IQ']),ALLP=null;const openOnly=()=>{if(ALLP)S.projects=ALLP.filter(p=>isAdmin||OPEN.has(p.country||'IQ')).map(p=>p.ext&&EXT[p.ext]?{...EXT[p.ext],...p}:p)};
 function sub(col){
   db.collection(col).onSnapshot(s=>{
     if(col==='units'){const o={};s.docs.forEach(d=>{const v=d.data();if(v.m){for(const k in v.m)o[d.id+'-'+k]={s:v.m[k]}}else if(v.s)o[d.id]={s:v.s}});S.units=o}
-    else if(col==='settings'){const d=s.docs.find(d=>d.id==='main');S.settings=d?d.data():{cash:0};rebuildAll()}
+    else if(col==='settings'){const d=s.docs.find(d=>d.id==='main');S.settings=d?d.data():{cash:0};const c=s.docs.find(d=>d.id==='countries');OPEN=new Set(['IQ',...(c&&Array.isArray(c.data().live)?c.data().live:[])]);openOnly();rebuildAll()}
     else if(col==='offers')S.offers=s.docs.flatMap(d=>(d.data().list||[]).map(o=>({...o,owner:d.id}))).sort((a,b)=>(b.ts||0)-(a.ts||0));
     else S[col]=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(b.ts||0)-(a.ts||0));
     refresh();
@@ -1787,7 +1789,7 @@ document.addEventListener('click',async e=>{const cl=e.target.closest('[data-cla
   openM(`<h3>شێرکردن</h3><p class="small mut">ئەم لینکە بنێرە. بە هەر وێبگەڕێک دەکرێتەوە و پێویستی بە کلاود نییە.</p><input readonly value="${esc(url)}" style="direction:ltr" onclick="this.select()"><div class="row"><button class="btn gold" type="button" id="sh-cp">کۆپیکردن</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(text+' '+url)}">واتسئەپ</a><a class="btn" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}">تێلێگرام</a><button class="btn" type="button" data-close>داخستن</button></div>`);
   $('#sh-cp').onclick=()=>copy(url,'لینکەکە کۆپی کرا.')},true);
 /* ---------- auto-update: everyone who opens the website link gets the newest version without doing anything ---------- */
-const APPV='161';
+const APPV='162';
 /* terms of use and reports (../global/rules.js): inside the Global app the terms are asked by Global itself */
 const repBtn=(id,name)=>HOSTED&&window.RRules&&!isAdmin?`<div class="wrap" data-notr style="padding:8px 16px 20px">${RRules.button('project',id,name)}</div>`:'';
 (()=>{if(!HOSTED||!window.RRules||!window.raslClient)return;raslClient().then(x=>RRules.init(x.c,x.id,false,document.documentElement.classList.contains('shell')),()=>{})})();
@@ -2809,7 +2811,7 @@ $$('section.band h2 + p.mut, section.top .wrap > h1 + p').forEach(p=>{if(p.datas
     if(d){db=d;demo=false;['units','listings','settings'].forEach(sub);
       db.collection('added').onSnapshot(q=>{S.added=q.docs.map(x=>({...x.data(),id:x.id}));refresh()},()=>{});
       db.collection('contacts').onSnapshot(q=>{S.contacts=q.docs.map(x=>({...x.data(),id:x.id}));refresh()},()=>{});
-      db.collection('projects').onSnapshot(q=>{S.projects=[...q.docs.map(x=>({...x.data(),id:x.id})),...SEED.filter(s=>!q.docs.some(x=>x.id===s.id))].map(d=>({...(d.ext&&EXT[d.ext]||{}),...d})).sort((a,b)=>(b.ts||0)-(a.ts||0));extLoad();refresh()},()=>{});
+      db.collection('projects').onSnapshot(q=>{ALLP=[...q.docs.map(x=>({...x.data(),id:x.id})),...SEED.filter(s=>!q.docs.some(x=>x.id===s.id))].map(d=>({...(d.ext&&EXT[d.ext]||{}),...d})).sort((a,b)=>(b.ts||0)-(a.ts||0));openOnly();extLoad();refresh()},()=>{});
       ['sales','payouts'].forEach(c=>db.collection(c).onSnapshot(q=>{S[c]=q.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>(b.ts||0)-(a.ts||0));refresh()},()=>{}));
       db.collection('media').onSnapshot(q=>{S.media=q.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>(b.ts||0)-(a.ts||0));refresh()},()=>{});
       let rootTried=false;db.collection('refs').onSnapshot(q=>{S.refs=q.docs.map(x=>({...x.data(),id:x.id}));if(!rootTried&&!q.metadata.fromCache){rootTried=true;ensureRoot()}refresh()},()=>{});

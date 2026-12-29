@@ -119,6 +119,7 @@
     if (f.hasAttribute('data-tax')) { b = f.querySelector('button'); var c = f.dataset.tax || v('c'), p = digits(v('pct')).replace(/[٫,]/g, '.'); if (!c || !/^\d+(\.\d+)?$/.test(p) || +p > 100) { er.textContent = T('e_tax'); er.scrollIntoView({ block: 'nearest' }); return; } if (!confirm(cn(c) + ': ' + p + '%\n' + T('txq'))) return; return run(b, 'country_tax_set', { p_country: c, p_pct: +p, p_base: v('base') }); }
     if (f.hasAttribute('data-rep')) { if (!v('c')) { f.elements.c.focus(); return; } return run(b, 'cross_rep', { p_country: v('c'), p_on: true, p_license: v('lic') }); }
     if (!v('to')) { er.textContent = T('e_same'); f.elements.to.focus(); return; }
+    if (window.ROpen && !D.owner && !window.ROpen.on(v('to'))) { er.textContent = window.ROpen.closed(); f.elements.to.focus(); return; }
     var num = digits(v('budget')).replace(/[^0-9]/g, '');
     run(b, 'cross_add', { p_from: v('from'), p_to: v('to'), p_city: v('city'), p_ptype: v('ptype'), p_budget: Number(num) || 0, p_note: v('note'), p_client: v('client'), p_phone: v('phone') });
   }
