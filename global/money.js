@@ -48,7 +48,7 @@
   }
   F.on(rows);
   window.RMoney = {
-    title: function () { return T('t'); },
+    title: function () { return T('t'); }, cname: cname,
     open: function (client, me) {
       if (box) return; sb = client; own = !!(me && me.role === 'owner'); q = ''; box = document.createElement('div'); box.id = 'rmoney'; box.dir = lang() === 1 || lang() === 2 ? 'rtl' : 'ltr'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', T('t')); box.setAttribute('data-notr', '');
       box.innerHTML = '<div class="in"><div class="hd"><h1>' + T('t') + '</h1><button type="button" data-exit>' + T('back') + '</button></div><p>' + T('s') + '</p><div class="g"><label>' + T('conv') + '<input data-amt inputmode="decimal" dir="ltr" maxlength="12" value="' + amt + '"></label><label>' + T('base') + '<select data-base>' + ['USD', 'EUR', 'IQD', 'TRY', 'AED', 'GBP'].concat(Object.keys(F.map).map(function (c) { return F.map[c]; }).sort()).filter(function (m, i, a) { return a.indexOf(m) === i; }).map(function (m) { return '<option value="' + m + '"' + (m === base ? ' selected' : '') + '>' + esc(F.name(m) + ' · ' + m) + '</option>'; }).join('') + '</select></label></div><label>' + T('q') + '<input data-q type="search"></label><div class="ls"></div><p class="s" data-at></p>' + (own ? ownForm() : '') + '</div>';
