@@ -122,7 +122,7 @@ label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
 #vcard .acts .pri{grid-column:1/-1;background:#a5733f;border-color:#a5733f;color:#fff}
 #vcard .acts .ras{grid-column:1/-1;background:#131c2e;border-color:#131c2e;color:#fff}
 #vcard .acts button[hidden]{display:none}
-#vcard .kv,#vcard .pl,#vcard #vcCat,#vcard #vcAdm{display:none!important}
+#vcard .kv,#vcard .pl,#vcard #vcAdm{display:none!important}
 #vcard{width:auto;max-width:calc(100% - 20px);padding:10px 12px}
 #vcard .hd{margin-bottom:0}
 #vcard .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -135,8 +135,21 @@ body.vsel .lgd,body.vsel #vgrid,body.vsel #pkT{display:none!important}
 .vtop #spots .rc{min-height:44px;text-align:start;white-space:normal;padding:6px 10px;font-size:13px}
 .vtop #spots .rc small{display:block;font-size:11px;opacity:.75}
 .vbox.mc.ins #inHead{display:none!important}
-.vbox.mc.ins .vtop>#inBack{display:inline-flex!important}
+.vbox.mc.bk .vtop>#inBack{display:inline-flex!important}
 #vcX{position:absolute;top:8px;inset-inline-start:8px;width:34px;height:34px;border-radius:50%;border:0;background:#efe6d8;color:#2b2119;font-size:18px;cursor:pointer}
+.vbox.full{position:fixed;inset:0;z-index:45;width:auto;height:auto;min-height:0;border-radius:0}
+html.fs,html.fs body{overflow:hidden}
+.vbox .vtop #fsX{width:40px;min-height:40px;padding:0;font-size:16px;flex:0 0 40px}.vbox:not(.mc) .vtop #fsX{width:100%}.vbox.mc.full .vtop>#fsX{display:flex!important}
+.vbox.mc.full .vtop{inset-inline:10px;align-items:center}.vbox.mc.full .vtop>#inBack{width:auto;min-height:42px;padding:0 18px;font-size:14px}.vbox.mc.full .vtop #vsF{margin-inline-start:auto}
+.vbox.full #vcX{display:none}.vbox.full #vcard .hd{padding-inline-start:0!important}
+.vbox.full #vcard{padding:16px;border-radius:22px;max-height:calc(100% - 70px)}
+#vcL{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:#6d5c4b;margin-top:4px}#vcL b{color:#8a5a2b}
+#vcard .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#vcard #vcWalk,#vcard #vcIn,#vcard #vcOut,#vcard #vcCat{display:grid;grid-template-columns:26px 1fr;column-gap:10px;align-items:center;text-align:start;min-height:64px;padding:10px 12px;border-radius:16px}
+#vcard .acts svg{grid-row:1/3;width:26px;height:26px;fill:none;stroke:#a5733f;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#vcard .acts button b{font-size:14px;line-height:1.4}#vcard .acts small{font-weight:400;font-size:12px;line-height:1.4;color:#6d5c4b}
+#vcard .acts .pri,#vcard .acts .ras{grid-column:1/-1;min-height:48px;font-size:15px;border-radius:16px}
+@media(max-height:680px){.vbox.full #vcard{padding:12px}#vcard .acts small{display:none}#vcard #vcWalk,#vcard #vcIn,#vcard #vcOut,#vcard #vcCat{min-height:46px;padding:6px 10px}#vcard .acts svg{grid-row:1}#vcard .acts .pri,#vcard .acts .ras{min-height:42px}}
 #vcAdm{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;border-top:1px dashed #d8cbb8;padding-top:8px}
 #vcAdm[hidden]{display:none}
 #vcAdm button{flex:1;min-height:36px;border-radius:10px;border:1px solid #d8cbb8;background:#fff;font:13px Vazirmatn,sans-serif;cursor:pointer}
@@ -159,14 +172,15 @@ body.vsel .lgd,body.vsel #vgrid,body.vsel #pkT{display:none!important}
 <h2 class="pkx">ڤێلاکەت هەڵبژێرە · 3D · 360 · VR</h2>
 <p class="lead pkx" style="color:#c9b9a2">هەر 459 ڤێلاکە بە ژمارە فەرمییەکەی نەخشەی پڕۆژە. ژمارەیەک هەڵبژێرە: ڕاستەوخۆ دەچێتە سەر ڤێلاکە، نهۆمەکانی پیشان دەدات، دەتوانیت بچیتە ناو ژوورەکان یان لە شەقامی بەردەمیەوە 360 پلە بڕوانیت، و پێشنیاری نرخ بنێریت.</p>
 <div class="vbox" id="vbox">
-<div class="vtop" role="toolbar" aria-label="کۆنترۆڵی 3D"><button class="vb" id="vmt" aria-expanded="true" aria-controls="vbox">☰ مینیو</button>
+<div class="vtop" role="toolbar" aria-label="کۆنترۆڵی 3D"><button class="vb" id="fsX" hidden aria-label="داخستن">✕</button>
+<button class="vb" id="vmt" aria-expanded="true" aria-controls="vbox">☰ مینیو</button>
 <form class="vsrch" id="vsF"><input id="vsQ" inputmode="numeric" placeholder="ژمارەی ڤێلا" aria-label="ژمارەی ڤێلا" autocomplete="off"><button type="submit">بڕۆ</button></form>
 <button class="vb" id="m3d" aria-pressed="true">3D</button>
 <button class="vb" id="m360" aria-pressed="false">360</button>
 <button class="vb" id="mvr" aria-pressed="false">VR</button>
 <button class="vb" id="mxr" hidden>VR هێدسێت</button>
 <button class="vb" id="mnight" aria-pressed="false">شەو</button>
-<button class="vb" id="inBack" hidden>‹ گەڕانەوە بۆ پڕۆژە</button>
+<button class="vb" id="inBack" hidden>‹ هەڵبژاردنەکانی ڤێلا</button>
 <span id="inFloors" style="display:contents"></span>
 <button class="vb" id="inDoll" hidden aria-pressed="true">دۆڵهاوس</button>
 <button class="vb" id="inWalk" hidden aria-pressed="false">بچۆ ژوورەوە</button>
@@ -177,13 +191,14 @@ body.vsel .lgd,body.vsel #vgrid,body.vsel #pkT{display:none!important}
 <div id="vcard" hidden role="dialog" aria-label="زانیاری ڤێلا">
 <button id="vcX" aria-label="داخستن">×</button>
 <div class="hd" style="padding-inline-start:36px"><span class="no" id="vcN"></span><span id="vcT"></span><em class="st" id="vcS"></em></div>
+<div id="vcL"></div>
 <div class="kv" id="vcKV"></div>
 <div class="pl" id="vcP"></div>
 <div class="acts">
-<button id="vcIn">نهۆمەکان و ژوورەکان</button>
-<button id="vcWalk">بچۆ ناو ڤێلا</button>
-<button id="vcOut">دەرەوە · 360</button>
-<button id="vcCat">وێنە و نەخشە</button>
+<button id="vcWalk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M14.5 12v1.5"/></svg><b>بچۆ ناو ڤێلا</b><small>ژوور بە ژوور بگەڕێ</small></button>
+<button id="vcIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/></svg><b>نهۆمەکان و ژوورەکان</b><small>پلانی نهۆم لە سەرەوە</small></button>
+<button id="vcOut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c0-2.2 4-4 9-4s9 1.8 9 4-4 4-9 4M12 16l3-3M12 16l3 3"/></svg><b>دەرەوە · 360</b><small>لە شەقامی بەردەمیەوە</small></button>
+<button id="vcCat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15.5 9h.01"/></svg><b>وێنە و نەخشە</b><small>لاپەڕەکانی کاتالۆگ</small></button>
 <button class="pri" id="vcOffer">پێشنیاری نرخ بنێرە</button>
 <button class="ras" id="vcRasl" hidden>پێشنیار و کڕین لە ڕاسڵ ڕیەڵ ئیستەیت گلۆباڵ</button>
 </div>
@@ -638,24 +653,27 @@ fetch('villas.json').then(r=>r.json()).then(v=>{VL=v;v.forEach(x=>VBY[x.n]=x);dr
 function drawPk(){const c=t=>VL.filter(v=>!t||v.t===t).length;$('pkT').innerHTML=[['','هەموو']].concat(Object.entries(TN)).map(([k,n])=>`<button type="button" data-t="${k}" aria-pressed="${gT===k}">${k?`<i style="background:${TC[k]}"></i>`:''}${n} · ${c(k)}</button>`).join('')}
 function drawGrid(){$('vgrid').innerHTML=VL.filter(v=>!gT||v.t===gT).map(v=>`<button type="button" data-n="${v.n}" class="${stOf(v.n)}" style="--c:${TC[v.t]}" aria-pressed="${SEL===v.n}" aria-label="ڤێلای ${v.n}">${v.n}</button>`).join('')}
 $('pkT').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gT=b.dataset.t;drawPk();drawGrid();if(V3.filter)V3.filter(gT)});
-$('vgrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;selectVilla(+b.dataset.n,true);$('vbox').scrollIntoView({behavior:'smooth',block:'center'})});
+$('vgrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;selectVilla(+b.dataset.n,true)});
 const toLat=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
-$('vsF').addEventListener('submit',e=>{e.preventDefault();const n=parseInt(toLat($('vsQ').value),10);if(VBY[n]){$('vsQ').value='';$('vsQ').placeholder='ڤێلای '+n;$('vsQ').blur();goIn(n)}else{$('vsQ').value='';$('vsQ').placeholder='1 – 459'}});
-// a typed number flies to that villa and then walks in; choosing something else on the way cancels it
+$('vsF').addEventListener('submit',e=>{e.preventDefault();const n=parseInt(toLat($('vsQ').value),10);if(VBY[n]){$('vsQ').value='';$('vsQ').placeholder='ڤێلای '+n;$('vsQ').blur();selectVilla(n,true)}else{$('vsQ').value='';$('vsQ').placeholder='1 – 459'}});
+// choosing a villa fills the screen, flies there and opens its menu; it only goes inside when asked
 let goT=0;
-function goIn(n){selectVilla(n,true);const t=goT;$('vbox').scrollIntoView({behavior:'smooth',block:'center'});const step=()=>{if(t!==goT||SEL!==n)return;if(V3.ready)V3.enterIn(n,'walk');else setTimeout(step,300)};const wait=()=>{if(t!==goT)return;V3.ready?setTimeout(step,1700):setTimeout(wait,200)};wait()}
+function full(on){$('vbox').classList.toggle('full',on);document.documentElement.classList.toggle('fs',on);$('fsX').hidden=!on}
+$('fsX').onclick=()=>{$('vcX').onclick();$('vbox').scrollIntoView({block:'center'})};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('vbox').classList.contains('full')&&!$('lb').classList.contains('on')&&!$('ofm').classList.contains('on'))$('vcX').onclick()},true);
 function cardStatus(){if(SEL==null)return;const s=stOf(SEL);$('vcS').textContent=STN[s];$('vcS').className='st '+s}
-function selectVilla(n,direct){const v=VBY[n];if(!v)return;goT++;SEL=n;document.body.classList.add('vsel');$('vbox').classList.add('mc');$('vmt').setAttribute('aria-expanded','false');const ty=tyOf(v);
+function selectVilla(n,direct){const v=VBY[n];if(!v)return;goT++;SEL=n;full(true);if(V3.flat)V3.flat();document.body.classList.add('vsel');$('vbox').classList.add('mc');$('vmt').setAttribute('aria-expanded','false');const ty=tyOf(v);
   $('vcN').textContent=n;$('vcT').textContent='ڤێلای '+TN[v.t];cardStatus();
   $('vcKV').innerHTML=`<span>پێوانەی زەوی</span><span>${ty.dim}</span><span>کۆی زەوی</span><span>${ty.tot} م²</span>${ty.fl.map(f=>`<span>${f[0]}</span><span>${f[1]} م²</span>`).join('')}<span>کۆی ڕووبەری بینا</span><span><b>${ty.bu} م²</b></span><span>باخچە</span><span>${ty.gd} م²</span><span>ژووری نووستنی ماستەر</span><span>${ty.bed}</span>`;
   const P=PRICES[v.t];$('vcP').innerHTML=P.length?P.map(([k,p])=>`<div><span>${k}</span><b>${usd(p)}</b></div>`).join('')+`<div><span>هەر قیستێک (20٪)</span><span>لە ${usd(P[0][1]*.2)}</span></div>`:'<div><span>نرخ</span><b>پەیوەندی بکە</b></div>';
   $('vcAdm').hidden=!(TEAM&&!EMBED);
   $('vcard').hidden=V3.inside?true:false;
   for(const b of $('vgrid').children)b.setAttribute('aria-pressed',+b.dataset.n===n);
+  $('vcL').innerHTML=(P.length?`<b>لە ${usd(P[0][1])}</b>`:'<b>نرخ: پەیوەندی بکە</b>')+`<span>زەوی ${ty.tot} م²</span><span>بینا ${ty.bu} م²</span><span>${ty.fl.length} نهۆم</span>`;
   if(V3.ready)V3.focus(n);else V3.pending=n;
   try{history.replaceState(null,'','#v'+n)}catch(e){}
 }
-$('vcX').onclick=()=>{goT++;$('vcard').hidden=true;SEL=null;document.body.classList.remove('vsel');if(V3.clear)V3.clear();for(const b of $('vgrid').children)b.setAttribute('aria-pressed','false')};
+$('vcX').onclick=()=>{goT++;if(V3.flat)V3.flat();full(false);$('vcard').hidden=true;SEL=null;document.body.classList.remove('vsel');if(V3.clear)V3.clear();for(const b of $('vgrid').children)b.setAttribute('aria-pressed','false')};
 $('vcIn').onclick=()=>{goT++;if(SEL!=null&&V3.ready)V3.enterIn(SEL,'doll')};
 $('vcWalk').onclick=()=>{goT++;if(SEL!=null&&V3.ready)V3.enterIn(SEL,'walk')};
 $('vcOut').onclick=()=>{goT++;if(SEL!=null&&V3.ready)V3.street(SEL)};
@@ -1005,12 +1023,12 @@ async function init3D(){
     return IN.cache[t]={grp,floors}}
   const spots=$('spots');
   function ui(){R.shadowMap.needsUpdate=true;const inn=scn==='in';IN.sky(inn&&look);V3.inside=inn;$('vbox').classList.toggle('ins',inn);const VT=document.querySelector('.vtop');if(spots.parentNode!==VT)VT.appendChild(spots);
-    ['m3d','m360','mnight'].forEach(id=>$(id).hidden=inn);['inBack','inDoll','inWalk'].forEach(id=>$(id).hidden=!inn);
+    ['m3d','m360','mnight'].forEach(id=>$(id).hidden=inn);['inDoll','inWalk'].forEach(id=>$(id).hidden=!inn);const bk=inn||look&&SEL!=null;$('inBack').hidden=!bk;$('vbox').classList.toggle('bk',bk);
     $('m3d').setAttribute('aria-pressed',!look&&!stereo);$('m360').setAttribute('aria-pressed',look&&!stereo);$('mvr').setAttribute('aria-pressed',stereo);
     $('inDoll').setAttribute('aria-pressed',!look);$('inWalk').setAttribute('aria-pressed',look);
     $('inFloors').innerHTML=inn?IN.C.floors.map((F,i)=>`<button class="vb" data-fl="${i}" aria-pressed="${i===IN.fi}">${esc(F.title)}</button>`).join(''):'';
     $('inHead').hidden=!inn;if(inn){const ty=TYPES.find(x=>x.t===IN.t);$('inHead').textContent=`ڤێلای ${IN.n} · ${TN[IN.t]} · ${IN.C.floors[IN.fi].title} · ${ty.fl[IN.fi]?ty.fl[IN.fi][1]+' م²':''}`}
-    $('vcard').hidden=inn||SEL==null;
+    $('vcard').hidden=inn||look||SEL==null;
     if(inn){const F=IN.C.floors[IN.fi];spots.hidden=false;spots.innerHTML=(look?'<button class="rc" data-back="1">‹ گەڕانەوە بۆ پلانی نهۆم</button>':'')+`<button class="rc" data-out="1">دەرەوەی ڤێلا · 3D و 360</button>`+F.f.rooms.map(r=>{const x=F.nm[r.n-1];return x?`<button class="rc" data-r="${r.n}">${r.n} · ${esc(x[0])}<small>${esc(x[1])}</small></button>`:''}).join('');IN.C.floors.forEach(G=>G.lab.visible=false)}
     else if(look){spots.hidden=false;spots.innerHTML=(SEL!=null?`<button class="rc" data-inn="1">ناوەوەی ڤێلای ${SEL}</button><button class="rc" data-sv="1">بەردەمی ڤێلای ${SEL}</button>`:'')+SPOTS.map((s,i)=>`<button class="rc" data-sp="${i}">${s[0]}</button>`).join('')}
     else spots.hidden=true;
@@ -1020,11 +1038,12 @@ async function init3D(){
   function overview(){look=false;OC.minDistance=18;OC.maxDistance=1300;OC.maxPolarAngle=1.42;flyTo(new THREE.Vector3(330,360,560),new THREE.Vector3(0,0,-30))}
   function focusV(n,instant){const v=VB[n];if(!v)return;const b=bi(v);
     hl.position.set(b.bx,b.H/2+.3,b.bz);hl.rotation.y=v.r;hl.scale.set(b.bw+1.2,b.H+1.6,b.bd+1.2);hl.visible=true;drawPin(n);pin.position.set(b.bx,b.H+10,b.bz);pin.visible=true;
-    const tgt=new THREE.Vector3(b.bx,3,b.bz),pos=tgt.clone().add(new THREE.Vector3(b.fx*40+b.fz*16,28,b.fz*40-b.fx*16));
+    const zf=box.clientWidth<=700?1.6:1.1,tgt=new THREE.Vector3(b.bx,zf>1.5?7:3,b.bz),pos=tgt.clone().add(new THREE.Vector3(b.fx*40+b.fz*16,28,b.fz*40-b.fx*16).multiplyScalar(zf));
     if(instant){cam.position.copy(pos);OC.target.copy(tgt)}else flyTo(pos,tgt)}
+  V3.flat=()=>{if(scn==='in')exitIn(false);stereo=false;look=false};
   V3.focus=n=>{if(scn==='in')exitIn(false);stereo=stereo&&look;if(look){V3.street(n);return}OC.minDistance=18;OC.maxDistance=1300;OC.maxPolarAngle=1.42;focusV(n);ui()};
   V3.clear=()=>{hl.visible=pin.visible=false;if(scn==='site'&&!look)overview();ui()};
-  V3.street=n=>{clean();if(scn==='in')exitIn(false);const v=VB[n];if(!v)return;focusV(n,true);const f=[Math.sin(v.r),Math.cos(v.r)],k=v.d/2+6;setLook(v.x+f[0]*k,1.7,v.z+f[1]*k,v.r,0.12);hl.visible=false;ui()};
+  V3.street=n=>{clean();if(scn==='in')exitIn(false);const v=VB[n];if(!v)return;focusV(n,true);const f=[Math.sin(v.r),Math.cos(v.r)],k=v.d/2+6;setLook(v.x+f[0]*k,1.7,v.z+f[1]*k,v.r,0.12);hl.visible=pin.visible=false;ui()};
   V3.enterIn=async(n,mode)=>{const v=VB[n];if(!v)return;$('vrMsg').textContent='ناوەوەی ڤێلا ئامادە دەکرێت…';
     if(scn==='site')IN.saved={p:cam.position.clone(),t:OC.target.clone(),look,yaw,pitch};
     const tk=goT,C=await buildIn(v.t);if(tk!==goT){$('vrMsg').textContent='';return}if(IN.C&&IN.C!==C)inS.remove(IN.C.grp);inS.add(C.grp);IN.C=C;IN.t=v.t;IN.n=n;scn='in';$('vrMsg').textContent='';$('vbox').classList.add('mc');$('vmt').setAttribute('aria-expanded','false');
@@ -1049,7 +1068,7 @@ async function init3D(){
     if(IN.trail.length>1){mctx.beginPath();IN.trail.forEach((p,i)=>{const q=P(p[0],p[1]);i?mctx.lineTo(q[0],q[1]):mctx.moveTo(q[0],q[1])});mctx.strokeStyle='#d4a26b';mctx.lineWidth=3;mctx.stroke()}
     if(look){const q=P(cam.position.x,cam.position.z);mctx.beginPath();mctx.moveTo(q[0],q[1]);mctx.lineTo(q[0]-Math.sin(yaw)*16,q[1]-Math.cos(yaw)*16);mctx.strokeStyle='#a5733f';mctx.lineWidth=3;mctx.stroke();mctx.beginPath();mctx.arc(q[0],q[1],6,0,Math.PI*2);mctx.fillStyle='#a5733f';mctx.fill()}}
   function mapTick(){if(look){const x=cam.position.x,z=cam.position.z,l=IN.trail[IN.trail.length-1];if(!l||Math.hypot(l[0]-x,l[1]-z)>0.25)IN.trail.push([x,z])}mapDraw()}
-  $('inBack').onclick=()=>{exitIn(true);if(!look&&SEL!=null)focusV(SEL)};
+  $('inBack').onclick=()=>{goT++;V3.flat();if(SEL!=null)focusV(SEL);else overview();ui()};
 $('hmt').onclick=()=>{const h=$('hm');h.hidden=!h.hidden;$('hmt').setAttribute('aria-expanded',String(!h.hidden))};
 $('vmt').onclick=()=>{const b=$('vbox');b.classList.toggle('mc');$('vmt').setAttribute('aria-expanded',String(!b.classList.contains('mc')))};
 $('pkMt').onclick=()=>{const s=$('pick');s.classList.toggle('pko');$('pkMt').setAttribute('aria-expanded',String(s.classList.contains('pko')))};
@@ -1087,7 +1106,7 @@ $('pkMt').onclick=()=>{const s=$('pick');s.classList.toggle('pko');$('pkMt').set
       const p=cam.position.clone();const S2=scn==='in'?inS:site;S2.add(rig);rig.position.set(p.x,scn==='in'?IN.fi*FH:0,p.z);rig.add(cam);cam.position.set(0,1.6,0);
       s.addEventListener('end',()=>{xrOn=false;R.xr.enabled=false;rig.remove(cam);cam.position.copy(p)})}catch(e){$('vrMsg').textContent='VRی هێدسێت لێرە ڕێگەپێنەدراوە.'}}}).catch(()=>{})}
   const L=new THREE.PerspectiveCamera(75,1,0.1,4000),Rc=new THREE.PerspectiveCamera(75,1,0.1,4000);
-  function resize(){const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();L.aspect=Rc.aspect=(w/2)/h;L.updateProjectionMatrix();Rc.updateProjectionMatrix()}
+  function resize(){const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;const vc=$('vcard'),lift=!vc.hidden&&w<=700?vc.offsetHeight/2-24:0;if(lift>0)cam.setViewOffset(w,h,0,lift,w,h);else cam.clearViewOffset();cam.updateProjectionMatrix();L.aspect=Rc.aspect=(w/2)/h;L.updateProjectionMatrix();Rc.updateProjectionMatrix()}
   const ro=new ResizeObserver(resize);ro.observe(box);resize();
   $('vrMsg').textContent='';V3.ready=true;ui();if(V3.pending!=null){const p=V3.pending;V3.pending=null;V3.focus(p)}else if(SEL!=null)V3.focus(SEL);
   const eul=new THREE.Euler(0,0,0,'YXZ'),yax=new THREE.Vector3(0,1,0),zee=new THREE.Vector3(0,0,1),q1=new THREE.Quaternion(-Math.sqrt(.5),0,0,Math.sqrt(.5)),q0=new THREE.Quaternion();
