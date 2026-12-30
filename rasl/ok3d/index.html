@@ -634,7 +634,10 @@ let VL=[],VBY={},ST={},SEL=null,gT='',unitsDb=null;
 const stOf=n=>ST[n]||'av';
 const tyOf=v=>TYPES.find(x=>x.t===v.t);
 const V3={ready:false};
-fetch('villas.json').then(r=>r.json()).then(v=>{VL=v;v.forEach(x=>VBY[x.n]=x);drawPk();drawGrid();const m=location.hash.match(/^#v(\d+)$/);if(m&&VBY[+m[1]]){selectVilla(+m[1]);$('pick').scrollIntoView()}}).catch(()=>{});
+fetch('villas.json').then(r=>r.json()).then(v=>{VL=v;v.forEach(x=>VBY[x.n]=x);drawPk();drawGrid();hashVilla()}).catch(()=>{});
+/* #v150 (this page, the map) or #150 (the app) opens on that villa */
+function hashVilla(){const m=location.hash.match(/^#v?-?(\d+)$/i);if(m&&VBY[+m[1]]){selectVilla(+m[1]);$('pick').scrollIntoView()}}
+addEventListener('hashchange',hashVilla);
 function drawPk(){const c=t=>VL.filter(v=>!t||v.t===t).length;$('pkT').innerHTML=[['','هەموو']].concat(Object.entries(TN)).map(([k,n])=>`<button type="button" data-t="${k}" aria-pressed="${gT===k}">${k?`<i style="background:${TC[k]}"></i>`:''}${n} · ${c(k)}</button>`).join('')}
 function drawGrid(){$('vgrid').innerHTML=VL.filter(v=>!gT||v.t===gT).map(v=>`<button type="button" data-n="${v.n}" class="${stOf(v.n)}" style="--c:${TC[v.t]}" aria-pressed="${SEL===v.n}" aria-label="ڤێلای ${v.n}">${v.n}</button>`).join('')}
 $('pkT').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gT=b.dataset.t;drawPk();drawGrid();if(V3.filter)V3.filter(gT)});
@@ -1043,7 +1046,7 @@ async function init3D(){
     if(IN.trail.length>1){mctx.beginPath();IN.trail.forEach((p,i)=>{const q=P(p[0],p[1]);i?mctx.lineTo(q[0],q[1]):mctx.moveTo(q[0],q[1])});mctx.strokeStyle='#d4a26b';mctx.lineWidth=3;mctx.stroke()}
     if(look){const q=P(cam.position.x,cam.position.z);mctx.beginPath();mctx.moveTo(q[0],q[1]);mctx.lineTo(q[0]-Math.sin(yaw)*16,q[1]-Math.cos(yaw)*16);mctx.strokeStyle='#a5733f';mctx.lineWidth=3;mctx.stroke();mctx.beginPath();mctx.arc(q[0],q[1],6,0,Math.PI*2);mctx.fillStyle='#a5733f';mctx.fill()}}
   function mapTick(){if(look){const x=cam.position.x,z=cam.position.z,l=IN.trail[IN.trail.length-1];if(!l||Math.hypot(l[0]-x,l[1]-z)>0.25)IN.trail.push([x,z])}mapDraw()}
-  $('inBack').onclick=()=>{exitIn(true);if(!look&&SEL!=null)focusV(SEL)};
+  $('inBack').onclick=()=>{clean();exitIn(true);if(!look&&SEL!=null)focusV(SEL)};
 $('hmt').onclick=()=>{const h=$('hm');h.hidden=!h.hidden;$('hmt').setAttribute('aria-expanded',String(!h.hidden))};
 $('vmt').onclick=()=>{const b=$('vbox');b.classList.toggle('mc');$('vmt').setAttribute('aria-expanded',String(!b.classList.contains('mc')))};
 $('pkMt').onclick=()=>{const s=$('pick');s.classList.toggle('pko');$('pkMt').setAttribute('aria-expanded',String(s.classList.contains('pko')))};
