@@ -1,6 +1,6 @@
 // Scene assembly, cameras, picking, walking, VR.
 'use strict';
-const V={mode:'site',sel:null,floor:0,type:null,filter:'',auto:true,vr:false,time:1,ready:false};
+const V={lv:13,mode:'site',sel:null,floor:0,type:null,filter:'',auto:true,vr:false,time:1,ready:false};
 const $=i=>document.getElementById(i);
 const lerp=(a,b,k)=>a+(b-a)*k,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const HD=t=>HK(t);
@@ -94,17 +94,20 @@ function openVilla(u){
   gs.push({m:[m.yd].filter(Boolean),t:m.yg?[m.yg]:null,on:true,kind:'yard',f:0});Smap.groups.push(...gs);
   E.ao=c.ao;E.af=c.af;E.house=[u.x,u.z,u.a,isApt(T)?1:0];cur.all=all;
 }
+// the chosen storey: 1 is the first floor above the shops
+const lvY=()=>cur&&isApt(cur.T)?6.26+(V.lv-1)*FLH-AY:0;
 // outside view: the flat slides out of its tower
-function slide(on){if(!cur||!isApt(cur.T))return;const u=cur.u,p=on?world(u,0,29):[u.x,u.z];cur.pos=p;for(const q of cur.all)E.place(q,p[0],.02,p[1],u.a);E.house=[p[0],p[1],u.a,1];if(!V.band){const m=new MB(),y=AY-.4,h=3.5;for(const s of[-1,1]){m.box(-18.6,y,s*16.2-.25,18.6,y+.35,s*16.2+.25,0xA6D85C,M.GLOW);m.box(-18.6,y+h,s*16.2-.25,18.6,y+h+.35,s*16.2+.25,0xA6D85C,M.GLOW);m.box(s*18.6-.25,y,-16.2,s*18.6+.25,y+.35,16.2,0xA6D85C,M.GLOW);m.box(s*18.6-.25,y+h,-16.2,s*18.6+.25,y+h+.35,16.2,0xA6D85C,M.GLOW)}for(const s of[-1,1])m.box(s*5-.1,y,16.2,s*5+.1,y+.2,24,0xA6D85C,M.GLOW);V.bandM=E.mesh(m);V.band={m:[V.bandM],on:false};Smap.groups.push(V.band)}E.place(V.bandM,u.x,.02,u.z,u.a)}
+function slide(on){if(!cur||!isApt(cur.T))return;V.lv=clamp(V.lv,1,cur.u.tw.n);const u=cur.u,dy=lvY(),p=on?world(u,0,29):[u.x,u.z];cur.pos=p;for(const q of cur.all)E.place(q,p[0],.02+dy,p[1],u.a);for(const g of cur.gs)if(g.in){g.f0??=[g.floor,g.ceil];g.floor=g.f0[0]+dy;g.ceil=g.f0[1]+dy}E.house=[p[0],p[1],u.a,1];if(!V.band){const m=new MB(),y=AY-.4,h=3.5;for(const s of[-1,1]){m.box(-18.6,y,s*16.2-.25,18.6,y+.35,s*16.2+.25,0xA6D85C,M.GLOW);m.box(-18.6,y+h,s*16.2-.25,18.6,y+h+.35,s*16.2+.25,0xA6D85C,M.GLOW);m.box(s*18.6-.25,y,-16.2,s*18.6+.25,y+.35,16.2,0xA6D85C,M.GLOW);m.box(s*18.6-.25,y+h,-16.2,s*18.6+.25,y+h+.35,16.2,0xA6D85C,M.GLOW)}for(const s of[-1,1])m.box(s*5-.1,y,16.2,s*5+.1,y+.2,24,0xA6D85C,M.GLOW);V.bandM=E.mesh(m);V.band={m:[V.bandM],on:false};Smap.groups.push(V.band)}E.place(V.bandM,u.x,.02+dy,u.z,u.a)}
+function goLevel(n){if(!cur||!isApt(cur.T))return;const run=()=>{V.lv=n;slide(V.mode==='ext');const y=FH();if(V.mode==='walk')walk.p[1]=y+1.58;else cam.T[1]=V.mode==='ext'?Math.max(12,y-2):y;V.shK='';E.dirty=true;V.onmode&&V.onmode()};V.mode==='walk'?fade(run):run()}
 function layers(){if(!cur)return;const cut=V.mode==='doll';for(const g of cur.gs){const xa=V.mode==='ext'&&isApt(cur.T);g.on=V.mode!=='site';if(xa)g.on=g.kind==='inn'||g.kind==='ext'&&g.f<=V.floor;else if(g.kind==='yard'&&isApt(cur.T))g.on=cut;else if(cut&&g.on){g.on=g.f<V.floor||(g.f===V.floor&&(g.kind==='inn'||g.kind==='ext'))||g.kind==='yard';}
   }if(V.band)V.band.on=V.mode==='ext'&&isApt(cur.T);E.dirty=true}
-const FH=()=>TY[cur.T].h[V.floor]+.02;
+const FH=()=>TY[cur.T].h[V.floor]+.02+lvY();
 function setMode(m,o={}){
   const was=V.mode,pv=cur&&cur.u;V.mode=m;V.auto=m==='site'?false:m==='ext';
   if(m==='site'){if(o.city){go([0,60,0],2100,.25,.13)}else if(V.sel&&!o.home){go([V.sel.x,V.sel.T==='T'||isApt(V.sel.T)?35:0,V.sel.z],V.sel.T==='T'||isApt(V.sel.T)?330:170,undefined,.5)}else go(V.asp<1?[-60,0,-10]:[20,0,10],V.asp<1?980:880,V.asp<1?-.92:.42,V.asp<1?.56:.44)}
   else{const u=V.sel;if(u.T==='T'){V.floor=0;go([u.x,42,u.z],V.asp<1?210:165,u.a+.55,.16)}else{openVilla(u);if(isApt(u.T))slide(m==='ext');
-    if(m==='ext'&&isApt(u.T)){V.floor=0;const c=world(u,0,24);go([c[0],44,c[1]],V.asp<1?58:46,u.a+.5,.5)}else if(m==='ext'){V.floor=0;const c=world(u,0,2);go([c[0],4.2,c[1]],V.asp<1?34:32,u.a+.42,.15)}
-    if(m==='doll'){const c=world(u,0,0);const ap=!!H[u.T].apt;go([c[0],TY[cur.T].h[V.floor],c[1]],V.asp<1?(ap?33:46):(ap?23:32),u.a+(ap?Math.PI-.35:.25),1.02)}
+    if(m==='ext'&&isApt(u.T)){V.floor=0;const c=world(u,0,24);go([c[0],Math.max(12,FH()-2)-(V.low?11:0),c[1]],V.asp<1?58:46,u.a+.5,.5)}else if(m==='ext'){V.floor=0;const c=world(u,0,2);go([c[0],4.2,c[1]],V.asp<1?34:32,u.a+.42,.15)}
+    if(m==='doll'){const c=world(u,0,0);const ap=!!H[u.T].apt;go([c[0],FH(),c[1]],V.asp<1?(ap?33:46):(ap?23:32),u.a+(ap?Math.PI-.35:.25),1.02)}
     if(m==='walk'&&(was!=='walk'||pv!==V.sel)){const r=o.room||startRoom();enter(r)}}}
   if(m==='site'&&V.band)V.band.on=false;layers();paint();V.shK='';V.onmode&&V.onmode();
 }
@@ -165,8 +168,8 @@ function select(u){V.sel=u;paint();if(u&&u.T==='T')go([u.x,38,u.z],Math.min(cam.
 // ---------- frame
 let last=0,dpr=1,slow=0,fps=60;
 function size(){const c=E.cv,r=c.getBoundingClientRect(),w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);V.asp=r.width/r.height;if(c.width!==w||c.height!==h){c.width=w;c.height=h}}
-function sun(){const k=V.mode==='site'?`s${Math.round(cam.r/60)}|${Math.round(cam.t[0]/40)}|${Math.round(cam.t[2]/40)}`:`${V.sel.id}${V.mode}${V.floor}`;if(!E.dirty&&k===V.shK)return;V.shK=k;const L=[];
-  for(const g of Smap.groups){if(g.on){L.push(...g.m)}}if(V.mode==='site')E.shadow(L,[cam.t[0],0,cam.t[2]],clamp(cam.r*.62,110,720));else if(V.mode==='ext'&&(V.sel.T==='T'||isApt(V.sel.T)))E.shadow(L,[V.sel.x,40,V.sel.z],95);else E.shadow(L,[V.sel.x,isApt(V.sel.T)?AY+2:4,V.sel.z],27)}
+function sun(){const k=V.mode==='site'?`s${Math.round(cam.r/60)}|${Math.round(cam.t[0]/40)}|${Math.round(cam.t[2]/40)}`:`${V.sel.id}${V.mode}${V.floor}|${V.lv}`;if(!E.dirty&&k===V.shK)return;V.shK=k;const L=[];
+  for(const g of Smap.groups){if(g.on){L.push(...g.m)}}if(V.mode==='site')E.shadow(L,[cam.t[0],0,cam.t[2]],clamp(cam.r*.62,110,720));else if(V.mode==='ext'&&(V.sel.T==='T'||isApt(V.sel.T)))E.shadow(L,[V.sel.x,isApt(V.sel.T)?FH():40,V.sel.z],95);else E.shadow(L,[V.sel.x,isApt(V.sel.T)?FH()+2:4,V.sel.z],27)}
 function render(){const gl=E.gl,w=E.cv.width,h=E.cv.height;
   if(V.vr){const hf=w>>1;const v=eyes();for(const i of[0,1]){gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.enable(gl.SCISSOR_TEST);gl.viewport(i*hf,0,hf,h);gl.scissor(i*hf,0,hf,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const e=V3.add(v.eye,V3.mul(v.right,(i?1:-1)*.032*(V.mode==='walk'?1:cam.r*.06)));const vw=M4.look(e,V3.add(e,v.dir),v.up);E.pass(Smap,M4.mul(M4.persp(1.45,hf/h,V.mode==='walk'?.06:Math.max(.12,cam.r*.03),6000),vw),e,{})}gl.disable(gl.SCISSOR_TEST);return}
   const m=matrices(w/h);let refl=false;if(V.mode==='walk'&&!V.lite){E.reflect(Smap,m.view,m.proj,m.eye,FH()+.01,w>>1,h>>1);refl=true}
