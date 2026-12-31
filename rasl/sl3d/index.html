@@ -4,67 +4,98 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>سەلام ڕێزیدێنس بە 3D · Rasl Real Estate Global</title>
-<meta name="description" content="سەلام ڕێزیدێنس، هەولێر: 4 تاوەر و 1,024 شوقە بە 3D. 0750 150 0505">
+<meta name="description" content="سەلام ڕێزیدێنس، هەولێر: 4 تاوەر و 1,024 شوقە بە 3D. کامە بەردەستە، کامە حجزە و کامە فرۆشراوە. 0750 150 0505">
 <meta property="og:title" content="سەلام ڕێزیدێنس بە 3D">
-<meta property="og:description" content="تاوەر، نهۆم و شوقە هەڵبژێرە. Rasl Real Estate Global · 0750 150 0505">
+<meta property="og:description" content="شوقەی بەردەست، حجزکراو و فرۆشراو لەسەر باڵەخانەکە ببینە. Rasl Real Estate Global · 0750 150 0505">
 <meta property="og:image" content="https://ibo-dotcom.github.io/Rasl-real-estate/rasl/sl/s1.jpg">
 <meta name="theme-color" content="#102b46">
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%}
-body{display:flex;flex-direction:column;height:100vh;height:100dvh;background:#102b46;color:#fff;font-family:"Vazirmatn","Noto Sans Arabic",system-ui,sans-serif;overflow:hidden}
-.top{display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px}.top b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;background:#102b46;color:#fff;font:16px/1.5 "Vazirmatn","Noto Sans Arabic",system-ui,sans-serif;overflow:hidden}
+button,input{font:inherit}button{cursor:pointer}[hidden]{display:none!important}
+.top{display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px}.top b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .embed .top{display:none}
-.b{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 14px;border:1px solid #ffffff3d;border-radius:12px;background:#ffffff14;color:#fff;font-family:inherit;font-size:16px;font-weight:700;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 14px;border:1px solid #ffffff3d;border-radius:12px;background:#ffffff14;color:#fff;font-weight:700;line-height:1.2;text-decoration:none;white-space:nowrap}
 .b.go{background:#1e7a4c;border-color:#1e7a4c}
-#v{position:relative;flex:1;min-height:0;background:#c9d6df url(../sl/s1.jpg) center/cover}#v iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#cnt button{border:0;border-bottom:4px solid transparent;padding:6px 4px;line-height:1.25;font-size:15px}#cnt b{display:block;font-size:24px}#cnt [aria-pressed=true]{border-color:#fff}
+.free{background:#23803f;color:#fff}.held{background:#f7b32b;color:#3a2700}.sold{background:#c4332a;color:#fff}.na,.ask{background:#c9d2d5;color:#24333a}
+#b3{position:relative;flex:1;min-height:0;background:linear-gradient(#a9cfe0,#e6f0f2);overflow:hidden;color:#12303d}#b3>canvas{display:block;cursor:grab}
+#load{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center}
+#vw{position:absolute;inset-inline:8px;top:8px;display:flex;gap:6px;flex-wrap:wrap}#vw button{min-height:44px;min-width:42px;padding:0 10px;border:0;border-radius:9px;background:#fff;color:#12303d;font-weight:800;box-shadow:0 1px 4px #0004}#vw [aria-pressed=true]{background:#173f63;color:#fff}
+#warn{position:absolute;inset-inline:8px;bottom:8px;background:#fff3cf;color:#4b3706;border-radius:10px;padding:8px 12px;font-size:14px}
+#card{position:absolute;inset-inline-start:8px;bottom:8px;width:min(360px,calc(100% - 16px));background:#fff;color:#14283c;border-radius:14px;padding:12px;box-shadow:0 3px 16px #0006;display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:4px 10px}
+#card h2{margin:0;font-size:18px;padding-inline-end:0}#card p{margin:0;font-size:15px}#card img{grid-row:1/span 3;grid-column:2;width:92px;height:92px;object-fit:contain;background:#eef2f6;border-radius:8px}#card .r{grid-column:1/-1;margin-top:6px}#card .go{flex:1}#card .x{color:#14283c;border-color:#c6d2de}
+.tag{border-radius:7px;padding:1px 9px;font-size:15px}
 form{padding:8px 10px calc(8px + env(safe-area-inset-bottom));max-width:720px;width:100%;margin:0 auto}
 .r{display:flex;gap:8px;align-items:center}
-input{flex:1;min-width:0;min-height:46px;border:0;border-radius:12px;padding:0 12px;font-family:inherit;font-size:17px;font-weight:700;direction:ltr;text-align:center;text-transform:uppercase;background:#fff;color:#14283c}
-label,#m{display:block;font-size:13.5px;line-height:1.5}label{margin-bottom:5px;color:#d5e2ee}#m:empty{display:none}#m{margin-top:5px;color:#ffd98a}
-:focus-visible{outline:3px solid #ffd98a;outline-offset:2px}
+input{flex:1;min-width:0;min-height:46px;border:0;border-radius:12px;padding:0 12px;font-size:17px;font-weight:700;direction:ltr;text-align:center;text-transform:uppercase;background:#fff;color:#14283c}
+#nt{margin:5px 0 0;font-size:13px;color:#d5e2ee}@media(max-width:560px){form .r{flex-wrap:wrap}input{flex:1 1 60%}form .r>:nth-child(n+3){flex:1}}
+#m{margin-top:5px;font-size:14px;color:#ffd98a}#m:empty{display:none}
+#dv{position:fixed;inset:0;z-index:50;background:#102b46;display:flex;flex-direction:column}#dv .r{padding:calc(6px + env(safe-area-inset-top)) 10px 6px}#dv iframe{flex:1;width:100%;border:0}
+:focus-visible{outline:3px solid #f08a24;outline-offset:2px}
+@media(max-height:560px){#cnt b{display:inline;font-size:18px}}
 </style>
 </head>
 <body>
 <div class="top"><a class="b" id="bk" href="../index.html#p-mxsalam01"></a><b id="t"></b></div>
-<div id="v"><iframe id="f" title="Salam Residences 3D" allow="fullscreen; clipboard-write; accelerometer; gyroscope" allowfullscreen></iframe></div>
-<form id="q" novalidate>
-<label for="n" id="l"></label>
-<div class="r"><input id="n" autocomplete="off" autocapitalize="characters" enterkeyhint="go" placeholder="A-1205"><button class="b go" id="g"></button><a class="b" id="mp"></a></div>
-<div id="m" role="alert"></div>
-</form>
+<div id="cnt"></div>
+<div id="b3"><div id="load"></div>
+<div id="vw"><button data-v="" aria-pressed="true"></button><button data-v="A">A</button><button data-v="B">B</button><button data-v="C">C</button><button data-v="D">D</button><button data-spin="1"></button><button data-z=".75">+</button><button data-z="1.33">−</button></div>
+<div id="warn" role="status" hidden></div><div id="card" role="region" aria-live="polite" hidden></div></div>
+<form id="q" novalidate><div class="r"><input id="n" autocomplete="off" autocapitalize="characters" enterkeyhint="go" placeholder="A-1205"><button class="b go" id="g"></button><button type="button" class="b" id="dvb"></button><a class="b" id="mp"></a></div><div id="m" role="alert"></div><p id="nt"></p></form>
+<div id="dv" hidden><div class="r"><button class="b" id="dvx"></button></div></div>
 <script src="../live.js?v=1"></script>
 <script src="../ways.js?v=5" data-pid="mxsalam01" data-name="سەلام ڕێزیدێنس"></script>
+<script src="data.js?v=1"></script>
 <script>
-/* The developer's own 3D page (towers, floors, prices, what is free) with our own way to buy under it. */
-(() => {
-  const q = new URLSearchParams(location.search), $ = i => document.getElementById(i), NAME = 'سەلام ڕێزیدێنس · Salam Residences';
-  const lg = /^ar/.test(q.get('lang') || '') ? 'ar' : /^en/.test(q.get('lang') || '') ? 'en' : 'ckb';
-  const embed = q.has('embed') && parent !== self;
-  const T = {
-    ckb: { bk: '‹ گەڕانەوە', t: 'سەلام ڕێزیدێنس بە 3D', l: 'شوقەت هەڵبژارد؟ ژمارەکەی بنووسە و بیکڕە', g: '🛒 کڕین', mp: '🗺 نەخشە', bad: 'ژمارەکە وەک A-1205 بنووسە: تاوەری A، نهۆمی 12، شوقەی 05.', no: c => `شوقەی ${c} لەم پڕۆژەیەدا نییە.`, sold: c => `شوقەی ${c} فرۆشراوە. یەکێکی تر هەڵبژێرە.`, held: c => `شوقەی ${c} حجز کراوە. پێش کڕین بپرسە.`, w: 'سڵاو، دەمەوێت زانیاری لەسەر ' },
-    ar: { bk: '‹ رجوع', t: 'سلام ريزيدنس ثلاثي الأبعاد', l: 'اخترت شقة؟ اكتب رقمها واشترِها', g: '🛒 شراء', mp: '🗺 الخريطة', bad: 'اكتب الرقم مثل A-1205: البرج A، الطابق 12، الشقة 05.', no: c => `الشقة ${c} غير موجودة في هذا المشروع.`, sold: c => `الشقة ${c} مباعة. اختر غيرها.`, held: c => `الشقة ${c} محجوزة. اسأل قبل الشراء.`, w: 'مرحباً، أريد معلومات عن ' },
-    en: { bk: '‹ Back', t: 'Salam Residences in 3D', l: 'Chosen an apartment? Type its number to buy it', g: '🛒 Buy', mp: '🗺 Map', bad: 'Type the number like A-1205: tower A, floor 12, apartment 05.', no: c => `There is no apartment ${c} in this project.`, sold: c => `Apartment ${c} is sold. Please choose another.`, held: c => `Apartment ${c} is reserved. Ask before buying.`, w: 'Hello, I would like information about ' }
-  }[lg];
-  document.documentElement.lang = lg; document.documentElement.dir = lg === 'en' ? 'ltr' : 'rtl'; document.body.classList.toggle('embed', embed);
-  for (const k of ['bk', 't', 'l', 'g', 'mp']) $(k).textContent = T[k];
-  $('mp').href = '../naxsha.html?p=salam-residences&go=1&lang=' + lg;
-  $('f').src = 'https://allinone.prod.resimo.io/farzad-company/salam-residence/#/?app=0&lang=' + (lg === 'ar' ? 'ar' : 'en');
-  let live = null; window.raslLive('mxsalam01').then(x => live = x, () => { });
-  // A-1205, a 12 5, A-12-05 -> A-12-05 ; towers A and B have 9 apartments on a floor, C and D have 7
-  const read = v => {
-    v = v.replace(/[٠-٩]/g, c => c.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, c => c.charCodeAt(0) - 0x6f0).toUpperCase().trim();
-    const m = v.match(/^([A-D])[\s.-]*(\d{1,2})[\s.-]+(\d{1,2})$/) || v.match(/^([A-D])[\s.-]*(\d{1,2})(\d{2})$/);
-    if (!m) return null; const f = +m[2], n = +m[3];
-    return { c: `${m[1]}-${String(f).padStart(2, '0')}-${String(n).padStart(2, '0')}`, s: `${m[1]}-${f}${String(n).padStart(2, '0')}`, ok: f >= 1 && f <= 32 && n >= 1 && n <= (m[1] < 'C' ? 9 : 7) };
-  };
-  $('q').addEventListener('submit', e => {
-    e.preventDefault(); const u = read($('n').value), M = t => { $('m').textContent = t; };
-    if (!u) { M(T.bad); $('n').focus(); return; } if (!u.ok) { M(T.no(u.s)); return; }
-    const st = live && live.units[u.c]; if (st === 'sold' || st === 'na') { M(T.sold(u.s)); return; } M(st === 'held' ? T.held(u.s) : '');
-    if (embed) { parent.postMessage({ type: 'rasl-unit', code: u.c }, location.origin); return; }
-    const t = NAME + ' · ' + u.c; window.raslWays({ title: t, needUnit: false, wa: 'https://wa.me/9647501500505?text=' + encodeURIComponent(T.w + t) });
-  });
-})();
+/* Every apartment's colour on the towers: green free, yellow reserved, red sold. States and prices come from the CRM;
+   when they can't be read the apartments stay grey ("ask"), never "available". */
+{
+const q=new URLSearchParams(location.search),$=i=>document.getElementById(i),PID='mxsalam01',NAME='سەلام ڕێزیدێنس · Salam Residences',embed=q.has('embed')&&parent!==self;
+const lg=/^ar/.test(q.get('lang')||'')?'ar':/^en/.test(q.get('lang')||'')?'en':'ckb';
+const X={
+ckb:{nt:'شێوەی تاوەرەکان و شوێنی شوقەکان لە نهۆمەکەدا نزیکەییە.',bk:'‹ گەڕانەوە',t:'سەلام ڕێزیدێنس بە 3D',g:'بیدۆزەوە',mp:'🗺 نەخشە',dv:'ناوەوە 3D',dvx:'‹ گەڕانەوە بۆ ڕەنگەکان',all:'هەموو',spin:'لای تر',inn:'نزیککردنەوە',out:'دوورخستنەوە',num:'ژمارەی شوقە',load:'باڵەخانەکان ئامادە دەکرێن…',no3d:'ئەم ئامێرە 3D پیشان نادات. ژمارەی شوقە لە خوارەوە بنووسە بۆ بینینی دۆخەکەی.',fail:'دۆخی شوقەکان نەخوێندرایەوە. ئینتەرنێتەکەت بپشکنە، یان پێش کڕین بپرسە.',old:'نوێکردنەوە سەرکەوتوو نەبوو. ئەمە دوایین دۆخە کە خوێندراوەتەوە.',free:'بەردەست',held:'حجزکراو',sold:'فرۆشراو',na:'بەردەست نییە',ask:'بپرسە',mark:'حجز',tower:'تاوەر',left:'ماوە',wait:'…',fl:'نهۆمی',apt:'شوقەی',price:'نرخ بە قیست',buy:'بیکڕە یان حجزی بکە',q:'لەسەری بپرسە',x:'داخستن',plan:'نەخشەی شوقە',bad:'ژمارەکە وەک A-1205 بنووسە: تاوەری A، نهۆمی 12، شوقەی 05.',no:'ئەم شوقەیە لە پڕۆژەکەدا نییە.',w:'سڵاو، دەمەوێت زانیاری لەسەر '},
+ar:{nt:'شكل الأبراج وموقع الشقق في الطابق تقريبي.',bk:'‹ رجوع',t:'سلام ريزيدنس ثلاثي الأبعاد',g:'ابحث',mp:'🗺 الخريطة',dv:'الداخل 3D',dvx:'‹ رجوع إلى الألوان',all:'الكل',spin:'جهة أخرى',inn:'تقريب',out:'تبعيد',num:'رقم الشقة',load:'يتم تجهيز الأبراج…',no3d:'هذا الجهاز لا يعرض 3D. اكتب رقم الشقة في الأسفل لرؤية حالتها.',fail:'تعذّرت قراءة حالة الشقق. تحقق من الإنترنت أو اسأل قبل الشراء.',old:'تعذّر التحديث. هذه آخر حالة تمت قراءتها.',free:'متاحة',held:'محجوزة',sold:'مباعة',na:'غير متاحة',ask:'اسأل',mark:'محجوز',tower:'البرج',left:'متبقية',wait:'…',fl:'الطابق',apt:'الشقة',price:'السعر بالتقسيط',buy:'اشترِ أو احجز',q:'اسأل عنها',x:'إغلاق',plan:'مخطط الشقة',bad:'اكتب الرقم مثل A-1205: البرج A، الطابق 12، الشقة 05.',no:'هذه الشقة غير موجودة في المشروع.',w:'مرحباً، أريد معلومات عن '},
+en:{nt:'The shape of the towers and where each apartment sits on its floor are approximate.',bk:'‹ Back',t:'Salam Residences in 3D',g:'Find',mp:'🗺 Map',dv:'Inside 3D',dvx:'‹ Back to the colours',all:'All',spin:'Other side',inn:'Zoom in',out:'Zoom out',num:'Apartment number',load:'Preparing the towers…',no3d:'This device cannot show 3D. Type an apartment number below to see its status.',fail:'The apartment statuses could not be read. Check your connection, or ask before buying.',old:'The update failed. These are the last statuses read.',free:'Available',held:'Reserved',sold:'Sold',na:'Not available',ask:'Ask',mark:'HELD',tower:'Tower',left:'left',wait:'…',fl:'Floor',apt:'Apartment',price:'Instalment price',buy:'Buy or reserve',q:'Ask about it',x:'Close',plan:'Floor plan',bad:'Type the number like A-1205: tower A, floor 12, apartment 05.',no:'There is no such apartment in this project.',w:'Hello, I would like information about '}}[lg];
+document.documentElement.lang=lg;document.documentElement.dir=lg==='en'?'ltr':'rtl';document.title=X.t+' · Rasl Real Estate Global';document.body.classList.toggle('embed',embed);
+for(const[i,k]of[['bk','bk'],['t','t'],['g','g'],['mp','mp'],['dvb','dv'],['dvx','dvx'],['load','load'],['nt','nt']])$(i).textContent=X[k];
+$('n').setAttribute('aria-label',X.num);$('mp').href='../naxsha.html?p=salam-residences&go=1&lang='+lg;
+document.querySelector('[data-v=""]').textContent=X.all;document.querySelector('[data-spin]').textContent=X.spin;document.querySelectorAll('[data-z]').forEach((b,i)=>b.setAttribute('aria-label',i?X.out:X.inn));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),two=n=>String(n).padStart(2,'0'),ltr=s=>'<bdi dir="ltr">'+esc(s)+'</bdi>';
+let U=null,TY=[],stale=false,fromApp=false;const S={f:'',sel:null};
+const cols=t=>t<'C'?9:7,code=k=>{const[t,f,n]=k.split('-');return t+'-'+two(f)+'-'+two(n)},st=k=>U?U[code(k)]||'free':'ask';
+const all=t=>{const o=[];for(let f=1;f<33;f++)for(let n=1;n<=cols(t);n++)o.push(t+'-'+f+'-'+n);return o};
+const count=ks=>ks.reduce((o,k)=>(o[st(k)]=(o[st(k)]||0)+1,o),{free:0,held:0,sold:0});
+// a type that holds a single apartment is the exception on floor 1
+const type=k=>{const[t,f,n]=k.split('-'),at=t+'-'+'ABCDEFGHI'[n-1],c=TY.filter(x=>(x.at||[]).includes(at)),one=c.find(x=>x.count===1),std=c.find(x=>x.count!==1);return(f==='1'&&one)||std||null};
+const A=window.APP={S,T:X,st,all,cols,count,get ready(){return!!U},pick:k=>{S.sel=k;draw()}};
+function draw(){
+ const c=U&&count('ABCD'.split('').flatMap(all));
+ $('cnt').innerHTML=['free','held','sold'].map(s=>`<button class="${s}" data-f="${s}" aria-pressed="${S.f===s}"><b>${c?c[s]:'…'}</b>${X[s]}</button>`).join('');
+ $('warn').hidden=!stale||!!S.sel;$('warn').textContent=U?X.old:X.fail;
+ const k=S.sel;$('card').hidden=!k;
+ if(k){const s=st(k),y=type(k),[t,f,n]=k.split('-'),i=y&&/^sl\/[\w.-]+$/.test(y.plan||'')?'../'+y.plan:'';
+  $('card').innerHTML=`<h2>${X.apt} ${ltr(code(k))} <span class="tag ${s}">${X[s]}</span></h2>${i?`<img src="${i}" alt="${X.plan}">`:''}<p>${X.fl} ${f} · ${SL_AREA[t][f-1][n-1]} m²${y?' · '+ltr(y.rooms||''):''}</p><p>${y&&y.inst>0&&s!=='sold'&&s!=='na'?X.price+': <b>'+ltr('$'+Number(y.inst).toLocaleString('en-US'))+'</b>':''}</p><div class="r">${s==='free'?`<button class="b go" data-buy="1">${X.buy}</button>`:s==='held'||s==='ask'?`<button class="b go" data-buy="1">${X.q}</button>`:''}<button class="b x" data-x="1">${X.x}</button></div>`}
+ A.onDraw?.()}
+function buy(){const k=S.sel,c=code(k),y=type(k),t=NAME+' · '+c;if(embed){parent.postMessage({type:'rasl-unit',code:c},location.origin);return}
+ const wa='https://wa.me/9647501500505?text='+encodeURIComponent(X.w+t);if(st(k)!=='free'){window.open(wa,'_blank','noopener');return}
+ window.raslWays({title:t,amount:y&&y.inst>0?y.inst:0,cur:'USD',needUnit:false,wa})}
+document.addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.f){S.f=S.f===d.f?'':d.f;draw()}else if(d.buy)buy();else if(d.x){S.sel=null;draw()}});
+// A-1205, a 12 5, A-12-05 -> A-12-5
+const read=v=>{v=v.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-0x660).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-0x6f0).toUpperCase().trim();const m=v.match(/^([A-D])[\s.-]*(\d{1,2})[\s.-]+(\d{1,2})$/)||v.match(/^([A-D])[\s.-]*(\d{1,2})(\d{2})$/);if(!m)return null;const f=+m[2],n=+m[3];return{k:m[1]+'-'+f+'-'+n,ok:f>0&&f<33&&n>0&&n<=cols(m[1])}};
+const find=v=>{const u=read(v);$('m').textContent=!u?X.bad:u.ok?'':X.no;if(u&&u.ok){S.sel=u.k;A.show?A.show(u.k):draw()}return u&&u.ok};
+$('q').addEventListener('submit',e=>{e.preventDefault();if(find($('n').value))$('n').blur()});
+// the developer's own 3D page, with the rooms inside
+$('dvb').onclick=()=>{if(!$('dv').querySelector('iframe')){const f=document.createElement('iframe');f.title='Salam Residences 3D';f.allow='fullscreen; accelerometer; gyroscope';f.src='https://allinone.prod.resimo.io/farzad-company/salam-residence/#/?app=0&lang='+(lg==='ar'?'ar':'en');$('dv').append(f)}$('dv').hidden=false;$('dvx').focus()};
+$('dvx').onclick=()=>{$('dv').hidden=true;$('dvb').focus()};
+const load=async()=>{if(fromApp)return;try{const r=await raslLive(PID);if(fromApp)return;if(!Object.keys(r.units).length)throw 0;U=r.units;stale=false}catch(e){stale=true}draw()};
+if(embed){addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||e.data?.type!=='rasl-st'||!Object.keys(e.data.units||{}).length)return;fromApp=true;U=e.data.units;stale=false;draw()});parent.postMessage({type:'rasl-ready'},location.origin)}
+draw();load();setInterval(()=>{if(!document.hidden)load()},45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+fetch('https://wmdegnafpgzhnpplnxqo.supabase.co/rest/v1/rasl_docs?select=types:data->types&col=eq.projects&id=eq.'+PID,{headers:{apikey:'sb_publishable_dxpf26f9ouYPLBDryIahKQ_53ZWlSIa'}}).then(r=>r.ok?r.json():[]).then(r=>{if(Array.isArray(r[0]?.types)){TY=r[0].types;draw()}}).catch(()=>{});
+A.start=()=>{if(/^#[A-D]-\d/.test(location.hash))find(location.hash.slice(1))};
+}
 </script>
+<script type="importmap">{"imports":{"three":"../sc3d/vendor/three.module.min.js"}}</script>
+<script type="module">import('./tower.js?v=1').catch(e=>{console.error(e);const l=document.getElementById('load');if(l)l.textContent=APP.T.no3d;document.getElementById('vw').hidden=true}).then(()=>APP.start())</script>
 </body>
 </html>
